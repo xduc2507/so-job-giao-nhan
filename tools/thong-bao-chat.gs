@@ -240,7 +240,7 @@ function theoDoiToKhai() {
 /* 2) Nhắc việc 8h sáng: chủ sổ nhận tổng hợp Sổ chung; nhân viên nhận các lô do mình tạo */
 function nhacViecSang() {
   var owner = chuSo(), tv = thanhVien(), today = homNay();
-  var mo = docHet("jobs").filter(function (j) { return j.status !== "Hoàn thành" && j.status !== "Thất bại" && !laViecRieng(j, owner); });
+  var mo = docHet("jobs").filter(function (j) { return j.status !== "Hoàn thành" && j.status !== "Thất bại" && j.status !== "Mới nhận" && !laViecRieng(j, owner); }); // Mới nhận: chưa nhắc đến hạn / quá hạn
   var nguoi = [owner].concat(tv).filter(function (x, i, s) { return x && s.indexOf(x) === i; }), kq = [];
   var han15 = Utilities.formatDate(new Date(Date.now() - 15 * 864e5), TZ, "yyyy-MM-dd");
   var docNo = docHet("jobs").filter(function (j) { return j.debitDate && !j.paidDate && j.debitDate <= han15 && !laViecRieng(j, owner); });
@@ -340,9 +340,10 @@ function doTocDoAI() {
 function nhacHen() {
   var owner = chuSo(), now = Date.now(), kq = [];
   docHet("jobs").forEach(function (j) {
-    var R = j.reminders || [], doi = false;
+    var R = j.reminders || [], doi = false, xong = ["Hoàn thành", "Thất bại", "Mới nhận"].indexOf(j.status) >= 0;
     R.forEach(function (r) {
       if (!r || r.sent || !r.at || r.at > now || !r.by) return;
+      if (xong) { r.sent = true; r.sentBy = "bo-qua-job-xong"; doi = true; return; } // job Mới nhận / Hoàn thành / Thất bại: không nhắc
       var rieng = laViecRieng(j, owner);
       var n = guiToi([String(r.by).toLowerCase()], "⏰ " + (rieng ? "Nhắc việc riêng" : (j.code || "") + " · nhắc việc"), rieng ? "Mở app để xem lời nhắc." : (r.note || j.title || "Đến giờ nhắc"), { job: j._id }, APP + "?job=" + encodeURIComponent(j._id), "rem-" + r.id);
       r.sent = true; r.sentBy = "server"; doi = true; kq.push((j.code || j._id) + ": " + n);
