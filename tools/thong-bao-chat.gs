@@ -203,7 +203,7 @@ function theoDoiToKhai() {
   var gio = Number(Utilities.formatDate(new Date(), TZ, "H"));
   if (gio < 7 || gio >= 19) return { ok: true, msg: "Ngoài giờ" };
   var owner = chuSo(), tv = thanhVien(), kq = [];
-  docHet("jobs").filter(function (j) { return ["Đã truyền tờ khai", "Trình tờ khai cho Hải quan", "Kiểm hóa"].indexOf(j.status) >= 0; }).forEach(function (j) {
+  docHet("jobs").filter(function (j) { return ["Đang khai báo", "Đã truyền tờ khai", "Trình tờ khai cho Hải quan", "Kiểm hóa"].indexOf(j.status) >= 0; }).forEach(function (j) { // từ Đang khai báo (đã có số TK): truyền rồi mà quên chuyển bước vẫn được theo dõi
     var tk = String(j.tkNo || "").replace(/\D/g, ""), mst = String(j.mst || "").replace(/[^\d-]/g, ""), hq = String(j.hqCode || "").toUpperCase().trim();
     var d = String(j.tkDate || ""), m = d.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/); if (m) d = m[3] + "-" + ("0" + m[2]).slice(-2) + "-" + ("0" + m[1]).slice(-2);
     if ((tk.length !== 12 && tk.length !== 11) || !mst || hq.length !== 4 || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
@@ -223,7 +223,22 @@ function theoDoiToKhai() {
     var moi = o.ok ? { at: Date.now(), q: tk, ok: true, mv: !!o.mv, status: o.status || "", lane: o.lane || "", kind: o.kind || "", tkNo: o.tkNo || "", url: o.url || "", auto: true }
                    : { at: Date.now(), q: tk, ok: false, msg: o.msg || "", auto: true };
     var up = { tkCheck: moi }; if (o.ok && ["Xanh", "Vàng", "Đỏ"].indexOf(o.lane) >= 0 && !j.lane) up.lane = o.lane;
+    // dòng thời gian tờ khai: ghi mỗi lần trạng thái / luồng / lần sửa đổi khác lần trước
+    var L = Array.isArray(j.tkLog) ? j.tkLog.slice(-29) : [], la = L[L.length - 1] || {};
+    if (o.ok && (la.s !== (o.status || "") || la.l !== (o.lane || "") || la.q !== tk)) { L.push({ at: Date.now(), s: o.status || "", l: o.lane || "", q: tk }); up.tkLog = L; }
+    // phân luồng vàng / đỏ: báo ngay (không đợi thông quan), mỗi tờ khai + luồng 1 lần
+    var bao = o.ok && !thongQuan && (o.lane === "Vàng" || o.lane === "Đỏ") && cu.laneBao !== tk.slice(0, 11) + o.lane;
+    if (bao) { moi.laneBao = tk.slice(0, 11) + o.lane; } else if (cu.laneBao) moi.laneBao = cu.laneBao;
+    var rk = "lane:" + o.lane, rd = j.ruleDone || {}, daDang = bao && rd[rk];
+    if (bao && !daDang) { rd[rk] = Date.now(); up.ruleDone = rd; }
     vaFs("jobs/" + j._id, up);
+    if (bao) {
+      var wl = String(j.assignee || j.createdBy || "").toLowerCase(), viec = o.lane === "Đỏ" ? "hẹn lịch kiểm hoá với hải quan, báo khách chuẩn bị hàng" : "chuẩn bị bộ chứng từ giấy nộp hải quan kiểm tra";
+      if (!daDang) ghiTraoDoi(j, (o.lane === "Đỏ" ? "🔴" : "🟡") + " Tờ khai luồng " + o.lane.toLowerCase() + ": " + viec + "." + (wl ? " @" + (j.assigneeName || j.createdByName || wl.split("@")[0]) : ""), wl || null);
+      var nl = guiToi([owner, wl].filter(function (x, i, s) { return x && s.indexOf(x) === i && (x === owner || nguoiThayJob(j, owner, tv).indexOf(x) >= 0); }), (o.lane === "Đỏ" ? "🔴 " : "🟡 ") + (j.code || "") + " luồng " + o.lane.toLowerCase(),
+        (j.title ? String(j.title).slice(0, 60) + "\n" : "") + "Cần " + viec + ".", { job: j._id }, APP + "?job=" + encodeURIComponent(j._id), "ln-" + j._id);
+      kq.push(j.code + ": luồng " + o.lane + " báo " + nl);
+    }
     var daBao = cu.ok && RE_TQ.test(cu.status || "");
     if (thongQuan && !daBao) {
       var w = String(j.assignee || j.createdBy || "").toLowerCase();
