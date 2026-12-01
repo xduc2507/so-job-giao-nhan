@@ -475,7 +475,7 @@ function thuOp(q, token) {
     if (q.q) r = zhGoi(B + "/messages/search?searchKey=" + encodeURIComponent("entire:" + String(q.q).slice(0, 80)) + "&start=" + st + "&limit=" + lim + "&includeto=true");
     else r = zhGoi(B + "/messages/view?folderId=" + (A.F[q.folder || "inbox"] || A.F.inbox) + "&start=" + st + "&limit=" + lim + "&includeto=true");
     if (r.code !== 200) return { ok: false, msg: "Zoho chưa trả danh sách thư (" + r.code + ")" };
-    return { ok: true, mail: A.mail, list: ((r.json && r.json.data) || []).map(zhMsg) };
+    return { ok: true, mail: A.mail, tr: String(A.F.trash || ""), list: ((r.json && r.json.data) || []).map(zhMsg) };
   }
   var id = String(q.id || "").replace(/\D/g, ""), f = String(q.f || "").replace(/\D/g, "");
   if (op === "read") {
@@ -487,6 +487,18 @@ function thuOp(q, token) {
     var D = (d.json && d.json.data) || {};
     var att = (((a.json && a.json.data) || {}).attachments || []).map(function (x) { return { id: String(x.attachmentId), n: x.attachmentName, sz: Number(x.attachmentSize) || 0 }; });
     return { ok: true, html: ((c.json && c.json.data) || {}).content || "", from: D.fromAddress || "", fromN: D.sender || "", to: D.toAddress || "", cc: D.ccAddress || "", s: D.subject || "", t: Number(D.receivedTime || D.sentDateInGMT || 0), att: att };
+  }
+  if (op === "trash" || op === "restore") { // xoá = chuyển vào Thùng rác (không xoá hẳn); khôi phục = đưa về Hộp thư đến. Người "Chỉ xem" không được làm
+    if (who !== owner && (docFs("members/" + encodeURIComponent(who)) || {}).perm === "view") return { ok: false, msg: "Bạn đang ở quyền Chỉ xem nên không xoá / khôi phục thư được." };
+    if (!id || !f) return { ok: false, msg: "Thiếu mã thư" };
+    var dich = op === "trash" ? A.F.trash : A.F.inbox;
+    if (!dich) return { ok: false, msg: "Không tìm thấy thư mục " + (op === "trash" ? "Thùng rác" : "Hộp thư đến") + " của Zoho" };
+    if (String(dich) === f) return { ok: true };
+    var mv = { mode: "moveMessage", messageId: [id], destfolderId: String(dich) };
+    if (A.F.archive && String(A.F.archive) === f) mv.isArchive = true;
+    var rm = zhGoi(B + "/updatemessage", { method: "put", payload: mv }), ms = rm.json && rm.json.status && Number(rm.json.status.code);
+    if (rm.code !== 200 || (ms && ms !== 200)) return { ok: false, msg: "Zoho chưa chuyển được thư (" + rm.code + " " + ((rm.json && rm.json.data && (rm.json.data.moreInfo || rm.json.data.errorCode)) || "") + ")" };
+    return { ok: true };
   }
   if (op === "att") {
     var r2 = zhGoi(B + "/folders/" + f + "/messages/" + id + "/attachments/" + String(q.aid || "").replace(/\D/g, ""), { blob: true });
