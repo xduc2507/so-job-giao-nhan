@@ -1086,6 +1086,18 @@ function tkTruong_(o) {
   return { tkNo: o.tkNo, tkDate: o.tkDate, lane: o.lane, hqCode: o.hqCode, hqName: o.hqName, mst: o.mst, company: o.company, bl: o.bl, cont: nc ? nc + " cont" : "",
     cargo: [o.desc + (o.lines > 1 ? " (+" + (o.lines - 1) + " dòng)" : ""), o.pkg, o.gross].filter(function (x) { return x; }).join(" · ") };
 }
+function maMoi_(jobs, p, tag) { // số lớn nhất đang có + 1 (không đếm số job: xoá job hay tạo cùng lúc không bị trùng mã)
+  var re = new RegExp("^" + p + "-" + tag + "(\\d+)$"), n = 0;
+  jobs.forEach(function (j) { var m = re.exec(String(j.code || "").toUpperCase()); if (m) n = Math.max(n, Number(m[1])); });
+  return p + "-" + tag + ("0" + (n + 1)).slice(-2);
+}
+function phiMoi_(jobs, job, name, unit) { // dòng phí như app: lấy giá lần trước của cùng khách (MST / công ty) nếu có
+  var k = job.mst || job.company, h = null;
+  if (k) jobs.filter(function (j) { return (job.mst ? j.mst === job.mst : j.company === job.company) && Array.isArray(j.quote); })
+    .sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); })
+    .some(function (j) { return j.quote.some(function (q) { if (q && q.name === name && Number(q.price) > 0) { h = q; return true; } return false; }); });
+  return { name: name, qty: 1, unit: h && h.unit || unit, price: h ? Number(h.price) : 0, currency: h && h.currency || "VND" };
+}
 function ctyNgan_(s) { return String(s || "").replace(/^\s*(CÔNG TY|CTY|CT)\.?\s+(TNHH|CỔ PHẦN|CP)?\s*(MỘT THÀNH VIÊN|MTV|HAI THÀNH VIÊN TRỞ LÊN)?\s*/i, "").replace(/\s+(VIỆT NAM|VIETNAM|VN)\.?\s*$/i, "").trim() || String(s || "").trim(); }
 function tkTitle_(o, cont) { // giống app: Khai nhập [N cont] hàng - công ty rút gọn
   var h = String(o.desc || "").replace(/\s+/g, " ").trim(), c = h.slice(0, 32); if (h.length > 32) c = c.replace(/[\s,;.-]+\S*$/, "");
@@ -1108,7 +1120,7 @@ function zbXuLy(m, ev) {
   if (!u) return zbGui(chat, ZB === "R" ? "Bot này chỉ dành cho chủ sổ." : "Bot chưa biết bạn là ai trong Sổ. Mở app Làm hàng FDI → Cài đặt → Nối Zalo, lấy mã 6 số rồi nhắn cho bot: nối 123456");
   if (k === "hd" || k === "huong dan" || k === "help" || k === "/start") return zbGui(chat, zbHd());
   var buf = zbBuf(uid);
-  if (k === "xem") return zbGui(chat, buf.length ? "Đang gom " + buf.length + " mục:\n" + buf.map(function (x, i) { return (i + 1) + ". " + (x.d ? "📎 " + x.n + (x.x ? ": " : "") : x.p ? "📷 ảnh" + (x.x ? ": " : "") : "") + String(x.x || "").slice(0, 80).replace(/\n/g, " "); }).join("\n") : "Chưa gom tin nào.");
+  if (k === "xem") return zbGui(chat, buf.length ? "Đang gom " + buf.length + " mục:\n" + buf.map(function (x, i) { return (i + 1) + ". " + (x.d || x.f ? "📎 " + x.n + (x.x ? ": " : "") : x.p ? "📷 ảnh" + (x.x ? ": " : "") : "") + String(x.x || "").slice(0, 80).replace(/\n/g, " "); }).join("\n") : "Chưa gom tin nào.");
   if (k === "xoa" || k === "huy" || k === "xoa het") { ztBo(buf); zbBuf(uid, []); return zbGui(chat, "🗑 Đã bỏ " + buf.length + " mục đã gom."); }
   var gan = text.match(/^\s*g[aắ]n\s+([A-Za-z]{1,4}\d{6}-[A-Za-z]*\d+)/i) || k.match(/^gan\s+([a-z]{1,4}\d{6}-[a-z]*\d+)/);
   if (gan) return zbGan(u, uid, chat, buf, gan[1].toUpperCase());
@@ -1123,26 +1135,42 @@ function zbXuLy(m, ev) {
       return zbGui(chat, "📎 Đã nhận " + t.n + "\n" + tkTomTat_(tkx) + "\n🏢 " + tkx.company + (tkx.bl ? " · B/L " + tkx.bl : "") + "\n" + (cu ? "Tờ khai này đã có job " + cu.code + ": nhắn \"tạo job\" (hoặc \"gắn " + cu.code + "\") để cập nhật job đó." : "Nhắn \"tạo job\" để tạo job từ tờ khai này.") + (buf.length > 1 ? " (đang gom " + buf.length + " mục)" : "")); }
     return zbGui(chat, "📎 Đã nhận " + t.n + (/\.zip$/i.test(t.n) ? " (sẽ giải nén khi tạo job)" : "") + ". Đang gom " + buf.length + " mục. Gửi tiếp nếu còn, xong nhắn \"tạo job\" (hoặc \"gắn R…\" để lưu vào job có sẵn).");
   }
+  if (ZB === "S" && m.file_url) { // bot Sổ chung: đọc tệp tờ khai ECUS; tệp khác chỉ ghi tên (chưa lưu tệp cho Sổ chung)
+    var nm = m.file_name || "tệp", t2 = null, tk2 = null;
+    if (/\.xlsx?$/i.test(nm)) {
+      try { t2 = ztCat(m.file_url, nm); } catch (e) { Logger.log("ztCat S " + e); }
+      if (!t2) return zbGui(chat, "⚠ Chưa tải được " + nm + " từ Zalo. Gửi lại giúp em.");
+      try { tk2 = tkTim_([{ id: t2.d, n: t2.n }], null); } catch (e) { Logger.log("đọc ngay S " + e); }
+      if (!tk2) { try { DriveApp.getFileById(t2.d).setTrashed(true); } catch (e) {} }
+    }
+    if (tk2) {
+      buf.push({ t: Number(m.date) || Date.now(), x: text.slice(0, 600), d: t2.d, n: t2.n, z: t2.z }); buf = zbBuf(uid, buf);
+      var cu2 = docHet("jobs").filter(function (x) { return String(x.tkNo || "").replace(/\D/g, "").slice(0, 11) === tk2.tkNo.slice(0, 11) && x.shared; })[0]; // chỉ tìm ở Sổ chung
+      return zbGui(chat, "📎 Đã nhận " + t2.n + "\n" + tkTomTat_(tk2) + "\n🏢 " + tk2.company + (tk2.bl ? " · B/L " + tk2.bl : "") + "\n" + (cu2 ? "Tờ khai này đã có job " + cu2.code + ": nhắn \"tạo job\" (hoặc \"gắn " + cu2.code + "\") để cập nhật job đó." : "Nhắn \"tạo job\" để tạo job từ tờ khai này (dịch vụ Hải quan).") + (buf.length > 1 ? " (đang gom " + buf.length + " mục)" : ""));
+    }
+    buf.push({ t: Number(m.date) || Date.now(), x: text.slice(0, 600), n: nm, f: 1 }); buf = zbBuf(uid, buf);
+    return zbGui(chat, "📎 Đã ghi tên tệp " + nm + " (đang gom " + buf.length + " mục)." + (/\.xlsx?$/i.test(nm) ? " Tệp này không phải tờ khai ECUS đọc được." : "") + "\nBot Sổ chung chỉ đọc tệp tờ khai ECUS (ToKhaiHQ7N / 7X .xlsx, .xls), chưa lưu tệp khác: nhớ lưu tệp này vào thư mục lô. Xong nhắn \"tạo job\" (hoặc \"gắn FDI…\").");
+  }
   if (!text && !m.photo_url) return; // sticker, tin thoại…: bỏ qua
   buf.push({ t: Number(m.date) || Date.now(), x: text.slice(0, 1500), p: m.photo_url || "" });
   buf = zbBuf(uid, buf);
   zbGui(chat, "📥 Đã gom " + buf.length + " mục. Gửi tiếp nếu còn, xong nhắn \"tạo job\" (hoặc \"gắn FDI…\" để ghi vào job có sẵn).");
 }
 function zbNoiDung(buf) {
-  return buf.map(function (x, i) { return "[" + (i + 1) + "] " + (x.x || "") + (x.d ? (x.x ? "\n" : "") + "📎 " + x.n : x.p ? (x.x ? "\n" : "") + "📷 " + x.p : ""); }).join("\n\n");
+  return buf.map(function (x, i) { return "[" + (i + 1) + "] " + (x.x || "") + (x.d || x.f ? (x.x ? "\n" : "") + "📎 " + x.n : x.p ? (x.x ? "\n" : "") + "📷 " + x.p : ""); }).join("\n\n");
 }
 function zbGan(u, uid, chat, buf, code) {
   if (!buf.length) return zbGui(chat, "Chưa gom tin nào để gắn vào " + code + ".");
   var owner = chuSo(), j = docHet("jobs").filter(function (x) { return String(x.code || "").toUpperCase() === code && (ZB === "R" ? laViecRieng(x, owner) : x.shared); })[0];
   if (!j) return zbGui(chat, "Không thấy job " + code + (ZB === "R" ? " trong Việc riêng." : " ở Sổ chung."));
   var tep = [];
-  if (ZB === "R") buf.filter(function (x) { return x.d; }).forEach(function (x) { try { tep = tep.concat(ztMo(x)); } catch (e) { Logger.log("ztMo " + e); } });
+  buf.filter(function (x) { return x.d; }).forEach(function (x) { try { tep = tep.concat(ztMo(x)); } catch (e) { Logger.log("ztMo " + e); } });
   zbGanTep_(u, uid, chat, buf, j, tep, null);
 }
 /* ghi các mục đã gom vào job có sẵn; có tờ khai ECUS thì điền ô trống (cùng số tờ khai thì cập nhật bản sửa, luồng, ngày) */
 function zbGanTep_(u, uid, chat, buf, j, tep, tk) {
   var code = j.code, now = Date.now(), upd = {}, tin = "";
-  if (!tk && ZB === "R" && tep.length) tk = tkTim_(tep, null);
+  if (!tk && tep.length) tk = tkTim_(tep, null);
   if (tk) {
     var F = tkTruong_(tk), cung = !j.tkNo || String(j.tkNo).replace(/\D/g, "").slice(0, 11) === tk.tkNo.slice(0, 11), dien = [], khop = [];
     var TEN = { tkNo: "số TK", tkDate: "ngày TK", lane: "luồng", hqCode: "mã HQ", mst: "MST", company: "công ty", bl: "B/L", cont: "cont", cargo: "hàng hoá" };
@@ -1154,14 +1182,17 @@ function zbGanTep_(u, uid, chat, buf, j, tep, tk) {
     });
     var his = (Array.isArray(j.history) ? j.history : []).slice();
     if (dien.length) his.push({ at: now, by: u.n, kind: "note", note: "Điền từ tờ khai " + tk.file + " (gửi qua Zalo): " + dien.join(", ") });
-    if (cung && ["Mới nhận", "Báo giá", "Nhận & kiểm tra chứng từ", "Đang khai báo"].indexOf(j.status) >= 0 && (upd.hqCode || j.hqCode)) {
+    if (cung && ["Mới nhận", "Báo giá", "Nhận & kiểm tra chứng từ", "Đang khai báo"].indexOf(j.status) >= 0 && (upd.hqCode || j.hqCode) && (upd.tkDate || j.tkDate)) { // thiếu ngày TK thì máy chủ không tra được: chưa chuyển bước
       his.push({ at: now, by: u.n, kind: "move", from: j.status, to: "Đã truyền tờ khai", note: "Theo tờ khai gửi qua Zalo" }); upd.status = "Đã truyền tờ khai"; upd.stageAt = now;
     }
+    if (cung && (j.svcPending || !j.service)) { upd.service = "HQ"; upd.svcPending = false; var qq = Array.isArray(j.quote) ? j.quote.slice() : [];
+      if (!qq.some(function (q) { return q && q.name === "Phí khai báo hải quan"; })) qq.unshift(phiMoi_(docHet("jobs"), j, "Phí khai báo hải quan", "tờ khai")); upd.quote = qq; }
     if (his.length !== (j.history || []).length) upd.history = his;
     upd.tkFrom = tk.file;
     tin = "\n" + tkTomTat_(tk) + (!cung ? "\n⚠ Số tờ khai trong tệp khác số đang ghi ở job (" + j.tkNo + "), em không đổi." : (dien.length ? "\n✏ Đã điền: " + dien.join(", ") : "") + (khop.length ? "\n✔ Đã khớp sẵn: " + khop.join(", ") : "") + (upd.status ? "\n➡ Chuyển bước Đã truyền tờ khai" : ""));
   }
   var luu = null;
+  if (ZB === "S" && tep.length) { tep.forEach(function (t) { try { DriveApp.getFileById(t.id).setTrashed(true); } catch (e) {} }); tep = []; } // Sổ chung: đã đọc tờ khai xong, không lưu tệp
   if (tep.length) {
     try { luu = odLuuTep_(j, tep); } catch (e) { Logger.log("odLuuTep " + e); }
     upd.odPending = (Array.isArray(j.odPending) ? j.odPending : []).concat(luu ? luu.con : tep);
@@ -1186,15 +1217,16 @@ function zbTao(u, uid, chat, buf) {
     try { var r = UrlFetchApp.fetch(x.p, { muteHttpExceptions: true }); if (r.getResponseCode() === 200) { var bl = r.getBlob(), by = bl.getBytes(); if (by.length < 4e6) files.push({ mime: bl.getContentType() || "image/jpeg", data: Utilities.base64Encode(by) }); } } catch (e) {}
   });
   var tep = [];
-  if (ZB === "R") { buf.filter(function (x) { return x.d; }).forEach(function (x) { try { tep = tep.concat(ztMo(x)); } catch (e) { Logger.log("ztMo " + e); } }); ztDocAI(tep, files); }
-  var tk = ZB === "R" && tep.length ? tkTim_(tep, jobs) : null; // có bản in tờ khai ECUS (.xlsx / .xls): lấy số liệu thật thay vì để AI đoán
+  buf.filter(function (x) { return x.d; }).forEach(function (x) { try { tep = tep.concat(ztMo(x)); } catch (e) { Logger.log("ztMo " + e); } });
+  if (ZB === "R") ztDocAI(tep, files);
+  var tk = tep.length ? tkTim_(tep, jobs) : null; // có bản in tờ khai ECUS (.xlsx / .xls): lấy số liệu thật thay vì để AI đoán
   if (tk) {
-    var trung = jobs.filter(function (x) { return String(x.tkNo || "").replace(/\D/g, "").slice(0, 11) === tk.tkNo.slice(0, 11) && laViecRieng(x, owner); })[0];
+    var trung = jobs.filter(function (x) { return String(x.tkNo || "").replace(/\D/g, "").slice(0, 11) === tk.tkNo.slice(0, 11) && (ZB === "R" ? laViecRieng(x, owner) : x.shared); })[0]; // chỉ tìm trong đúng sổ của bot
     if (trung) { zbGui(chat, "ℹ Tờ khai " + tk.tkNo + " đã có job " + trung.code + ", em ghi vào job đó thay vì tạo mới."); return zbGanTep_(u, uid, chat, buf, trung, tep, tk); }
   }
   var prompt = "Bạn là trợ lý bộ phận giao nhận (khai hải quan, vận chuyển container) của công ty FDI tại Việt Nam. Nhân viên đã gom các tin nhắn Zalo (và ảnh kèm theo) về MỘT lô hàng cần làm. Đọc hết và trả về DUY NHẤT một JSON mô tả lô đó.\n" +
     "Các trường (để chuỗi rỗng nếu không có): tieuDe (ngắn gọn, VD \"Khai nhập 2x40 máy móc - Cty A\" hoặc \"Xe nhập Hoà Vang - Đà Nẵng\"), congTy (chủ hàng), fwd (đại lý giao nhận / forwarder), dichVu (\"HQ\" nếu chỉ khai hải quan, \"VC\" nếu chỉ vận chuyển, \"HQ+VC\" nếu cả hai, rỗng nếu không rõ), hang (\"Nhập khẩu\" hoặc \"Xuất khẩu\"), bl, cont (số lượng + loại, hoặc số cont / biển số xe), tkNo (12 chữ số), mst, hangHoa, han (hạn xử lý YYYY-MM-DD nếu có, năm hiện tại " + homNay().slice(0, 4) + "), lienHe (tên + số điện thoại người liên hệ / tài xế), pol (nơi lấy hàng), pod (nơi giao hàng), tomTat (1-3 câu tiếng Việt: cần làm gì, còn thiếu gì).\n\n" +
-    "CÁC TIN ĐÃ GOM (người gửi: " + u.n + "):\n" + buf.map(function (x, i) { return "[" + (i + 1) + "] " + (x.x || "") + (x.d ? " (tệp " + x.n + ")" : x.x ? "" : "(ảnh)"); }).join("\n\n") + (tep.length ? "\n\nTên các tệp: " + tep.map(function (t) { return (t.sub ? t.sub + "/" : "") + t.n; }).slice(0, 60).join(", ") : "");
+    "CÁC TIN ĐÃ GOM (người gửi: " + u.n + "):\n" + buf.map(function (x, i) { return "[" + (i + 1) + "] " + (x.x || "") + (x.d || x.f ? " (tệp " + x.n + ")" : x.x ? "" : "(ảnh)"); }).join("\n\n") + (tep.length ? "\n\nTên các tệp: " + tep.map(function (t) { return (t.sub ? t.sub + "/" : "") + t.n; }).slice(0, 60).join(", ") : "");
   var rq = { prompt: prompt, files: files, json: true };
   var o = null, r = ZB === "R" && u.e === chuSo() && coClaude() ? claudeChay(rq) : aiChay(rq); // bot Việc riêng: dùng Claude trả phí
   if (r.ok) { try { o = JSON.parse(String(r.text).replace(/^\s*\x60+(json)?|\x60+\s*$/g, "").trim()); if (Array.isArray(o)) o = o[0]; } catch (e) { o = null; } }
@@ -1203,7 +1235,7 @@ function zbTao(u, uid, chat, buf) {
   var type = !sv ? "Khác" : sv === "VC" ? "Vận chuyển" : o.hang === "Xuất khẩu" ? "Khai HQ xuất" : "Khai HQ nhập";
   var rieng = ZB === "R" && u.e === owner; // bot Việc riêng: job không chia sẻ, mã R…
   var d = homNay(), p = (rieng ? "R" : "FDI") + d.slice(2, 4) + d.slice(5, 7) + d.slice(8, 10), tag = u.e === owner ? "" : u.e.replace(/[^a-z]/g, "").slice(0, 2).toUpperCase();
-  var n = jobs.filter(function (j) { return String(j.code || "").indexOf(p + "-" + tag) === 0; }).length + 1, code = p + "-" + tag + ("0" + n).slice(-2);
+  var code = maMoi_(jobs, p, tag);
   var first = (buf.filter(function (x) { return x.x; })[0] || {}).x || "Job từ Zalo";
   var tieuDe = String(o.tieuDe || first.split("\n")[0]).slice(0, 70);
   var job = { code: code, title: dm(d) + " - " + tieuDe, fwd: o.fwd || "", company: o.congTy || "", contact: o.lienHe || "", source: "Zalo", type: type,
@@ -1219,10 +1251,14 @@ function zbTao(u, uid, chat, buf) {
     ["tkNo", "tkDate", "lane", "hqCode", "hqName", "mst", "company"].forEach(function (k) { if (TF[k]) job[k] = TF[k]; });
     ["bl", "cont", "cargo"].forEach(function (k) { if (TF[k] && !job[k]) job[k] = TF[k]; });
     if (job.type !== "Vận chuyển") job.type = tk.kind === "X" ? "Khai HQ xuất" : "Khai HQ nhập";
-    job.status = tk.hqCode ? "Đã truyền tờ khai" : "Đang khai báo"; job.history[0].to = job.status; job.tkFrom = tk.file;
+    job.status = tk.hqCode && tk.tkDate ? "Đã truyền tờ khai" : "Đang khai báo"; // thiếu ngày TK thì máy chủ không tra được
+    if (!job.service) job.service = "HQ"; else if (job.service === "VC") job.service = "HQ+VC"; delete job.svcPending; if (job.service !== "HQ" && !job.vehicle) job.vehicle = "Xe cont"; // có tờ khai = có dịch vụ Hải quan
+    job.history[0].to = job.status; job.tkFrom = tk.file;
     job.title = dm(d) + " - " + tkTitle_(tk, TF.cont); job.deadline = ""; // tên theo tờ khai cho đồng nhất; không lấy hạn AI đoán
     job.summary = tkTomTat_(tk) + "\n" + job.summary;
   }
+  if (job.service) { var qv = []; if (job.service !== "VC") qv.push(phiMoi_(jobs, job, "Phí khai báo hải quan", "tờ khai")); if (job.service !== "HQ") qv.push(phiMoi_(jobs, job, "Phí vận chuyển", "cont")); job.quote = qv; } // phí mặc định như khi chọn dịch vụ trong app
+  if (!rieng && tep.length) { tep.forEach(function (t) { try { DriveApp.getFileById(t.id).setTrashed(true); } catch (e) {} }); tep = []; } // Sổ chung: đã đọc tờ khai, không lưu tệp
   if (rieng && tep.length) job.odPending = tep; // app Sổ của chủ sổ sẽ tạo thư mục lô trên OneDrive và lưu các tệp này
   var f = {}; for (var key in job) f[key] = veFs(job[key]);
   var w = goi(FS + "/jobs", { method: "post", payload: { fields: f } });
