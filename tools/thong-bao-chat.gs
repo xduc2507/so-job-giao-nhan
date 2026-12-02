@@ -1086,6 +1086,11 @@ function tkTruong_(o) {
   return { tkNo: o.tkNo, tkDate: o.tkDate, lane: o.lane, hqCode: o.hqCode, hqName: o.hqName, mst: o.mst, company: o.company, bl: o.bl, cont: nc ? nc + " cont" : "",
     cargo: [o.desc + (o.lines > 1 ? " (+" + (o.lines - 1) + " dòng)" : ""), o.pkg, o.gross].filter(function (x) { return x; }).join(" · ") };
 }
+function ctyNgan_(s) { return String(s || "").replace(/^\s*(CÔNG TY|CTY|CT)\.?\s+(TNHH|CỔ PHẦN|CP)?\s*(MỘT THÀNH VIÊN|MTV|HAI THÀNH VIÊN TRỞ LÊN)?\s*/i, "").replace(/\s+(VIỆT NAM|VIETNAM|VN)\.?\s*$/i, "").trim() || String(s || "").trim(); }
+function tkTitle_(o, cont) { // giống app: Khai nhập [N cont] hàng - công ty rút gọn
+  var h = String(o.desc || "").replace(/\s+/g, " ").trim(), c = h.slice(0, 32); if (h.length > 32) c = c.replace(/[\s,;.-]+\S*$/, "");
+  return "Khai " + (o.kind === "X" ? "xuất" : "nhập") + (cont ? " " + cont : "") + (c.trim() ? " " + c.trim() : "") + " - " + (ctyNgan_(o.company) || o.mst);
+}
 function tkTomTat_(o) { return "📄 Tờ khai " + o.tkNo + " (" + (o.kind === "X" ? "xuất" : "nhập") + " " + o.loaiHinh + ", " + dm(o.tkDate) + ")" + (o.lane ? " · luồng " + o.lane.toLowerCase() : "") + (o.hqCode ? " · HQ " + o.hqCode : o.hqGuess ? " · chưa rõ mã HQ (" + o.hqCodes.join("/") + ")" : "") + (o.mst ? " · MST " + o.mst : ""); }
 function zbXuLy(m, ev) {
   var P = PropertiesService.getScriptProperties(), chat = m.chat.id, uid = m.from.id, kU = ZB === "R" ? "ZR_USERS" : "ZB_USERS";
@@ -1210,12 +1215,12 @@ function zbTao(u, uid, chat, buf) {
     shared: !rieng, createdBy: u.e, createdByName: u.n, assignee: u.e, assigneeName: u.n };
   if (!sv) job.svcPending = true;
   if (tk) {
-    var TF = tkTruong_(tk), coChu = buf.some(function (x) { return x.x; });
+    var TF = tkTruong_(tk);
     ["tkNo", "tkDate", "lane", "hqCode", "hqName", "mst", "company"].forEach(function (k) { if (TF[k]) job[k] = TF[k]; });
     ["bl", "cont", "cargo"].forEach(function (k) { if (TF[k] && !job[k]) job[k] = TF[k]; });
     if (job.type !== "Vận chuyển") job.type = tk.kind === "X" ? "Khai HQ xuất" : "Khai HQ nhập";
     job.status = tk.hqCode ? "Đã truyền tờ khai" : "Đang khai báo"; job.history[0].to = job.status; job.tkFrom = tk.file;
-    if (!coChu) job.title = dm(d) + " - Khai " + (tk.kind === "X" ? "xuất" : "nhập") + (TF.cont ? " " + TF.cont : "") + " - " + (tk.company || tk.mst);
+    job.title = dm(d) + " - " + tkTitle_(tk, TF.cont); job.deadline = ""; // tên theo tờ khai cho đồng nhất; không lấy hạn AI đoán
     job.summary = tkTomTat_(tk) + "\n" + job.summary;
   }
   if (rieng && tep.length) job.odPending = tep; // app Sổ của chủ sổ sẽ tạo thư mục lô trên OneDrive và lưu các tệp này
