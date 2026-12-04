@@ -573,23 +573,42 @@ function thuOp(q, token) {
 
 /* Cứ 5 phút: thư mới đến giaonhan → báo cả nhóm; tiêu đề có mã job (FDI…) → ghi vào Trao đổi của job;
  * thư khác → AI đọc: yêu cầu làm hàng mới → "job chờ duyệt" (mailjobs) để nhóm bấm tạo; thư về lô đang làm → ghi vào Trao đổi của lô đó. Chỉ job ở Sổ chung. */
+/* Sửa 2026-12-04 (lô có lô không thành "chờ duyệt"):
+ *  - trước đây ZOHO_LAST nhảy tới thư cuối TRƯỚC khi xử lý → lần chạy bị quá giờ / lỗi giữa chừng là mất các thư sau; AI lỗi (Gemini miễn phí hết lượt 429, quá tải) là thư bị bỏ luôn.
+ *  - giờ: khoá chống chạy chồng, mỗi lần tối đa MOI_LUOT thư, xử lý xong thư nào mới ghi ZOHO_LAST tới thư đó;
+ *    AI lỗi → dừng, lần sau (5 phút) thử lại; thử 3 lần vẫn lỗi → vẫn tạo "chờ duyệt" với tiêu đề thư để người duyệt tự xem. */
+var MOI_LUOT = 6, AI_LOI = ""; // AI_LOI: mã lỗi AI lần gọi gần nhất (rate_limited = hết lượt)
 function thuMoi() {
   var P = zhP(); if (!P.getProperty("ZOHO_REFRESH")) return;
-  var A = zhAcc(), r = zhGoi("/accounts/" + A.id + "/messages/view?folderId=" + A.F.inbox + "&limit=20");
+  var lock = LockService.getScriptLock(); if (!lock.tryLock(2000)) return;
+  try { thuMoiChay(P); } finally { lock.releaseLock(); }
+}
+function thuMoiChay(P) {
+  var A = zhAcc(), r = zhGoi("/accounts/" + A.id + "/messages/view?folderId=" + A.F.inbox + "&limit=50");
   if (r.code !== 200) { Logger.log("thuMoi: " + r.code); return; }
   var last = Number(P.getProperty("ZOHO_LAST") || 0), L = ((r.json && r.json.data) || []).map(zhMsg).filter(function (m) { return m.t > last; }).sort(function (a, b) { return a.t - b.t; });
   if (!last) { P.setProperty("ZOHO_LAST", String(Math.max.apply(null, [Date.now()].concat(L.map(function (m) { return m.t; }))))); return; }
   if (!L.length) return;
-  P.setProperty("ZOHO_LAST", String(L[L.length - 1].t));
+  L = L.slice(0, MOI_LUOT);
   var owner = chuSo(), nguoi = [owner].concat(thanhVien()).filter(function (x, i, a) { return x && a.indexOf(x) === i; });
-  var jobs = null, kq = [];
+  var jobs = null, kq = [], dung = false;
+  var xong = function (m) { P.setProperty("ZOHO_LAST", String(m.t)); P.deleteProperty("ZOHO_TRY"); };
   L.forEach(function (m) {
-    if (String(m.from).toLowerCase() === String(A.mail).toLowerCase()) return;
+    if (dung) return;
+    if (String(m.from).toLowerCase() === String(A.mail).toLowerCase()) { xong(m); return; }
     jobs = jobs || docHet("jobs").filter(function (x) { return x.shared && x.status !== "Hoàn thành" && x.status !== "Thất bại"; });
     var code = (String(m.s).match(/FDI\d{6}-\d+/i) || [])[0];
     var j = code ? jobs.filter(function (x) { return String(x.code || "").toUpperCase() === code.toUpperCase(); })[0] : null;
-    if (j) { ganThu(m, j); ghiTraoDoi(j, "✉ Email mới từ " + (m.fromN || m.from) + ": " + m.s); guiToi(nguoi, "✉ " + (m.fromN || m.from) + " · " + j.code, m.s, { job: j._id }, APP + "?job=" + encodeURIComponent(j._id), "mail"); kq.push(m.s + " → " + j.code); return; }
-    var o = null; try { o = thuDocAI(m, A, jobs); } catch (e) { Logger.log("AI lỗi: " + e); }
+    if (j) { ganThu(m, j); ghiTraoDoi(j, "✉ Email mới từ " + (m.fromN || m.from) + ": " + m.s); guiToi(nguoi, "✉ " + (m.fromN || m.from) + " · " + j.code, m.s, { job: j._id }, APP + "?job=" + encodeURIComponent(j._id), "mail"); kq.push(m.s + " → " + j.code); xong(m); return; }
+    var nghi = Number(P.getProperty("AI_NGHI") || 0) > Date.now(); // AI vừa lỗi liên tục: tạm không gọi 30 phút, thư vẫn vào chờ duyệt
+    var o = null; if (!nghi) { try { o = thuDocAI(m, A, jobs); } catch (e) { Logger.log("AI lỗi: " + e); } }
+    if (!o) { // AI chưa đọc được: thử lại lần sau, quá 3 lần thì vẫn đưa vào chờ duyệt
+      var t = {}; try { t = JSON.parse(P.getProperty("ZOHO_TRY") || "{}"); } catch (e) {}
+      var n = t.id === m.id ? (t.n || 0) + 1 : 1;
+      if (!nghi && n < 3) { P.setProperty("ZOHO_TRY", JSON.stringify({ id: m.id, n: n })); kq.push(m.s + " → AI lỗi, thử lại lần sau (" + n + ")"); dung = true; return; }
+      if (!nghi && AI_LOI === "rate_limited") P.setProperty("AI_NGHI", String(Date.now() + 30 * 60000));
+      o = { loai: "moi", tieuDe: m.s, tomTat: "AI chưa đọc được thư này (lỗi hoặc hết lượt). Bấm Xem thư để đọc rồi tạo job nếu cần." };
+    }
     // thư không có mã job trong tiêu đề: luôn thành job chờ duyệt, KHÔNG tự gắn vào job cũ; AI thấy giống lô đang làm thì chỉ ghi gợi ý để người duyệt bấm "Gắn vào job"
     var goiY = null;
     if (o && o.loai === "cu") {
@@ -604,10 +623,10 @@ function thuMoi() {
       var f = {}; for (var k in doc) f[k] = veFs(doc[k]);
       goi(FS + "/mailjobs?documentId=" + encodeURIComponent("m" + m.id), { method: "post", payload: { fields: f } });
       guiToi(nguoi, "📨 Email chờ duyệt" + (goiY ? " · có thể thuộc " + goiY.code : ""), (o.tieuDe || m.s) + "\nTừ " + (m.fromN || m.from) + (o.tomTat ? "\n" + String(o.tomTat).slice(0, 140) : ""), { view: "mail", mj: "m" + m.id }, APP + "?view=mail&mj=" + encodeURIComponent("m" + m.id), "mailjob");
-      kq.push(m.s + " → chờ duyệt"); return;
+      kq.push(m.s + " → chờ duyệt"); xong(m); return;
     }
     guiToi(nguoi, "✉ " + (m.fromN || m.from) + " · Email", m.s + (m.sum ? "\n" + m.sum.slice(0, 120) : ""), { view: "mail" }, APP + "?view=mail", "mail");
-    kq.push(m.s + " → " + (o ? o.loai : "AI không đọc được"));
+    kq.push(m.s + " → " + (o ? o.loai : "AI không đọc được")); xong(m);
   });
   Logger.log("thuMoi: " + kq.join(" | "));
 }
@@ -719,11 +738,13 @@ function thuDocAI(m, A, jobs) {
   }
   var ds = jobs.slice(0, 80).map(function (j) { return [j.code, j.company || "", j.fwd || "", j.bl || "", j.cont || "", j.tkNo || ""].join(" | "); }).join("\n");
   var prompt = "Bạn là trợ lý bộ phận giao nhận (khai hải quan, vận chuyển container) của công ty FDI tại Việt Nam. Đọc email gửi tới hộp thư giaonhan@opsdad.net (kèm tệp đính kèm nếu có) và trả về DUY NHẤT một JSON.\n" +
-    "Phân loại \"loai\":\n- \"moi\": khách / đại lý (FWD) nhờ làm một lô hàng MỚI (khai báo hải quan, làm thủ tục, vận chuyển, lấy D/O…) chưa có trong danh sách job đang làm.\n- \"cu\": email nói về một lô ĐÃ có trong danh sách job đang làm (CHỈ khi trùng mã job, số B/L / AWB, số cont hoặc số tờ khai; cùng tên công ty KHÔNG đủ vì một khách có nhiều lô, B/L / AWB khác thì là lô MỚI). Ghi \"maJob\" là mã job đó và \"lyDo\" ngắn gọn trùng gì (VD \"trùng B/L HPH123456\").\n- \"khac\": báo giá, quảng cáo, thông báo hệ thống, thư cảm ơn, thư không cần tạo việc.\n" +
+    "Phân loại \"loai\":\n- \"moi\": khách / đại lý (FWD) nhờ làm một lô hàng MỚI (khai báo hải quan, làm thủ tục, vận chuyển, lấy D/O…) chưa có trong danh sách job đang làm.\n- \"cu\": email nói về một lô ĐÃ có trong danh sách job đang làm (CHỈ khi trùng mã job, số B/L / AWB, số cont hoặc số tờ khai; cùng tên công ty KHÔNG đủ vì một khách có nhiều lô, B/L / AWB khác thì là lô MỚI). Ghi \"maJob\" là mã job đó và \"lyDo\" ngắn gọn trùng gì (VD \"trùng B/L HPH123456\").\n- \"khac\": CHỈ khi chắc chắn không phải việc làm hàng: quảng cáo, chào giá dịch vụ của bên khác, thông báo hệ thống / tài khoản, thư cảm ơn.\n" +
+    "Arrival notice / thông báo hàng đến, pre-alert, booking, giấy báo nhận hàng, thư gửi chứng từ (invoice, packing list, B/L, C/O, danh sách hàng) để khai báo / lấy hàng, thư nhờ khai tờ khai, kể cả thư chuyển tiếp (Fwd:) đều là \"moi\" (hoặc \"cu\" nếu trùng lô đang làm). Phân vân giữa \"moi\" và \"khac\" thì chọn \"moi\": người duyệt sẽ bỏ qua nếu không cần.\n" +
     "Các trường (để chuỗi rỗng nếu không có): loai, maJob, lyDo, tieuDe (ngắn gọn, VD \"Khai nhập 2x40 máy móc - Cty A\"), congTy (chủ hàng), fwd (đại lý giao nhận / forwarder gửi yêu cầu), dichVu (\"HQ\" nếu chỉ khai hải quan, \"VC\" nếu chỉ vận chuyển, \"HQ+VC\" nếu cả hai, rỗng nếu không rõ), hang (\"Nhập khẩu\" hoặc \"Xuất khẩu\"), bl, cont (số lượng + loại hoặc số cont), tkNo (12 chữ số), mst, hangHoa, han (hạn xử lý dạng YYYY-MM-DD nếu email có nêu), lienHe (tên + số điện thoại người liên hệ), tomTat (1-3 câu tiếng Việt: khách cần làm gì, còn thiếu gì).\n" +
     "Danh sách job đang làm (mã | công ty | FWD | B/L | cont | tờ khai):\n" + (ds || "(trống)") + "\n\n" +
     "EMAIL\nTừ: " + (m.fromN || "") + " <" + m.from + ">\nTiêu đề: " + m.s + "\nNội dung:\n" + text;
   var r = aiChay({ prompt: prompt, files: files, json: true });
+  AI_LOI = r.ok ? "" : r.code;
   if (!r.ok) { Logger.log("thuDocAI: " + r.msg); return null; }
   try { var o = JSON.parse(String(r.text).replace(/^\s*\x60+(json)?|\x60+\s*$/g, "").trim()); return Array.isArray(o) ? o[0] : o; } catch (e) { Logger.log("thuDocAI JSON lỗi"); return null; }
 }
