@@ -197,6 +197,7 @@ function guiToi(mails, title, body, data, link, tag) { // gửi 1 thông báo t�
 function homNay() { return Utilities.formatDate(new Date(), TZ, "yyyy-MM-dd"); }
 function dm(s) { return s ? s.slice(8, 10) + "/" + s.slice(5, 7) : ""; }
 var RE_TQ = /thông quan|giải phóng|mang hàng về/i;
+var TK_LUOT = 30, TK_HAN = 150e3; // mỗi lượt theo dõi tờ khai: tối đa 30 tờ khai, không mở đợt tra mới sau 150 giây (Google dừng ở 360 giây)
 
 /* 1) Tự theo dõi tờ khai các lô ở bước chờ hải quan (Đã truyền tờ khai / Trình tờ khai cho Hải quan / Kiểm hóa) */
 function theoDoiToKhai() {
@@ -217,6 +218,16 @@ function theoDoiToKhai() {
     if (cu.ok && RE_TQ.test(cu.status || "") && cu.q === tk && now - (cu.at || 0) < 3 * 3600e3) { boQua++; return; } // đã thông quan, mới tra trong 3 giờ
     P.push({ j: j, tk: tk, base: tk.slice(0, 11), s: Number(tk.slice(11)) || 0, mst: mst, hq: hq, d: d, probe: now - (cu.probeAt || 0) >= 3600e3, o: null, mode: "dau" });
   });
+  /* Sửa 2026-12-04 (lượt chạy hay quá 6 phút khi trang tra cứu chậm, mất hết kết quả):
+   * - tờ khai lâu chưa tra (kể cả lần thử bị dừng giữa chừng) đi trước, mỗi lượt tối đa TK_LUOT tờ khai;
+   * - ghi lần thử vào TK_TRY TRƯỚC khi tra, để lượt sau không kẹt mãi ở cùng một tờ khai;
+   * - tra xong đợt nào ghi kết quả đợt đó ngay; quá TK_HAN ms thì không mở đợt tra mới. */
+  var TP = PropertiesService.getScriptProperties(), tt = {}; try { tt = JSON.parse(TP.getProperty("TK_TRY") || "{}"); } catch (e) {}
+  var lan = function (x) { return Math.max((x.j.tkCheck || {}).at || 0, tt[x.j._id] || 0); };
+  P.sort(function (a, b) { return lan(a) - lan(b); });
+  var con = P.length - TK_LUOT; P = P.slice(0, TK_LUOT);
+  var tt2 = {}; P.forEach(function (x) { tt2[x.j._id] = now; }); Object.keys(tt).forEach(function (k) { if (!(k in tt2) && now - tt[k] < 864e5) tt2[k] = tt[k]; });
+  TP.setProperty("TK_TRY", JSON.stringify(tt2));
   var url = function (x, so) { return TK_URL + "?" + ["mst=" + x.mst, "hq=" + x.hq, "tk=" + so, "date=" + x.d].join("&"); };
   var hoi = function (urls) { // hỏi song song, 10 tờ khai một đợt; lỗi mạng → null
     var out = [];
@@ -228,9 +239,12 @@ function theoDoiToKhai() {
     return out;
   };
   // đợt 1: tra số đang ghi; các đợt sau: lùi về bản có thật / dò lên bản sửa mới nhất (cùng lúc cho mọi tờ khai)
+  var het = false;
   for (var vong = 0; vong < 11; vong++) {
+    P.forEach(function (x) { if (x.mode === "xong" && !x.ghi) { x.ghi = true; ghiTK(x); } }); // tra xong tờ khai nào ghi ngay tờ khai đó
     var dang = P.filter(function (x) { return x.mode === "dau" || x.mode === "lui" || x.mode === "len"; });
     if (!dang.length) break;
+    if (Date.now() - now > TK_HAN) { het = true; break; }
     var urls = dang.map(function (x) { return url(x, x.base + (x.mode === "dau" ? x.s : x.mode === "lui" ? x.cur - 1 : x.s + 1)); });
     var rs = hoi(urls);
     dang.forEach(function (x, i) {
@@ -248,7 +262,9 @@ function theoDoiToKhai() {
       }
     });
   }
-  P.forEach(function (x) {
+  // hết giờ giữa chừng: tờ khai đang dò bản sửa mới hơn ("len") vẫn có kết quả đúng của bản đã thấy → ghi; đang lùi ("lui") thì để lượt sau
+  P.forEach(function (x) { if (!x.ghi && (x.mode === "xong" || x.mode === "len")) { x.ghi = true; ghiTK(x); } });
+  function ghiTK(x) {
     if (!x.o) return;
     var j = x.j, tk = x.tk, base = x.base, s = x.s, o = x.o, probe = x.probe;
       var moiNhat = base + s;
@@ -287,8 +303,8 @@ function theoDoiToKhai() {
           { job: j._id }, APP + "?job=" + encodeURIComponent(j._id), "tk-" + j._id);
         kq.push(j.code + ": báo " + n);
       } else kq.push(j.code + ": " + (o.ok ? o.status : o.msg));
-  });
-  Logger.log((kq.join(" | ") || "Không có lô nào chờ thông quan đủ thông tin") + (boQua ? " · bỏ qua " + boQua + " tờ khai đã thông quan" : "")); return { ok: true, kq: kq, boQua: boQua };
+  }
+  Logger.log((kq.join(" | ") || "Không có lô nào chờ thông quan đủ thông tin") + (boQua ? " · bỏ qua " + boQua + " tờ khai đã thông quan" : "") + (con > 0 ? " · còn " + con + " tờ khai để lượt sau" : "") + (het ? " · hết giờ, dừng giữa chừng" : "") + " · " + Math.round((Date.now() - now) / 1000) + " giây"); return { ok: true, kq: kq, boQua: boQua };
 }
 
 /* 2) Nhắc việc 8h sáng: chủ sổ nhận tổng hợp Sổ chung; nhân viên nhận các lô do mình tạo */
