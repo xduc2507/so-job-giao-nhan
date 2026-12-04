@@ -228,6 +228,8 @@ function theoDoiToKhai() {
   var con = P.length - TK_LUOT; P = P.slice(0, TK_LUOT);
   var tt2 = {}; P.forEach(function (x) { tt2[x.j._id] = now; }); Object.keys(tt).forEach(function (k) { if (!(k in tt2) && now - tt[k] < 864e5) tt2[k] = tt[k]; });
   TP.setProperty("TK_TRY", JSON.stringify(tt2));
+  var buoc = function (t) { console.log("[TK] " + Math.round((Date.now() - now) / 1000) + "s " + t); }; // nhật ký từng bước (hiện cả khi lượt bị Google dừng)
+  buoc("bắt đầu: " + P.length + " tờ khai, còn " + Math.max(0, con) + " để lượt sau");
   var url = function (x, so) { return TK_URL + "?" + ["mst=" + x.mst, "hq=" + x.hq, "tk=" + so, "date=" + x.d].join("&"); };
   var hoi = function (urls) { // hỏi song song, 10 tờ khai một đợt; lỗi mạng → null
     var out = [];
@@ -246,7 +248,9 @@ function theoDoiToKhai() {
     if (!dang.length) break;
     if (Date.now() - now > TK_HAN) { het = true; break; }
     var urls = dang.map(function (x) { return url(x, x.base + (x.mode === "dau" ? x.s : x.mode === "lui" ? x.cur - 1 : x.s + 1)); });
+    buoc("đợt " + (vong + 1) + ": tra " + urls.length + " tờ khai");
     var rs = hoi(urls);
+    buoc("đợt " + (vong + 1) + ": đã nhận " + rs.filter(function (r) { return r; }).length + "/" + urls.length);
     dang.forEach(function (x, i) {
       var r = rs[i];
       if (x.mode === "dau") {
@@ -286,7 +290,7 @@ function theoDoiToKhai() {
       if (bao) { moi.laneBao = tk.slice(0, 11) + o.lane; } else if (cu.laneBao) moi.laneBao = cu.laneBao;
       var rk = "lane:" + o.lane, rd = j.ruleDone || {}, daDang = bao && rd[rk];
       if (bao && !daDang) { rd[rk] = Date.now(); up.ruleDone = rd; }
-      vaFs("jobs/" + j._id, up);
+      buoc("ghi " + (j.code || j._id)); vaFs("jobs/" + j._id, up);
       if (bao) {
         var wl = String(j.assignee || j.createdBy || "").toLowerCase(), viec = o.lane === "Đỏ" ? "hẹn lịch kiểm hoá với hải quan, báo khách chuẩn bị hàng" : "chuẩn bị bộ chứng từ giấy nộp hải quan kiểm tra";
         if (!daDang) ghiTraoDoi(j, (o.lane === "Đỏ" ? "🔴" : "🟡") + " Tờ khai luồng " + o.lane.toLowerCase() + ": " + viec + "." + (wl ? " @" + (j.assigneeName || j.createdByName || wl.split("@")[0]) : ""), wl || null);
@@ -295,6 +299,7 @@ function theoDoiToKhai() {
         kq.push(j.code + ": luồng " + o.lane + " báo " + nl);
       }
       var daBao = cu.ok && RE_TQ.test(cu.status || "");
+      if (thongQuan && !daBao) buoc("báo thông quan " + (j.code || j._id));
       if (thongQuan && !daBao) {
         var w = String(j.assignee || j.createdBy || "").toLowerCase();
         ghiTraoDoi(j, "✅ Tờ khai đã " + String(o.status || "thông quan").toLowerCase() + (o.lane ? " (luồng " + o.lane + ")" : "") + ": lấy mã vạch, điều xe hoặc làm bảng kê." + (w ? " @" + (j.assigneeName || j.createdByName || w.split("@")[0]) : ""), w);
