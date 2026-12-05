@@ -5638,7 +5638,7 @@ function nBeep(){if(!nSound()||Date.now()-nBeepAt<1500)return;nBeepAt=Date.now()
   try{nAC=nAC||new (window.AudioContext||window.webkitAudioContext)();const t=nAC.currentTime;[[880,0],[1320,.09]].forEach(([f,d])=>{const o=nAC.createOscillator(),g=nAC.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.12,t+d+.015);g.gain.exponentialRampToValueAtTime(.001,t+d+.35);o.connect(g).connect(nAC.destination);o.start(t+d);o.stop(t+d+.4)})}catch(e){}}
 /* ---------- Thông báo đẩy lên điện thoại (Firebase Cloud Messaging) ---------- */
 const PUSH_VAPID="BDjnLQYfQlgYjKmNbQuWvJDTPkMbaDsZCtSg9RuxcAEcWFJy6IuQzD_gUbWKg1jU1QjFVatUImRx1CLgYCLY0RM"; // khoá công khai Web Push trong Firebase Console → Cloud Messaging
-const PUSH_URL="https://script.google.com/macros/s/AKfycbybwZjSrdEh0xrt0MFKtbwh6dEfCCJuldpqVrQSAgP4e14RwZZs04FB_fPUZ7vKRFP2XQ/exec"; // Apps Script "So Job - Thong bao" (tools/thong-bao-chat.gs)
+const PUSH_URL="https://script.google.com/macros/s/AKfycbx-FOdffH6f0eEgM5IDNO7NavUe72wHahRBErwehN2zNTIxETteaUxGrhq0YkrvqS5Pbw/exec"; // Apps Script "So Job - Thong bao" (tools/thong-bao-chat.gs)
 let PUSH_ON=false;
 const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent),isStandalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 function bellPaint(){const b=$("#btnBell");if(!b)return;b.hidden=!team();
@@ -5673,7 +5673,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
   add:"fa-plus ic-add",send:"fa-send ic-blue",search:"fa-search",barcode:"fa-barcode",del:"fa-remove ic-del",next:"fa-arrow-right",fail:"fa-ban ic-del",clip:"fa-paperclip ic-blue",
   chat:"fa-comments",board:"fa-columns",list:"fa-list",team:"fa-building",lock:"fa-lock",bell:"fa-bell",refresh:"fa-refresh ic-add",check:"fa-check ic-blue",close:"fa-times"};
 const ic=n=>FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:"";
-const APP_VER="2026-12-06b";
+const APP_VER="2026-12-06c";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)

@@ -1415,7 +1415,7 @@ function zaloCaiWebhookR() { ZB = "R"; zaloCaiWebhook(); } // bot Việc riêng
 function zaloCaiWebhook() {
   var P = PropertiesService.getScriptProperties(), kS = ZB === "R" ? "ZR_SECRET" : "ZB_SECRET", s = P.getProperty(kS);
   if (!s) { s = Utilities.getUuid().replace(/-/g, ""); P.setProperty(kS, s); }
-  var url = "https://script.google.com/macros/s/AKfycbybwZjSrdEh0xrt0MFKtbwh6dEfCCJuldpqVrQSAgP4e14RwZZs04FB_fPUZ7vKRFP2XQ/exec"; // link máy chủ đang dùng (PUSH_URL)
+  var url = "https://script.google.com/macros/s/AKfycbx-FOdffH6f0eEgM5IDNO7NavUe72wHahRBErwehN2zNTIxETteaUxGrhq0YkrvqS5Pbw/exec"; // link máy chủ đang dùng (PUSH_URL)
   var r = zbGoi("setWebhook", { url: url + (ZB === "R" ? "?zr=" : "?zb=") + s, secret_token: s });
   Logger.log("setWebhook " + r.code + ": " + JSON.stringify(r.json).replace(s, "***"));
 }
