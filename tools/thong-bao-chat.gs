@@ -25,7 +25,8 @@ function doPost(e) {
   try { var P = PropertiesService.getScriptProperties(), L = JSON.parse(P.getProperty("log") || "[]"); L.unshift({ t: new Date().toISOString(), job: (body && body.job) || (body && body.team ? "team" : ""), out: out }); P.setProperty("log", JSON.stringify(L.slice(0, 10))); } catch (x) {}
   return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
 }
-function doGet(e) { if (e && e.parameter && e.parameter.log === "1") return ContentService.createTextOutput(PropertiesService.getScriptProperties().getProperty("log") || "[]").setMimeType(ContentService.MimeType.JSON); return ContentService.createTextOutput("ok"); }
+// Nhật ký gần nhất chỉ xem trong trình soạn Apps Script (Thuộc tính tập lệnh → log); không mở ra web nữa vì URL /exec nằm công khai trong app
+function doGet(e) { return ContentService.createTextOutput("ok"); }
 
 function goi(url, opt) {
   opt = opt || {};
