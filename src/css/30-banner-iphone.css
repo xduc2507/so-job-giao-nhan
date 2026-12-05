@@ -1,0 +1,70 @@
+/* ===== Thông báo kiểu iPhone ===== */
+/* huy hiệu: đỏ #FF3B30, chữ trắng đậm, viên tròn, viền trắng tách khỏi nền; nảy khi số tăng */
+.cbadge,.tbadge,.nbell .nb,.space button .n{background:#FF3B30!important;color:#fff!important;font-weight:600!important;font-size:12px!important;line-height:20px!important;height:20px!important;min-width:20px!important;padding:0 6px!important;border-radius:10px!important;border:0!important;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.kc .cbadge.corner{position:absolute;top:-7px;right:-7px;z-index:2;box-shadow:0 0 0 2px var(--surface),0 2px 5px rgba(255,59,48,.35)}
+.kb .col-b{padding-top:9px;padding-right:9px}
+.kc:has(>.cbadge.corner) .mn{margin-right:8px}
+.nbell .nb,.tabs .cbadge,.tabs .tbadge{box-shadow:0 0 0 2px var(--surface)}
+.cbadge.pop,.tbadge.pop{animation:ibadge .55s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes ibadge{0%{transform:scale(.2);opacity:0}60%{transform:scale(1.2);opacity:1}100%{transform:scale(1)}}
+/* banner: kính mờ bo 22px, icon app bên trái, tên người gửi đậm + "bây giờ", nội dung 3 dòng */
+html.ios #chatPops{top:calc(10px + env(safe-area-inset-top,0px));right:12px;width:min(380px,calc(100vw - 24px));gap:8px}
+@media (max-width:780px){html.ios #chatPops{left:8px;right:8px;width:auto}}
+html.ios #chatPops .cpop{border:0!important;border-radius:22px!important;padding:11px 14px 12px!important;background:rgba(246,246,248,.78)!important;-webkit-backdrop-filter:saturate(180%) blur(26px);backdrop-filter:saturate(180%) blur(26px);
+  box-shadow:0 12px 40px rgba(0,0,0,.18),0 1px 3px rgba(0,0,0,.08)!important;animation:ibanner .65s cubic-bezier(.34,1.3,.64,1) both;transition:transform .35s cubic-bezier(.32,.72,0,1),opacity .3s;touch-action:pan-x;user-select:none}
+
+html.ios #chatPops .cpop+.cpop{transform:scale(.97);opacity:.92}
+html.ios #chatPops .cpop.out{animation:ibanner-out .34s cubic-bezier(.4,0,.8,.4) both}
+html.ios #chatPops .cpop-x{top:8px;right:10px;width:22px;height:22px;border-radius:50%;background:rgba(118,118,128,.18)!important;font-size:10px;opacity:0;transition:opacity .2s}
+html.ios #chatPops .cpop:hover .cpop-x{opacity:1}
+.ib{display:flex;gap:11px;align-items:flex-start}
+.ib-ic{width:38px;height:38px;border-radius:9px;flex:none;box-shadow:0 0 0 .5px rgba(0,0,0,.08)}
+.ib-c{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px}
+.ib-t{display:flex;align-items:baseline;gap:8px}.ib-t b{font-size:14.5px;font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.01em}
+.ib-t time{font-size:12.5px;color:var(--muted);flex:none;margin-right:18px}
+.ib-s{font-size:13px;font-weight:500;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ib-m{font-size:13.5px;line-height:1.32;color:var(--ink);opacity:.92;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;white-space:pre-wrap}
+@keyframes ibanner{from{transform:translateY(calc(-100% - 30px)) scale(.96);opacity:0}to{transform:none;opacity:1}}
+@keyframes ibanner-out{to{transform:translateY(calc(-100% - 30px)) scale(.96);opacity:0}}
+@media (prefers-reduced-motion:reduce){.cbadge.pop,html.ios #chatPops .cpop{animation:none}}
+/* huy hiệu trên thanh tab (máy tính): ở góc trên phải icon như tab bar iPhone */
+@media (min-width:781px){
+  .bar .tabs{overflow:visible!important}
+  .bar .tabs>button{position:relative}
+  .bar .tabs>button .cbadge,.bar .tabs>button .tbadge{position:absolute!important;top:-7px;left:17px;margin:0!important;height:18px!important;min-width:18px!important;line-height:18px!important;font-size:11px!important;padding:0 5px!important;box-shadow:0 0 0 2px var(--bg)!important;z-index:2;pointer-events:none}
+}
+/* Vận chuyển: ô Nhà xe nằm cùng hàng sau nút chọn Xe cont / Xe tải */
+.row1 .fld.inl{flex:1 1 200px;min-width:160px;margin:0 0 0 10px!important;display:flex!important;flex-direction:row!important;align-items:center;gap:8px}
+.row1 .fld.inl>span{white-space:nowrap;margin:0}
+.row1 .fld.inl>input{flex:1;min-width:0}
+/* Báo giá: bảng cột cố định, thẻ tổng tiền gọn */
+table.q{table-layout:fixed}
+table.q col.c-n{width:26%}table.q col.c-q{width:6%}table.q col.c-u{width:10%}table.q col.c-p{width:12%}table.q col.c-a{width:12%}
+table.q col.c-np{width:11%}table.q col.c-na{width:11%}table.q col.c-h{width:6%}table.q col.c-x{width:28px}
+table.q{min-width:0!important}
+table.q th{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table.q td input{width:100%;min-width:0}
+table.q td.num{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;padding-right:6px}
+table.q tr.fvhead td{background:var(--accent-soft)!important;color:var(--accent)!important;border-bottom-color:transparent!important}
+.qnote{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.qsum{display:flex;flex-direction:column;gap:10px;margin-left:auto;width:min(380px,100%)}
+.qs-cur{display:flex;flex-direction:column;gap:2px;background:var(--surface-2);border-radius:12px;padding:10px 14px}
+.qs-h{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:2px}
+.qs-r{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13.5px;min-height:28px}
+.qs-r>span{display:flex;align-items:center;gap:8px;color:var(--muted)}
+.qs-r>b{font-weight:600;font-variant-numeric:tabular-nums}
+.qs-r.ch>span,.qs-r.ch>b{color:#8a5a00}
+.qs-vat button{min-height:24px!important;padding:2px 10px!important;font-size:12px!important}
+.qs-tot{border-top:1px solid var(--line);margin-top:4px;padding-top:6px}.qs-tot>span{color:var(--ink)!important;font-weight:600}
+.qs-tot>b{font-size:18px;font-weight:700}.qs-tot small,.qs-gain small{font-size:12px;font-weight:500;color:var(--muted)}
+.qs-net{margin-top:6px;background:#FFF8E6;border-radius:8px;padding:4px 10px}
+.qs-net .qs-r>span{color:#8A5A00}.qs-gain>b{color:var(--ok)}.qs-gain.neg>b{color:var(--bad)}
+
+@media (max-width:600px){.qsum{width:100%}table.q{table-layout:auto}table.q colgroup{display:none}
+  table.q tr.fvhead{display:block;padding:6px 10px;border:0;border-radius:6px}}
+/* tên + địa chỉ theo MST */
+.mstinfo{display:flex;align-items:flex-start;gap:10px;margin:2px 0 6px;padding:9px 12px;border-radius:10px;background:var(--accent-soft);font-size:13px}
+.mstinfo>.svi{width:18px;height:18px;color:var(--accent);margin-top:1px}
+.mstinfo>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.mstinfo b{font-weight:600}.mstinfo span{color:var(--muted)}
+.mstinfo .warn{color:var(--bad)!important;font-weight:600}.mstinfo.bad{background:var(--bad-soft)}
+.mstinfo button{flex:none;align-self:center}

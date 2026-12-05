@@ -1,0 +1,141 @@
+<title>Theo dõi làm hàng · FDI</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="manifest" href="manifest.webmanifest">
+<script>document.documentElement.classList.add("ios");try{localStorage.removeItem("sojob.ios2");localStorage.removeItem("sojob.desk")}catch(e){} /* giao diện iOS là giao diện duy nhất (12/2026: bỏ ?ios=0 và kiểu app máy tính cũ) */
+try{localStorage.removeItem("sojob.may")}catch(e){} /* đã gỡ giao diện Mây (12/2026) */
+/* giao diện macOS (mặc định): ?mac=0 tắt, ?mac=1 bật lại (nhớ trên máy) */
+(function(){var h=document.documentElement,on=true;try{localStorage.removeItem("sojob.gon");var q=location.search.match(/[?&]mac=([01])/);if(q)localStorage.setItem("sojob.mac",q[1]);on=localStorage.getItem("sojob.mac")!=="0"}catch(e){}if(on&&h.classList.contains("ios"))h.classList.add("mac");var lg=true;try{var r=location.search.match(/[?&]lg=([01])/);if(r)localStorage.setItem("sojob.lg",r[1]);lg=localStorage.getItem("sojob.lg")!=="0"}catch(e){}if(lg&&h.classList.contains("mac"))h.classList.add("lg")})();</script>
+<meta name="theme-color" content="#F6F7F9">
+<script>/* giao diện Tự động / Sáng / Tối (Cài đặt → Giao diện), nhớ trên từng máy */
+window.sojobTheme=function(){var h=document.documentElement;h.setAttribute("data-theme","light");h.style.colorScheme="light";try{localStorage.removeItem("sojob.theme")}catch(e){}return "light"}; /* đã bỏ giao diện tối (12/2026) */
+window.sojobTheme();
+/* Chữ to (Cài đặt → Cỡ chữ): chữ và nút to hơn khoảng 120%, chữ phụ đậm hơn; nhớ trên từng máy */
+window.sojobBig=function(v){var h=document.documentElement;try{if(v===undefined)v=localStorage.getItem("sojob.big")==="1";else localStorage.setItem("sojob.big",v?"1":"0")}catch(e){}h.classList.toggle("big",!!v);try{window.dispatchEvent(new Event("resize"))}catch(e){}return !!v};
+window.sojobBig();</script>
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<!-- màn hình khởi động app trên iPhone / iPad (sáng / tối): hết chớp trắng lúc mở -->
+<link rel="apple-touch-startup-image" href="splash/1320x2868-l.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/1206x2622-l.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/1290x2796-l.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/1179x2556-l.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/1284x2778-l.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/1170x2532-l.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/1125x2436-l.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/1080x2340-l.png" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/1242x2688-l.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/828x1792-l.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/1242x2208-l.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/750x1334-l.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/640x1136-l.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/2048x2732-l.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/1668x2388-l.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/1640x2360-l.png" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/1668x2224-l.png" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/1620x2160-l.png" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/1536x2048-l.png" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/1488x2266-l.png" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com"><link rel="preconnect" href="https://identitytoolkit.googleapis.com"><link rel="preconnect" href="https://securetoken.googleapis.com">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sổ Job">
+<!-- font Inter lưu sẵn trong app (bản có cỡ chữ quang học, gần font San Francisco của macOS) -->
+<link rel="preload" href="fonts/inter-latin.woff2?v=20" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-vi.woff2?v=20" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-vi.woff2?v=20) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-latin-ext.woff2?v=20) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-latin.woff2?v=20) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}html.ios{font-optical-sizing:auto}</style>
+<style>
+/*@include css/10-co-ban.css*/
+/*@include css/20-eport.css*/
+/*@include css/30-banner-iphone.css*/
+/*@include css/40-dien-thoai.css*/
+/*@include css/50-gon-bong-bay.css*/
+/*@include css/60-ios.css*/
+/*@include css/70-macos.css*/
+/*@include css/80-liquid-glass.css*/
+/*@include css/85-thong-bao.css*/
+/*@include css/90-macos-hoan-thien.css*/
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgf" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="b"/><feDisplacementMap in="SourceGraphic" in2="b" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<header class="top">
+  <div class="brand"><span class="blogo"><img src="fdi-mark.png" alt="FDI Co., Ltd" width="94" height="24"></span><b>THEO DÕI LÀM HÀNG</b></div>
+  <div id="space" class="space" role="tablist" aria-label="Chọn sổ" hidden></div>
+  <input id="q" type="search" placeholder="Tìm job, FWD, công ty, số B/L…" aria-label="Tìm job" title="Ctrl+K: mở nhanh lô theo số tờ khai, B/L, MST, mã job">
+  <button id="btnFind" type="button" class="ghost sm btn-find" aria-label="Tìm kiếm" title="Tìm số tờ khai, B/L, cont, MST, tên khách (Ctrl+K)"><svg class="svi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="st-lb">Tìm</span></button>
+  <button id="btnManual" class="primary" aria-label="Tạo job" title="Tạo job: gõ tay, hoặc dán ảnh / email để tự điền"><i class="fa fa-plus ic-fa" aria-hidden="true"></i>Tạo job</button>
+  <button id="nbell" class="nbell" aria-label="Thông báo" aria-expanded="false" hidden><i class="fa fa-bell" aria-hidden="true" style="font-size:16px"></i><span class="nb" id="nbN" hidden></span></button>
+  <button id="btnNew" class="primary" title="Dán ảnh chụp email / Zalo để Claude tạo job" hidden>+ Từ ảnh</button>
+</header>
+
+<div id="rail" aria-hidden="true"></div>
+<div class="app">
+  <button id="sideBtn" class="side-btn" aria-haspopup="true" aria-expanded="false" aria-controls="side"></button>
+  <aside id="side" aria-label="Nhóm theo FWD / công ty"></aside>
+  <main id="main">
+    <div id="banner"></div>
+    <div id="latebar"></div>
+    <div class="bar">
+      <div class="tabs" role="tablist">
+        <button data-view="today"><i class="fa fa-sun-o ic-fa" aria-hidden="true"></i>Hôm nay<span class="cbadge" id="todayN" hidden></span></button><button data-view="team" hidden><i class="fa fa-comments ic-fa" aria-hidden="true"></i>Chat chung<span class="tbadge" id="teamBadge" hidden></span></button>
+        <button data-view="board"><i class="fa fa-columns ic-fa" aria-hidden="true"></i>Quy trình</button>
+        <button data-view="list" hidden><i class="fa fa-list ic-fa" aria-hidden="true"></i>Danh sách</button><button data-view="mail" hidden><i class="fa fa-envelope ic-fa" aria-hidden="true"></i>Email<span class="tbadge" id="mailBadge" hidden></span></button><button data-view="od" hidden><i class="fa fa-cloud ic-fa" aria-hidden="true"></i>OneDrive</button><button data-view="report" hidden><i class="fa fa-bar-chart ic-fa" aria-hidden="true"></i>Báo cáo</button><button data-view="sum" hidden><i class="fa fa-table ic-fa" aria-hidden="true"></i>Tổng hợp</button><button type="button" class="tmore" data-more aria-haspopup="true" aria-expanded="false"><i class="fa fa-ellipsis-h ic-fa" aria-hidden="true"></i>Thêm</button>
+      </div>
+      <span class="sp"></span>
+      <button type="button" id="fMine" class="sm fmine" aria-pressed="false" title="Chỉ hiện job mình phụ trách" hidden><svg class="svi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Việc của tôi</button><select id="fWho" class="fwho" aria-label="Lọc theo người phụ trách" hidden></select>
+      <select id="fStatus" aria-label="Lọc trạng thái">
+        <option value="open">Đang mở</option>
+        <option value="all">Tất cả</option>
+        <option value="done">Hoàn thành</option>
+      </select>
+    </div>
+    <div id="prof" class="card" hidden></div>
+    <div id="content" class="card"><div class="skel" aria-label="Đang tải job…" role="status"><i></i><i></i><i></i><i></i><i></i></div></div>
+  </main>
+  <section id="detail" class="card" aria-label="Chi tiết job"></section>
+</div>
+
+
+<div id="modal" class="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <h2 id="mTitle">Tạo job mới</h2>
+    <p>Chụp màn hình email hoặc tin Zalo, dán vào đây. Claude đọc ảnh, tách FWD / công ty, chọn loại việc, áp checklist mẫu và thêm các việc riêng của lô.</p>
+    <div id="drop" class="drop" tabindex="0">
+      Nhấn <span class="kbd">Ctrl</span> + <span class="kbd">V</span> để dán ảnh, kéo thả ảnh vào đây, hoặc
+      <label for="file">chọn ảnh</label><input id="file" type="file" accept="image/*,.xls,.xlsx" multiple>.
+    </div>
+    <button type="button" id="btnTk" class="tk-pick"><span class="tkp-t">Tạo job từ tệp tờ khai ECUS</span><small>Chọn tệp ToKhaiHQ7N / ToKhaiHQ7X (.xlsx, .xls), có thể chọn nhiều tệp: tự đọc số tờ khai, ngày, luồng, mã HQ, MST, công ty, B/L, cont, hàng hoá rồi tạo job. Kéo thả tệp vào khung trên cũng được.</small></button>
+    <input id="tkfile" type="file" accept=".xls,.xlsx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple hidden>
+    <div id="pthumbs" class="thumbs"></div>
+    <textarea id="rawtext" rows="4" placeholder="Hoặc dán nội dung chữ của email / tin nhắn (có thể dùng kèm ảnh)"></textarea>
+    <div class="mrow">
+      <span id="mNote" class="note"></span>
+      <button id="btnBlank" class="ghost">Tạo job trống</button>
+      <button id="btnStop" hidden>Dừng</button>
+      <button id="btnClose">Đóng</button>
+      <button id="btnOcr" hidden title="Đọc chữ trong ảnh ngay trên máy, không cần API key; bạn tự điền các ô còn thiếu">Đọc chữ (miễn phí)</button>
+      <button id="btnAnalyze" class="primary">Đọc ảnh & tạo job</button>
+    </div>
+  </div>
+</div>
+<button class="kb-fab" id="kbFab" aria-label="Tạo job nhập tay" title="Tạo job nhập tay">+</button>
+<div id="toast" hidden></div>
+
+<script>
+//@include js/05-khoi-dong.js
+//@include js/10-price-memory.js
+//@include js/15-luu-tru-job-xong.js
+//@include js/20-text-exports.js
+//@include js/25-xem-anh-goc-ngay.js
+//@include js/30-thong-tin-lo-hang.js
+//@include js/35-tag-nguoi-bang-trao.js
+//@include js/40-tong-hop-theo-khach.js
+//@include js/45-hen-gio-nhac-tung.js
+//@include js/50-job-tu-email-may.js
+//@include js/55-thong-bao-day-len.js
+//@include js/60-nguon-goc-them-anh.js
+//@include js/65-doc-chu-mien-phi.js
+//@include js/70-ctrl-k-tim-so.js
+//@include js/75-boot.js
+</script>

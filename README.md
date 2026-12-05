@@ -17,7 +17,7 @@ Sổ quản lý công việc cho nhân viên giao nhận / khai báo hải quan.
 
 ## Hai cách chạy
 
-Giao diện nằm trong một file duy nhất, `so-job.html`, dùng chung cho cả hai cách. Trang gọi `window.claude.use("db" | "sample" | "assets")` để lưu dữ liệu, đọc ảnh bằng Claude và lưu ảnh gốc.
+Giao diện được ghép thành một file, `so-job.html`, dùng chung cho cả hai cách. Mã nguồn để sửa nằm trong `src/` (`src/so-job.html` là khung, `src/css/` từng lớp giao diện, `src/js/` từng phần chức năng); chạy `python tools/build.py` để ghép lại `so-job.html` và dựng `docs/`. Đừng sửa tay `so-job.html`. Trang gọi `window.claude.use("db" | "sample" | "assets")` để lưu dữ liệu, đọc ảnh bằng Claude và lưu ảnh gốc.
 
 ### 1. Artifact trên claude.ai
 claude.ai tự cung cấp ba khả năng trên. Người dùng cần tài khoản Claude, và việc đọc ảnh tính vào hạn mức của chính họ.
@@ -45,7 +45,8 @@ Thư mục `docs/` là bản không cần máy chủ: `docs/index.html` = `so-jo
 - Nút **Cài đặt** có sao lưu / khôi phục file JSON.
 - Nút **Đọc chữ (miễn phí)** đọc chữ trong ảnh bằng Tesseract ngay trên máy, không cần API key.
 - Đọc ảnh: mỗi người tự nhập API key Claude trong **Cài đặt**; key chỉ lưu ở trình duyệt đó và gọi thẳng `api.anthropic.com`.
-- Sửa giao diện xong thì chạy `php build-pages.php` để dựng lại `docs/`, rồi commit và push.
+- Sửa trong `src/` xong thì chạy `python tools/build.py` (ghép `so-job.html` + dựng `docs/index.html` đã thu nhỏ; bản đủ để so sánh ở `build/index.full.html`), rồi commit và push. `php build-pages.php` vẫn dùng được (bản không thu nhỏ).
+- Kiểm thử logic (Việc riêng không lộ, đếm job trễ): mở `tests/logic.html` qua một máy chủ thử, ví dụ `python -m http.server` ở thư mục gốc rồi vào `http://127.0.0.1:8000/tests/logic.html`.
 - Bật: GitHub repo → Settings → Pages → Branch `main`, thư mục `/docs`.
 
 ## Cài lên Hostinger (Web / Cloud Hosting)

@@ -6,3 +6,4 @@
 /.claude/
 /firestore.rules
 mirror/
+/build/

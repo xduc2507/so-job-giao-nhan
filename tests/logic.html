@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Sổ Job · kiểm thử logic</title>
+<style>
+body{font:14px/1.5 system-ui,"Segoe UI",sans-serif;margin:20px;color:#1d1d1f}
+h1{font-size:18px;margin:0 0 4px}.sum{font-size:16px;font-weight:700;margin:8px 0 14px}
+.ok{color:#1a7f37}.bad{color:#c62828}li{margin:2px 0}iframe{width:1px;height:1px;border:0;position:absolute;left:-9999px}
+code{background:#f2f2f5;padding:1px 4px;border-radius:4px}
+</style></head><body>
+<h1>Kiểm thử logic Sổ Job</h1>
+<div>Chạy trên máy (mở qua máy chủ thử, ví dụ <code>http://127.0.0.1:8098/tests/logic.html</code>). Không ghi gì lên Firestore.</div>
+<div class="sum" id="sum">Đang chạy…</div>
+<ol id="out"></ol>
+<iframe id="app" src="../docs/index.html?test=1"></iframe>
+<script>
+/* Kiểm các hàm giữ Việc riêng không lộ (isMine, inSpace) và cách đếm trễ (lateState, isLate).
+   App được nạp trong khung ẩn; các hàm là biến toàn cục của app nên gọi qua w.eval(). */
+const out=document.getElementById("out"),R=[];
+function t(name,fn){let ok=false,err="";try{ok=fn()===true}catch(e){err=" ("+e.message+")"}R.push(ok);
+  const li=document.createElement("li");li.className=ok?"ok":"bad";li.textContent=(ok?"✓ ":"✗ ")+name+err;out.appendChild(li)}
+const app=document.getElementById("app");
+app.addEventListener("load",async()=>{
+  const w=app.contentWindow;
+  for(let i=0;i<80&&!(w.eval("typeof isLate")==="function"&&w.S);i++)await new Promise(r=>setTimeout(r,100));
+  const E=s=>w.eval(s);
+  // không bao giờ ghi lên máy chủ
+  E("window.queueSave=()=>{};queueSave=()=>{};try{db=null}catch(e){}");
+  const isMine=E("isMine"),inSpace=E("inSpace"),lateState=E("lateState"),isLate=E("isLate"),S=E("S");
+  const setRole=(role,email)=>{w.SOJOB_ROLE=role;w.SOJOB_EMAIL=email};
+  const setSpace=v=>E(`SPACE=${JSON.stringify(v)}`);
+  const DAY=864e5,now=Date.now();
+  const ymd=d=>{const x=new Date(now+d*DAY);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
+
+  /* ---------- isMine: job thuộc Việc riêng của chủ sổ ---------- */
+  setRole("owner","boss@x.vn");
+  t("isMine: job chủ sổ tạo, chưa chia sẻ → Việc riêng",()=>isMine({createdBy:"boss@x.vn"}));
+  t("isMine: job không ghi người tạo, chưa chia sẻ → Việc riêng",()=>isMine({}));
+  t("isMine: job đã chia sẻ → không phải Việc riêng",()=>!isMine({shared:true,createdBy:"boss@x.vn"}));
+  t("isMine: job nhân viên tạo → không phải Việc riêng",()=>!isMine({createdBy:"nv@x.vn"}));
+  t("isMine: so email không phân biệt hoa thường (me() hạ chữ)",()=>{setRole("owner","Boss@X.vn");const r=isMine({createdBy:"boss@x.vn"});setRole("owner","boss@x.vn");return r});
+
+  /* ---------- inSpace: mỗi sổ chỉ hiện đúng job của sổ đó ---------- */
+  const jobs=[{id:"a",createdBy:"boss@x.vn"},{id:"b"},{id:"c",shared:true,createdBy:"boss@x.vn"},{id:"d",createdBy:"nv@x.vn"},{id:"e",shared:true,createdBy:"nv@x.vn"}];
+  setSpace("team");
+  t("inSpace Sổ chung: không có job Việc riêng nào lọt vào",()=>jobs.filter(inSpace).every(j=>!isMine(j)));
+  t("inSpace Sổ chung: đủ các job đã chia sẻ / nhân viên tạo",()=>jobs.filter(inSpace).map(j=>j.id).join()==="c,d,e");
+  setSpace("mine");
+  t("inSpace Việc riêng: chỉ job riêng của chủ sổ",()=>jobs.filter(inSpace).map(j=>j.id).join()==="a,b");
+  setRole("edit","nv@x.vn");
+  t("inSpace nhân viên: không có công tắc sổ (Firestore đã lọc), không ẩn job nào",()=>jobs.every(inSpace));
+  setRole(undefined,undefined);delete w.SOJOB_ROLE;
+  t("inSpace bản một người (không đăng nhập nhóm): hiện tất cả",()=>jobs.every(inSpace));
+  setRole("owner","boss@x.vn");setSpace("team");
+
+  /* ---------- lateState / isLate: trễ bước và trễ hạn ---------- */
+  const ST="Đang khai báo";const oldStall=S.stall[ST];S.stall[ST]=1;
+  const stageAt=now-6*DAY; // 6 ngày trước: chắc chắn quá mốc 1 ngày làm việc
+  const base=(x={})=>Object.assign({id:"L",status:ST,stageAt,deadline:ymd(5)},x);
+  t("lateState: quá mốc, chưa ghi lý do → none",()=>lateState(base())==="none");
+  t("lateState: đã ghi lý do, chờ duyệt → pend",()=>lateState(base({lateAck:{stage:ST,stageAt,reason:"x",at:now}}))==="pend");
+  t("lateState: chủ sổ đã duyệt hôm nay → ok",()=>lateState(base({lateAck:{stage:ST,stageAt,reason:"x",approved:true,approvedAt:now}}))==="ok");
+  t("lateState: lý do bị trả về → none",()=>lateState(base({lateAck:{stage:ST,stageAt,reason:"x",rejected:true}}))==="none");
+  t("lateState: lý do của bước cũ không còn tính → none",()=>lateState(base({lateAck:{stage:"Báo giá",stageAt,reason:"x",approved:true,approvedAt:now}}))==="none");
+  t("lateState: duyệt từ 3 ngày trước đã hết hạn → none",()=>lateState(base({lateAck:{stage:ST,stageAt,reason:"x",approved:true,approvedAt:now-3*DAY}}))==="none");
+  t("lateState: mới vào bước → null (chưa trễ)",()=>lateState(base({stageAt:now-60e3}))===null);
+  t("lateState: job đã Hoàn thành → null",()=>lateState(base({status:E("DONE")}))===null);
+  t("isLate: trễ bước chưa lý do → trễ",()=>isLate(base()));
+  t("isLate: trễ bước đã duyệt, còn hạn → không tính trễ",()=>!isLate(base({lateAck:{stage:ST,stageAt,reason:"x",approved:true,approvedAt:now}})));
+  t("isLate: đã duyệt trễ bước nhưng quá hạn giao → vẫn trễ",()=>isLate(base({deadline:ymd(-1),lateAck:{stage:ST,stageAt,reason:"x",approved:true,approvedAt:now}})));
+  t("isLate: quá hạn giao (bước thường) → trễ",()=>isLate({id:"o",status:"Báo giá",deadline:ymd(-2),stageAt:now}));
+  t("isLate: còn hạn, mới chuyển bước → không trễ",()=>!isLate({id:"o",status:"Báo giá",deadline:ymd(3),stageAt:now}));
+  t("isLate: đã Hoàn thành dù quá hạn → không trễ",()=>!isLate({id:"o",status:E("DONE"),deadline:ymd(-9),stageAt:now-20*DAY}));
+  S.stall[ST]=oldStall;
+
+  const n=R.filter(Boolean).length,s=document.getElementById("sum");
+  s.textContent=n===R.length?`Đạt ${n}/${R.length}`:`HỎNG ${R.length-n}/${R.length}`;s.className="sum "+(n===R.length?"ok":"bad");
+  document.title=s.textContent;window.RESULT={pass:n,total:R.length};
+});
+</script>
+</body></html>

@@ -18,7 +18,7 @@ function doPost(e) {
   var out = { ok: false }, body = null;
   try {
     body = JSON.parse((e && e.postData && e.postData.contents) || "{}");
-    out = body.ai ? goiAI(body.ai, body.token) : body.od ? odMay(body.od, body.token) : body.zfile ? zTep(body.zfile, body.token) : body.zbcode ? zbNoi(body.token) : body.health ? tinhTrang(body.token) : body.mail ? thuOp(body.mail, body.token) : body.test ? thuMayToi(body.token) : body.team ? guiChatChung() : guiThongBao(String(body.job || ""));
+    out = body.ai ? goiAI(body.ai, body.token) : body.od ? odMay(body.od, body.token) : body.zfile ? zTep(body.zfile, body.token) : body.zbcode ? zbNoi(body.token) : body.health ? tinhTrang(body.token) : body.mail ? thuOp(body.mail, body.token) : body.test ? thuMayToi(body.token) : body.team ? guiChatChung(body.token) : guiThongBao(String(body.job || ""), body.token);
   } catch (err) { out = { ok: false, msg: String(err) }; }
   if (!(body && body.mail)) console.log(JSON.stringify(out));
   if (body && (body.ai || body.test || body.mail || body.zbcode || body.zfile || body.od || body.health)) return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON); // không ghi nhật ký nội dung AI / thử
@@ -54,9 +54,12 @@ function docFs(path) {
   return o;
 }
 
-function guiThongBao(jobId) {
+function guiThongBao(jobId, token) {
   if (!/^[A-Za-z0-9_-]{6,40}$/.test(jobId)) return { ok: false, msg: "Sai mã job" };
+  var who = nguoiGoi(token); // chỉ người đã đăng nhập Sổ Job mới gọi được
+  if (!who) return { ok: false, msg: "Chưa đăng nhập" };
   var owner = Session.getEffectiveUser().getEmail().toLowerCase();
+  if (who !== owner && thanhVien().indexOf(who) < 0) return { ok: false, msg: "Không thuộc nhóm" };
   var job = docFs("jobs/" + jobId);
   if (!job) return { ok: false, msg: "Không đọc được job" };
   var createdBy = String(job.createdBy || "").toLowerCase();
@@ -104,8 +107,11 @@ function thuGuiChu() {
 // Tin có tag người này (hoặc @Tất cả) thì tiêu đề ghi "nhắc đến bạn"
 function duocTag(msg, mail) { return !!(msg.tagAll || (msg.tags || []).indexOf(String(mail).toLowerCase()) >= 0); }
 
-function guiChatChung() {
+function guiChatChung(token) {
+  var who = nguoiGoi(token);
+  if (!who) return { ok: false, msg: "Chưa đăng nhập" };
   var owner = Session.getEffectiveUser().getEmail().toLowerCase();
+  if (who !== owner && thanhVien().indexOf(who) < 0) return { ok: false, msg: "Không thuộc nhóm" };
   var q = goi(FS + ":runQuery", { method: "post", payload: { structuredQuery: {
     from: [{ collectionId: "teamchat" }], orderBy: [{ field: { fieldPath: "at" }, direction: "DESCENDING" }], limit: 1 } } });
   var last = (Array.isArray(q.json) ? q.json : []).filter(function (x) { return x.document; })[0];
