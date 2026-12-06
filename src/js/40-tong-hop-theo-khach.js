@@ -144,24 +144,6 @@ async function tdReason(j){ // Hôm nay → Ghi lý do quá hạn: dùng chung l
   const v=await ask({title:"Lý do quá hạn – "+j.code,text:`Hạn ${dmy(j.deadline)}. Ghi vì sao lô chưa xong; ${boss()?"lưu là xong":"chủ sổ duyệt xong là hết cảnh báo"}.`,ok:"Gửi lý do",
     fields:[{id:"r",label:"Lý do",value:"",list:OD_REASONS},{id:"d",label:"Gia hạn đến (nếu cần)",type:"date",value:""}]});
   if(!v)return;odAckSave(j,String(v.r||"").trim().slice(0,200),String(v.d||"").trim())}
-function todayBadge(){const b=document.getElementById("todayN");if(!b)return;const n=S.loaded?todayData().n:0;b.hidden=!n;b.textContent=n>99?"99+":n}
-function renderToday(el){
-  const D=todayData(),T=TODAY(),dd=new Date().toLocaleDateString("vi-VN",{weekday:"long",day:"2-digit",month:"2-digit"});
-  const line=(j,w,g)=>{const nx=canEdit()?tkNext(j):null,ac=g&&g.act?g.act(j):null;return `<div class="td-row"><button type="button" class="td-i" data-tdopen="${esc(j.id)}"><span class="mono">${esc(j.code)}</span><b>${esc(j.title||"(chưa có tiêu đề)")}</b><small>${esc(j.status)}${typeof w==="function"&&w(j)?` · ${esc(String(w(j)).slice(0,120))}`:""}${j.deadline?` · hạn ${esc(dmy(j.deadline))}`:""}${j.debitDate&&!j.paidDate?` · debit ${esc(fmt(j.debitAmount,"VND"))} gửi ${esc(dmy(j.debitDate))}`:""}${team()?` · ${svi("user")}${esc(whoName(whoOf(j)))}`:""}</small></button>${nx?`<button type="button" class="primary sm td-nx" data-tdnx="${esc(j.id)}" data-to="${esc(nx)}" title="Chuyển ${esc(j.code)} sang bước ${esc(nx)}">→ ${esc(nx)}</button>`:""}${ac?`<button type="button" class="${nx?"ghost":"primary"} sm td-act" data-tdact="${ac.k}" data-id="${esc(j.id)}">${esc(ac.lb)}</button>`:""}</div>`};
-  const sec=g=>g.js.length?`<section class="td-g ${g.cls||""}"><h3>${g.ic} ${esc(g.t)} <span class="mono">${g.js.length}</span></h3>${g.d?`<p>${esc(g.d)}</p>`:""}${g.js.slice(0,30).map(j=>line(j,g.why,g)).join("")}</section>`:"";
-  const tg=D.tags.length?`<section class="td-g tag"><h3>${svi("bell")}Nhắc đến bạn <span class="mono">${D.tags.length}</span></h3>${D.tags.slice(0,20).map(m=>`<button type="button" class="td-i" ${m.job?`data-tdopen="${esc(m.job.id)}"`:'data-tdteam="1"'}><span class="mono">${esc(m.job?m.job.code:"Chat chung")}</span><b>${esc(nmClean(m.byName||m.by))}: ${emoIc(esc(String(m.text||"").slice(0,90)))}</b><small>${esc(tmTime(m.at))}</small></button>`).join("")}</section>`:"";
-  const K=S.todayK&&(S.todayK==="late"||D.G.some(g=>g.k===S.todayK))?S.todayK:"";
-  const tileKs=["late","due","tq",D.G.some(g=>g.k==="pay")?"pay":"blk"],TL={late:["Job trễ","warn","bad"],blk:["Đang vướng mắc","stop","st"],od:["Trễ hạn xử lý","warn","bad"],due:["Đến hạn hôm nay","alarm","due"],tq:["Đã thông quan","okc","ok"],pay:["Chờ thu tiền","wallet","pay"],st:["Đứng yên lâu","hour","st"]};
-  const tkG=k=>k==="late"?D.G.filter(g=>g.k==="od"||g.k==="st"):D.G.filter(g=>g.k===k);
-  const tiles=`<div class="tdw">${tileKs.map(k=>{const n=k==="late"?new Set(tkG(k).flatMap(g=>g.js)).size:(tkG(k)[0]||{js:[]}).js.length,[lb,icn,cls]=TL[k];
-    return `<button type="button" class="ghost tdw-i ${cls}${K===k?" on":""}${n?"":" zero"}" data-tdk="${k}" aria-pressed="${K===k}"><span class="tdw-ic">${svi(icn)}</span><b>${n}</b><span class="tdw-l">${lb}</span></button>`}).join("")}</div>`;
-  const body=K?`<div class="tdw-f">Đang lọc: <b>${esc(TL[K]?TL[K][0]:"")}</b><button type="button" class="ghost sm" data-tdk="">Xem tất cả</button></div>`+tkG(K).map(sec).join(""):tg+D.G.map(sec).join("");
-  el.dataset.v="today";
-  el.innerHTML=`<div class="td"><div class="td-h"><div><h2>${svi("sun")}Hôm nay</h2><span class="muted">${esc(dd)}</span></div>
-    ${team()&&SPACE!=="mine"?`<div class="chips2 td-sw"><button type="button" data-tdall="0" class="${D.all?"":"on"}">Của tôi</button><button type="button" data-tdall="1" class="${D.all?"on":""}">Cả nhóm</button></div>`:""}</div>
-    ${boss()&&healthBad(hlLast)?`<div class="hl-bar">${svi("warn")}<span><b>Máy chủ có việc tự động bị lỗi:</b> ${esc(healthRows(hlLast).filter(r=>r.c==="bad").map(r=>r.t.replace(/\s*\(.*$/,"")).join(", "))}</span><button type="button" class="ghost sm" data-hlopen>Xem</button></div>`:""}
-    ${tiles}${body||`<div class="td-empty">${svi("party","lg")}<br>Không có việc nào cần làm gấp.<br><small>Lô quá hạn, đến hạn, vừa thông quan, đứng yên lâu và tin nhắc đến bạn sẽ hiện ở đây.</small></div>`}</div>`;
-}
 document.addEventListener("click",e=>{if(S.view!=="today")return;
   const ta=e.target.closest("[data-tdact]");if(ta){const j=S.all.find(x=>x.id===ta.dataset.id);if(!j)return;if(!canEdit()){viewWarn();return}const k=ta.dataset.tdact;
     if(k==="lydo")tdReason(j);else if(k==="open"){S.view="board";openJobAny(j.id)}else if(k==="mv"){mvMark(j,true);renderAll(true);toast("Đã đánh dấu lấy mã vạch "+j.code)}else if(k==="hen")remAdd(j,laneOfJ(j)==="Đỏ"?"Kiểm hoá tờ khai "+(j.tkNo||"")+": báo khách chuẩn bị hàng":"Nộp bộ chứng từ giấy tờ khai "+(j.tkNo||""));return}

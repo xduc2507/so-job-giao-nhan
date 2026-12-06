@@ -64,7 +64,7 @@ renderAll(true);
     renderProfile();
   },()=>{});
   if(spaceOn())db.collection("mypartners").onSnapshot(snap=>{
-    snap.docs.forEach(d=>{if(!dirty.has("mypartners/"+d.id))S.pMine[d.id]=JSON.parse(JSON.stringify(d.data()))});
+    snap.docs.forEach(d=>{if(d.id[0]==="_")return;/* _calnotes: ghi chú lịch Việc riêng, không phải đối tác */if(!dirty.has("mypartners/"+d.id))S.pMine[d.id]=JSON.parse(JSON.stringify(d.data()))});
     renderProfile();
   },()=>{});
 })();

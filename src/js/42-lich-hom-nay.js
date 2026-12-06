@@ -1,0 +1,177 @@
+/* ===== Tab Hôm nay (12/2026): Lịch tuần (mặc định) / tháng có ghi chú + xem Tờ khai 3 chặng + khối "Cần xử lý ngay" =====
+   Ghi chú lịch: Sổ chung lưu ở meta/calnotes (cả phòng đọc, người có quyền Sửa ghi), Việc riêng lưu ở mypartners/_calnotes (chỉ chủ sổ).
+   Hai nơi tách hẳn nhau, lịch không bao giờ trộn hai nguồn. */
+Object.assign(SVI,{
+  flag:`<path d="M5 21V4h11l-2 4 2 4H5"/>`,
+  note:`<path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8.5 12h7M8.5 16h5"/>`,
+  plus:`<path d="M12 5v14M5 12h14"/>`,
+  left:`<path d="m14.5 5.5-6.5 6.5 6.5 6.5"/>`,
+  rgt:`<path d="m9.5 5.5 6.5 6.5-6.5 6.5"/>`,
+  tk:`<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/>`});
+const CAL_LS="sojob.calV",CALOFF_LS="sojob.calOff";
+S.calV=(()=>{try{const v=localStorage.getItem(CAL_LS);return ["tuan","thang","tk"].includes(v)?v:"tuan"}catch(e){return "tuan"}})();
+S.calOff=(()=>{try{return JSON.parse(localStorage.getItem(CALOFF_LS)||"{}")||{}}catch(e){return {}}})();
+S.calD=null;S.calSel=null;S.calHotAll=false;S.calHotOpen=false;S.calTeam={};S.calMine={};
+const isoD=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
+const dOf=s=>new Date(s+"T00:00:00");
+const addD=(s,n)=>{const d=dOf(s);d.setDate(d.getDate()+n);return isoD(d)};
+const wdI=s=>(dOf(s).getDay()+6)%7;
+const wkStart=s=>addD(s,-wdI(s));
+const mStart=s=>s.slice(0,8)+"01";
+const mLast=s=>isoD(new Date(+s.slice(0,4),+s.slice(5,7),0));
+const WD=["T2","T3","T4","T5","T6","T7","CN"],WDF=["Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy","Chủ Nhật"];
+const dm=s=>s.slice(8,10)+"/"+s.slice(5,7);
+const custShort=j=>String(j.company||j.title||j.code||"").replace(/^\s*(công ty|cty)\s+((tnhh|cổ phần|cp)\s+)?((mtv|một thành viên)\s+)?/i,"").trim()||j.code||"";
+const CT={xe:["vc","Xe lấy hàng"],cont:["pkg","Hạn cont"],job:["flag","Hạn xử lý job"],hen:["bell","Hẹn & nhắc"],note:["note","Ghi chú"]};
+const CI={xe:"vc",do:"pkg",cam:"pkg",job:"flag",hen:"bell"};
+const calType=t=>t==="do"||t==="cam"?"cont":t;
+
+/* ---------- ghi chú ---------- */
+const calDoc=()=>mineOn()?"mypartners/_calnotes":"meta/calnotes";
+const calMap=()=>mineOn()?S.calMine:S.calTeam;
+function calNotes(day){return Object.entries(calMap()).filter(([,n])=>n&&!n.del&&n.day===day&&n.text).map(([id,n])=>Object.assign({id},n)).sort((a,b)=>(a.at||0)-(b.at||0))}
+let calSubOn=false;
+function calSub(){if(calSubOn||!db)return;calSubOn=true;
+  try{db.doc("meta/calnotes").onSnapshot(s=>{S.calTeam=(s.exists&&s.data().n)||{};calRe()},()=>{})}catch(e){}
+  if(spaceOn())try{db.doc("mypartners/_calnotes").onSnapshot(s=>{S.calMine=(s.exists&&s.data().n)||{};calRe()},()=>{})}catch(e){}}
+const calRe=()=>{if(S.view==="today"&&S.loaded&&!document.querySelector(".modal.ask"))renderMain()};
+async function calSave(id,obj){const m=calMap(),path=calDoc(),fs=window.firebase&&firebase.firestore&&firebase.firestore.FieldValue;
+  if(obj)m[id]=obj;else delete m[id];renderMain();
+  try{if(fs)await db.doc(path).set({n:{[id]:obj||fs.delete()}},{merge:true}); // Firestore: chỉ ghi đúng một ghi chú, không đè của người khác
+    else await db.doc(path).set({n:JSON.parse(JSON.stringify(m))})}
+  catch(e){toast("Chưa lưu được ghi chú: "+(e&&(e.message||e.code)||e))}}
+async function calNoteEdit(day,id){if(!canEdit()){viewWarn();return}
+  const old=id?calMap()[id]:null,lab=j=>`${j.code} · ${custShort(j)}`,oj=old&&old.jobId?S.all.find(x=>x.id===old.jobId):null;
+  const v=await ask({title:(old?"Sửa ghi chú · ":"Ghi chú · ")+WDF[wdI(day)]+" "+dm(day),
+    text:(mineOn()?"Chỉ mình anh thấy (Việc riêng).":"Cả phòng thấy (Sổ chung).")+(old?" Xoá hết chữ rồi bấm Lưu để xoá ghi chú.":" Gắn mã job để cả phòng biết ghi chú về lô nào."),ok:"Lưu ghi chú",
+    fields:[{id:"t",label:"Ghi chú (tối đa 300 chữ)",value:old?old.text:""},{id:"j",label:"Gắn job (không bắt buộc)",value:oj?lab(oj):old&&old.jobCode||"",list:S.jobs.filter(j=>isOpen(j.status)).map(lab)}]});
+  if(!v)return;const t=String(v.t||"").trim().slice(0,300);
+  if(!t){if(old){calSave(id,null);toast("Đã xoá ghi chú")}return}
+  const code=String(v.j||"").split(" · ")[0].trim(),jb=code?S.jobs.find(x=>x.code===code):null;
+  const o={day,text:t,by:old?old.by:me(),byName:old?old.byName||"":window.SOJOB_USER||"",at:old?old.at:Date.now()};
+  if(old)o.editedAt=Date.now();if(jb){o.jobId=jb.id;o.jobCode=jb.code}
+  calSave(id||("n"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),o);toast(old?"Đã sửa ghi chú":"Đã lưu ghi chú "+dm(day))}
+
+/* ---------- việc trên lịch ---------- */
+function calPool(){const all=S.todayAll??boss();return S.jobs.filter(j=>all||!team()||whoOf(j)===me())}
+function calItems(from,to){
+  const M={},put=(d,x)=>{if(d&&d>=from&&d<=to)(M[d]=M[d]||[]).push(x)},vd=stIdx("Đang vận chuyển");
+  calPool().forEach(j=>{const nm=custShort(j);
+    if(/^\d{4}-\d{2}-\d{2}/.test(j.pickAt||"")){const d=j.pickAt.slice(0,10),hm=j.pickAt.slice(11,16),si=stIdx(j.status),done=!isOpen(j.status)||si>vd,run=j.status==="Đang vận chuyển";
+      put(d,{t:"xe",ord:1,tm:hm||"99",a:(hm||"Trong ngày")+(done?" · đã giao":run?" · đang chạy":""),b:nm,j,done})}
+    dueAll(j).forEach(x=>put(x.d,{t:x.days<=0?"do":"cam",ord:0,tm:"",a:x.k==="lfd"?"Hết lưu bãi":x.k==="det"?"Trả rỗng":"Cut-off",b:nm,j}));
+    if(j.deadline&&isOpen(j.status))put(j.deadline,{t:"job",ord:0,tm:"",a:"Hạn xử lý",b:nm,j});
+    (j.reminders||[]).forEach(r=>{if(!r.at)return;const dt=new Date(r.at),hm=dt.toTimeString().slice(0,5);
+      put(isoD(dt),{t:"hen",ord:1,tm:hm,a:hm+(r.note?" · "+String(r.note).slice(0,60):""),b:nm,j,done:!!r.sent&&r.at<Date.now()})})});
+  for(let d=from;d<=to;d=addD(d,1))calNotes(d).forEach(n=>put(d,{t:"note",ord:2,tm:"",a:nmClean(n.byName)||whoName(n.by)||"?",by:n.by,b:n.text,id:n.id,day:d,jc:n.jobCode||""}));
+  Object.values(M).forEach(L=>L.sort((a,b)=>a.ord-b.ord||String(a.tm).localeCompare(String(b.tm))));
+  return M}
+const calVis=L=>L.filter(x=>!S.calOff[calType(x.t)]);
+const calIt=x=>x.t==="note"
+  ?`<button type="button" class="ghost ci note" data-calnote="${esc(x.id)}" data-day="${x.day}" title="${esc(x.a+": "+x.b)}"><span class="av" style="background:${avColor(x.by||x.a)}" aria-hidden="true">${esc(initials(x.a))}</span><span class="b">${esc(x.b)}</span>${x.jc?`<span class="jc mono">${esc(x.jc)}</span>`:""}</button>`
+  :`<button type="button" class="ghost ci ${x.t}${x.done?" done":""}" data-tdopen="${esc(x.j.id)}" title="${esc(x.j.code+" · "+(x.j.title||""))}">${svi(CI[x.t])}<span class="a">${esc(x.a)}</span><span class="b">${esc(x.b)}</span></button>`;
+const calAdd=(d,lb)=>canEdit()?`<button type="button" class="ghost cd-add" data-calnew="${d}">${svi("plus")}${lb||"Ghi chú"}</button>`:"";
+
+function calWeek(ws){const T=TODAY(),M=calItems(ws,addD(ws,6));
+  return `<div class="cw">${[0,1,2,3,4,5,6].map(i=>{const d=addD(ws,i),its=calVis(M[d]||[]),now=d===T;
+    return `<section class="cd${now?" now":""}${i>4?" we":""}${d<T?" past":""}${S.calSel===d&&!now?" sel":""}"><div class="cd-h"><span class="wd">${now?"Hôm nay":WD[i]}</span><span class="dn">${d.slice(8)}</span></div>
+      <div class="cd-b">${its.length?its.map(calIt).join(""):`<div class="cd-e">Chưa có việc</div>`}</div>${calAdd(d)}</section>`}).join("")}</div>`}
+function calAgenda(days,M){const T=TODAY();
+  return days.map(d=>{const its=calVis(M[d]||[]);
+    if(!its.length)return `<section class="ag ag0${d===T?" today":""}"><div class="ag-h">${WDF[wdI(d)]} ${dm(d)}${d===T?`<span class="now">Hôm nay</span>`:""}<span class="ag-e">Chưa có việc</span>${canEdit()?`<button type="button" class="ghost ag-add" data-calnew="${d}" aria-label="Thêm ghi chú ${dm(d)}">${svi("plus")}</button>`:""}</div></section>`;
+    return `<section class="ag"><div class="ag-h">${WDF[wdI(d)]} ${dm(d)}${d===T?`<span class="now">Hôm nay</span>`:""}</div>
+    <div class="ag-b">${its.length?its.map(calIt).join(""):`<div class="cd-e">Chưa có việc</div>`}${calAdd(d,"Ghi chú cho ngày này")}</div></section>`}).join("")}
+function calMonth(ms){const T=TODAY(),gs=wkStart(ms),ge=addD(wkStart(mLast(ms)),6),M=calItems(gs,ge),sel=S.calSel&&S.calSel.slice(0,7)===ms.slice(0,7)?S.calSel:(T.slice(0,7)===ms.slice(0,7)?T:ms),cells=[];
+  for(let d=gs;d<=ge;d=addD(d,1))cells.push(d);
+  const cnt=(L,t,ic)=>{const n=L.filter(x=>x.t===t).length;return n?`<span class="cn ${t}">${svi(ic)}${n}</span>`:""};
+  return `<div class="cm"><div class="cm-h">${WD.map(s=>`<span>${s}</span>`).join("")}</div><div class="cm-g">${cells.map(d=>{const L=calVis(M[d]||[]),out=d.slice(0,7)!==ms.slice(0,7),notes=L.filter(x=>x.t==="note");
+      const dots=["xe","cont","job","hen","note"].filter(k=>L.some(x=>calType(x.t)===k));
+      return `<button type="button" class="ghost mc${out?" out":""}${d<T?" past":""}${d===T?" now":""}${d===sel?" sel":""}" data-calpick="${d}" aria-label="${WDF[wdI(d)]} ${dm(d)}: ${L.length} việc"><span class="n">${d===T?`<b>${+d.slice(8)}</b>`:+d.slice(8)}</span>
+        <span class="cnts">${cnt(L,"xe","vc")}${cnt(L,"do","pkg")}${cnt(L,"cam","pkg")}${cnt(L,"job","flag")}${cnt(L,"hen","bell")}</span>${notes.slice(0,2).map(x=>`<span class="mn">${esc(x.b)}</span>`).join("")}${notes.length>2?`<span class="mmore">+${notes.length-2} ghi chú</span>`:""}
+        <span class="dots">${dots.map(k=>`<i class="dt-${k}"></i>`).join("")}</span></button>`}).join("")}</div></div>
+    <div class="m-only cm-day">${calAgenda([sel],M)}</div>`}
+
+/* ---------- Tờ khai: 3 chặng ---------- */
+const tqOk=j=>!!(j.tkCheck&&j.tkCheck.ok&&RE_TQ.test(j.tkCheck.status||""));
+function calTkCols(){const pool=calPool().filter(j=>isOpen(j.status)&&svcOf(j)!=="VC"&&(j.status==="Đang khai báo"||HQWAIT.includes(j.status)));
+  const since=j=>(j.tkCheck&&j.tkCheck.since)||Date.parse(j.stageAt||"")||Date.now();
+  return [["wait","Đang khai · chờ kết quả","Tờ khai đứng yên lâu nằm trên",pool.filter(j=>!tqOk(j)&&!laneOfJ(j)).sort((a,b)=>since(a)-since(b))],
+    ["lane","Luồng đỏ / vàng · chưa thông quan","Đỏ: hẹn kiểm hoá · Vàng: nộp chứng từ giấy",pool.filter(j=>!tqOk(j)&&laneOfJ(j)).sort((a,b)=>(laneOfJ(a)==="Đỏ"?0:1)-(laneOfJ(b)==="Đỏ"?0:1)||since(a)-since(b))],
+    ["ok","Đã thông quan · chờ chuyển bước","Lấy mã vạch, điều xe hoặc làm bảng kê",pool.filter(tqOk)]]}
+function calTk(){const C=calTkCols(),last=Math.max(0,...calPool().map(j=>(j.tkCheck&&(j.tkCheck.at||j.tkCheck.t))||0));
+  const ago=ms=>{const h=Math.round((Date.now()-ms)/36e5);return h<1?"dưới 1 giờ":h<48?h+" giờ":Math.round(h/24)+" ngày"};
+  const row=(j,k)=>{const ln=laneOfJ(j)||(j.tkCheck&&j.tkCheck.ok&&j.tkCheck.lane)||j.lane||"",lc=ln==="Đỏ"?"r":ln==="Vàng"?"y":ln==="Xanh"?"g":"0",nx=canEdit()?tkNext(j):null,c=j.tkCheck||{};
+    const act=k==="ok"&&nx?`<button type="button" class="primary sm" data-tdnx="${esc(j.id)}" data-to="${esc(nx)}">→ ${esc(SHORT[nx]||nx)}</button>`:k==="lane"&&canEdit()&&remOn(j)?`<button type="button" class="primary sm" data-tdact="hen" data-id="${esc(j.id)}">${laneOfJ(j)==="Đỏ"?"Hẹn kiểm hoá":"Nhắc nộp CT"}</button>`:"";
+    return `<div class="tk-r"><button type="button" class="ghost tk-i" data-tdopen="${esc(j.id)}"><span class="tk-1"><span class="ln ln-${lc}">${esc(ln||"Chờ")}</span><b>${esc(custShort(j))}</b><span class="mono">${esc(j.code)}</span></span>
+      <span class="tk-2">${j.tkNo?`<span class="mono">TK ${esc(j.tkNo)}</span> · `:"Chưa có số TK · "}${esc(c.ok&&c.status?c.status:SHORT[j.status]||j.status)}${c.since&&!tqOk(j)?` · đứng ${ago(c.since)}`:""}</span></button>${act}</div>`};
+  return `<div class="tkc">${C.map(([k,t,d,L])=>`<section class="tk-col ${k}"><div class="tk-h"><h3>${esc(t)}</h3><span class="cnt">${L.length}</span></div><p>${esc(d)}</p>${L.length?L.map(j=>row(j,k)).join(""):`<div class="cd-e">Không có tờ khai nào</div>`}</section>`).join("")}</div>
+    ${last?`<p class="tk-foot">${svi("refresh")}Máy chủ tra tờ khai tự động, lần gần nhất ${esc(new Date(last).toLocaleString("vi-VN",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit"}))}</p>`:""}`}
+
+/* ---------- Cần xử lý ngay: mỗi job một dòng, lý do gấp nhất, một nút ---------- */
+function calHot(){const D=todayData(),seen=new Set(),rows=[],g=k=>(D.G.find(x=>x.k===k)||{js:[]}).js,vd=stIdx("Đang vận chuyển");
+  const R={
+    dem:j=>{const x=dueNext(j),vc=svcOf(j)!=="HQ",noCar=vc&&!j.pickAt&&stIdx(j.status)<vd;return {lv:x.days<=0?"bad":"warn",why:x.short+(noCar?", chưa có xe":""),act:canEdit()?(noCar?{k:"pick",lb:"Đặt giờ xe"}:x.k==="det"?{k:"empty",lb:"Đã trả rỗng"}:null):null}},
+    ln:j=>({lv:laneOfJ(j)==="Đỏ"?"bad":"warn",why:"Luồng "+laneOfJ(j).toLowerCase()+", chưa thông quan",act:canEdit()&&remOn(j)?{k:"hen",lb:laneOfJ(j)==="Đỏ"?"Hẹn kiểm hoá":"Nhắc nộp CT"}:null}),
+    od:j=>{const s=odState(j);return {lv:"bad",why:"Quá hạn xử lý"+(s==="none"?", chưa ghi lý do":s==="pend"?", lý do chờ duyệt":""),act:s==="pend"&&boss()?{k:"open",lb:"Duyệt lý do"}:s==="none"&&canEdit()?{k:"lydo",lb:"Ghi lý do"}:null}},
+    kt:j=>({lv:"warn",why:`Tờ khai đứng yên ${Math.round((Date.now()-j.tkCheck.since)/3600e3)} giờ`,act:null}),
+    mv:j=>({lv:"warn",why:"Thông quan, chưa lấy mã vạch",act:canEdit()?{k:"mv",lb:"Đã lấy mã vạch"}:null}),
+    tq:j=>({lv:"ok",why:"Đã thông quan, chờ chuyển bước",act:null,nx:canEdit()?tkNext(j):null}),
+    st:j=>({lv:"warn",why:"Trễ bước "+(SHORT[j.status]||j.status),act:null}),
+    due:j=>({lv:"warn",why:"Đến hạn xử lý hôm nay",act:null}),
+    blk:j=>({lv:"warn",why:"Vướng: "+j.blocker,act:null}),
+    ret:j=>({lv:"bad",why:"Bị trả về: "+j.returnNote,act:null})};
+  [["dem0",g("dem").filter(j=>dueNext(j).days<=0)],["ln",g("ln")],["od",g("od")],["kt",g("kt")],["mv",g("mv")],["tq",g("tq")],["dem",g("dem")],["st",g("st")],["due",g("due")],["blk",g("blk")],["ret",g("ret")]]
+    .forEach(([k,js])=>js.forEach(j=>{if(seen.has(j.id))return;seen.add(j.id);rows.push(Object.assign({j},R[k==="dem0"?"dem":k](j)))}));
+  return {rows,tags:D.tags,pay:boss()?g("pay"):[]}}
+function calHotHtml(H,cls){const MAX=6,L=S.calHotAll?H.rows:H.rows.slice(0,MAX);
+  const row=r=>`<div class="hx ${r.lv}"><button type="button" class="ghost hx-i" data-tdopen="${esc(r.j.id)}"><span class="why">${esc(String(r.why).slice(0,90))}</span><span class="who"><span class="mono">${esc(r.j.code)}</span> ${esc(custShort(r.j))}</span></button>${r.nx?`<button type="button" class="primary sm" data-tdnx="${esc(r.j.id)}" data-to="${esc(r.nx)}">→ ${esc(SHORT[r.nx]||r.nx)}</button>`:r.act?`<button type="button" class="primary sm" data-tdact="${r.act.k}" data-id="${esc(r.j.id)}">${esc(r.act.lb)}</button>`:""}</div>`;
+  const pay=H.pay.length?`<button type="button" class="ghost hx-mini" data-calpay>${svi("wallet")}<span>Chờ thu tiền: <b>${H.pay.length}</b> lô · <b>${esc(fmt(H.pay.reduce((a,j)=>a+num(j.debitAmount),0),"VND"))}</b> đ</span><span class="go">›</span></button>`:"";
+  const tg=H.tags.length?`<div class="hx-tags"><div class="hx-st">${svi("bell")}Nhắc đến bạn <span class="mono">${H.tags.length}</span></div>${H.tags.slice(0,3).map(m=>`<button type="button" class="ghost hx-tag" ${m.job?`data-tdopen="${esc(m.job.id)}"`:'data-tdteam="1"'}><b>${esc(nmClean(m.byName||m.by))}:</b> ${emoIc(esc(String(m.text||"").slice(0,80)))}</button>`).join("")}</div>`:"";
+  return `<section class="hot ${cls||""}"><div class="hot-h"><h3>${svi("warn")}Cần xử lý ngay</h3><span class="cnt${H.rows.length?"":" z"}">${H.rows.length}</span></div>
+    ${H.rows.length?L.map(row).join(""):`<div class="cd-e">Không có việc nào gấp. ${svi("party")}</div>`}
+    ${H.rows.length>MAX?`<button type="button" class="ghost hx-more" data-calhotall>${S.calHotAll?"Thu gọn":`Xem thêm ${H.rows.length-MAX} việc`}</button>`:""}${tg}${pay}</section>`}
+function calHotN(){return S.loaded?calHot().rows.length+todayData().tags.length:0}
+
+/* ---------- vẽ tab ---------- */
+function renderToday(el){
+  calSub();const T=TODAY(),V=S.calV,base=S.calD||T,H=calHot();
+  const ws=wkStart(base),ms=mStart(base);
+  const title=V==="tuan"?(ws===wkStart(T)?"Tuần này · ":"Tuần ")+`${dm(ws)} – ${dm(addD(ws,6))}/${addD(ws,6).slice(0,4)}`:V==="thang"?`Tháng ${ms.slice(5,7)}/${ms.slice(0,4)}`:"Tờ khai đang mở";
+  const nTk=calTkCols().reduce((a,c)=>a+c[3].length,0);
+  const bar=`<div class="cal-bar">
+    ${V==="tk"?"":`<div class="cal-nav" role="group" aria-label="Chọn ${V==="tuan"?"tuần":"tháng"}"><button type="button" class="ghost" data-calnav="-1" aria-label="${V==="tuan"?"Tuần trước":"Tháng trước"}">${svi("left")}</button><button type="button" class="ghost tdy" data-calnav="0">Hôm nay</button><button type="button" class="ghost" data-calnav="1" aria-label="${V==="tuan"?"Tuần sau":"Tháng sau"}">${svi("rgt")}</button></div>`}
+    <h2 class="cal-t">${esc(title)}</h2><span class="sp"></span>
+    <div class="chips2 cal-seg" role="group" aria-label="Kiểu xem"><button type="button" data-calv="tuan" class="ghost ${V==="tuan"?"on":""}" aria-pressed="${V==="tuan"}">Tuần</button><button type="button" data-calv="thang" class="ghost ${V==="thang"?"on":""}" aria-pressed="${V==="thang"}">Tháng</button><button type="button" data-calv="tk" class="ghost ${V==="tk"?"on":""}" aria-pressed="${V==="tk"}">${svi("tk")}Tờ khai${nTk?` <span class="mono">${nTk}</span>`:""}</button></div>
+    ${team()&&SPACE!=="mine"?`<div class="chips2 cal-who" role="group" aria-label="Việc của ai"><button type="button" data-tdall="0" class="ghost ${(S.todayAll??boss())?"":"on"}">Của tôi</button><button type="button" data-tdall="1" class="ghost ${(S.todayAll??boss())?"on":""}">Cả nhóm</button></div>`:""}</div>`;
+  const legend=V==="tk"?"":`<div class="cal-lg" role="group" aria-label="Loại việc hiện trên lịch">${Object.entries(CT).map(([k,[ic,lb]])=>`<button type="button" class="ghost lgb${S.calOff[k]?" off":""}" data-caloff="${k}" aria-pressed="${!S.calOff[k]}"><i class="lgi ${k}">${svi(ic)}</i>${esc(lb)}</button>`).join("")}</div>`;
+  const hl=boss()&&healthBad(hlLast)?`<div class="hl-bar">${svi("warn")}<span><b>Máy chủ có việc tự động bị lỗi:</b> ${esc(healthRows(hlLast).filter(r=>r.c==="bad").map(r=>r.t.replace(/\s*\(.*$/,"")).join(", "))}</span><button type="button" class="ghost sm" data-hlopen>Xem</button></div>`:"";
+  const hotBar=`<button type="button" class="ghost hot-bar m-only${H.rows.length?"":" z"}" data-calhotopen aria-expanded="${S.calHotOpen}"><span class="c">${H.rows.length}</span>Việc cần xử lý ngay<span class="go">${S.calHotOpen?"Thu gọn":"Xem"} ›</span></button>${S.calHotOpen?calHotHtml(H,"m-only"):""}`;
+  let main;
+  if(V==="tk")main=calTk();
+  else if(V==="thang")main=calMonth(ms);
+  else{const M=calItems(ws,addD(ws,6));main=calWeek(ws)+`<div class="m-only">${calAgenda([0,1,2,3,4,5,6].map(i=>addD(ws,i)),M)}</div>`}
+  el.dataset.v="today";
+  el.innerHTML=`<div class="cal cal-${V}">${hl}${bar}${legend}<div class="cal-wrap"><div class="cal-main">${hotBar}${main}</div>${calHotHtml(H,"side")}</div></div>`;
+}
+function todayBadge(){const b=document.getElementById("todayN");if(!b)return;const n=calHotN();b.hidden=!n;b.textContent=n>99?"99+":n}
+
+/* đặt giờ xe ngay từ lịch / Cần xử lý ngay (không phải mở phiếu) */
+async function calPick(j){if(!canEdit()){viewWarn();return}
+  const v=await ask({title:"Đặt giờ lấy hàng – "+j.code,text:custShort(j)+(j.cont?" · "+j.cont:""),ok:"Lưu",
+    fields:[{id:"p",label:"Lấy hàng lúc",type:"datetime-local",value:j.pickAt||TODAY()+"T08:00"},{id:"c",label:"Nhà xe",value:j.carrier||"",list:[...new Set(S.all.map(x=>x.carrier).filter(Boolean))].slice(0,40)},{id:"t",label:"Biển số xe",value:j.truck||""}]});
+  if(!v)return;const p=String(v.p||"").trim();if(p)j.pickAt=p.slice(0,16);else delete j.pickAt;
+  if(String(v.c||"").trim())j.carrier=String(v.c).trim();if(String(v.t||"").trim())j.truck=String(v.t).trim();
+  logH&&logH(j,"edit","Đặt giờ lấy hàng "+(p?p.slice(11,16)+" "+dm(p.slice(0,10)):"(bỏ)"));queueSave(j);renderAll(true);toast("Đã đặt giờ xe "+j.code)}
+
+document.addEventListener("click",e=>{if(S.view!=="today")return;
+  const v=e.target.closest("[data-calv]");if(v){S.calV=v.dataset.calv;try{localStorage.setItem(CAL_LS,S.calV)}catch(x){}renderMain();return}
+  const n=e.target.closest("[data-calnav]");if(n){const k=+n.dataset.calnav,b=S.calD||TODAY();if(!k){S.calD=null;S.calSel=null}else if(S.calV==="thang"){const d=dOf(mStart(b));d.setMonth(d.getMonth()+k);S.calD=isoD(d)}else S.calD=addD(b,7*k);renderMain();return}
+  const o=e.target.closest("[data-caloff]");if(o){const k=o.dataset.caloff;if(S.calOff[k])delete S.calOff[k];else S.calOff[k]=1;try{localStorage.setItem(CALOFF_LS,JSON.stringify(S.calOff))}catch(x){}renderMain();return}
+  const p=e.target.closest("[data-calpick]");if(p){S.calSel=p.dataset.calpick;if(matchMedia("(max-width:780px)").matches){S.calD=p.dataset.calpick;renderMain()}else{S.calD=p.dataset.calpick;S.calV="tuan";try{localStorage.setItem(CAL_LS,"tuan")}catch(x){}renderMain()}return}
+  const nw=e.target.closest("[data-calnew]");if(nw){calNoteEdit(nw.dataset.calnew);return}
+  const nt=e.target.closest("[data-calnote]");if(nt){calNoteEdit(nt.dataset.day,nt.dataset.calnote);return}
+  if(e.target.closest("[data-calhotall]")){S.calHotAll=!S.calHotAll;renderMain();return}
+  if(e.target.closest("[data-calhotopen]")){S.calHotOpen=!S.calHotOpen;renderMain();return}
+  if(e.target.closest("[data-calpay]")){S.view="report";renderAll(true);return}
+  const ta=e.target.closest("[data-tdact]");if(ta&&["pick","empty"].includes(ta.dataset.tdact)){e.stopImmediatePropagation();const j=S.all.find(x=>x.id===ta.dataset.id);if(!j)return;if(!canEdit()){viewWarn();return}
+    if(ta.dataset.tdact==="pick")calPick(j);else{j.emptyAt=TODAY();logH&&logH(j,"edit","Đã trả rỗng "+dmy(j.emptyAt));queueSave(j);renderAll(true);toast("Đã ghi trả rỗng "+j.code)}}},true);

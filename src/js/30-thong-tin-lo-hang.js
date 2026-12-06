@@ -49,7 +49,7 @@ function needF(j){if(!isOpen(j.status)||j.svcPending)return [];const i=stIdx(j.s
   if(hq&&i>=at("Đang khai báo")&&i<=at("Kiểm hóa")){add("tkNo","Số tờ khai");add("tkDate","Ngày tờ khai");add("hqCode","Mã HQ")}
   if(hq&&i>=at("Đã truyền tờ khai")&&i<=at("Kiểm hóa"))add("lane","Luồng");
   if(vc&&!truck&&i>=at("Nhận & kiểm tra chứng từ")&&i<=at("Đang vận chuyển")){if(!cnGet(j).nums.some(n=>cnOk(n)!==null))N.push(["cont","Số cont"]);add(xk?"cutoff":"lfd",xk?"Cut-off":"Hạn lưu bãi")}
-  if(vc&&i>=at("Chờ điều xe")&&i<=at("Đang vận chuyển")){add("pol","Nơi lấy hàng");add("pod","Nơi giao hàng");add("carrier","Nhà xe");add("truck","Biển số xe")}
+  if(vc&&i>=at("Chờ điều xe")&&i<=at("Đang vận chuyển")){add("pol","Nơi lấy hàng");add("pod","Nơi giao hàng");add("carrier","Nhà xe");add("truck","Biển số xe");if(i<at("Đang vận chuyển"))add("pickAt","Giờ lấy hàng")}
   return N}
 function needBar(j){const N=needF(j);if(!N.length)return "";
   return `<div class="need-bar">${svi("warn")}<span>Bước <b>${esc(SHORT[j.status]||j.status)}</b> còn thiếu:</span>${N.map(([f,l])=>`<button type="button" class="sm" data-lotneed="${f}">${esc(l)}</button>`).join("")}</div>`}
@@ -67,7 +67,7 @@ function lotView(j){const sv=svcOf(j),hq=sv!=="VC",vc=sv!=="HQ",truck=isTruck(j)
   else{const ns=P.nums.filter(Boolean);r("Cont",(P.size?`<span class="lv-sz">${esc(P.size)}</span>`:"")+ns.map(n=>{const ok=cnOk(n);return `<span class="cn-c${ok===false?" bad":""}"${ok===false?' title="Số cont sai số kiểm tra: bấm Sửa thông tin để xem lại"':""}>${ok===false?svi("warn"):""}${esc(n)}${R[n]?`<small>trả rỗng ${dmy(R[n])}</small>`:""}</span>`}).join(""),ns.join(", "))}
   r("Hàng hoá",esc(j.cargo||""));
   if(j.coNeed==="Có")r("C/O",esc([j.coForm&&"Form "+j.coForm,j.coNo,j.coStatus].filter(Boolean).join(" · ")||"Cần xin"));
-  if(vc){r("Lấy hàng",esc(j.pol||""));r("Giao hàng",esc(j.pod||""));r("Xe",esc([j.carrier,j.truck].filter(Boolean).join(" · ")),j.truck);
+  if(vc){r("Lấy hàng",esc(j.pol||""));r("Giao hàng",esc(j.pod||""));r("Xe",esc([j.carrier,j.truck].filter(Boolean).join(" · ")),j.truck);r("Lấy hàng lúc",j.pickAt?esc(j.pickAt.slice(11,16)+" · "+dmy(j.pickAt.slice(0,10))):"");
     if(!truck){r("Bãi hạ cont",esc(j.yard||""));r("Hoàn cược",esc(j.deposit||""))}}
   r("Hạn",dueAll(j).map(d=>`<span class="due-l ${d.cls}">${svi("alarm")}${esc(d.text)}</span>`).join(""));
   if(j.emptyAt)r("Đã trả rỗng",esc(dmy(j.emptyAt)));
