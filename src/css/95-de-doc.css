@@ -14,7 +14,7 @@ html[data-view=team] #latebar,html[data-view=mail] #latebar,html[data-view=repor
 html[data-view=team] #nhint,html[data-view=mail] #nhint,html[data-view=report] #nhint{display:none!important}
 .nhint{padding-top:6px!important;padding-bottom:6px!important}
 
-/* #6 Biết ngay đang ở Việc riêng: nút đổi sổ có chữ, thanh trên ngả tím, nhãn nhỏ dưới thanh */
+/* #6 Biết ngay đang ở Việc riêng: nút ổ khoá (chỉ icon, theo ý chủ sổ) tô tím, thanh trên ngả tím */
 .space .sp-t{margin-left:4px}
 html.ios body.space-mine header.top:not(#_m):not(#_n){background:linear-gradient(180deg,rgba(175,82,222,.22),rgba(175,82,222,.10))!important;box-shadow:inset 0 -2px 0 rgba(175,82,222,.5)!important}
 html.ios body.space-mine .top .space .ios-ind:not(#_m):not(#_n),html.ios body.space-mine .top .space button.on:not(#_m):not(#_n):not(:has(~.ios-ind)){background:#AF52DE!important}
@@ -23,7 +23,6 @@ html.ios body.space-mine .top .space button.on:not(#_m):not(#_n),html.ios body.s
   .space button:not(.on) .sp-t{display:none}
   .space{flex:0 1 auto;white-space:nowrap}
   .space button{padding:4px 8px!important}
-  body.space-mine #btnFind .st-lb{display:none} /* Việc riêng có chữ dài hơn: bỏ chữ "Tìm" để thanh trên không rớt 2 dòng */
 }
 
 /* #7 Nút nhỏ: phần bấm được to ra (hình giữ nguyên) — tối thiểu ~36px trên laptop, ~44px trên điện thoại */

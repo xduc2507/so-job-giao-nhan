@@ -2286,7 +2286,7 @@ html[data-view=team] #latebar,html[data-view=mail] #latebar,html[data-view=repor
 html[data-view=team] #nhint,html[data-view=mail] #nhint,html[data-view=report] #nhint{display:none!important}
 .nhint{padding-top:6px!important;padding-bottom:6px!important}
 
-/* #6 Biết ngay đang ở Việc riêng: nút đổi sổ có chữ, thanh trên ngả tím, nhãn nhỏ dưới thanh */
+/* #6 Biết ngay đang ở Việc riêng: nút ổ khoá (chỉ icon, theo ý chủ sổ) tô tím, thanh trên ngả tím */
 .space .sp-t{margin-left:4px}
 html.ios body.space-mine header.top:not(#_m):not(#_n){background:linear-gradient(180deg,rgba(175,82,222,.22),rgba(175,82,222,.10))!important;box-shadow:inset 0 -2px 0 rgba(175,82,222,.5)!important}
 html.ios body.space-mine .top .space .ios-ind:not(#_m):not(#_n),html.ios body.space-mine .top .space button.on:not(#_m):not(#_n):not(:has(~.ios-ind)){background:#AF52DE!important}
@@ -2295,7 +2295,6 @@ html.ios body.space-mine .top .space button.on:not(#_m):not(#_n),html.ios body.s
   .space button:not(.on) .sp-t{display:none}
   .space{flex:0 1 auto;white-space:nowrap}
   .space button{padding:4px 8px!important}
-  body.space-mine #btnFind .st-lb{display:none} /* Việc riêng có chữ dài hơn: bỏ chữ "Tìm" để thanh trên không rớt 2 dòng */
 }
 
 /* #7 Nút nhỏ: phần bấm được to ra (hình giữ nguyên) — tối thiểu ~36px trên laptop, ~44px trên điện thoại */
@@ -2558,7 +2557,7 @@ function renderSpace(){
   const el=$("#space");if(!el)return;el.hidden=!spaceOn();if(!spaceOn())return;
   const alert=v=>S.all.filter(j=>(v==="mine")===isMine(j)&&((lateState(j)&&lateState(j)!=="ok")||chatNew(j))).length;
   const b=(v,t)=>{const n=SPACE===v?0:alert(v);return `<button role="tab" aria-selected="${SPACE===v}" class="${SPACE===v?"on":""}" data-space="${v}">${t}${n?`<span class="n" title="Có ${n} job cần xem">${n}</span>`:""}</button>`};
-  el.innerHTML=b("team",ic("team")+`<span class="sp-t">Sổ chung</span>`)+b("mine",ic("lock")+`<span class="sp-t">Việc riêng</span>`);const lk=el.querySelector('[data-space="mine"]');if(lk){lk.title="Việc riêng: chỉ mình bạn thấy";lk.classList.add("sp-lock")}iosInd(el);
+  el.innerHTML=b("team",ic("team")+`<span class="sp-t">Sổ chung</span>`)+b("mine",ic("lock"));const lk=el.querySelector('[data-space="mine"]');if(lk){lk.title="Việc riêng";lk.setAttribute("aria-label","Việc riêng");lk.classList.add("sp-lock")}iosInd(el);
 }
 const dirty=new Set(),timers={},chains={};
 
@@ -5786,7 +5785,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-06f";
+const APP_VER="2026-12-06g";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)
