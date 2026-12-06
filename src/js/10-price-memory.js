@@ -161,6 +161,19 @@ function doneSumHtml(j){
 document.addEventListener("click",e=>{const b=e.target.closest("[data-dfull]");if(!b)return;S.detFull.add(b.dataset.dfull);renderDetail(true)});
 const KG_LS="sojob.kgon";
 S.kgon=(()=>{try{return localStorage.getItem(KG_LS)!=="0"}catch(e){return true}})(); // mặc định thẻ gọn
+/* Giao diện Rượu vang: số trong ô số chạy kiểu công-tơ-mét (mỗi chữ số trượt tới đúng số); lần đầu chạy từ 0, sau đó chỉ chạy khi số đổi */
+const ODO={};
+function odoKpi(root){
+  if(!document.documentElement.classList.contains("v63"))return;
+  root.querySelectorAll(".kpis .kpi b").forEach(b=>{
+    const k=(b.parentNode.querySelector("small")||{}).textContent||"",v=b.textContent.trim();
+    if(!/^\d+$/.test(v)||b.dataset.odo===v)return;
+    const prev=ODO[k]!=null?ODO[k]:"0";ODO[k]=v;b.dataset.odo=v;b.setAttribute("aria-label",v);
+    if(prev===v){return}
+    const p=prev.padStart(v.length,"0").slice(-v.length),col=d=>`<i style="transform:translateY(-${d*1.1}em)">${[0,1,2,3,4,5,6,7,8,9].map(n=>`<span>${n}</span>`).join("")}</i>`;
+    b.innerHTML=`<span class="odo" aria-hidden="true">${[...p].map(d=>col(+d)).join("")}</span>`;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>b.querySelectorAll(".odo i").forEach((c,i)=>{c.style.transitionDelay=(i*70)+"ms";c.style.transform=`translateY(-${(+v[i])*1.1}em)`})));
+  })}
 function kanbanCardG(j){
   const svc=svcOf(j),ll=lateLine(j),dn=dueNext(j),late=isLate(j),nx=canEdit()?nextStage(j):null,who=groupKey(j);
   const ln=j.lane==="Xanh"?"g":j.lane==="Vàng"?"y":j.lane==="Đỏ"?"r":"0";
@@ -261,7 +274,7 @@ function renderBoard(el){
     <span class="kbw" title="Độ rộng chung các cột (kéo thanh). Kéo mép phải một cột để đổi riêng cột đó, bấm đúp mép để trả về độ rộng chung"><button type="button" class="sm ghost" data-kbw="-" aria-label="Thu hẹp cột">−</button><input type="range" id="kbW" min="150" max="360" step="10" value="${kbColW()}" aria-label="Độ rộng cột"><button type="button" class="sm ghost" data-kbw="+" aria-label="Nới rộng cột">+</button><button type="button" class="sm" data-kbw="fit" title="Chia đều cho vừa màn hình">Vừa màn hình</button></span>${nf?`<button type="button" class="sm ghost" data-kbfx>✕ Bỏ lọc</button>`:""}</div></div>
     <div class="kb-pg" role="tablist" aria-label="Các bước quy trình">${shown.map((st,i)=>`<button type="button" role="tab" data-kbpg="${i}">${esc(COLNAME[st]||st)}<i>${all.filter(j=>j.status===st).length}</i></button>`).join("")}</div>
     <div class="kb" style="--colw:${kbColW()}px">${cols}</div>`;
-  if(el.dataset.v==="board"&&el.querySelector(":scope>.kb"))morphHTML(el,_bh);else el.innerHTML=_bh;el.dataset.v="board";
+  if(el.dataset.v==="board"&&el.querySelector(":scope>.kb"))morphHTML(el,_bh);else el.innerHTML=_bh;el.dataset.v="board";odoKpi(el);
   kbPager(el);
 }
 /* điện thoại: Quy trình cố định như app thật — phần đầu đứng yên, bảng vừa khít tới thanh tab dưới, trang không cuộn, chỉ danh sách thẻ trong cột cuộn dọc */

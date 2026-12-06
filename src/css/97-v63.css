@@ -1,0 +1,102 @@
+/* ===== Giao diện Rượu vang (mặc định từ 12/2026, lấy cảm hứng mẫu "Dashboard v63", bản SÁNG) =====
+   Chỉ áp khi <html> có lớp .v63 (Cài đặt → Giao diện). Bỏ lớp này là về giao diện macOS cũ.
+   Màu xanh hệ thống ghi cứng ở các file khác được đổi tự động trong 96-v63-mau.css. */
+
+/* --- biến màu: đỏ rượu làm điểm nhấn, nền kem ấm, chữ nâu đen tương phản cao --- */
+html.v63.ios{
+  --accent:#8F1F3D;--primary:#8F1F3D;--nav:#8F1F3D;--row-sel:#8F1F3D;--step-on:#8F1F3D;
+  --accent-soft:rgba(143,31,61,.10);--info:#8F1F3D;--info-soft:rgba(143,31,61,.10);
+  --wine:#8F1F3D;--wine-ink:#7A1A34;--wine-soft:#F6E6EA;
+  --bg:#F5EFEB;--surface-2:#F5EFEB;--ink:#1D1715;--muted:#5B504C;
+  --line:rgba(60,30,30,.11);--line-2:rgba(60,30,30,.17);
+  --bad:#C81E2C;--bad-soft:#FDECEC;
+  --r-win:22px;--r-card:22px;--r-ctl2:16px;--r-ctl:11px;
+  --v63-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(60,30,30,.06),0 14px 30px -22px rgba(70,30,30,.35);
+  --v63-pop:0 2px 6px rgba(60,30,30,.08),0 26px 50px -26px rgba(70,30,30,.45)}
+html.v63.ios body,html.v63.ios.mac.lg body:not(#_b){background:radial-gradient(900px 600px at 0% 0%,rgba(212,104,127,.16) 0,transparent 65%),radial-gradient(900px 600px at 100% 0%,rgba(244,180,140,.18) 0,transparent 65%),radial-gradient(1100px 700px at 50% 110%,rgba(143,31,61,.07) 0,transparent 70%),#F5EFEB fixed!important;background-attachment:fixed!important;color:var(--ink)}
+html.v63 ::selection{background:rgba(143,31,61,.18)}
+
+/* --- thanh trên (laptop): kính trắng nổi, bo 22px, tab đang chọn đỏ rượu đặc --- */
+@media (min-width:1024px){
+html.v63.ios.mac.lg header.top:not(#_m):not(#_n){margin:10px 14px 0!important;border-radius:22px!important;background:rgba(255,255,255,.72)!important;-webkit-backdrop-filter:blur(28px) saturate(1.5);backdrop-filter:blur(28px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 2px rgba(60,30,30,.06),0 18px 40px -28px rgba(70,30,30,.45)!important;top:10px!important}
+html.v63.ios.mac.lg header.top:not(#_m)>.tabs{background:rgba(60,30,30,.06)!important}
+html.v63.ios.mac.lg header.top:not(#_m)>.tabs>button{color:#2A211F!important;min-height:40px}
+html.v63.ios.mac.lg header.top:not(#_m)>.tabs>button:hover{background:rgba(143,31,61,.08)!important}
+html.v63.ios.mac.lg header.top:not(#_m)>.tabs>button.on{background:#8F1F3D!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 18px -8px rgba(143,31,61,.7)!important}
+html.v63.ios.mac.lg header.top:not(#_m) #btnManual{background:#8F1F3D!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 20px -8px rgba(143,31,61,.75)!important;width:44px!important;min-width:44px!important;height:44px!important}
+html.v63.ios.mac.lg header.top:not(#_m) #q,html.v63.ios.mac.lg header.top:not(#_m)>.space{background:rgba(60,30,30,.06)!important}
+html.v63.ios.mac.lg header.top:not(#_m)>.space button.on{background:#fff!important;box-shadow:0 1px 3px rgba(60,30,30,.15)!important}
+/* thanh trên ở Việc riêng: vẫn ngả tím như cũ, chỉ giữ hình nổi */
+html.v63.ios.mac.lg body.space-mine header.top:not(#_m):not(#_n){background:linear-gradient(180deg,rgba(236,224,252,.86),rgba(246,240,253,.8))!important;box-shadow:inset 0 -2px 0 rgba(175,82,222,.45),0 18px 40px -28px rgba(80,40,140,.45)!important}
+html.v63.ios.mac.lg body.space-mine header.top:not(#_m)>.tabs>button.on,html.v63.ios.mac.lg body.space-mine header.top:not(#_m) #btnManual{background:#6B3FD4!important;box-shadow:0 8px 18px -8px rgba(107,63,212,.7)!important}
+
+/* ô số: trắng bo 22px; ô Job trễ đỏ rượu đặc */
+html.v63.ios.mac.lg .kpis .kpi:not([data-kbsum="late"]){background:rgba(255,255,255,.93)!important;box-shadow:var(--v63-shadow)!important;border-radius:22px!important}
+html.v63.ios.mac.lg .kpis .kpi[data-kbsum="late"]{background:linear-gradient(150deg,#A3284A 0%,#8F1F3D 55%,#74162F 100%)!important;border-radius:22px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 18px 34px -20px rgba(143,31,61,.8)!important}
+html.v63.ios.mac.lg .kpis .kpi b{font-size:34px!important;font-weight:650!important;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+html.v63.ios.mac.lg .kpis .kpi small{color:#3D3331!important;font-size:14px!important}
+html.v63.ios.mac.lg .kpis .kpi .ki{border-radius:12px!important}
+html.v63.ios.mac.lg .kpis .kpi:not([data-kbsum="late"]) .ki{background:#F6E6EA!important;color:#7A1A34!important;box-shadow:none}
+html.v63.ios.mac.lg .kpis .kpi:not([data-kbsum="late"]) .ki .svi{color:#7A1A34!important}
+html.v63.ios.mac.lg .kpis .kpi[data-kbsum="late"] .ki{background:rgba(255,255,255,.2)!important}
+html.v63.ios.mac.lg .kpis .kpi[data-kbsum="late"] .ki .svi{color:#fff!important}
+html.v63.ios.mac.lg .kpis .kpi[data-kbsum="late"] small:not(#_s),html.v63.ios.mac.lg .kpis .kpi[data-kbsum="late"] b{color:#fff!important}
+
+/* thanh lọc và dải cảnh báo */
+html.v63.ios.mac.lg .kb-bar .chips2,html.v63.ios.mac.lg .kb-bar .kb-fbtn{background:rgba(255,255,255,.9)!important;box-shadow:var(--v63-shadow)!important}
+html.v63.ios.mac.lg .kb-bar .chips2 button.on{background:#F6E6EA!important;color:#7A1A34!important}
+html.v63.ios.mac.lg .latebar{border-radius:16px!important;background:#FDECEC!important;color:#A3151F!important;box-shadow:0 0 0 1px rgba(200,30,44,.18)!important}
+html.v63.ios.mac.lg .latebar b,html.v63.ios.mac.lg .latebar .svi{color:#A3151F!important}
+
+/* cột: kính trắng nhạt bo 22px, không dải màu trên đầu; số bước tô màu bước */
+html.v63.ios.mac.lg .kb .col{background:rgba(255,255,255,.5)!important;border-radius:22px!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 1px 2px rgba(60,30,30,.05)!important}
+html.v63.ios.mac.lg .kb .col-h .nm{color:#1D1715!important;font-weight:650}
+html.v63.ios.mac.lg .kb .col-h .sub{color:#5B504C!important}
+html.v63.ios.mac.lg .kb .col.cempty:not(.over):not(.open):hover{background:rgba(255,255,255,.75)!important}
+html.v63.ios.mac.lg #detail.card{background:rgba(255,255,255,.97)!important}
+}
+
+/* --- thẻ job (mọi cỡ màn): trắng, bo 16px, bóng nâu ấm --- */
+html.v63.ios .kb .kc{border-radius:16px!important}
+html.v63.ios .kb .kc:not(.over):not(.urg):not(.late){background:#fff!important;box-shadow:var(--v63-shadow)!important}
+html.v63.ios .kb .kc:not(.over):not(.urg):not(.late):hover{box-shadow:var(--v63-pop)!important}
+html.v63.ios .kb .kc.on{box-shadow:0 0 0 2px #8F1F3D,var(--v63-pop)!important}
+/* thẻ trễ: nền hồng nhạt, dải đỏ tươi bên trái, chữ đậm dễ đọc (không còn đỏ nguyên khối) */
+html.v63 .kb .kc.kg.late{background:#FDF1F1!important;color:var(--ink)!important;border:1px solid rgba(200,30,44,.28)!important;border-left:6px solid #C81E2C!important;box-shadow:0 14px 30px -22px rgba(200,30,44,.55)!important}
+html.v63 .kb .kc.kg.late .t,html.v63 .kb .kc.kg.late .kg-2,html.v63 .kb .kc.kg.late .kg-3,html.v63 .kb .kc.kg.late .kg-3 .tm,html.v63 .kb .kc.kg.late .who,html.v63 .kb .kc.kg.late .who .co,html.v63 .kb .kc.kg.late .kg-ln,html.v63 .kb .kc.kg.late .kg-w,html.v63 .kb .kc.kg.late .due-l,html.v63 .kb .kc.kg.late .mn,html.v63 .kb .kc.kg.late .asgchip{color:var(--ink)!important}
+html.v63 .kb .kc.kg.late .who .co,html.v63 .kb .kc.kg.late .kg-2{color:var(--muted)!important}
+html.v63 .kb .kc.kg.late .kg-wr,html.v63 .kb .kc.kg.late .kg-u,html.v63 .kb .kc.kg.late .kg-3 .tm{color:#B3141F!important;font-weight:700}
+html.v63 .kb .kc.kg.late .kg-2 .sv{background:rgba(200,30,44,.12)!important;color:#8E1019!important}
+html.v63 .kb .kc.kg.late .ft{border-top-color:rgba(200,30,44,.15)!important}
+html.v63 .kb .kc.kg.late .kn{background:#C81E2C!important;color:#fff!important}
+html.v63 .kb .kc.kg.late span.cbadge{background:#C81E2C!important;color:#fff!important}
+/* nhãn dịch vụ HQ / VC: viên nhạt màu rượu */
+html.v63 .kb .kc:not(.late) .kg-2 .sv{background:#F6E6EA!important;color:#7A1A34!important;border-radius:7px}
+
+/* --- nút chính, ô đang chọn --- */
+html.v63 button.primary,html.v63 .btn.primary{background:#8F1F3D!important;border-color:#8F1F3D!important;color:#fff!important}
+html.v63 button.primary:hover{background:#7A1A34!important}
+html.v63 .modal .sheet{border-radius:22px!important}
+
+/* --- điện thoại: thanh tab đáy kính trắng bo 26px --- */
+@media (max-width:780px){
+html.v63.ios body{background:#F5EFEB!important}
+html.v63.ios .tabs.bottom,html.v63.ios nav.tabbar{border-radius:26px}
+}
+
+/* --- số chạy kiểu công-tơ-mét (ô số): mỗi chữ số là một cột 0–9 trượt tới đúng số --- */
+.odo{display:inline-flex;overflow:hidden;height:1.1em;line-height:1.1em;vertical-align:bottom;-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+.odo i{display:flex;flex-direction:column;font-style:normal;transition:transform 1.1s cubic-bezier(.22,1,.36,1)}
+.odo i span{height:1.1em}
+@media (prefers-reduced-motion:reduce){.odo i{transition:none!important}}
+
+/* phiếu job (laptop): thanh trên nổi cách mép 10px nên phiếu bắt đầu thấp hơn một chút, bo góc trên trái */
+@media (min-width:1024px){html.v63.ios.mac.lg #detail.card:not(#_d){top:calc(var(--topH,64px) + 20px)!important;border-top-left-radius:22px!important}}
+
+/* Cài đặt → Giao diện: 2 nút chọn rõ ràng (dùng cho mọi giao diện) */
+.sj-theme{display:flex;gap:8px;flex-wrap:wrap}
+.sj-theme button{min-height:40px;padding:6px 16px!important;border:1px solid var(--line-2)!important;border-radius:999px!important;background:#fff!important;color:var(--ink)!important;font-weight:600;text-decoration:none!important}
+.sj-theme button.on{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
+
+/* hàng dưới thanh trên (laptop): bỏ lớp kính tăng màu, để nền kem liền một mảng */
+@media (min-width:1024px){html.v63.ios.mac.lg .app>.bar{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:transparent!important}}

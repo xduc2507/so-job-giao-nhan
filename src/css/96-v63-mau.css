@@ -1,0 +1,66 @@
+/* TỰ SINH bởi tools/v63_mau.py, đừng sửa tay. Giao diện Rượu vang: xanh hệ thống → đỏ rượu. */
+/* từ 40-dien-thoai.css */
+html.v63 .mj-hint{background:color-mix(in srgb,#8F1F3D 9%,var(--surface))}
+html.v63 .mj-hint .svi{color:#8F1F3D}
+html.v63 .od-crumb button{color:#8F1F3D}
+html.v63 .od-row .ext{background:color-mix(in srgb,#8F1F3D 12%,var(--surface))}
+html.v63 .od-pick{background:color-mix(in srgb,#8F1F3D 10%,var(--surface))}
+html.v63 .od-blk-pend{background:color-mix(in srgb,#8F1F3D 9%,var(--surface));border-color:color-mix(in srgb,#8F1F3D 25%,var(--line))}
+html.v63 .od-blk-pend>.svi{color:#8F1F3D}
+html.v63 .od-lnk{color:#8F1F3D}
+html.v63 .od-pend{background:color-mix(in srgb,#8F1F3D 9%,var(--surface))}
+html.v63 .od-pend .svi{color:#8F1F3D}
+html.v63 .od-path a{color:#8F1F3D}
+html.v63 .od-sec.od-over,html.v63 .od-drop.od-over{outline:2px dashed #8F1F3D}
+@media (max-width:780px){
+html.v63 .det-bar button{color:#8F1F3D!important}
+}
+html.v63 .ds-od{color:#8F1F3D}
+html.v63 .cpb{color:#8F1F3D!important}
+html.v63 #detail .lot .tk-card.drop-on{outline:2px dashed #8F1F3D;background:color-mix(in srgb,#8F1F3D 6%,var(--surface))}
+html.v63 .mv-row a{color:#8F1F3D}
+/* từ 60-ios.css */
+html.v63.ios{--accent:#8F1F3D;--accent-soft:rgba(143,31,61,.11);--primary:#8F1F3D;--info:#8F1F3D;--info-soft:rgba(143,31,61,.11);--nav:#8F1F3D;--row-sel:#8F1F3D;--step-on:#8F1F3D}
+html.v63.ios .kb-fab{box-shadow:0 8px 24px rgba(143,31,61,.35)!important}
+html.v63.ios .kb .col.c0{--c:#8F1F3D}
+html.v63.ios .kb .kc.on{outline:2px solid #8F1F3D!important}
+html.v63 #detail .sec[data-fk]:not(.fold)>h3 .fold-t.up{background:rgba(143,31,61,.08)}
+html.v63 #detail .sec[data-fk]:not(.fold)>h3 .fold-t.up:hover{background:rgba(143,31,61,.16)}
+/* từ 70-macos.css */
+@media (min-width:1024px){
+html.v63.ios.mac header.top:not(#_m)>.tabs>button.on{background:#8F1F3D!important;box-shadow:0 1px 3px rgba(143,31,61,.35)!important}
+html.v63.ios.mac header.top:not(#_m)>.tabs>button.on .cbadge,html.v63.ios.mac header.top:not(#_m)>.tabs>button.on .tbadge{color:#8F1F3D!important}
+html.v63.ios.mac header.top:not(#_m) #q:focus{border-color:#8F1F3D!important;box-shadow:0 0 0 3px rgba(143,31,61,.2)!important}
+html.v63.ios.mac header.top:not(#_m) #btnManual{background:#8F1F3D!important;box-shadow:0 2px 8px rgba(143,31,61,.35)!important}
+html.v63.ios.mac .kpis .ki-a{background:#8F1F3D!important}
+}
+/* từ 80-liquid-glass.css */
+@media (min-width:1024px){
+html.v63.ios.mac.lg header.top:not(#_m)>.tabs>button.on{background:rgba(143,31,61,.88)!important;box-shadow:inset 1px 1px 0 rgba(255,255,255,.5),inset -1px -1px 0 rgba(0,0,0,.08),0 4px 14px rgba(143,31,61,.4)!important}
+html.v63.ios.mac.lg header.top:not(#_m) #btnManual{background:rgba(143,31,61,.9)!important;box-shadow:inset 1px 1px 0 rgba(255,255,255,.5),0 6px 16px rgba(143,31,61,.4)!important}
+}
+/* từ 85-thong-bao.css */
+html.v63 #nbell .nbdot{background:#8F1F3D}
+html.v63 .npanel .np-seg i.b{background:#8F1F3D}
+html.v63 .npanel .np-lnk{color:#8F1F3D!important}
+html.v63 .npanel .np-i:focus-visible{outline:2px solid #8F1F3D}
+html.v63 .npanel .g-msg .np-ic{background:#8F1F3D}
+html.v63 .npanel .unread .np-r b::before{background:#8F1F3D}
+html.v63 .npanel .np-b.nb-p{background:#8F1F3D!important}
+html.v63 .npanel .np-more{color:#8F1F3D!important}
+html.v63 .npanel .np-sw input:focus-visible+i{outline:2px solid #8F1F3D}
+html.v63 .ib-go{background:#8F1F3D}
+@media (min-width:1024px){
+html.v63.ios.mac #toast .tt-a{color:#A3284A!important}
+}
+/* từ 90-macos-hoan-thien.css */
+@media (min-width:1024px){
+html.v63.ios.mac{--mac-blue:#8F1F3D;accent-color:#8F1F3D;caret-color:#8F1F3D}
+html.v63.ios.mac ::selection{background:rgba(143,31,61,.24)}
+html.v63.ios.mac :focus-visible{outline:3px solid rgba(143,31,61,.5)!important}
+html.v63.ios.mac input:not([type=checkbox]):not([type=radio]):not([type=range]):focus-visible,html.v63.ios.mac textarea:focus-visible,html.v63.ios.mac select:focus-visible{outline:3.5px solid rgba(143,31,61,.42)!important}
+html.v63.ios.mac button.primary,html.v63.ios.mac .sheet button.primary{background:linear-gradient(180deg,#A3284A,#8F1F3D)!important}
+html.v63.ios.mac .kmenu button:not(#_k):hover:not(:disabled){background:#8F1F3D!important}
+}
+/* từ 95-de-doc.css */
+html.v63.ios #detail button.back:not(#_b){color:#7A1A34!important}
