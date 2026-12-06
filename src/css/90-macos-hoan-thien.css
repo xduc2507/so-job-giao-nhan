@@ -17,13 +17,13 @@ html.ios.mac input:not([type=checkbox]):not([type=radio]):not([type=range]):focu
 html.ios.mac button,html.ios.mac .kc,html.ios.mac .np-i,html.ios.mac .kpi{transition:background-color .15s,box-shadow .2s var(--mac-ease),transform .2s var(--mac-ease),filter .12s,opacity .15s}
 html.ios.mac button:active:not(:disabled){filter:brightness(.9)}
 html.ios.mac button.primary,html.ios.mac .sheet button.primary{background:linear-gradient(180deg,#2B8CFF,#007AFF)!important;color:#fff!important;border:0!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.35),0 1px 2px rgba(0,80,200,.3)!important}
-/* thẻ job: nhấc nhẹ khi rê chuột, kéo thì nổi lên */
-html.ios.mac .kb .kc:hover{transform:translateY(-1px)}
+/* thẻ job: không nhấc khi rê chuột (thao tác lặp nhiều — HIG Motion), kéo thì nổi lên */
+html.ios.mac .kb .kc:hover{box-shadow:0 0 0 .5px rgba(0,0,0,.1),0 2px 8px rgba(0,0,0,.09)!important}
 html.ios.mac .kb .kc:active{transform:scale(.985)}
 html.ios.mac .kb .kc.dragging{opacity:.5!important;transform:scale(.97)}
 html.ios.mac .kb .col.over{box-shadow:inset 0 0 0 2px var(--c),0 8px 24px rgba(30,40,80,.12)!important}
 /* menu chuột phải / menu thẻ / chọn bước: kiểu menu macOS (kính mờ, mục rê chuột tô xanh) */
-html.ios.mac .kmenu,html.ios.mac .tm-sug,html.ios.mac .stpop{background:rgba(246,246,248,.82)!important;-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);border:0!important;border-radius:14px!important;padding:5px!important;box-shadow:0 0 0 .5px rgba(0,0,0,.18),inset 0 .5px 0 rgba(255,255,255,.9),0 12px 40px rgba(0,0,0,.2)!important;animation:mac-pop .16s var(--mac-ease) both!important}
+html.ios.mac .kmenu,html.ios.mac .tm-sug,html.ios.mac .stpop{background:rgba(246,246,248,.82)!important;-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);border:0!important;border-radius:var(--r-card,12px)!important;padding:5px!important;box-shadow:0 0 0 .5px rgba(0,0,0,.18),inset 0 .5px 0 rgba(255,255,255,.9),0 12px 40px rgba(0,0,0,.2)!important;animation:mac-pop .16s var(--mac-ease) both!important}
 html.ios.mac .kmenu button:not(#_k){border-radius:8px!important;padding:7px 12px!important;min-height:34px!important;font-size:14px!important;color:#1D1D1F!important;background:transparent!important;transition:none}
 html.ios.mac .kmenu button:not(#_k):hover:not(:disabled){background:#007AFF!important;color:#fff!important}
 html.ios.mac .kmenu button:hover:not(:disabled) i,html.ios.mac .kmenu button:hover:not(:disabled) .svi{color:#fff!important}
@@ -34,10 +34,10 @@ html.ios.mac .kmenu hr{border-top:.5px solid rgba(0,0,0,.12)!important;margin:5p
 /* hộp thoại: kiểu sheet macOS (nền mờ nhẹ, hộp kính trắng, phóng nhẹ khi mở) */
 html.ios.mac .modal{background:rgba(30,32,40,.22)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding-top:calc(var(--topH,60px) + 24px)!important}
 html.ios.mac .modal:not([hidden]){animation:mac-fade .2s ease-out both}
-html.ios.mac .modal .sheet,html.ios.mac .dbbox .sheet{background:rgba(252,252,253,.94)!important;-webkit-backdrop-filter:blur(40px) saturate(190%);backdrop-filter:blur(40px) saturate(190%);border:0!important;border-radius:22px!important;padding:22px 24px!important;box-shadow:0 0 0 .5px rgba(0,0,0,.16),inset 0 1px 0 #fff,0 30px 80px rgba(20,25,45,.3),0 8px 24px rgba(20,25,45,.12)!important}
+html.ios.mac .modal .sheet,html.ios.mac .dbbox .sheet{background:rgba(252,252,253,.94)!important;-webkit-backdrop-filter:blur(40px) saturate(190%);backdrop-filter:blur(40px) saturate(190%);border:0!important;border-radius:var(--r-win,16px)!important;padding:22px 24px!important;box-shadow:0 0 0 .5px rgba(0,0,0,.16),inset 0 1px 0 #fff,0 30px 80px rgba(20,25,45,.3),0 8px 24px rgba(20,25,45,.12)!important}
 html.ios.mac .modal:not([hidden]) .sheet,html.ios.mac .dbbox .sheet{animation:mac-sheet .28s var(--mac-ease) both!important}
 html.ios.mac .sheet h2{font-size:19px!important;font-weight:700!important;letter-spacing:-.01em}
-html.ios.mac .sheet input:not([type=checkbox]):not([type=radio]),html.ios.mac .sheet select,html.ios.mac .sheet textarea{border-radius:9px!important;border:.5px solid rgba(0,0,0,.18)!important;background:#fff!important;box-shadow:inset 0 .5px 1px rgba(0,0,0,.06)!important}
+html.ios.mac .sheet input:not([type=checkbox]):not([type=radio]),html.ios.mac .sheet select,html.ios.mac .sheet textarea{border-radius:var(--r-ctl,8px)!important;border:.5px solid rgba(0,0,0,.18)!important;background:#fff!important;box-shadow:inset 0 .5px 1px rgba(0,0,0,.06)!important}
 html.ios.mac .sheet button{border-radius:10px!important}
 html.ios.mac .sheet .mrow{display:flex!important;flex-direction:row!important;justify-content:flex-end!important;gap:10px!important;margin-top:6px}
 html.ios.mac .sheet .mrow>button{width:auto!important;flex:0 0 auto!important;min-width:110px;height:36px!important;min-height:36px!important;padding:0 18px!important;font-weight:600!important}
@@ -45,10 +45,10 @@ html.ios.mac .sheet .mrow>button.primary.bad,html.ios.mac .sheet .mrow>button.pr
 html.ios.mac .sheet .mrow>button:not(.primary){background:rgba(118,118,128,.14)!important;color:#1D1D1F!important;border:0!important;box-shadow:none!important}
 @keyframes mac-fade{from{opacity:0}}
 @keyframes mac-sheet{from{opacity:0;transform:scale(.96) translateY(-10px)}}
-/* phiếu job (bên phải): bảng kiểm tra nổi kiểu macOS, cách mép, bo góc, kính trắng */
-html.ios.mac body.view-board.has-detail #detail,html.ios.mac body.view-archive.has-detail #detail{top:calc(var(--topH,64px) + 10px)!important;right:12px!important;bottom:12px!important;border-radius:22px!important;background:rgba(255,255,255,.9)!important;-webkit-backdrop-filter:blur(40px) saturate(180%);backdrop-filter:blur(40px) saturate(180%);box-shadow:0 0 0 .5px rgba(0,0,0,.12),inset 0 1px 0 #fff,0 24px 60px rgba(20,30,60,.22)!important;padding-top:0!important}
+/* phiếu job (bên phải): kiểu inspector macOS 27 — sát mép phải, dưới thanh trên, viền trái mảnh */
+html.ios.mac body.view-board.has-detail #detail,html.ios.mac body.view-archive.has-detail #detail{top:var(--topH,64px)!important;right:0!important;bottom:0!important;border-radius:0!important;background:rgba(255,255,255,.97)!important;-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);box-shadow:-.5px 0 0 rgba(0,0,0,.14),-10px 0 28px rgba(20,30,60,.1)!important;padding-top:0!important}
 html.ios.mac body.view-board.has-detail #detail.ios-in,html.ios.mac body.view-archive.has-detail #detail.ios-in{animation:mac-inspector .32s var(--mac-ease) both!important}
-@keyframes mac-inspector{from{opacity:0;transform:translateX(24px) scale(.985)}}
+@keyframes mac-inspector{from{opacity:0;transform:translateX(24px)}}
 /* ô nhập trên trang: bo 8px, viền mảnh */
 html.ios.mac .kb-bar select,html.ios.mac #fStatus{border-radius:8px!important}
 /* bảng thông báo + menu mở nhanh, không nảy */
@@ -61,8 +61,8 @@ html.ios.mac #chatPops .cpop.out{animation:mac-banner-out .3s ease-in both!impor
 html.ios.mac #toast:not([hidden]){animation:mac-banner .3s var(--mac-ease) both!important}
 /* tab trên cùng: chuyển màu mượt */
 html.ios.mac header.top:not(#_m)>.tabs>button{transition:background-color .2s var(--mac-ease),color .2s,box-shadow .2s!important}
-/* ô số: rê chuột nhấc nhẹ */
-html.ios.mac .kpis button.kpi:hover{transform:translateY(-1px)}
+/* ô số: rê chuột chỉ đậm bóng, không nhấc */
+html.ios.mac .kpis button.kpi:hover{filter:brightness(.98)}
 }
 @media (min-width:1024px) and (prefers-reduced-motion:reduce){
 html.ios.mac *,html.ios.mac *::before{animation:none!important;transition:none!important}

@@ -1620,7 +1620,7 @@ html.ios .tabs button .ic-fa{color:var(--accent)}
 html.ios .app>.bar{background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
 html.ios .bar.stuck{box-shadow:0 .5px 0 var(--line)}
 /* thẻ, khung: trắng, bo 14px, không viền */
-html.ios .card,html.ios .sec.lot,html.ios .teamchat,html.ios .review,html.ios .stat,html.ios .odbox{border:0!important;border-radius:14px!important;box-shadow:0 1px 2px rgba(0,0,0,.04)!important}
+html.ios .card,html.ios .sec.lot,html.ios .teamchat,html.ios .review,html.ios .stat,html.ios .odbox{border:0!important;border-radius:var(--r-card,12px)!important;box-shadow:0 1px 2px rgba(0,0,0,.04)!important}
 html.ios .sec{border-bottom:.5px solid var(--line)}
 html.ios .sec h3{background:none!important;color:var(--ink)!important;font-size:15px;font-weight:600;letter-spacing:-.01em;margin:0 0 2px!important;padding:0!important;min-height:0;border-radius:0;box-shadow:none!important}
 html.ios .sec h3 .mono{color:var(--muted)!important;opacity:1}
@@ -1649,7 +1649,7 @@ html.ios .stages button{clip-path:none!important;border-radius:999px!important;b
 html.ios .stages button.past{background:var(--accent-soft)!important;color:var(--accent)!important}
 html.ios .stages button.now{background:var(--accent)!important;color:#fff!important}
 /* menu, thông báo, hộp thoại: kính mờ, bo 14px, bóng sâu */
-html.ios .kmenu,html.ios .npanel,html.ios .tm-sug,html.ios #chatPops .cpop,html.ios .dbbox .sheet,html.ios .modal .sheet{border-radius:14px!important;background:var(--ios-pop)!important;-webkit-backdrop-filter:saturate(180%) blur(30px);backdrop-filter:saturate(180%) blur(30px);border:.5px solid var(--line)!important;box-shadow:0 20px 50px rgba(0,0,0,.18),0 2px 8px rgba(0,0,0,.08)!important}
+html.ios .kmenu,html.ios .npanel,html.ios .tm-sug,html.ios #chatPops .cpop,html.ios .dbbox .sheet,html.ios .modal .sheet{border-radius:var(--r-card,12px)!important;background:var(--ios-pop)!important;-webkit-backdrop-filter:saturate(180%) blur(30px);backdrop-filter:saturate(180%) blur(30px);border:.5px solid var(--line)!important;box-shadow:0 20px 50px rgba(0,0,0,.18),0 2px 8px rgba(0,0,0,.08)!important}
 html.ios .modal .sheet,html.ios .dbbox .sheet{border-radius:18px!important}
 /* điện thoại: thanh tab nổi dạng viên kính mờ */
 @media (max-width:780px){
@@ -2027,8 +2027,8 @@ html.ios.mac .kpis .kpi[data-kbsum="late"] small{color:rgba(255,255,255,.92)!imp
 html.ios.mac .kpis .kpi[data-kbsum="late"] .ki{background:#fff!important;color:#FF3B30!important}
 /* thanh lọc dạng nút chia đoạn */
 html.ios.mac .kb-bar{gap:10px!important;margin-bottom:12px!important}
-html.ios.mac .kb-bar .chips2{background:rgba(118,118,128,.12)!important;border-radius:9px!important;padding:2px!important;border:0!important}
-html.ios.mac .kb-bar .chips2 button{border-radius:7px!important;border:0!important;background:transparent!important;box-shadow:none!important;height:28px!important;min-height:28px!important;padding:0 12px!important;font-weight:500!important;color:#3A3A3C!important}
+html.ios.mac .kb-bar .chips2{background:rgba(118,118,128,.12)!important;border-radius:var(--r-ctl,8px)!important;padding:2px!important;border:0!important}
+html.ios.mac .kb-bar .chips2 button{border-radius:6px!important;border:0!important;background:transparent!important;box-shadow:none!important;height:28px!important;min-height:28px!important;padding:0 12px!important;font-weight:500!important;color:#3A3A3C!important}
 html.ios.mac .kb-bar .chips2 button.on{background:#fff!important;box-shadow:0 1px 2px rgba(0,0,0,.12)!important;color:#1D1D1F!important}
 html.ios.mac .kb-bar .kb-fbtn{border-radius:8px!important;background:#fff!important;border:0!important;box-shadow:0 0 0 .5px rgba(0,0,0,.1),0 1px 2px rgba(0,0,0,.06)!important}
 /* cột: không khung, tiêu đề có chấm màu */
@@ -2079,12 +2079,17 @@ html.ios.mac header.top:not(#_m) #btnFind{width:36px!important;min-width:36px!im
 html.ios.mac header.top:not(#_m)>.tabs>button{padding:0 8px!important;font-size:13px!important}
 html.ios.mac header.top:not(#_m)>.tabs>button .ic-fa{display:none!important}
 html.ios.mac header.top:not(#_m) .brand img{width:72px!important;height:auto!important}}
-/* ===== Liquid Glass (12/2026): nền nhiều màu, thanh trên + ô số + cột là kính trong; thẻ job vẫn trắng đặc, cảnh báo đỏ/cam giữ nguyên. Bẻ cong ánh sáng chỉ có trên Chrome/Edge. ?lg=0 tắt, ?lg=1 bật ===== */
+/* ===== Liquid Glass (12/2026, chỉnh theo macOS 27 Golden Gate): kính chỉ ở thanh trên (đục hơn), menu, hộp thoại, phiếu job; cột, ô số, dải cảnh báo là nền đặc (HIG: không dùng kính cho lớp nội dung); nền app dịu; thẻ job vẫn trắng đặc, cảnh báo đỏ/cam giữ nguyên. Bẻ cong ánh sáng chỉ có trên Chrome/Edge. ?lg=0 tắt, ?lg=1 bật ===== */
 @media (min-width:1024px){
-html.ios.mac.lg body{background:radial-gradient(700px 520px at 6% 8%,#A9CBFF 0,transparent 62%),radial-gradient(640px 520px at 42% 0%,#DCC6FF 0,transparent 60%),radial-gradient(760px 560px at 92% 12%,#FFCDB0 0,transparent 60%),radial-gradient(900px 600px at 70% 100%,#B4EDE1 0,transparent 60%),radial-gradient(800px 600px at 0% 100%,#FAC4DA 0,transparent 60%),#EEF0F6 fixed!important;background-attachment:fixed!important}
-html.ios.mac.lg header.top:not(#_m){background:rgba(255,255,255,.14)!important;-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);border-bottom:1px solid rgba(255,255,255,.55)!important;height:64px!important;min-height:64px!important}
+html.ios.mac.lg body{background:radial-gradient(1000px 640px at 6% 0%,rgba(169,203,255,.42) 0,transparent 66%),radial-gradient(1000px 640px at 96% 0%,rgba(220,198,255,.32) 0,transparent 66%),#F2F2F5 fixed!important;background-attachment:fixed!important}
+html.ios.mac.lg header.top:not(#_m){background:rgba(255,255,255,.74)!important;-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border-bottom:0!important;box-shadow:inset 0 1px 0 #fff,0 .5px 0 rgba(0,0,0,.12),0 1px 0 rgba(0,0,0,.04)!important;height:64px!important;min-height:64px!important}
 /* mặt kính dùng chung */
-html.ios.mac.lg header.top:not(#_m)>.tabs,html.ios.mac.lg header.top:not(#_m) #q,html.ios.mac.lg header.top:not(#_m) #btnFind,html.ios.mac.lg header.top:not(#_m) #btnSettings,html.ios.mac.lg header.top:not(#_m) #nbell,html.ios.mac.lg header.top:not(#_m)>.space,html.ios.mac.lg .kpis .kpi:not([data-kbsum="late"]),html.ios.mac.lg .kb-bar .chips2,html.ios.mac.lg .kb-bar .kb-fbtn{background:rgba(255,255,255,.26)!important;border:0!important;-webkit-backdrop-filter:blur(10px) saturate(185%);backdrop-filter:url(#lgf) blur(6px) saturate(185%) brightness(1.06);box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.85),inset -1px -1px 0 rgba(255,255,255,.35),inset 0 0 18px rgba(255,255,255,.25),0 8px 24px rgba(30,40,80,.12),0 1px 3px rgba(30,40,80,.08)!important}
+html.ios.mac.lg header.top:not(#_m)>.tabs,html.ios.mac.lg header.top:not(#_m) #q,html.ios.mac.lg header.top:not(#_m)>.space{background:rgba(118,118,128,.1)!important;border:0!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.05)!important}
+/* nút trên thanh công cụ: không viền, không nền (macOS 27), rê chuột mới hiện nền */
+html.ios.mac.lg header.top:not(#_m) #btnFind,html.ios.mac.lg header.top:not(#_m) #btnSettings,html.ios.mac.lg header.top:not(#_m) #nbell{background:transparent!important;border:0!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none!important}
+html.ios.mac.lg header.top:not(#_m) #btnFind:hover,html.ios.mac.lg header.top:not(#_m) #btnSettings:hover,html.ios.mac.lg header.top:not(#_m) #nbell:hover{background:rgba(118,118,128,.12)!important}
+/* lớp nội dung: nền đặc trắng, viền mảnh, bóng nhẹ */
+html.ios.mac.lg .kpis .kpi:not([data-kbsum="late"]),html.ios.mac.lg .kb-bar .chips2,html.ios.mac.lg .kb-bar .kb-fbtn{background:#fff!important;border:0!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 0 0 .5px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.05)!important}
 html.ios.mac.lg header.top:not(#_m)>.tabs{padding:5px!important}
 html.ios.mac.lg header.top:not(#_m)>.tabs>button{color:#1D1D1F!important;font-weight:600!important}
 html.ios.mac.lg header.top:not(#_m)>.tabs>button:hover{background:rgba(255,255,255,.4)!important}
@@ -2096,29 +2101,29 @@ html.ios.mac.lg header.top:not(#_m) #q{color:#1D1D1F!important}
 html.ios.mac.lg header.top:not(#_m) #q::placeholder{color:#3A3A3C}
 html.ios.mac.lg header.top:not(#_m) #btnManual{background:rgba(0,122,255,.9)!important;box-shadow:inset 1px 1px 0 rgba(255,255,255,.5),0 6px 16px rgba(0,122,255,.4)!important}
 /* ô số */
-html.ios.mac.lg .kpis .kpi{border-radius:20px!important}
+html.ios.mac.lg .kpis .kpi{border-radius:var(--r-card,12px)!important}
 html.ios.mac.lg .kpis .kpi small{color:#3A3A3C!important}
 html.ios.mac.lg .kpis .kpi .ki{box-shadow:inset 1px 1px 0 rgba(255,255,255,.5)}
-html.ios.mac.lg .kpis .kpi[data-kbsum="late"]{background:rgba(232,38,27,.86)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.45),0 8px 24px rgba(232,38,27,.3)!important}
+html.ios.mac.lg .kpis .kpi[data-kbsum="late"]{background:#D70015!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 12px rgba(215,0,21,.22)!important}
 /* thanh lọc */
 html.ios.mac.lg .kb-bar .chips2{border-radius:999px!important;padding:3px!important}
 html.ios.mac.lg .kb-bar .chips2 button{border-radius:999px!important;color:#1D1D1F!important}
 html.ios.mac.lg .kb-bar .chips2 button.on{background:rgba(255,255,255,.85)!important}
 html.ios.mac.lg .kb-bar .kb-fbtn{border-radius:999px!important}
-html.ios.mac.lg .latebar{border-radius:14px!important;background:rgba(255,59,48,.18)!important;color:#B0140B!important;border:0!important;-webkit-backdrop-filter:blur(10px) saturate(185%);backdrop-filter:url(#lgf) blur(6px) saturate(185%);box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.7),0 6px 18px rgba(232,38,27,.12)!important}
+html.ios.mac.lg .latebar{border-radius:var(--r-card,12px)!important;background:#FFECEA!important;color:#B0140B!important;border:0!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 0 0 .5px rgba(215,0,21,.18)!important}
 html.ios.mac.lg .latebar b,html.ios.mac.lg .latebar .svi{color:#B0140B!important}
-/* cột = tấm kính nhuộm màu bước (chỉ làm mờ, không bẻ cong, cho nhẹ máy) */
-html.ios.mac.lg .kb .col{background:color-mix(in srgb,var(--c) 14%,rgba(255,255,255,.2))!important;-webkit-backdrop-filter:blur(10px) saturate(170%);backdrop-filter:blur(10px) saturate(170%);border:0!important;border-radius:22px!important;box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.85),inset -1px -1px 0 rgba(255,255,255,.35),0 8px 24px rgba(30,40,80,.1)!important}
+/* cột: nền đặc nhuộm rất nhạt màu bước + dải màu 4px ở đầu (không kính, nhẹ máy) */
+html.ios.mac.lg .kb .col{background:color-mix(in srgb,var(--c) 7%,#FAFAFC)!important;-webkit-backdrop-filter:none;backdrop-filter:none;border:0!important;border-radius:var(--r-card,12px)!important;box-shadow:inset 0 4px 0 color-mix(in srgb,var(--c) 75%,#fff),0 0 0 .5px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.04)!important}
 html.ios.mac.lg .kb .col-h .nm{color:color-mix(in srgb,var(--c) 55%,#000)!important}
 html.ios.mac.lg .kb .col-h .sub{color:#48484A!important}
-html.ios.mac.lg .kb .col.cempty:not(.over):not(.open):hover{background:color-mix(in srgb,var(--c) 26%,rgba(255,255,255,.3))!important}
+html.ios.mac.lg .kb .col.cempty:not(.over):not(.open):hover{background:color-mix(in srgb,var(--c) 14%,#FAFAFC)!important}
 /* Tạo job: chỉ còn icon + */
 html.ios.mac header.top:not(#_m) #btnManual{font-size:0!important;width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;padding:0!important;justify-content:center;display:inline-flex!important;align-items:center}
 html.ios.mac header.top:not(#_m) #btnManual .ic-fa{font-size:17px!important;margin:0!important;width:auto!important}
 /* thẻ: trắng gần đặc cho dễ đọc */
-html.ios.mac.lg .kb .kc{border-radius:14px!important}
-html.ios.mac.lg .kb .kc:not(.over):not(.urg):not(.late){background:rgba(255,255,255,.94)!important;box-shadow:0 1px 2px rgba(0,0,0,.06),0 4px 12px rgba(30,40,80,.08),inset 0 1px 0 #fff!important}
-html.ios.mac.lg #detail.card{background:rgba(255,255,255,.9)!important;-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border-radius:20px!important}
+html.ios.mac.lg .kb .kc{border-radius:var(--r-ctl2,10px)!important}
+html.ios.mac.lg .kb .kc:not(.over):not(.urg):not(.late){background:#fff!important;box-shadow:0 0 0 .5px rgba(0,0,0,.07),0 1px 3px rgba(0,0,0,.07)!important}
+html.ios.mac.lg #detail.card{background:rgba(255,255,255,.96)!important;-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%)}
 }
 /* ===== Trung tâm thông báo (12/2026) ===== */
 #nbell{position:relative}
@@ -2210,13 +2215,13 @@ html.ios.mac input:not([type=checkbox]):not([type=radio]):not([type=range]):focu
 html.ios.mac button,html.ios.mac .kc,html.ios.mac .np-i,html.ios.mac .kpi{transition:background-color .15s,box-shadow .2s var(--mac-ease),transform .2s var(--mac-ease),filter .12s,opacity .15s}
 html.ios.mac button:active:not(:disabled){filter:brightness(.9)}
 html.ios.mac button.primary,html.ios.mac .sheet button.primary{background:linear-gradient(180deg,#2B8CFF,#007AFF)!important;color:#fff!important;border:0!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.35),0 1px 2px rgba(0,80,200,.3)!important}
-/* thẻ job: nhấc nhẹ khi rê chuột, kéo thì nổi lên */
-html.ios.mac .kb .kc:hover{transform:translateY(-1px)}
+/* thẻ job: không nhấc khi rê chuột (thao tác lặp nhiều — HIG Motion), kéo thì nổi lên */
+html.ios.mac .kb .kc:hover{box-shadow:0 0 0 .5px rgba(0,0,0,.1),0 2px 8px rgba(0,0,0,.09)!important}
 html.ios.mac .kb .kc:active{transform:scale(.985)}
 html.ios.mac .kb .kc.dragging{opacity:.5!important;transform:scale(.97)}
 html.ios.mac .kb .col.over{box-shadow:inset 0 0 0 2px var(--c),0 8px 24px rgba(30,40,80,.12)!important}
 /* menu chuột phải / menu thẻ / chọn bước: kiểu menu macOS (kính mờ, mục rê chuột tô xanh) */
-html.ios.mac .kmenu,html.ios.mac .tm-sug,html.ios.mac .stpop{background:rgba(246,246,248,.82)!important;-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);border:0!important;border-radius:14px!important;padding:5px!important;box-shadow:0 0 0 .5px rgba(0,0,0,.18),inset 0 .5px 0 rgba(255,255,255,.9),0 12px 40px rgba(0,0,0,.2)!important;animation:mac-pop .16s var(--mac-ease) both!important}
+html.ios.mac .kmenu,html.ios.mac .tm-sug,html.ios.mac .stpop{background:rgba(246,246,248,.82)!important;-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);border:0!important;border-radius:var(--r-card,12px)!important;padding:5px!important;box-shadow:0 0 0 .5px rgba(0,0,0,.18),inset 0 .5px 0 rgba(255,255,255,.9),0 12px 40px rgba(0,0,0,.2)!important;animation:mac-pop .16s var(--mac-ease) both!important}
 html.ios.mac .kmenu button:not(#_k){border-radius:8px!important;padding:7px 12px!important;min-height:34px!important;font-size:14px!important;color:#1D1D1F!important;background:transparent!important;transition:none}
 html.ios.mac .kmenu button:not(#_k):hover:not(:disabled){background:#007AFF!important;color:#fff!important}
 html.ios.mac .kmenu button:hover:not(:disabled) i,html.ios.mac .kmenu button:hover:not(:disabled) .svi{color:#fff!important}
@@ -2227,10 +2232,10 @@ html.ios.mac .kmenu hr{border-top:.5px solid rgba(0,0,0,.12)!important;margin:5p
 /* hộp thoại: kiểu sheet macOS (nền mờ nhẹ, hộp kính trắng, phóng nhẹ khi mở) */
 html.ios.mac .modal{background:rgba(30,32,40,.22)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding-top:calc(var(--topH,60px) + 24px)!important}
 html.ios.mac .modal:not([hidden]){animation:mac-fade .2s ease-out both}
-html.ios.mac .modal .sheet,html.ios.mac .dbbox .sheet{background:rgba(252,252,253,.94)!important;-webkit-backdrop-filter:blur(40px) saturate(190%);backdrop-filter:blur(40px) saturate(190%);border:0!important;border-radius:22px!important;padding:22px 24px!important;box-shadow:0 0 0 .5px rgba(0,0,0,.16),inset 0 1px 0 #fff,0 30px 80px rgba(20,25,45,.3),0 8px 24px rgba(20,25,45,.12)!important}
+html.ios.mac .modal .sheet,html.ios.mac .dbbox .sheet{background:rgba(252,252,253,.94)!important;-webkit-backdrop-filter:blur(40px) saturate(190%);backdrop-filter:blur(40px) saturate(190%);border:0!important;border-radius:var(--r-win,16px)!important;padding:22px 24px!important;box-shadow:0 0 0 .5px rgba(0,0,0,.16),inset 0 1px 0 #fff,0 30px 80px rgba(20,25,45,.3),0 8px 24px rgba(20,25,45,.12)!important}
 html.ios.mac .modal:not([hidden]) .sheet,html.ios.mac .dbbox .sheet{animation:mac-sheet .28s var(--mac-ease) both!important}
 html.ios.mac .sheet h2{font-size:19px!important;font-weight:700!important;letter-spacing:-.01em}
-html.ios.mac .sheet input:not([type=checkbox]):not([type=radio]),html.ios.mac .sheet select,html.ios.mac .sheet textarea{border-radius:9px!important;border:.5px solid rgba(0,0,0,.18)!important;background:#fff!important;box-shadow:inset 0 .5px 1px rgba(0,0,0,.06)!important}
+html.ios.mac .sheet input:not([type=checkbox]):not([type=radio]),html.ios.mac .sheet select,html.ios.mac .sheet textarea{border-radius:var(--r-ctl,8px)!important;border:.5px solid rgba(0,0,0,.18)!important;background:#fff!important;box-shadow:inset 0 .5px 1px rgba(0,0,0,.06)!important}
 html.ios.mac .sheet button{border-radius:10px!important}
 html.ios.mac .sheet .mrow{display:flex!important;flex-direction:row!important;justify-content:flex-end!important;gap:10px!important;margin-top:6px}
 html.ios.mac .sheet .mrow>button{width:auto!important;flex:0 0 auto!important;min-width:110px;height:36px!important;min-height:36px!important;padding:0 18px!important;font-weight:600!important}
@@ -2238,10 +2243,10 @@ html.ios.mac .sheet .mrow>button.primary.bad,html.ios.mac .sheet .mrow>button.pr
 html.ios.mac .sheet .mrow>button:not(.primary){background:rgba(118,118,128,.14)!important;color:#1D1D1F!important;border:0!important;box-shadow:none!important}
 @keyframes mac-fade{from{opacity:0}}
 @keyframes mac-sheet{from{opacity:0;transform:scale(.96) translateY(-10px)}}
-/* phiếu job (bên phải): bảng kiểm tra nổi kiểu macOS, cách mép, bo góc, kính trắng */
-html.ios.mac body.view-board.has-detail #detail,html.ios.mac body.view-archive.has-detail #detail{top:calc(var(--topH,64px) + 10px)!important;right:12px!important;bottom:12px!important;border-radius:22px!important;background:rgba(255,255,255,.9)!important;-webkit-backdrop-filter:blur(40px) saturate(180%);backdrop-filter:blur(40px) saturate(180%);box-shadow:0 0 0 .5px rgba(0,0,0,.12),inset 0 1px 0 #fff,0 24px 60px rgba(20,30,60,.22)!important;padding-top:0!important}
+/* phiếu job (bên phải): kiểu inspector macOS 27 — sát mép phải, dưới thanh trên, viền trái mảnh */
+html.ios.mac body.view-board.has-detail #detail,html.ios.mac body.view-archive.has-detail #detail{top:var(--topH,64px)!important;right:0!important;bottom:0!important;border-radius:0!important;background:rgba(255,255,255,.97)!important;-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);box-shadow:-.5px 0 0 rgba(0,0,0,.14),-10px 0 28px rgba(20,30,60,.1)!important;padding-top:0!important}
 html.ios.mac body.view-board.has-detail #detail.ios-in,html.ios.mac body.view-archive.has-detail #detail.ios-in{animation:mac-inspector .32s var(--mac-ease) both!important}
-@keyframes mac-inspector{from{opacity:0;transform:translateX(24px) scale(.985)}}
+@keyframes mac-inspector{from{opacity:0;transform:translateX(24px)}}
 /* ô nhập trên trang: bo 8px, viền mảnh */
 html.ios.mac .kb-bar select,html.ios.mac #fStatus{border-radius:8px!important}
 /* bảng thông báo + menu mở nhanh, không nảy */
@@ -2254,8 +2259,8 @@ html.ios.mac #chatPops .cpop.out{animation:mac-banner-out .3s ease-in both!impor
 html.ios.mac #toast:not([hidden]){animation:mac-banner .3s var(--mac-ease) both!important}
 /* tab trên cùng: chuyển màu mượt */
 html.ios.mac header.top:not(#_m)>.tabs>button{transition:background-color .2s var(--mac-ease),color .2s,box-shadow .2s!important}
-/* ô số: rê chuột nhấc nhẹ */
-html.ios.mac .kpis button.kpi:hover{transform:translateY(-1px)}
+/* ô số: rê chuột chỉ đậm bóng, không nhấc */
+html.ios.mac .kpis button.kpi:hover{filter:brightness(.98)}
 }
 @media (min-width:1024px) and (prefers-reduced-motion:reduce){
 html.ios.mac *,html.ios.mac *::before{animation:none!important;transition:none!important}
@@ -2318,6 +2323,39 @@ body.perm-view #detail button:disabled{opacity:.35!important;filter:grayscale(1)
 /* #8 Bảng báo giá trong phiếu nửa màn: không bóp cột, cho cuộn ngang */
 #detail .qwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 @media (min-width:601px){#detail table.q{min-width:760px!important}}
+
+/* ===== Chỉnh theo macOS 27 Golden Gate (06/12/2026) ===== */
+/* #5 Thang bo góc chung: cửa sổ / hộp thoại 16, thẻ / cột / ô số / menu 12, thẻ job 10, ô nhập 8; viên 999px chỉ cho tab, nút thanh trên, chip */
+html.ios{--r-win:16px;--r-card:12px;--r-ctl2:10px;--r-ctl:8px}
+html.ios .modal .sheet,html.ios .dbbox .sheet{border-radius:var(--r-win)!important}
+
+/* #6 Màu trạng thái dùng biến thể "tăng tương phản" của Apple: chữ đỏ / cam / xanh lá / tím nhỏ trên nền trắng đạt ≥ 4,5:1; nền nút vẫn #007AFF */
+html.ios{--bad:#E9152D;--warn:#C55300;--ok:#008932;--violet:#B02FC2}
+html.ios .kc .due-l.bad,html.ios .col-h .sub .bad,html.ios .kb-bar .sum .bad,html.ios .kb-bar .sum button{color:#D70015!important}
+
+/* #3 Chỉ một nút màu mỗi khu: "← Quy trình" trong phiếu là nút xám chữ xanh (kiểu Back của macOS), "Chuyển tiếp" giữ xanh đặc */
+html.ios #detail button.back:not(#_b){background:rgba(118,118,128,.12)!important;color:#0066D6!important;box-shadow:none!important;font-size:14px!important;font-weight:600!important;padding:6px 14px 6px 10px!important;min-height:34px!important;border-radius:999px!important}
+html.ios #detail button.back:not(#_b):hover{background:rgba(118,118,128,.2)!important}
+
+/* #7 Icon: nét theo độ đậm chữ bên cạnh, 3 cỡ cố định (14 / 16 / 20) */
+.svi{stroke-width:1.8}
+html.ios .tabs>button .svi,html.ios button.primary .svi,html.ios .kpi .svi,html.ios .sec h3 .svi,html.ios b .svi,html.ios .latebar .svi{stroke-width:2.2}
+html.ios .svi.s-l,html.ios .kpi .ki .svi{stroke-width:2}
+.svi.s-s{width:14px;height:14px}.svi.s-m{width:16px;height:16px}.svi.s-l{width:20px;height:20px}
+
+/* #8 Icon động kiểu SF Symbols (tự viết, không chép hình): chuông nảy khi có tin mới, ✓ vẽ nét khi chuyển bước xong, ô Job trễ lắc khi số trễ tăng */
+@keyframes sym-bounce{0%{transform:translateY(0)}30%{transform:translateY(-4px) scale(1.06)}55%{transform:translateY(0) scale(.97)}75%{transform:translateY(-1px)}100%{transform:none}}
+@keyframes sym-wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(3deg)}}
+@keyframes sym-draw{from{stroke-dashoffset:var(--len,30)}to{stroke-dashoffset:0}}
+.sym-bounce{animation:sym-bounce .45s cubic-bezier(.2,.9,.3,1)}
+.sym-wiggle{animation:sym-wiggle .5s ease-in-out;transform-origin:50% 20%}
+.sym-draw path,.sym-draw polyline{stroke-dasharray:var(--len,30);animation:sym-draw .42s cubic-bezier(.2,.9,.3,1) both}
+#toast .tk-ok{display:inline-flex;margin-right:6px;vertical-align:-3px}
+@media (prefers-reduced-motion:reduce){.sym-bounce,.sym-wiggle,.sym-draw path,.sym-draw polyline{animation:none!important}}
+/* icon vẽ bằng svi() nhưng mang lớp ic-fa: cỡ theo font-size như icon cũ */
+svg.svi.ic-fa{width:1.15em;height:1.15em;vertical-align:-.2em}
+/* ô Job trễ nền đỏ đặc: chữ trắng */
+html.ios.mac.lg .kpis .kpi[data-kbsum="late"] small,html.ios.mac.lg .kpis .kpi[data-kbsum="late"] b{color:#fff!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgf" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="b"/><feDisplacementMap in="SourceGraphic" in2="b" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -2692,7 +2730,9 @@ function preVal(j,id){
   return j[id]||"";
 }
 async function moveAndRender(j,target){const snap=JSON.parse(JSON.stringify(j)),from=j.status;const ok=await moveJob(j,target);
-  if(ok)toast(`${j.code}: ${SHORT[from]||from} → ${j.status}`,{kind:"ok",act:"Hoàn tác",fn:()=>{if(j.status!==target)return;Object.keys(j).forEach(k=>{if(!(k in snap))delete j[k]});Object.assign(j,snap);queueSave(j);renderAll(S.sel===j.id);toast(`Đã đưa ${j.code} về “${from}”.`)}});renderAll(S.sel===j.id)}
+  if(ok)toast(`${j.code}: ${SHORT[from]||from} → ${j.status}`,{kind:"ok",act:"Hoàn tác",fn:()=>{if(j.status!==target)return;Object.keys(j).forEach(k=>{if(!(k in snap))delete j[k]});Object.assign(j,snap);queueSave(j);renderAll(S.sel===j.id);toast(`Đã đưa ${j.code} về “${from}”.`)}});
+  if(ok){const m=$("#toast .tt-m");if(m)m.insertAdjacentHTML("afterbegin",svi("ok","tk-ok sym-draw"))} // ✓ vẽ nét khi chuyển xong
+  renderAll(S.sel===j.id)}
 function ask({title,text,fields=[],ok,danger}){
   return new Promise(res=>{
     const d=document.createElement("div");d.className="modal ask";
@@ -2966,8 +3006,9 @@ function renderBoard(el){
   const kpi=`<div class="kpis" role="group" aria-label="Tóm tắt">
     <div class="kpi"><span class="ki ki-a">${svi("pkg")}</span><span><b>${open.length}</b><small>Lô đang làm</small></span></div>
     <button type="button" class="kpi" data-kpi="today"><span class="ki ki-g">${svi("okc")}</span><span><b>${tdn}</b><small>Cần làm hôm nay</small></span></button>
-    ${late?`<button type="button" class="kpi" data-kbsum="late" aria-haspopup="true"><span class="ki ki-r">${svi("warn")}</span><span><b>${late}</b><small>Job trễ</small></span></button>`:`<div class="kpi"><span class="ki ki-r">${svi("warn")}</span><span><b>0</b><small>Job trễ</small></span></div>`}
+    ${late?`<button type="button" class="kpi" data-kbsum="late" aria-haspopup="true"><span class="ki ki-r${S.latePrev!=null&&S.latePrevK===S.group+"|"+S.svc+"|"+SPACE&&late>S.latePrev?" sym-wiggle":""}">${svi("warn")}</span><span><b>${late}</b><small>Job trễ</small></span></button>`:`<div class="kpi"><span class="ki ki-r">${svi("warn")}</span><span><b>0</b><small>Job trễ</small></span></div>`}
     <button type="button" class="kpi" data-kpi="today"><span class="ki ki-y">${svi("alarm")}</span><span><b>${dmn}</b><small>Sắp hết hạn cont</small></span></button></div>`;
+  S.latePrev=late;S.latePrevK=S.group+"|"+S.svc+"|"+SPACE; // ô Job trễ lắc icon khi số trễ tăng (cùng bộ lọc)
   const _bh=kpi+`<div class="kb-bar"><button type="button" class="sm kb-fbtn${nf?" on":""}" data-kbf aria-expanded="${!!S.kbF}"><i class="fa fa-filter" aria-hidden="true"></i> Lọc${nf?` (${nf})`:""} ${S.kbF?"▴":"▾"}</button><span class="chips2 kg-sw" role="group" aria-label="Kiểu thẻ"><button type="button" data-kgon="1" class="${S.kgon?"on":""}" aria-pressed="${S.kgon}" title="Thẻ gọn: thấy nhiều lô hơn">Gọn</button><button type="button" data-kgon="0" class="${S.kgon?"":"on"}" aria-pressed="${!S.kgon}" title="Thẻ đủ: hiện mọi nhãn">Đủ</button></span>
     <span class="sum">${open.length} job đang mở${late?` · <button type="button" class="sumlink bad" data-kbsum="late" aria-haspopup="true">${late} job trễ ▾</button>`:""}${blk?` · <button type="button" class="sumlink" data-kbsum="blk" aria-haspopup="true">${blk} có vướng mắc ▾</button>`:""}</span>
     <div class="kb-f"${S.kbF?"":" hidden"}><select id="kbGroup" aria-label="Lọc theo FWD / công ty"><option value="__all">Tất cả FWD / cty (${S.jobs.length})</option>${groups.map(g=>`<option value="${esc(g)}" ${S.group===g?"selected":""}>${esc(g)}</option>`).join("")}</select>
@@ -5651,9 +5692,11 @@ function notifItems(){
   return out.filter(x=>x.g!=="soon").concat(so)}
 let nOpen=false,nTab="all",nMore=new Set();
 const nRed=items=>items.filter(x=>x.g==="act"||x.g==="apv"||x.g==="tag").length;
+let nbPrev=null;
 function nbellPaint(){
   const b=$("#nbell");if(!b)return;b.hidden=!team();const items=notifItems(),n=nRed(items),m=items.some(x=>x.g==="msg"),c=$("#nbN");
   if(c){c.hidden=!n;c.textContent=n>99?"99+":n}
+  if(nbPrev!=null&&n>nbPrev)symFx(b.querySelector("svg,i"),"sym-bounce");nbPrev=n; // chuông nảy một lần khi có thêm việc / tin
   let d=b.querySelector(".nbdot");if(!d){d=document.createElement("span");d.className="nbdot";b.appendChild(d)}d.hidden=!m;
   b.setAttribute("aria-label",n?`Thông báo: ${n} việc cần xử lý${m?", có tin nhắn mới":""}`:m?"Thông báo: có tin nhắn mới":"Thông báo: không có gì mới");
   if(nOpen)nPanelPaint(items)}
@@ -5738,8 +5781,12 @@ async function pushPing(j){if(!PUSH_URL||(boss()&&isMine(j)))return;pushBeacon({
 const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-add",print:"fa-print ic-blue",up:"fa-upload ic-blue",down:"fa-download ic-blue",
   add:"fa-plus ic-add",send:"fa-send ic-blue",search:"fa-search",barcode:"fa-barcode",del:"fa-remove ic-del",next:"fa-arrow-right",fail:"fa-ban ic-del",clip:"fa-paperclip ic-blue",
   chat:"fa-comments",board:"fa-columns",list:"fa-list",team:"fa-building",lock:"fa-lock",bell:"fa-bell",refresh:"fa-refresh ic-add",check:"fa-check ic-blue",close:"fa-times"};
-const ic=n=>FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:"";
-const APP_VER="2026-12-06e";
+// một bộ icon: tên nào có trong SVI (nét Lucide) thì vẽ bằng svi(), giữ lớp ic-fa / màu cũ để CSS cũ (cỡ, màu) vẫn áp; còn lại tạm dùng mặt nạ fa-*
+// hiệu ứng icon kiểu SF Symbols (nảy / lắc / vẽ nét): gắn lớp rồi gỡ sau khi chạy xong
+const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
+const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
+const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
+const APP_VER="2026-12-06f";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)

@@ -58,8 +58,8 @@ html.ios.mac .kpis .kpi[data-kbsum="late"] small{color:rgba(255,255,255,.92)!imp
 html.ios.mac .kpis .kpi[data-kbsum="late"] .ki{background:#fff!important;color:#FF3B30!important}
 /* thanh lọc dạng nút chia đoạn */
 html.ios.mac .kb-bar{gap:10px!important;margin-bottom:12px!important}
-html.ios.mac .kb-bar .chips2{background:rgba(118,118,128,.12)!important;border-radius:9px!important;padding:2px!important;border:0!important}
-html.ios.mac .kb-bar .chips2 button{border-radius:7px!important;border:0!important;background:transparent!important;box-shadow:none!important;height:28px!important;min-height:28px!important;padding:0 12px!important;font-weight:500!important;color:#3A3A3C!important}
+html.ios.mac .kb-bar .chips2{background:rgba(118,118,128,.12)!important;border-radius:var(--r-ctl,8px)!important;padding:2px!important;border:0!important}
+html.ios.mac .kb-bar .chips2 button{border-radius:6px!important;border:0!important;background:transparent!important;box-shadow:none!important;height:28px!important;min-height:28px!important;padding:0 12px!important;font-weight:500!important;color:#3A3A3C!important}
 html.ios.mac .kb-bar .chips2 button.on{background:#fff!important;box-shadow:0 1px 2px rgba(0,0,0,.12)!important;color:#1D1D1F!important}
 html.ios.mac .kb-bar .kb-fbtn{border-radius:8px!important;background:#fff!important;border:0!important;box-shadow:0 0 0 .5px rgba(0,0,0,.1),0 1px 2px rgba(0,0,0,.06)!important}
 /* cột: không khung, tiêu đề có chấm màu */

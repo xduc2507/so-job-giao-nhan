@@ -275,9 +275,11 @@ function notifItems(){
   return out.filter(x=>x.g!=="soon").concat(so)}
 let nOpen=false,nTab="all",nMore=new Set();
 const nRed=items=>items.filter(x=>x.g==="act"||x.g==="apv"||x.g==="tag").length;
+let nbPrev=null;
 function nbellPaint(){
   const b=$("#nbell");if(!b)return;b.hidden=!team();const items=notifItems(),n=nRed(items),m=items.some(x=>x.g==="msg"),c=$("#nbN");
   if(c){c.hidden=!n;c.textContent=n>99?"99+":n}
+  if(nbPrev!=null&&n>nbPrev)symFx(b.querySelector("svg,i"),"sym-bounce");nbPrev=n; // chuông nảy một lần khi có thêm việc / tin
   let d=b.querySelector(".nbdot");if(!d){d=document.createElement("span");d.className="nbdot";b.appendChild(d)}d.hidden=!m;
   b.setAttribute("aria-label",n?`Thông báo: ${n} việc cần xử lý${m?", có tin nhắn mới":""}`:m?"Thông báo: có tin nhắn mới":"Thông báo: không có gì mới");
   if(nOpen)nPanelPaint(items)}

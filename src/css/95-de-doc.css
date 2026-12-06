@@ -51,3 +51,36 @@ body.perm-view #detail button:disabled{opacity:.35!important;filter:grayscale(1)
 /* #8 Bảng báo giá trong phiếu nửa màn: không bóp cột, cho cuộn ngang */
 #detail .qwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 @media (min-width:601px){#detail table.q{min-width:760px!important}}
+
+/* ===== Chỉnh theo macOS 27 Golden Gate (06/12/2026) ===== */
+/* #5 Thang bo góc chung: cửa sổ / hộp thoại 16, thẻ / cột / ô số / menu 12, thẻ job 10, ô nhập 8; viên 999px chỉ cho tab, nút thanh trên, chip */
+html.ios{--r-win:16px;--r-card:12px;--r-ctl2:10px;--r-ctl:8px}
+html.ios .modal .sheet,html.ios .dbbox .sheet{border-radius:var(--r-win)!important}
+
+/* #6 Màu trạng thái dùng biến thể "tăng tương phản" của Apple: chữ đỏ / cam / xanh lá / tím nhỏ trên nền trắng đạt ≥ 4,5:1; nền nút vẫn #007AFF */
+html.ios{--bad:#E9152D;--warn:#C55300;--ok:#008932;--violet:#B02FC2}
+html.ios .kc .due-l.bad,html.ios .col-h .sub .bad,html.ios .kb-bar .sum .bad,html.ios .kb-bar .sum button{color:#D70015!important}
+
+/* #3 Chỉ một nút màu mỗi khu: "← Quy trình" trong phiếu là nút xám chữ xanh (kiểu Back của macOS), "Chuyển tiếp" giữ xanh đặc */
+html.ios #detail button.back:not(#_b){background:rgba(118,118,128,.12)!important;color:#0066D6!important;box-shadow:none!important;font-size:14px!important;font-weight:600!important;padding:6px 14px 6px 10px!important;min-height:34px!important;border-radius:999px!important}
+html.ios #detail button.back:not(#_b):hover{background:rgba(118,118,128,.2)!important}
+
+/* #7 Icon: nét theo độ đậm chữ bên cạnh, 3 cỡ cố định (14 / 16 / 20) */
+.svi{stroke-width:1.8}
+html.ios .tabs>button .svi,html.ios button.primary .svi,html.ios .kpi .svi,html.ios .sec h3 .svi,html.ios b .svi,html.ios .latebar .svi{stroke-width:2.2}
+html.ios .svi.s-l,html.ios .kpi .ki .svi{stroke-width:2}
+.svi.s-s{width:14px;height:14px}.svi.s-m{width:16px;height:16px}.svi.s-l{width:20px;height:20px}
+
+/* #8 Icon động kiểu SF Symbols (tự viết, không chép hình): chuông nảy khi có tin mới, ✓ vẽ nét khi chuyển bước xong, ô Job trễ lắc khi số trễ tăng */
+@keyframes sym-bounce{0%{transform:translateY(0)}30%{transform:translateY(-4px) scale(1.06)}55%{transform:translateY(0) scale(.97)}75%{transform:translateY(-1px)}100%{transform:none}}
+@keyframes sym-wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(3deg)}}
+@keyframes sym-draw{from{stroke-dashoffset:var(--len,30)}to{stroke-dashoffset:0}}
+.sym-bounce{animation:sym-bounce .45s cubic-bezier(.2,.9,.3,1)}
+.sym-wiggle{animation:sym-wiggle .5s ease-in-out;transform-origin:50% 20%}
+.sym-draw path,.sym-draw polyline{stroke-dasharray:var(--len,30);animation:sym-draw .42s cubic-bezier(.2,.9,.3,1) both}
+#toast .tk-ok{display:inline-flex;margin-right:6px;vertical-align:-3px}
+@media (prefers-reduced-motion:reduce){.sym-bounce,.sym-wiggle,.sym-draw path,.sym-draw polyline{animation:none!important}}
+/* icon vẽ bằng svi() nhưng mang lớp ic-fa: cỡ theo font-size như icon cũ */
+svg.svi.ic-fa{width:1.15em;height:1.15em;vertical-align:-.2em}
+/* ô Job trễ nền đỏ đặc: chữ trắng */
+html.ios.mac.lg .kpis .kpi[data-kbsum="late"] small,html.ios.mac.lg .kpis .kpi[data-kbsum="late"] b{color:#fff!important}
