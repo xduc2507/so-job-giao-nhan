@@ -1,0 +1,9 @@
+{
+  "name": "sojob-tools",
+  "private": true,
+  "description": "Công cụ dựng Sổ Job: terser (thu nhỏ JS) và playwright-core (chạy tests/logic.html bằng Edge có sẵn trên máy). Cài: cd tools && npm install",
+  "devDependencies": {
+    "playwright-core": "^1.65.2",
+    "terser": "^5.51.4"
+  }
+}

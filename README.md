@@ -46,7 +46,9 @@ Thư mục `docs/` là bản không cần máy chủ: `docs/index.html` = `so-jo
 - Nút **Đọc chữ (miễn phí)** đọc chữ trong ảnh bằng Tesseract ngay trên máy, không cần API key.
 - Đọc ảnh: mỗi người tự nhập API key Claude trong **Cài đặt**; key chỉ lưu ở trình duyệt đó và gọi thẳng `api.anthropic.com`.
 - Sửa trong `src/` xong thì chạy `python tools/build.py` (ghép `so-job.html` + dựng `docs/index.html` đã thu nhỏ; bản đủ để so sánh ở `build/index.full.html`), rồi commit và push. `php build-pages.php` vẫn dùng được (bản không thu nhỏ).
-- Kiểm thử logic (Việc riêng không lộ, đếm job trễ): mở `tests/logic.html` qua một máy chủ thử, ví dụ `python -m http.server` ở thư mục gốc rồi vào `http://127.0.0.1:8000/tests/logic.html`.
+- Công cụ Node (một lần): cài Node.js LTS rồi `cd tools && npm install` (terser + playwright-core). Khi đã cài, `python tools/build.py` thu nhỏ JS bằng terser và **tự chạy `tests/logic.html`** trên bản vừa dựng bằng Edge chạy ẩn; test hỏng thì dừng — đừng đẩy bản đó lên. Chưa cài thì vẫn dựng được (bộ thu nhỏ đơn giản, bỏ qua test). `--no-test` để bỏ qua test.
+- Kiểm thử logic bằng tay (Việc riêng không lộ, đếm job trễ): `node tools/run-tests.mjs`, hoặc mở `tests/logic.html` qua một máy chủ thử (`python -m http.server` ở thư mục gốc → `http://127.0.0.1:8000/tests/logic.html`).
+- Luật Firestore (`firestore.rules`) không đưa lên git. Mỗi lần dựng, nếu file đổi, `build.py` chép một bản có ngày giờ vào `docs-research/rules-history/` (thư mục riêng trên máy) để sửa nhầm còn lấy lại được. Test luật chạy trên emulator ở thư mục riêng đó (cần Java + Node).
 - Bật: GitHub repo → Settings → Pages → Branch `main`, thư mục `/docs`.
 
 ## Cài lên Hostinger (Web / Cloud Hosting)

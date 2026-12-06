@@ -4,6 +4,12 @@
   python tools/build.py          ghép src/ -> so-job.html, dựng docs/index.html (đã thu nhỏ)
   python tools/build.py --full   như trên nhưng docs/index.html KHÔNG thu nhỏ (dò lỗi)
   python tools/build.py --split  (một lần) tách so-job.html hiện có thành các file trong src/
+  python tools/build.py --no-test  dựng nhưng không chạy test logic
+
+Mỗi lần dựng (nếu đã cài Node và chạy  cd tools && npm install  một lần):
+  - JS được thu nhỏ bằng terser (chưa cài thì dùng bộ thu nhỏ đơn giản trong file này)
+  - tests/logic.html tự chạy trên bản vừa dựng bằng Edge chạy ẩn; hỏng thì dừng, đừng đẩy lên
+  - firestore.rules đổi thì tự chép một bản có ngày giờ vào docs-research/rules-history/
 
 Mã nguồn nằm trong src/:
   src/so-job.html   khung trang; các dòng  /*@include css/xx.css*/  và  //@include js/xx.js  được thay bằng nội dung file
@@ -12,7 +18,7 @@ Mã nguồn nằm trong src/:
 so-job.html (gốc) là file ghép lại — index.php (bản PHP) và build-pages.php vẫn đọc nó như cũ, đừng sửa tay.
 Bản không thu nhỏ để so sánh: build/index.full.html (không đưa lên git).
 """
-import hashlib, os, re, shutil, sys, unicodedata
+import hashlib, os, re, shutil, subprocess, sys, time, unicodedata
 
 try:
     sys.stdout.reconfigure(encoding="utf-8")
@@ -165,8 +171,60 @@ def minify_page(html):
     mark = "\n<script>\n"
     a = html.rindex(mark) + len(mark)
     b = html.rindex("</script>")
-    html = html[:a] + min_js(html[a:b]) + html[b:]
+    js = terser(html[a:b])
+    if js is None:
+        js = min_js(html[a:b])
+    html = html[:a] + js + html[b:]
     return html
+
+
+# ---------------------------------------------------------------- công cụ Node (tuỳ chọn: cd tools && npm install)
+def node():
+    n = shutil.which("node")
+    if not n and os.path.isfile(r"C:\Program Files\nodejs\node.exe"):
+        n = r"C:\Program Files\nodejs\node.exe"
+    return n
+
+
+def terser(js):
+    """Thu nhỏ bằng terser (rút gọn tên biến cục bộ). Trả None nếu chưa cài thì dùng min_js."""
+    n = node()
+    if not n or not os.path.isdir(os.path.join(ROOT, "tools", "node_modules", "terser")):
+        print("(chưa cài terser — dùng bộ thu nhỏ đơn giản; cài: cd tools && npm install)")
+        return None
+    r = subprocess.run([n, os.path.join(ROOT, "tools", "minjs.mjs")], input=js.encode("utf-8"), capture_output=True)
+    if r.returncode != 0:
+        sys.exit("terser lỗi:\n" + r.stderr.decode("utf-8", "replace")[:2000])
+    return r.stdout.decode("utf-8") + "\n"
+
+
+def run_tests():
+    """Chạy tests/logic.html trên docs/index.html vừa dựng (Edge chạy ẩn). Hỏng thì dừng với mã 1."""
+    n = node()
+    if not n or not os.path.isdir(os.path.join(ROOT, "tools", "node_modules", "playwright-core")):
+        print("(bỏ qua test logic: chưa cài — cd tools && npm install)")
+        return
+    r = subprocess.run([n, os.path.join(ROOT, "tools", "run-tests.mjs")])
+    if r.returncode != 0:
+        sys.exit("Dừng: test logic hỏng — đừng đẩy bản này lên.")
+
+
+# ---------------------------------------------------------------- lịch sử firestore.rules (file không đưa lên git)
+def luu_luat():
+    """Mỗi lần dựng: nếu firestore.rules khác bản lưu gần nhất thì chép một bản có ngày giờ
+    vào docs-research/rules-history/ (thư mục riêng, không đưa lên git) để sửa nhầm còn lấy lại được."""
+    f = os.path.join(ROOT, "firestore.rules")
+    if not os.path.isfile(f):
+        return
+    d = os.path.join(ROOT, "docs-research", "rules-history")
+    os.makedirs(d, exist_ok=True)
+    cur = rd(f)
+    old = sorted(x for x in os.listdir(d) if x.endswith(".rules") and "dang-chay" not in x)
+    if old and rd(os.path.join(d, old[-1])) == cur:
+        return
+    name = time.strftime("%Y-%m-%d_%H%M", time.localtime(os.path.getmtime(f))) + ".rules"
+    wr(os.path.join(d, name), cur)
+    print("Đã lưu bản sao firestore.rules: docs-research/rules-history/" + name)
 
 
 # ---------------------------------------------------------------- dựng docs/ (giống build-pages.php)
@@ -190,7 +248,7 @@ def page(html):
             '</head><body>' + html + '</body></html>')
 
 
-def build(full=False):
+def build(full=False, test=True):
     src = assemble()
     wr(os.path.join(ROOT, "so-job.html"), src)
     out = os.path.join(ROOT, "docs")
@@ -202,9 +260,14 @@ def build(full=False):
     wr(os.path.join(out, "index.html"), small)
     shutil.copy(os.path.join(ROOT, "static-shim.js"), os.path.join(out, "static-shim.js"))
     wr(os.path.join(out, ".nojekyll"), "")
-    wr(os.path.join(out, "CNAME"), "opsdad.net\n")
+    cn = os.path.join(out, "CNAME")  # không ghi lại nếu nội dung đã đúng (tránh git báo đổi kiểu xuống dòng)
+    if not (os.path.isfile(cn) and rd(cn) == "opsdad.net\n"):
+        wr(cn, "opsdad.net\n")
     kb = lambda s: "%d KB" % (len(s.encode("utf-8")) // 1024)
     print("Đã dựng docs/index.html: %s (bản đủ build/index.full.html: %s)" % (kb(small), kb(p)))
+    luu_luat()
+    if test:
+        run_tests()
 
 
 # ---------------------------------------------------------------- tách lần đầu
@@ -265,4 +328,4 @@ def split():
 
 if __name__ == "__main__":
     if "--split" in sys.argv: split()
-    else: build(full="--full" in sys.argv)
+    else: build(full="--full" in sys.argv, test="--no-test" not in sys.argv)
