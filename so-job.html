@@ -2265,6 +2265,59 @@ html.ios.mac .kb .kc:hover,html.ios.mac .kpis button.kpi:hover{transform:none}}
 .latebar:not(.f) button:not(#_k){background:transparent!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.9)!important;font-weight:600}
 .latebar:not(.f) button:not(#_k):hover{background:rgba(255,255,255,.16)!important}
 @media (min-width:1024px){html.ios.mac.lg .latebar:not(.f) button:not(#_k){color:#B0140B!important;border-color:rgba(176,20,11,.55)!important}}
+/* ===== Dễ đọc, dễ bấm (chấm điểm giao diện 06/12/2026) ===== */
+
+/* #1 Chữ xám đậm hơn: #8A8A8E chỉ 3,4:1 trên nền trắng; #636366 (xám hệ thống của Apple) đạt khoảng 6:1 */
+html.ios{--muted:#636366}
+html.ios body{font-size:14px}
+/* chữ phụ trên thẻ job tối thiểu 13px (trước 11–12,5px) */
+.kc .kg-2,.kc .kg-3,.kc .kg-wr,.kc .kd-l,.kc .who,.kc .who .co,.kc .tm,.kc .due-l,.kc .kg-ln,.kc .kg-2 .mono,.col-h .sub,.kb-bar .sum{font-size:13px!important}
+.kc .sv,.kc .kg-u{font-size:11.5px!important}
+/* màn rộng (1920): to lên một chút thay vì để chữ bé giữa khoảng trống */
+@media (min-width:1800px){html.ios:not(.big) body{zoom:1.08}}
+
+/* #5 Dải cảnh báo không chiếm chỗ ở màn Chat, Email, Báo cáo */
+html[data-view=team] #latebar,html[data-view=mail] #latebar,html[data-view=report] #latebar,html[data-view=sum] #latebar,
+html[data-view=team] #nhint,html[data-view=mail] #nhint,html[data-view=report] #nhint{display:none!important}
+.nhint{padding-top:6px!important;padding-bottom:6px!important}
+
+/* #6 Biết ngay đang ở Việc riêng: nút đổi sổ có chữ, thanh trên ngả tím, nhãn nhỏ dưới thanh */
+.space .sp-t{margin-left:4px}
+html.ios body.space-mine header.top:not(#_m):not(#_n){background:linear-gradient(180deg,rgba(175,82,222,.22),rgba(175,82,222,.10))!important;box-shadow:inset 0 -2px 0 rgba(175,82,222,.5)!important}
+html.ios body.space-mine .top .space .ios-ind:not(#_m):not(#_n),html.ios body.space-mine .top .space button.on:not(#_m):not(#_n):not(:has(~.ios-ind)){background:#AF52DE!important}
+html.ios body.space-mine .top .space button.on:not(#_m):not(#_n),html.ios body.space-mine .top .space button.on:not(#_m):not(#_n) *{color:#fff!important}
+@media (max-width:780px){
+  .space button:not(.on) .sp-t{display:none}
+  .space{flex:0 1 auto;white-space:nowrap}
+  .space button{padding:4px 8px!important}
+  body.space-mine #btnFind .st-lb{display:none} /* Việc riêng có chữ dài hơn: bỏ chữ "Tìm" để thanh trên không rớt 2 dòng */
+}
+
+/* #7 Nút nhỏ: phần bấm được to ra (hình giữ nguyên) — tối thiểu ~36px trên laptop, ~44px trên điện thoại */
+.kc .mn::after,.col-h .add::after,.kb-fbtn::after,.latebar button::after,.nhint button::after,.kn::after{content:"";position:absolute;inset:-6px}
+.col-h .add,.kb-fbtn,.latebar button,.nhint button,.kn{position:relative}
+.kc .mn{min-width:30px;min-height:30px!important}
+@media (max-width:780px){
+  .kc .mn::after,.col-h .add::after,.kb-fbtn::after,.latebar button::after,.nhint button::after,.kn::after{inset:-10px}
+  .latebar button,.kb-bar button,.kn{min-height:36px!important}
+}
+
+/* #4 Quyền chỉ xem: ô không sửa được trông phẳng, không giống ô nhập */
+body.perm-view #detail input:disabled,body.perm-view #detail select:disabled,body.perm-view #detail textarea:disabled{background:transparent!important;border-color:transparent!important;color:var(--ink)!important;opacity:1;-webkit-text-fill-color:var(--ink);appearance:none;-webkit-appearance:none}
+body.perm-view #detail button:disabled{opacity:.35!important;filter:grayscale(1)}
+
+/* #2 Lý do trễ trong hộp chuyển bước: các lý do gợi ý là nút bấm một lần */
+.ask .ask-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ask .ask-chips button{border:1px solid var(--line-2,#ccc)!important;border-radius:999px!important;background:#fff!important;color:var(--ink)!important;min-height:32px;padding:4px 12px;font-size:13px;text-decoration:none!important}
+.ask .ask-chips button.on{background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important}
+
+/* #3 Hộp hỏi dài (Hoàn thành): nội dung cuộn, nút Chuyển luôn ở đáy hộp */
+.modal.ask .sheet{max-height:calc(100vh - 12vh - 16px);overflow:auto;overscroll-behavior:contain}
+.modal.ask .mrow{position:sticky;bottom:-1px;background:inherit;background-color:var(--surface,#fff);padding-top:8px;padding-bottom:4px;z-index:1}
+
+/* #8 Bảng báo giá trong phiếu nửa màn: không bóp cột, cho cuộn ngang */
+#detail .qwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (min-width:601px){#detail table.q{min-width:760px!important}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgf" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="b"/><feDisplacementMap in="SourceGraphic" in2="b" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -2467,7 +2520,7 @@ function renderSpace(){
   const el=$("#space");if(!el)return;el.hidden=!spaceOn();if(!spaceOn())return;
   const alert=v=>S.all.filter(j=>(v==="mine")===isMine(j)&&((lateState(j)&&lateState(j)!=="ok")||chatNew(j))).length;
   const b=(v,t)=>{const n=SPACE===v?0:alert(v);return `<button role="tab" aria-selected="${SPACE===v}" class="${SPACE===v?"on":""}" data-space="${v}">${t}${n?`<span class="n" title="Có ${n} job cần xem">${n}</span>`:""}</button>`};
-  el.innerHTML=b("team",ic("team")+"Sổ chung")+b("mine",ic("lock"));const lk=el.querySelector('[data-space="mine"]');if(lk){lk.title="Việc riêng";lk.setAttribute("aria-label","Việc riêng");lk.classList.add("sp-lock")}iosInd(el);
+  el.innerHTML=b("team",ic("team")+`<span class="sp-t">Sổ chung</span>`)+b("mine",ic("lock")+`<span class="sp-t">Việc riêng</span>`);const lk=el.querySelector('[data-space="mine"]');if(lk){lk.title="Việc riêng: chỉ mình bạn thấy";lk.classList.add("sp-lock")}iosInd(el);
 }
 const dirty=new Set(),timers={},chains={};
 
@@ -2618,14 +2671,25 @@ async function moveJob(j,target){if(!canEdit()){viewWarn();return false}
   passed.forEach(s=>(REQ[s]||[]).forEach(q=>{if(!(q[0]==="debitAmount"?num(j.debitAmount):String(j[q[0]]||"").trim()))need.push(q)}));
   if(target===DONE&&needDeposit(j)&&!["Đã hoàn","Không có cược"].includes(j.deposit))need.push(["deposit","Hoàn cược cont","select",DEPOSIT.slice(2)]);
   const undone=(j.tasks||[]).filter(t=>!t.done).length,off=!r.includes(target),warnTasks=ti>=7&&undone>0;
-  if(need.length||off||warnTasks){
-    const msg=[off?`“${target}” không nằm trong quy trình ${svcOf(j)}.`:"",warnTasks?`Còn ${undone} việc chưa đánh dấu xong.`:"",need.length?"Điền các mục dưới đây để chuyển:":"Vẫn chuyển?"].filter(Boolean).join(" ");
-    const v=await ask({title:`Chuyển sang “${target}”`,text:msg,ok:"Chuyển",
-      fields:need.map(([id,label,type,opts])=>({id,label,type:type||"text",options:opts,required:true,value:id==="paidDate"?TODAY():id==="debitAmount"?"":(j[id]||"")}))});
+  // job đang trễ bước mà chưa có lý do: hỏi luôn trong hộp chuyển (bấm 1 lý do gợi ý), bỏ trống vẫn chuyển nhưng lịch sử ghi rõ
+  const late=lateState(j)==="none",lateN=late?lateDays(j):0;
+  let moveNote="";
+  if(need.length||off||warnTasks||late){
+    const msg=[off?`“${target}” không nằm trong quy trình ${svcOf(j)}.`:"",warnTasks?`Còn ${undone} việc chưa đánh dấu xong.`:"",need.length?"Điền các mục dưới đây để chuyển:":late?"Job đang trễ bước. Bấm một lý do để báo cáo trễ được đủ.":"Vẫn chuyển?"].filter(Boolean).join(" ");
+    const fields=need.map(([id,label,type,opts])=>({id,label,type:type||"text",options:opts,required:true,value:preVal(j,id)}));
+    if(late)fields.push({id:"__late",label:`Trễ ${lateN} ngày ở “${SHORT[from]||from}”: vì sao? (có thể bỏ trống)`,chips:LATE_REASONS[from]||[]});
+    const v=await ask({title:`Chuyển sang “${target}”`,text:msg,ok:"Chuyển",fields});
     if(!v)return false;
     need.forEach(([id])=>{j[id]=id==="debitAmount"?num(v[id]):v[id]});
+    if(late){const lr=v.__late||"";moveNote=lr?`Trễ ${lateN} ngày, lý do: ${lr}`:`Trễ ${lateN} ngày, không ghi lý do`}
   }
-  setStatus(j,target,"move");return true;
+  setStatus(j,target,"move",moveNote);return true;
+}
+/* Giá trị điền sẵn trong hộp chuyển bước: ngày = hôm nay, số tiền debit = tổng thanh toán của báo giá (phí + VAT + chi hộ), còn lại lấy từ job */
+function preVal(j,id){
+  if(id==="debitAmount"){if(num(j.debitAmount))return String(num(j.debitAmount));const c=j.debitCurrency||"VND",fee=totals(j)[c]||0,chs=chTotals(j)[c]||0,g=(fee?grandOf(fee,vatRate(j),c):0)+chs;return g?String(g):""}
+  if(id==="paidDate"||id==="tkDate")return j[id]||TODAY();
+  return j[id]||"";
 }
 async function moveAndRender(j,target){const snap=JSON.parse(JSON.stringify(j)),from=j.status;const ok=await moveJob(j,target);
   if(ok)toast(`${j.code}: ${SHORT[from]||from} → ${j.status}`,{kind:"ok",act:"Hoàn tác",fn:()=>{if(j.status!==target)return;Object.keys(j).forEach(k=>{if(!(k in snap))delete j[k]});Object.assign(j,snap);queueSave(j);renderAll(S.sel===j.id);toast(`Đã đưa ${j.code} về “${from}”.`)}});renderAll(S.sel===j.id)}
@@ -2635,14 +2699,15 @@ function ask({title,text,fields=[],ok,danger}){
     d.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" style="max-width:460px;margin-top:12vh"><h2>${esc(title)}</h2>${text?`<p>${esc(text)}</p>`:""}
       <form style="display:flex;flex-direction:column;gap:10px">${fields.map(f=>`<label class="fld"><span>${esc(f.label)}</span>${f.type==="select"
         ?`<select name="${f.id}"><option value="">— Chọn —</option>${f.options.map(o=>`<option ${o===f.value?"selected":""}>${esc(o)}</option>`).join("")}</select>`
-        :`<input name="${f.id}" type="${f.type||"text"}" value="${esc(f.value||"")}" autocomplete="off" ${f.id==="debitAmount"?'inputmode="decimal"':""} ${f.list?`list="ask-${f.id}"`:""}>${f.list?`<datalist id="ask-${f.id}">${f.list.map(o=>`<option value="${esc(o)}">`).join("")}</datalist>`:""}`}</label>`).join("")}
+        :`<input name="${f.id}" type="${f.type||"text"}" value="${esc(f.value||"")}" autocomplete="off" ${f.id==="debitAmount"?'inputmode="decimal"':""} ${f.list?`list="ask-${f.id}"`:""}>${f.list?`<datalist id="ask-${f.id}">${f.list.map(o=>`<option value="${esc(o)}">`).join("")}</datalist>`:""}`}${f.chips&&f.chips.length?`<span class="chips ask-chips">${f.chips.map(c=>`<button type="button" class="ghost sm" data-chip="${f.id}">${esc(c)}</button>`).join("")}</span>`:""}</label>`).join("")}
       <div class="mrow"><span class="note err" data-e></span><button type="button" data-c>Huỷ bỏ</button><button class="primary${danger?" bad":""}" type="submit">${esc(ok||"OK")}</button></div></form></div>`;
     document.body.appendChild(d);
     const esck=e=>{if(e.key==="Escape"){e.stopPropagation();done(null)}};
     const done=v=>{d.remove();document.removeEventListener("keydown",esck,true);res(v)};
     document.addEventListener("keydown",esck,true);
     d.querySelector("[data-c]").onclick=()=>done(null);
-    d.addEventListener("click",e=>{if(e.target===d)done(null)});
+    d.addEventListener("click",e=>{if(e.target===d)return done(null);const c=e.target.closest("[data-chip]");if(!c)return;e.preventDefault();
+      const inp=d.querySelector(`[name="${c.dataset.chip}"]`);inp.value=c.textContent;c.parentNode.querySelectorAll("[data-chip]").forEach(b=>b.classList.toggle("on",b===c));inp.focus()});
     d.querySelector("form").onsubmit=e=>{e.preventDefault();const v={};fields.forEach(f=>v[f.id]=String(d.querySelector(`[name="${f.id}"]`).value).trim());
       const miss=fields.find(f=>f.required&&!v[f.id]);if(miss){d.querySelector("[data-e]").textContent="Chưa điền: "+miss.label;d.querySelector(`[name="${miss.id}"]`).focus();return}done(v)};
     setTimeout(()=>(d.querySelector("input,select")||d.querySelector("button.primary")).focus(),20);
@@ -2780,7 +2845,7 @@ function timeTag(j){
 /* điện thoại: thanh nút cố định ở đáy phiếu job (ngón cái bấm tới) — mượn đúng nút có sẵn trong phiếu */
 function detBar(el){if(!el||el.querySelector(".det-bar"))return;
   const has=s=>!!el.querySelector(s),B=[];
-  if(has('[data-act="stpop"]'))B.push(`<button type="button" class="go" data-dbar="stpop">${svi("right")}<span>Chuyển bước</span></button>`);
+  if(canEdit()&&has('[data-act="stpop"]'))B.push(`<button type="button" class="go" data-dbar="stpop">${svi("right")}<span>Chuyển bước</span></button>`);
   if(has("#chatTxt"))B.push(`<button type="button" data-dbar="chat">${svi("chat")}<span>Nhắn</span></button>`);
   if(has('[data-act="srcFile"]'))B.push(`<button type="button" data-dbar="srcFile">${svi("clip")}<span>Tệp</span></button>`);
   if(has('[data-act="mailJob"]'))B.push(`<button type="button" data-dbar="mailJob">${svi("mail")}<span>Email</span></button>`);
@@ -3310,7 +3375,7 @@ function addPlanItem(){
 const opt=(arr,v)=>arr.map(o=>`<option ${o===v?"selected":""} value="${esc(o)}">${esc(o||"—")}</option>`).join("");
 const F=(f,label,val,cls="",type="text")=>`<label class="fld ${cls}"><span>${label}</span><input id="f-${f}" data-f="${f}" type="${type}" value="${esc(val)}"></label>`;
 const SEL=(f,label,arr,val,cls="")=>`<label class="fld ${cls}"><span>${label}</span><select id="f-${f}" data-f="${f}">${opt(arr,val)}</select></label>`;
-const SHORT={"Mới nhận":"Mới","Nhận & kiểm tra chứng từ":"Chứng từ","Đang khai báo":"Khai báo","Đã truyền tờ khai":"Đã truyền TK","Trình tờ khai cho Hải quan":"Trình TK","Kiểm hóa":"Kiểm hóa","Chờ điều xe":"Điều xe","Đang vận chuyển":"Vận chuyển","Bảng kê / debit":"Bảng kê","Nhập Ksmart":"Ksmart","Hoàn thành":"Xong"};
+const SHORT={"Mới nhận":"Mới nhận","Nhận & kiểm tra chứng từ":"Kiểm tra chứng từ","Đang khai báo":"Đang khai báo","Đã truyền tờ khai":"Đã truyền TK","Trình tờ khai cho Hải quan":"Trình TK","Kiểm hóa":"Kiểm hóa","Chờ điều xe":"Chờ điều xe","Đang vận chuyển":"Đang vận chuyển","Bảng kê / debit":"Bảng kê / debit","Nhập Ksmart":"Nhập Ksmart","Hoàn thành":"Hoàn thành"};
 function stagesHtml(j){
   const r=route(j),list=r.includes(j.status)||!isOpen(j.status)?r:[...r,j.status].sort((a,b)=>stIdx(a)-stIdx(b));
   const si=stIdx(j.status),fail=j.status===FAIL;
@@ -3405,7 +3470,7 @@ function dnavBuild(el){const d=el.querySelector(":scope>.d");if(!d)return;d.quer
   (head?head.nextSibling:d.firstChild)?d.insertBefore(nav,head?head.nextSibling:d.firstChild):d.appendChild(nav);
   const sc=el,navH=()=>nav.offsetHeight+6;
   let clicked=null;
-  nav.onclick=e=>{const b=e.target.closest("[data-dn]");if(!b)return;const i=+b.dataset.dn;clicked=i;const top=i<0?0:secs[i][0].offsetTop-navH();sc.scrollTo({top,behavior:iosCalm&&!iosCalm()?"smooth":"auto"})};
+  nav.onclick=e=>{const b=e.target.closest("[data-dn]");if(!b)return;const i=+b.dataset.dn;clicked=i;if(i>=0&&secs[i][0].classList.contains("fold")){const s0=secs[i][0],j0=cur();if(j0){(S.secOpen||(S.secOpen={}))[j0.id+s0.dataset.fk]=1;s0.classList.remove("fold");const h0=s0.querySelector(":scope>h3");if(h0)secFoldLbl(h0,false)}}const top=i<0?0:secs[i][0].offsetTop-navH();sc.scrollTo({top,behavior:iosCalm&&!iosCalm()?"smooth":"auto"})};
   let raf=0;const mark=()=>{raf=0;const y=sc.scrollTop+navH()+4;let k=-1;secs.forEach(([c],i)=>{if(c.offsetTop<=y)k=i});if(clicked!=null&&sc.scrollTop+sc.clientHeight>=sc.scrollHeight-6&&clicked>k)k=clicked;
     nav.querySelectorAll("button").forEach(b=>{const on=+b.dataset.dn===k;if(on!==b.classList.contains("on")){b.classList.toggle("on",on);if(on){const L=b.offsetLeft,R=L+b.offsetWidth;if(L<nav.scrollLeft+8)nav.scrollLeft=L-8;else if(R>nav.scrollLeft+nav.clientWidth-8)nav.scrollLeft=R-nav.clientWidth+8}}})};
   if(sc._dnavOn)sc.removeEventListener("scroll",sc._dnavOn);sc._dnavOn=()=>{if(!raf)raf=requestAnimationFrame(mark)};sc.addEventListener("scroll",sc._dnavOn,{passive:true});mark()}
@@ -3550,7 +3615,8 @@ document.addEventListener("click",e=>{
   detClose(false);
 });
 $("#space").addEventListener("click",e=>{const b=e.target.closest("[data-space]");if(b&&b.dataset.space!==SPACE)setSpace(b.dataset.space)});
-$("#latebar").addEventListener("click",e=>{const x=e.target.closest("[data-xl]");if(x){x.dataset.xl==="in"?xlImport():xlExport();return}const b=e.target.closest("[data-late]");if(!b)return;S.fLate=b.dataset.late==="on";if(S.fLate&&S.view!=="board")S.view="board";renderAll(false)});
+$("#latebar").addEventListener("click",e=>{const x=e.target.closest("[data-xl]");if(x){x.dataset.xl==="in"?xlImport():xlExport();return}const b=e.target.closest("[data-late]");if(!b)return;S.fLate=b.dataset.late==="on";if(S.fLate&&S.view!=="board")S.view="board";renderAll(false);
+  if(S.fLate){const f=S.jobs.find(j=>lateState(j)==="none")||S.jobs.find(j=>lateState(j));if(f)openJob(f.id)}}); // "Xem" mở thẳng phiếu job trễ đầu tiên
 $("#q").addEventListener("input",e=>{S.q=e.target.value;
   if(S.q&&S.view!=="board"&&S.view!=="list"&&S.view!=="archive"){S.qBack=S.view;S.view="board"}else if(!S.q&&S.qBack){S.view=S.qBack;S.qBack=null}
   renderMain()});
@@ -5673,7 +5739,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
   add:"fa-plus ic-add",send:"fa-send ic-blue",search:"fa-search",barcode:"fa-barcode",del:"fa-remove ic-del",next:"fa-arrow-right",fail:"fa-ban ic-del",clip:"fa-paperclip ic-blue",
   chat:"fa-comments",board:"fa-columns",list:"fa-list",team:"fa-building",lock:"fa-lock",bell:"fa-bell",refresh:"fa-refresh ic-add",check:"fa-check ic-blue",close:"fa-times"};
 const ic=n=>FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:"";
-const APP_VER="2026-12-06d";
+const APP_VER="2026-12-06e";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)

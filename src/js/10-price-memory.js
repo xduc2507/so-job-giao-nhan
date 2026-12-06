@@ -129,7 +129,7 @@ function timeTag(j){
 /* điện thoại: thanh nút cố định ở đáy phiếu job (ngón cái bấm tới) — mượn đúng nút có sẵn trong phiếu */
 function detBar(el){if(!el||el.querySelector(".det-bar"))return;
   const has=s=>!!el.querySelector(s),B=[];
-  if(has('[data-act="stpop"]'))B.push(`<button type="button" class="go" data-dbar="stpop">${svi("right")}<span>Chuyển bước</span></button>`);
+  if(canEdit()&&has('[data-act="stpop"]'))B.push(`<button type="button" class="go" data-dbar="stpop">${svi("right")}<span>Chuyển bước</span></button>`);
   if(has("#chatTxt"))B.push(`<button type="button" data-dbar="chat">${svi("chat")}<span>Nhắn</span></button>`);
   if(has('[data-act="srcFile"]'))B.push(`<button type="button" data-dbar="srcFile">${svi("clip")}<span>Tệp</span></button>`);
   if(has('[data-act="mailJob"]'))B.push(`<button type="button" data-dbar="mailJob">${svi("mail")}<span>Email</span></button>`);

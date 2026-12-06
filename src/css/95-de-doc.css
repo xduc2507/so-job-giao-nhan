@@ -1,0 +1,53 @@
+/* ===== Dễ đọc, dễ bấm (chấm điểm giao diện 06/12/2026) ===== */
+
+/* #1 Chữ xám đậm hơn: #8A8A8E chỉ 3,4:1 trên nền trắng; #636366 (xám hệ thống của Apple) đạt khoảng 6:1 */
+html.ios{--muted:#636366}
+html.ios body{font-size:14px}
+/* chữ phụ trên thẻ job tối thiểu 13px (trước 11–12,5px) */
+.kc .kg-2,.kc .kg-3,.kc .kg-wr,.kc .kd-l,.kc .who,.kc .who .co,.kc .tm,.kc .due-l,.kc .kg-ln,.kc .kg-2 .mono,.col-h .sub,.kb-bar .sum{font-size:13px!important}
+.kc .sv,.kc .kg-u{font-size:11.5px!important}
+/* màn rộng (1920): to lên một chút thay vì để chữ bé giữa khoảng trống */
+@media (min-width:1800px){html.ios:not(.big) body{zoom:1.08}}
+
+/* #5 Dải cảnh báo không chiếm chỗ ở màn Chat, Email, Báo cáo */
+html[data-view=team] #latebar,html[data-view=mail] #latebar,html[data-view=report] #latebar,html[data-view=sum] #latebar,
+html[data-view=team] #nhint,html[data-view=mail] #nhint,html[data-view=report] #nhint{display:none!important}
+.nhint{padding-top:6px!important;padding-bottom:6px!important}
+
+/* #6 Biết ngay đang ở Việc riêng: nút đổi sổ có chữ, thanh trên ngả tím, nhãn nhỏ dưới thanh */
+.space .sp-t{margin-left:4px}
+html.ios body.space-mine header.top:not(#_m):not(#_n){background:linear-gradient(180deg,rgba(175,82,222,.22),rgba(175,82,222,.10))!important;box-shadow:inset 0 -2px 0 rgba(175,82,222,.5)!important}
+html.ios body.space-mine .top .space .ios-ind:not(#_m):not(#_n),html.ios body.space-mine .top .space button.on:not(#_m):not(#_n):not(:has(~.ios-ind)){background:#AF52DE!important}
+html.ios body.space-mine .top .space button.on:not(#_m):not(#_n),html.ios body.space-mine .top .space button.on:not(#_m):not(#_n) *{color:#fff!important}
+@media (max-width:780px){
+  .space button:not(.on) .sp-t{display:none}
+  .space{flex:0 1 auto;white-space:nowrap}
+  .space button{padding:4px 8px!important}
+  body.space-mine #btnFind .st-lb{display:none} /* Việc riêng có chữ dài hơn: bỏ chữ "Tìm" để thanh trên không rớt 2 dòng */
+}
+
+/* #7 Nút nhỏ: phần bấm được to ra (hình giữ nguyên) — tối thiểu ~36px trên laptop, ~44px trên điện thoại */
+.kc .mn::after,.col-h .add::after,.kb-fbtn::after,.latebar button::after,.nhint button::after,.kn::after{content:"";position:absolute;inset:-6px}
+.col-h .add,.kb-fbtn,.latebar button,.nhint button,.kn{position:relative}
+.kc .mn{min-width:30px;min-height:30px!important}
+@media (max-width:780px){
+  .kc .mn::after,.col-h .add::after,.kb-fbtn::after,.latebar button::after,.nhint button::after,.kn::after{inset:-10px}
+  .latebar button,.kb-bar button,.kn{min-height:36px!important}
+}
+
+/* #4 Quyền chỉ xem: ô không sửa được trông phẳng, không giống ô nhập */
+body.perm-view #detail input:disabled,body.perm-view #detail select:disabled,body.perm-view #detail textarea:disabled{background:transparent!important;border-color:transparent!important;color:var(--ink)!important;opacity:1;-webkit-text-fill-color:var(--ink);appearance:none;-webkit-appearance:none}
+body.perm-view #detail button:disabled{opacity:.35!important;filter:grayscale(1)}
+
+/* #2 Lý do trễ trong hộp chuyển bước: các lý do gợi ý là nút bấm một lần */
+.ask .ask-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ask .ask-chips button{border:1px solid var(--line-2,#ccc)!important;border-radius:999px!important;background:#fff!important;color:var(--ink)!important;min-height:32px;padding:4px 12px;font-size:13px;text-decoration:none!important}
+.ask .ask-chips button.on{background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important}
+
+/* #3 Hộp hỏi dài (Hoàn thành): nội dung cuộn, nút Chuyển luôn ở đáy hộp */
+.modal.ask .sheet{max-height:calc(100vh - 12vh - 16px);overflow:auto;overscroll-behavior:contain}
+.modal.ask .mrow{position:sticky;bottom:-1px;background:inherit;background-color:var(--surface,#fff);padding-top:8px;padding-bottom:4px;z-index:1}
+
+/* #8 Bảng báo giá trong phiếu nửa màn: không bóp cột, cho cuộn ngang */
+#detail .qwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (min-width:601px){#detail table.q{min-width:760px!important}}

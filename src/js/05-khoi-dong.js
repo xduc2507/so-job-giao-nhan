@@ -133,7 +133,7 @@ function renderSpace(){
   const el=$("#space");if(!el)return;el.hidden=!spaceOn();if(!spaceOn())return;
   const alert=v=>S.all.filter(j=>(v==="mine")===isMine(j)&&((lateState(j)&&lateState(j)!=="ok")||chatNew(j))).length;
   const b=(v,t)=>{const n=SPACE===v?0:alert(v);return `<button role="tab" aria-selected="${SPACE===v}" class="${SPACE===v?"on":""}" data-space="${v}">${t}${n?`<span class="n" title="Có ${n} job cần xem">${n}</span>`:""}</button>`};
-  el.innerHTML=b("team",ic("team")+"Sổ chung")+b("mine",ic("lock"));const lk=el.querySelector('[data-space="mine"]');if(lk){lk.title="Việc riêng";lk.setAttribute("aria-label","Việc riêng");lk.classList.add("sp-lock")}iosInd(el);
+  el.innerHTML=b("team",ic("team")+`<span class="sp-t">Sổ chung</span>`)+b("mine",ic("lock")+`<span class="sp-t">Việc riêng</span>`);const lk=el.querySelector('[data-space="mine"]');if(lk){lk.title="Việc riêng: chỉ mình bạn thấy";lk.classList.add("sp-lock")}iosInd(el);
 }
 const dirty=new Set(),timers={},chains={};
 
@@ -284,14 +284,25 @@ async function moveJob(j,target){if(!canEdit()){viewWarn();return false}
   passed.forEach(s=>(REQ[s]||[]).forEach(q=>{if(!(q[0]==="debitAmount"?num(j.debitAmount):String(j[q[0]]||"").trim()))need.push(q)}));
   if(target===DONE&&needDeposit(j)&&!["Đã hoàn","Không có cược"].includes(j.deposit))need.push(["deposit","Hoàn cược cont","select",DEPOSIT.slice(2)]);
   const undone=(j.tasks||[]).filter(t=>!t.done).length,off=!r.includes(target),warnTasks=ti>=7&&undone>0;
-  if(need.length||off||warnTasks){
-    const msg=[off?`“${target}” không nằm trong quy trình ${svcOf(j)}.`:"",warnTasks?`Còn ${undone} việc chưa đánh dấu xong.`:"",need.length?"Điền các mục dưới đây để chuyển:":"Vẫn chuyển?"].filter(Boolean).join(" ");
-    const v=await ask({title:`Chuyển sang “${target}”`,text:msg,ok:"Chuyển",
-      fields:need.map(([id,label,type,opts])=>({id,label,type:type||"text",options:opts,required:true,value:id==="paidDate"?TODAY():id==="debitAmount"?"":(j[id]||"")}))});
+  // job đang trễ bước mà chưa có lý do: hỏi luôn trong hộp chuyển (bấm 1 lý do gợi ý), bỏ trống vẫn chuyển nhưng lịch sử ghi rõ
+  const late=lateState(j)==="none",lateN=late?lateDays(j):0;
+  let moveNote="";
+  if(need.length||off||warnTasks||late){
+    const msg=[off?`“${target}” không nằm trong quy trình ${svcOf(j)}.`:"",warnTasks?`Còn ${undone} việc chưa đánh dấu xong.`:"",need.length?"Điền các mục dưới đây để chuyển:":late?"Job đang trễ bước. Bấm một lý do để báo cáo trễ được đủ.":"Vẫn chuyển?"].filter(Boolean).join(" ");
+    const fields=need.map(([id,label,type,opts])=>({id,label,type:type||"text",options:opts,required:true,value:preVal(j,id)}));
+    if(late)fields.push({id:"__late",label:`Trễ ${lateN} ngày ở “${SHORT[from]||from}”: vì sao? (có thể bỏ trống)`,chips:LATE_REASONS[from]||[]});
+    const v=await ask({title:`Chuyển sang “${target}”`,text:msg,ok:"Chuyển",fields});
     if(!v)return false;
     need.forEach(([id])=>{j[id]=id==="debitAmount"?num(v[id]):v[id]});
+    if(late){const lr=v.__late||"";moveNote=lr?`Trễ ${lateN} ngày, lý do: ${lr}`:`Trễ ${lateN} ngày, không ghi lý do`}
   }
-  setStatus(j,target,"move");return true;
+  setStatus(j,target,"move",moveNote);return true;
+}
+/* Giá trị điền sẵn trong hộp chuyển bước: ngày = hôm nay, số tiền debit = tổng thanh toán của báo giá (phí + VAT + chi hộ), còn lại lấy từ job */
+function preVal(j,id){
+  if(id==="debitAmount"){if(num(j.debitAmount))return String(num(j.debitAmount));const c=j.debitCurrency||"VND",fee=totals(j)[c]||0,chs=chTotals(j)[c]||0,g=(fee?grandOf(fee,vatRate(j),c):0)+chs;return g?String(g):""}
+  if(id==="paidDate"||id==="tkDate")return j[id]||TODAY();
+  return j[id]||"";
 }
 async function moveAndRender(j,target){const snap=JSON.parse(JSON.stringify(j)),from=j.status;const ok=await moveJob(j,target);
   if(ok)toast(`${j.code}: ${SHORT[from]||from} → ${j.status}`,{kind:"ok",act:"Hoàn tác",fn:()=>{if(j.status!==target)return;Object.keys(j).forEach(k=>{if(!(k in snap))delete j[k]});Object.assign(j,snap);queueSave(j);renderAll(S.sel===j.id);toast(`Đã đưa ${j.code} về “${from}”.`)}});renderAll(S.sel===j.id)}
@@ -301,14 +312,15 @@ function ask({title,text,fields=[],ok,danger}){
     d.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" style="max-width:460px;margin-top:12vh"><h2>${esc(title)}</h2>${text?`<p>${esc(text)}</p>`:""}
       <form style="display:flex;flex-direction:column;gap:10px">${fields.map(f=>`<label class="fld"><span>${esc(f.label)}</span>${f.type==="select"
         ?`<select name="${f.id}"><option value="">— Chọn —</option>${f.options.map(o=>`<option ${o===f.value?"selected":""}>${esc(o)}</option>`).join("")}</select>`
-        :`<input name="${f.id}" type="${f.type||"text"}" value="${esc(f.value||"")}" autocomplete="off" ${f.id==="debitAmount"?'inputmode="decimal"':""} ${f.list?`list="ask-${f.id}"`:""}>${f.list?`<datalist id="ask-${f.id}">${f.list.map(o=>`<option value="${esc(o)}">`).join("")}</datalist>`:""}`}</label>`).join("")}
+        :`<input name="${f.id}" type="${f.type||"text"}" value="${esc(f.value||"")}" autocomplete="off" ${f.id==="debitAmount"?'inputmode="decimal"':""} ${f.list?`list="ask-${f.id}"`:""}>${f.list?`<datalist id="ask-${f.id}">${f.list.map(o=>`<option value="${esc(o)}">`).join("")}</datalist>`:""}`}${f.chips&&f.chips.length?`<span class="chips ask-chips">${f.chips.map(c=>`<button type="button" class="ghost sm" data-chip="${f.id}">${esc(c)}</button>`).join("")}</span>`:""}</label>`).join("")}
       <div class="mrow"><span class="note err" data-e></span><button type="button" data-c>Huỷ bỏ</button><button class="primary${danger?" bad":""}" type="submit">${esc(ok||"OK")}</button></div></form></div>`;
     document.body.appendChild(d);
     const esck=e=>{if(e.key==="Escape"){e.stopPropagation();done(null)}};
     const done=v=>{d.remove();document.removeEventListener("keydown",esck,true);res(v)};
     document.addEventListener("keydown",esck,true);
     d.querySelector("[data-c]").onclick=()=>done(null);
-    d.addEventListener("click",e=>{if(e.target===d)done(null)});
+    d.addEventListener("click",e=>{if(e.target===d)return done(null);const c=e.target.closest("[data-chip]");if(!c)return;e.preventDefault();
+      const inp=d.querySelector(`[name="${c.dataset.chip}"]`);inp.value=c.textContent;c.parentNode.querySelectorAll("[data-chip]").forEach(b=>b.classList.toggle("on",b===c));inp.focus()});
     d.querySelector("form").onsubmit=e=>{e.preventDefault();const v={};fields.forEach(f=>v[f.id]=String(d.querySelector(`[name="${f.id}"]`).value).trim());
       const miss=fields.find(f=>f.required&&!v[f.id]);if(miss){d.querySelector("[data-e]").textContent="Chưa điền: "+miss.label;d.querySelector(`[name="${miss.id}"]`).focus();return}done(v)};
     setTimeout(()=>(d.querySelector("input,select")||d.querySelector("button.primary")).focus(),20);

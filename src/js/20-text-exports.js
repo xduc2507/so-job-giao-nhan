@@ -45,7 +45,8 @@ document.addEventListener("click",e=>{
   detClose(false);
 });
 $("#space").addEventListener("click",e=>{const b=e.target.closest("[data-space]");if(b&&b.dataset.space!==SPACE)setSpace(b.dataset.space)});
-$("#latebar").addEventListener("click",e=>{const x=e.target.closest("[data-xl]");if(x){x.dataset.xl==="in"?xlImport():xlExport();return}const b=e.target.closest("[data-late]");if(!b)return;S.fLate=b.dataset.late==="on";if(S.fLate&&S.view!=="board")S.view="board";renderAll(false)});
+$("#latebar").addEventListener("click",e=>{const x=e.target.closest("[data-xl]");if(x){x.dataset.xl==="in"?xlImport():xlExport();return}const b=e.target.closest("[data-late]");if(!b)return;S.fLate=b.dataset.late==="on";if(S.fLate&&S.view!=="board")S.view="board";renderAll(false);
+  if(S.fLate){const f=S.jobs.find(j=>lateState(j)==="none")||S.jobs.find(j=>lateState(j));if(f)openJob(f.id)}}); // "Xem" mở thẳng phiếu job trễ đầu tiên
 $("#q").addEventListener("input",e=>{S.q=e.target.value;
   if(S.q&&S.view!=="board"&&S.view!=="list"&&S.view!=="archive"){S.qBack=S.view;S.view="board"}else if(!S.q&&S.qBack){S.view=S.qBack;S.qBack=null}
   renderMain()});

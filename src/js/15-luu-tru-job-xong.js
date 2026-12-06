@@ -74,7 +74,7 @@ function addPlanItem(){
 const opt=(arr,v)=>arr.map(o=>`<option ${o===v?"selected":""} value="${esc(o)}">${esc(o||"—")}</option>`).join("");
 const F=(f,label,val,cls="",type="text")=>`<label class="fld ${cls}"><span>${label}</span><input id="f-${f}" data-f="${f}" type="${type}" value="${esc(val)}"></label>`;
 const SEL=(f,label,arr,val,cls="")=>`<label class="fld ${cls}"><span>${label}</span><select id="f-${f}" data-f="${f}">${opt(arr,val)}</select></label>`;
-const SHORT={"Mới nhận":"Mới","Nhận & kiểm tra chứng từ":"Chứng từ","Đang khai báo":"Khai báo","Đã truyền tờ khai":"Đã truyền TK","Trình tờ khai cho Hải quan":"Trình TK","Kiểm hóa":"Kiểm hóa","Chờ điều xe":"Điều xe","Đang vận chuyển":"Vận chuyển","Bảng kê / debit":"Bảng kê","Nhập Ksmart":"Ksmart","Hoàn thành":"Xong"};
+const SHORT={"Mới nhận":"Mới nhận","Nhận & kiểm tra chứng từ":"Kiểm tra chứng từ","Đang khai báo":"Đang khai báo","Đã truyền tờ khai":"Đã truyền TK","Trình tờ khai cho Hải quan":"Trình TK","Kiểm hóa":"Kiểm hóa","Chờ điều xe":"Chờ điều xe","Đang vận chuyển":"Đang vận chuyển","Bảng kê / debit":"Bảng kê / debit","Nhập Ksmart":"Nhập Ksmart","Hoàn thành":"Hoàn thành"};
 function stagesHtml(j){
   const r=route(j),list=r.includes(j.status)||!isOpen(j.status)?r:[...r,j.status].sort((a,b)=>stIdx(a)-stIdx(b));
   const si=stIdx(j.status),fail=j.status===FAIL;
@@ -169,7 +169,7 @@ function dnavBuild(el){const d=el.querySelector(":scope>.d");if(!d)return;d.quer
   (head?head.nextSibling:d.firstChild)?d.insertBefore(nav,head?head.nextSibling:d.firstChild):d.appendChild(nav);
   const sc=el,navH=()=>nav.offsetHeight+6;
   let clicked=null;
-  nav.onclick=e=>{const b=e.target.closest("[data-dn]");if(!b)return;const i=+b.dataset.dn;clicked=i;const top=i<0?0:secs[i][0].offsetTop-navH();sc.scrollTo({top,behavior:iosCalm&&!iosCalm()?"smooth":"auto"})};
+  nav.onclick=e=>{const b=e.target.closest("[data-dn]");if(!b)return;const i=+b.dataset.dn;clicked=i;if(i>=0&&secs[i][0].classList.contains("fold")){const s0=secs[i][0],j0=cur();if(j0){(S.secOpen||(S.secOpen={}))[j0.id+s0.dataset.fk]=1;s0.classList.remove("fold");const h0=s0.querySelector(":scope>h3");if(h0)secFoldLbl(h0,false)}}const top=i<0?0:secs[i][0].offsetTop-navH();sc.scrollTo({top,behavior:iosCalm&&!iosCalm()?"smooth":"auto"})};
   let raf=0;const mark=()=>{raf=0;const y=sc.scrollTop+navH()+4;let k=-1;secs.forEach(([c],i)=>{if(c.offsetTop<=y)k=i});if(clicked!=null&&sc.scrollTop+sc.clientHeight>=sc.scrollHeight-6&&clicked>k)k=clicked;
     nav.querySelectorAll("button").forEach(b=>{const on=+b.dataset.dn===k;if(on!==b.classList.contains("on")){b.classList.toggle("on",on);if(on){const L=b.offsetLeft,R=L+b.offsetWidth;if(L<nav.scrollLeft+8)nav.scrollLeft=L-8;else if(R>nav.scrollLeft+nav.clientWidth-8)nav.scrollLeft=R-nav.clientWidth+8}}})};
   if(sc._dnavOn)sc.removeEventListener("scroll",sc._dnavOn);sc._dnavOn=()=>{if(!raf)raf=requestAnimationFrame(mark)};sc.addEventListener("scroll",sc._dnavOn,{passive:true});mark()}
