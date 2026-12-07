@@ -418,7 +418,7 @@ function iosGo(fn,dir){if(!iosOn()||iosCalm()||!document.startViewTransition){fn
 function iosTabDir(v){const bs=[...document.querySelectorAll(".bar .tabs button[data-view]")].filter(b=>b.offsetWidth),i=bs.findIndex(b=>b.dataset.view===v),k=bs.findIndex(b=>b.dataset.view===S.view);return i>k?"r":"l"}
 function renderMain(){
   document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.view===S.view));iosIndAll();
-  document.body.classList.toggle("view-board",S.view==="board");document.documentElement.dataset.view=S.view;requestAnimationFrame(kbLock);document.body.classList.toggle("view-archive",S.view==="archive");document.body.classList.toggle("view-report",S.view==="report"||S.view==="sum"||S.view==="today"||S.view==="mail");if(S.view!=="board")closeKmenu();
+  document.body.classList.toggle("view-board",S.view==="board");document.documentElement.dataset.view=S.view;requestAnimationFrame(kbLock);document.body.classList.toggle("view-archive",S.view==="archive");document.body.classList.toggle("view-report",S.view==="report"||S.view==="sum"||S.view==="today"||S.view==="mail"||S.view==="vv");if(S.view!=="board")closeKmenu();
   $("#fStatus").hidden=S.view!=="list";
   renderProfile();
   const el=$("#content");
@@ -436,10 +436,11 @@ function renderMain(){
   {const mb=document.querySelector('.tabs [data-view="mail"]');if(mb)mb.hidden=!mailOn()}
   {const ob=document.querySelector('.tabs [data-view="od"]');if(ob)ob.hidden=!odOn()}
   if(S.view==="od"&&!odOn())S.view="today";
-  document.body.classList.toggle("view-report",S.view==="report"||S.view==="sum"||S.view==="today"||S.view==="mail"||S.view==="od");
+  document.body.classList.toggle("view-report",S.view==="report"||S.view==="sum"||S.view==="today"||S.view==="mail"||S.view==="od"||S.view==="vv");
   if(S.view==="od"){renderOd(el);return}
   if(S.view==="mail"&&!mailOn())S.view="today";
   if(S.view==="team"){renderTeam(el);return}
+  if(S.view==="vv"){renderVV(el);vvBadge();return}
   mjWatch();mlWatch();
   if(S.view==="mail"){renderMail(el);mjPaint();return}
   if(S.view==="report"){renderReport(el);return}

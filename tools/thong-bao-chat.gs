@@ -175,13 +175,14 @@ function vaFs(path, obj) { // cập nhật vài trường của 1 tài liệu
   var keys = Object.keys(obj), f = {}; keys.forEach(function (k) { f[k] = veFs(obj[k]); });
   return goi(FS + "/" + path + "?" + keys.map(function (k) { return "updateMask.fieldPaths=" + encodeURIComponent(k); }).join("&"), { method: "patch", payload: { fields: f } });
 }
-function docHet(col) { // đọc hết 1 bộ sưu tập (theo trang)
+function docHet(col, caViecVat) { // đọc hết 1 bộ sưu tập (theo trang). jobs: mặc định bỏ việc vặt (kind "vv"), chỉ nhắc hẹn / sao lưu mới đọc cả
   var out = [], tok = "";
   do {
     var r = goi(FS + "/" + col + "?pageSize=300" + (tok ? "&pageToken=" + encodeURIComponent(tok) : ""));
     ((r.json && r.json.documents) || []).forEach(function (d) { out.push(moFs(d)); });
     tok = r.json && r.json.nextPageToken;
   } while (tok);
+  if (col === "jobs" && !caViecVat) out = out.filter(function (j) { return j.kind !== "vv"; });
   return out;
 }
 function chuSo() { return Session.getEffectiveUser().getEmail().toLowerCase(); }
@@ -378,7 +379,7 @@ function nhacViecSang() {
 function saoLuuDem() {
   var docs = [];
   ["jobs", "meta", "partners", "todos", "members", "mypartners", "teamchat"].forEach(function (col) {
-    docHet(col).forEach(function (o) {
+    docHet(col, true).forEach(function (o) {
       var id = o._id; delete o._id; docs.push({ path: col + "/" + id, data: o });
       if (col === "jobs") docHet("jobs/" + id + "/chat").forEach(function (x) { var mid = x._id; delete x._id; docs.push({ path: "jobs/" + id + "/chat/" + mid, data: x }); });
     });
@@ -458,13 +459,13 @@ function doTocDoAI() {
 /* 4) Hẹn giờ nhắc từng job (10 phút/lần): gửi lên điện thoại người đặt nhắc. Việc riêng: không ghi nội dung. */
 function nhacHen() {
   var owner = chuSo(), now = Date.now(), kq = [];
-  docHet("jobs").forEach(function (j) {
-    var R = j.reminders || [], doi = false, xong = ["Hoàn thành", "Thất bại", "Mới nhận"].indexOf(j.status) >= 0;
+  docHet("jobs", true).forEach(function (j) {
+    var R = j.reminders || [], doi = false, xong = j.kind === "vv" ? !!j.done : ["Hoàn thành", "Thất bại", "Mới nhận"].indexOf(j.status) >= 0;
     R.forEach(function (r) {
       if (!r || r.sent || !r.at || r.at > now || !r.by) return;
       if (xong) { r.sent = true; r.sentBy = "bo-qua-job-xong"; doi = true; return; } // job Mới nhận / Hoàn thành / Thất bại: không nhắc
       var rieng = laViecRieng(j, owner);
-      var n = guiToi([String(r.by).toLowerCase()], "⏰ " + (rieng ? "Nhắc việc riêng" : (j.code || "") + " · nhắc việc"), rieng ? "Mở app để xem lời nhắc." : (r.note || j.title || "Đến giờ nhắc"), { job: j._id }, APP + "?job=" + encodeURIComponent(j._id), "rem-" + r.id);
+      var n = guiToi([String(r.by).toLowerCase()], "⏰ " + (rieng ? "Nhắc việc riêng" : j.kind === "vv" ? "Việc vặt · " + (j.company || j.fwd || j.code || "") : (j.code || "") + " · nhắc việc"), rieng ? "Mở app để xem lời nhắc." : (r.note || j.title || "Đến giờ nhắc"), { job: j._id }, APP + "?job=" + encodeURIComponent(j._id), "rem-" + r.id);
       r.sent = true; r.sentBy = "server"; doi = true; kq.push((j.code || j._id) + ": " + n);
     });
     if (doi) vaFs("jobs/" + j._id, { reminders: R });
@@ -717,7 +718,7 @@ function dungLuong(laChu, B) {
 function uocDb() {
   var n = 0, b = 0, cong = function (x) { n++; b += Utilities.newBlob(JSON.stringify(x)).getBytes().length + 40; };
   ["jobs", "meta", "partners", "todos", "members", "mypartners", "teamchat", "teamseen", "mailjobs", "push"].forEach(function (col) {
-    docHet(col).forEach(function (o) { cong(o); if (col === "jobs") ["chat", "seen"].forEach(function (s) { docHet("jobs/" + o._id + "/" + s).forEach(cong); }); });
+    docHet(col, true).forEach(function (o) { cong(o); if (col === "jobs") ["chat", "seen"].forEach(function (s) { docHet("jobs/" + o._id + "/" + s).forEach(cong); }); });
   });
   return { at: Date.now(), n: n, bytes: b };
 }

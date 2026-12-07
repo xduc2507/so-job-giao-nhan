@@ -23,20 +23,21 @@ renderAll(true);
   const timer=setTimeout(()=>{if(!S.loaded){S.loaded=true;$("#banner").innerHTML=`<div class="banner">Chưa tải được dữ liệu, đang thử lại…</div>`;renderAll()}},10000);
   const fail=err=>{clearTimeout(timer);S.loaded=true;$("#banner").innerHTML=`<div class="banner">Mất kết nối kho dữ liệu (${esc(err?.code)}). Tải lại trang để thử lại.</div>`;renderAll()};
   const onJobs=(docs,fromCache)=>{
-    const local=new Map(S.all.map(j=>[j.id,j]));
-    S.all=docs.map(d=>{const raw=JSON.parse(JSON.stringify(d.data())),loc=local.get(d.id),base=BASE.get(d.id);
-      if(!(dirty.has("jobs/"+d.id)&&loc)){BASE.set(d.id,raw);return fixJob(Object.assign({id:d.id},JSON.parse(JSON.stringify(raw))))}
+    const local=new Map(S.all.concat(S.vvAll).map(j=>[j.id,j])),fixAny=o=>o.kind==="vv"?vvFix(o):fixJob(o);
+    const AL=docs.map(d=>{const raw=JSON.parse(JSON.stringify(d.data())),loc=local.get(d.id),base=BASE.get(d.id);
+      if(!(dirty.has("jobs/"+d.id)&&loc)){BASE.set(d.id,raw);return fixAny(Object.assign({id:d.id},JSON.parse(JSON.stringify(raw))))}
       if(base){ // đang sửa dở: giữ ô mình đã đổi, lấy ô máy chủ (bot, máy khác) vừa đổi
-        const srv=fixJob(Object.assign({id:d.id},JSON.parse(JSON.stringify(raw)))),mine=body(loc);
+        const srv=fixAny(Object.assign({id:d.id},JSON.parse(JSON.stringify(raw)))),mine=body(loc);
         new Set([...Object.keys(base),...Object.keys(raw)]).forEach(k=>{
           if(stab(raw[k])===stab(base[k])||stab(mine[k])!==stab(base[k]))return;
           if(srv[k]===undefined)delete loc[k];else loc[k]=srv[k]});
         BASE.set(d.id,raw)}
       return loc});
-    local.forEach((j,id)=>{if(dirty.has("jobs/"+id)&&!S.all.some(x=>x.id===id))S.all.push(j)});
+    local.forEach((j,id)=>{if(dirty.has("jobs/"+id)&&!AL.some(x=>x.id===id))AL.push(j)});
+    S.all=AL.filter(j=>!isVV(j));S.vvAll=AL.filter(isVV); // việc vặt tách riêng: Quy trình, Báo cáo, Bản tin… chỉ thấy S.all
     applySpace();if(!fromCache){S.jobsServer=true;splitPartners()}
     if(!fromCache){clearTimeout(timer);$("#banner").innerHTML=""}
-    S.loaded=true;if(S.sel&&!cur())S.sel=null;renderAll(false);notifySoon();
+    S.loaded=true;if(S.sel&&!cur())S.sel=null;renderAll(false);notifySoon();vvBadge();if(S.vvOpen)vvSheet(S.vvOpen,true);
     if(boss())S.all.filter(j=>j._mig).forEach(j=>{delete j._mig;const up={status:j.status,stageAt:j.stageAt};if(j.failReason)up.failReason=j.failReason;db.doc("jobs/"+j.id).update(up).catch(()=>{})}); // lưu lại bước đã đổi tên / đã bỏ (chỉ ghi trường bước, không ghi đè cả job)
   };
   if(boss())db.collection("jobs").onSnapshot(snap=>onJobs(snap.docs,snap.metadata.fromCache),fail);

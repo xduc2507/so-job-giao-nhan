@@ -298,7 +298,7 @@ function chatPop(j){
   setTimeout(()=>popOut(c),6000);
 }
 async function openJobAny(id){
-  const j=S.all.find(x=>x.id===id);if(!j)return;
+  const j=S.all.find(x=>x.id===id);if(!j){vvOpenAny(id);return}
   const inTeam=!(boss()&&isMine(j));
   if(inTeam&&SPACE==="mine")await setSpace("team");
   if(!inTeam&&SPACE!=="mine")await setSpace("mine");
@@ -309,7 +309,7 @@ async function openJobAny(id){
 let urlJobDone=false;
 function openFromUrl(){
   if(urlJobDone)return;{const vw=new URLSearchParams(location.search).get("view");if(vw==="today"){urlJobDone=true;S.view0=true;S.view="today";try{history.replaceState(null,"",location.pathname)}catch(e){}setTimeout(renderMain,0);return}}if(new URLSearchParams(location.search).get("view")==="mail"){urlJobDone=true;S.view0=true;S.view="mail";S.mjFocus=new URLSearchParams(location.search).get("mj")||null;try{history.replaceState(null,"",location.pathname)}catch(e){}setTimeout(renderMain,0);return}if(new URLSearchParams(location.search).get("view")==="team"){urlJobDone=true;S.view0=true;S.view="team";try{history.replaceState(null,"",location.pathname)}catch(e){}setTimeout(renderMain,0);return}const id=new URLSearchParams(location.search).get("job");if(!id){urlJobDone=true;return}
-  if(!S.all.some(x=>x.id===id))return;urlJobDone=true;
+  if(!S.all.some(x=>x.id===id)&&!S.vvAll.some(x=>x.id===id))return;urlJobDone=true;
   try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
   setTimeout(()=>openJobAny(id),0)}
 if(navigator.serviceWorker)navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&e.data.openJob)openJobAny(e.data.openJob)});

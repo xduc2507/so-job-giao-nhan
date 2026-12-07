@@ -59,6 +59,7 @@ window.sojobBig();</script>
 /*@include css/95-de-doc.css*/
 /*@include css/97-chuyen-dong.css*/
 /*@include css/98-lich.css*/
+/*@include css/99-viec-vat.css*/
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgf" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="b"/><feDisplacementMap in="SourceGraphic" in2="b" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -82,7 +83,7 @@ window.sojobBig();</script>
     <div class="bar">
       <div class="tabs" role="tablist">
         <button data-view="today"><i class="fa fa-sun-o ic-fa" aria-hidden="true"></i>Hôm nay<span class="cbadge" id="todayN" hidden></span></button><button data-view="team" hidden><i class="fa fa-comments ic-fa" aria-hidden="true"></i>Chat chung<span class="tbadge" id="teamBadge" hidden></span></button>
-        <button data-view="board"><i class="fa fa-columns ic-fa" aria-hidden="true"></i>Quy trình</button>
+        <button data-view="board"><i class="fa fa-columns ic-fa" aria-hidden="true"></i>Quy trình</button><button data-view="vv"><i class="fa fa-check-square-o ic-fa" aria-hidden="true"></i>Việc vặt<span class="cbadge" id="vvN" hidden></span></button>
         <button data-view="list" hidden><i class="fa fa-list ic-fa" aria-hidden="true"></i>Danh sách</button><button data-view="mail" hidden><i class="fa fa-envelope ic-fa" aria-hidden="true"></i>Email<span class="tbadge" id="mailBadge" hidden></span></button><button data-view="od" hidden><i class="fa fa-cloud ic-fa" aria-hidden="true"></i>OneDrive</button><button data-view="report" hidden><i class="fa fa-bar-chart ic-fa" aria-hidden="true"></i>Báo cáo</button><button data-view="sum" hidden><i class="fa fa-table ic-fa" aria-hidden="true"></i>Tổng hợp</button><button type="button" class="tmore" data-more aria-haspopup="true" aria-expanded="false"><i class="fa fa-ellipsis-h ic-fa" aria-hidden="true"></i>Thêm</button>
       </div>
       <span class="sp"></span>
@@ -136,6 +137,7 @@ window.sojobBig();</script>
 //@include js/40-tong-hop-theo-khach.js
 //@include js/45-hen-gio-nhac-tung.js
 //@include js/42-lich-hom-nay.js
+//@include js/47-viec-vat.js
 //@include js/50-job-tu-email-may.js
 //@include js/55-thong-bao-day-len.js
 //@include js/60-nguon-goc-them-anh.js

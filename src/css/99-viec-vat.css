@@ -1,0 +1,150 @@
+/* ===== Tab Việc vặt (12/2026): sổ 3 cột FWD/khách · Việc cần làm · Trả lời, tiến độ + Pool việc vặt ===== */
+.vv{--vv-line:rgba(0,0,0,.08);--vv-faint:#6E6E73;--vv-muted:#55555B;max-width:1500px;margin:0 auto;padding:4px 2px 40px;color:#1C1C1E}
+.vv button{font:inherit;cursor:pointer}
+.vv .svi,.vv-modal .svi{width:16px;height:16px}
+.vv-top{display:flex;align-items:center;gap:12px;margin:2px 0 12px;flex-wrap:wrap}
+.vv-top h1{font-size:24px;font-weight:700;margin:0 4px 0 0;letter-spacing:-.01em}
+.vv-new{flex:1;min-width:320px;max-width:860px;display:flex;gap:0;background:#fff;border-radius:12px;box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.05);padding:4px;align-items:center}
+.vv-new:focus-within{box-shadow:0 0 0 2px #007AFF,0 4px 14px rgba(0,122,255,.12)}
+.vv-new input{border:0;background:transparent;font-size:15.5px;height:38px;padding:0 12px;outline:0;min-width:0;color:inherit}
+.vv-new input[name=w]{width:210px;flex:none;border-right:1px solid var(--vv-line);font-weight:600}
+.vv-new input[name=t]{flex:1}
+.vv-new button{height:38px;border-radius:9px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
+.vv-seg{display:inline-flex;padding:3px;border-radius:10px;background:rgba(118,118,128,.12);margin-left:auto}
+.vv-seg button{border:0;background:none;padding:7px 13px;border-radius:8px;font-weight:600;font-size:14px;color:var(--vv-muted)}
+.vv-seg button.on{background:#fff;color:#1C1C1E;box-shadow:0 0 0 .5px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.08)}
+.vv-seg em{font-style:normal;color:var(--vv-faint);font-weight:600;margin-left:3px}
+
+.vv-sheet{background:#fff;border-radius:14px;box-shadow:0 0 0 .5px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.05);overflow:hidden}
+.vv-hd,.vv-r{display:grid;grid-template-columns:minmax(170px,230px) minmax(280px,1fr) minmax(300px,1.25fr) 150px}
+.vv-hd{background:#F7F7F9;border-bottom:1px solid var(--vv-line);font-size:12px;font-weight:700;color:var(--vv-faint);letter-spacing:.05em;text-transform:uppercase}
+.vv-hd>div{padding:10px 16px}.vv-hd>div:last-child{text-align:center}
+.vv-g{padding:8px 16px;font-size:12px;font-weight:700;color:var(--vv-muted);letter-spacing:.05em;text-transform:uppercase;background:#FAFAFB;border-top:1px solid var(--vv-line)}
+.vv-g.hot{color:#D70015;background:#FFF8F8}
+.vv-hd+.vv-g{border-top:0}
+.vv-r{border-top:1px solid var(--vv-line);transition:background-color var(--t-vua,200ms),opacity var(--t-cham,280ms)}
+.vv-r>div{padding:12px 16px;min-width:0}
+.vv-r>div+div{border-left:1px solid var(--vv-line)}
+.vv-r:hover{background:#FBFCFE}
+.vv-who b{display:block;font-size:15px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.vv-fw{display:inline-block;font-size:12px;font-weight:700;color:#0062CC;background:#E8F1FF;border-radius:6px;padding:2px 7px;margin-bottom:5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vv-ref,.vv-tkno{display:inline-flex;align-items:center;gap:4px;margin:6px 6px 0 0;height:24px;padding:0 9px;border-radius:999px;background:#E8F1FF;color:#0062CC;font-size:12.5px;font-weight:500}
+.vv-tkno{background:rgba(118,118,128,.1);color:var(--vv-muted)}
+.vv-ty{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:7px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.vv-ty .svi{width:14px;height:14px}
+.t-ct{background:#E8F1FF;color:#0062CC}.t-tt{background:#F1EAFF;color:#6B3FC6}.t-tk{background:#FFF4E3;color:#A85A00}.t-gt{background:#E3F5F7;color:#0B6E7A}.t-kh{background:rgba(118,118,128,.12);color:var(--vv-muted)}
+.vv-t{display:block;border:0;background:none;padding:0;text-align:left;color:inherit;font-weight:600;font-size:15.5px;line-height:1.4;margin:6px 0;overflow-wrap:anywhere}
+.vv-t:hover{color:#0062CC;text-decoration:underline;text-underline-offset:3px}
+.vv-pin{display:flex;gap:6px;align-items:flex-start;font-size:13.5px;line-height:1.4;background:#FFF8D9;color:#5C4400;border-radius:8px;padding:5px 9px;margin:0 0 7px;box-shadow:inset 0 0 0 1px rgba(180,140,0,.18)}
+.vv-pin .svi{width:14px;height:14px;flex:none;margin-top:2px;color:#B58900}
+.vv-m{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--vv-muted)}
+.vv-due{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap;background:rgba(118,118,128,.12);color:var(--vv-muted)}
+.vv-due.bad{background:#FFEDEE;color:#D70015}.vv-due.warn{background:#FFF4E3;color:#A85A00}.vv-due.ok{background:#E7F6EC;color:#1D7A3A}
+.vv-wait{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:#8E44C9}
+.vv-wait::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.vv-av{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;font-size:11.5px;font-weight:700;color:#fff;flex:none}
+.vv-av.no{background:#fff;color:var(--vv-faint);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.15)}
+.vv-lw{font-size:12.5px;color:var(--vv-faint);margin-bottom:2px}
+.vv-lw b{color:var(--vv-muted);font-weight:600}
+.vv-more{border:0;background:none;padding:0;color:#0062CC;font-weight:600;font-size:12.5px}
+.vv-lt{font-size:14.5px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap}
+.vv-none{color:var(--vv-faint)}
+.vv-add{display:flex;gap:6px;margin-top:8px}
+.vv-add input{flex:1;min-width:0;height:36px;border-radius:9px;border:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);padding:0 11px;font-size:14.5px;background:#fff;color:inherit;outline:0}
+.vv-add input:focus{box-shadow:inset 0 0 0 2px #007AFF}
+.vv-add button{height:36px;padding:0 13px;border-radius:9px}
+.vv-act{display:flex;flex-direction:column;gap:6px;justify-content:center}
+.vv-done{height:40px;border-radius:10px;border:0;background:#E7F6EC;color:#1D7A3A;font-weight:700;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:inset 0 0 0 1px rgba(29,122,58,.25);padding:0 12px;white-space:nowrap}
+.vv-done:hover{background:#D5EFDD}
+.vv-two{display:flex;gap:6px}.vv-two button{flex:1;height:32px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.vv-r.vv-leaving{background:#F3FBF5;opacity:.55}
+.vv-r.vv-leaving .vv-t{text-decoration:line-through}
+.vv-isdone .vv-t{color:var(--vv-muted)}
+.vv-empty{padding:40px 20px;text-align:center;color:var(--vv-muted);font-size:15px;line-height:1.5}
+.vv-empty b{display:block;color:#1C1C1E;font-size:17px;margin-bottom:4px}
+.vv-pool{margin-top:14px;width:100%;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;border:0;background:rgba(255,255,255,.75);box-shadow:0 0 0 .5px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.05);text-align:left;color:inherit}
+.vv-pool:hover{background:#fff}
+.vv-pool>span:nth-child(2){flex:1}
+.vv-pool b{font-size:15px}.vv-pool small{display:block;color:var(--vv-faint);font-size:13px}
+.vv-pi{width:38px;height:38px;border-radius:10px;background:#E7F6EC;color:#1D7A3A;display:grid;place-items:center;flex:none}
+.vv-poolbar{display:flex;align-items:center;gap:12px;margin:0 0 12px;flex-wrap:wrap}
+.vv-poolbar h2{margin:0;font-size:20px}.vv-poolbar h2 small{font-size:14px;color:var(--vv-faint);font-weight:500;margin-left:6px}
+.vv-poolbar input{flex:1;min-width:240px;max-width:520px;height:38px;border-radius:10px;border:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);padding:0 12px;font-size:15px;background:#fff;margin-left:auto}
+.vv-back{display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 12px;border-radius:10px;border:0;background:#fff;color:#0062CC;font-weight:600;box-shadow:0 0 0 .5px rgba(0,0,0,.08)}
+
+/* phiếu việc */
+.vv-modal{align-items:flex-start}
+.vv-modal .vv-s{max-width:640px;width:calc(100% - 24px);margin:6vh auto 20px;padding:18px 20px 16px;max-height:88vh;overflow:auto}
+.vv-sh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.vv-code{font-size:12.5px;margin-left:auto}
+.vv-x{width:32px;height:32px;border-radius:50%;border:0;background:rgba(118,118,128,.12);font-size:15px;flex:none}
+.vv-title{width:100%;border:0;font-family:inherit;font-size:19px;font-weight:700;line-height:1.35;padding:6px 8px;margin:0 -8px 8px;border-radius:8px;resize:vertical;background:transparent;color:inherit}
+.vv-title:hover,.vv-title:focus{background:#F5F6F8;outline:0}
+.vv-steps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.vv-steps button{height:34px;padding:0 12px;border-radius:999px;border:0;background:rgba(118,118,128,.1);font-weight:600;font-size:13.5px;color:var(--vv-muted)}
+.vv-steps button.on{background:#007AFF;color:#fff}
+.vv-l{display:block;font-size:12px;font-weight:700;color:#6E6E73;letter-spacing:.05em;text-transform:uppercase;margin:14px 0 6px}
+.vv-pinbox{width:100%;border:0;border-radius:10px;background:#FFF8D9;box-shadow:inset 0 0 0 1px rgba(180,140,0,.25);padding:9px 12px;font-family:inherit;font-size:15px;line-height:1.5;resize:vertical;color:inherit}
+.vv-pinbox:focus{outline:2px solid #B58900;outline-offset:1px}
+.vv-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:12px}
+.vv-grid label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#6E6E73;font-weight:600;min-width:0}
+.vv-grid input,.vv-grid select{height:38px;border-radius:9px;border:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);padding:0 10px;font-size:15px;background:#fff;color:#1C1C1E;min-width:0;width:100%}
+.vv-dt{display:flex;gap:6px}.vv-dt input[type=time]{width:110px;flex:none}
+.vv-add.big input{height:40px;font-size:15px}
+.vv-tl{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.vv-tl li{display:flex;gap:10px;align-items:flex-start}
+.vv-bub{background:#F5F6F8;border-radius:4px 12px 12px 12px;padding:8px 12px;font-size:15px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.vv-hist{display:block!important;font-size:12.5px;color:#6E6E73;border-top:1px dashed rgba(0,0,0,.12);padding-top:8px;line-height:1.6}
+.vv-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid var(--vv-line,rgba(0,0,0,.08))}
+.vv-foot button{display:inline-flex;align-items:center;gap:6px}
+.vv-modal .remlist{margin-top:10px}
+
+/* điện thoại: mỗi việc là một thẻ 3 tầng */
+@media (max-width:780px){
+  .vv{padding:0 0 90px}
+  .vv-top h1{display:none}
+  .vv-new{min-width:0;flex-basis:100%;flex-wrap:wrap}
+  .vv-new input[name=w]{width:100%;border-right:0;border-bottom:1px solid var(--vv-line)}
+  .vv-new input[name=t]{flex:1 1 60%}
+  .vv-seg{margin:0;width:100%}.vv-seg button{flex:1}
+  .vv-hd{display:none}
+  .vv-sheet{background:transparent;box-shadow:none;border-radius:0;overflow:visible}
+  .vv-r{display:block;background:#fff;border-radius:14px;box-shadow:0 0 0 .5px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.05);margin-bottom:10px;border:0}
+  .vv-r>div{padding:10px 14px}
+  .vv-r>div+div{border-left:0;border-top:1px solid var(--vv-line)}
+  .vv-who{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .vv-who b{display:inline}.vv-fw,.vv-ref,.vv-tkno{margin:0}
+  .vv-act{flex-direction:row}.vv-act .vv-done{flex:1;height:44px}.vv-two button{height:44px;min-width:56px}
+  .vv-g{background:transparent!important;border:0;padding:10px 4px 6px}
+  .vv-pool small{display:none}
+  .vv-grid{grid-template-columns:1fr}
+  .vv-modal .vv-s{margin:0;width:100%;max-width:none;min-height:100%;max-height:none;border-radius:0}
+}
+
+/* nút trong tab Việc vặt: thắng kiểu nút chung của app (html.ios button…) */
+html .vv button.vv-t{background:none!important;box-shadow:none!important;padding:0!important;height:auto;min-height:0;border-radius:4px;font-size:15.5px;font-weight:600;color:#1C1C1E!important;text-align:left;width:100%;justify-content:flex-start}
+html .vv button.vv-t:hover{color:#0062CC!important;background:none}
+html .vv button.vv-more{background:none!important;box-shadow:none!important;padding:0!important;height:auto;min-height:0;font-size:12.5px;color:#0062CC}
+html .vv button.vv-done,html .vv-modal button.vv-done{background:#E7F6EC;color:#1D7A3A;font-size:15px;font-weight:700;height:40px;padding:0 12px;box-shadow:inset 0 0 0 1px rgba(29,122,58,.25)}
+html .vv button.vv-done:hover,html .vv-modal button.vv-done:hover{background:#D5EFDD}
+html .vv .vv-two button,html .vv .vv-add button,html .vv .vv-act button.sm{font-size:14px;height:34px;padding:0 10px}
+html .vv .vv-add button{height:36px;background:#007AFF;color:#fff;font-weight:600}
+html .vv button.vv-pool{height:auto;padding:12px 16px;font-size:inherit;background:rgba(255,255,255,.75);box-shadow:0 0 0 .5px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.05);border-radius:14px;justify-content:flex-start}
+html .vv button.vv-pool:hover{background:#fff}
+html .vv button.vv-back{height:36px;padding:0 12px;background:#fff;color:#0062CC;font-size:14.5px}
+html .vv .vv-seg button{height:auto;min-height:0;padding:7px 13px;font-size:14px;background:none}
+html .vv .vv-seg button.on{background:#fff}
+html .vv .vv-new button{height:38px;padding:0 16px;font-size:15px}
+html .vv-modal .vv-steps button{height:36px;padding:0 14px!important;font-size:14.5px;border-radius:999px;background:rgba(118,118,128,.1)!important;color:#55555B!important;box-shadow:none!important}
+html .vv-modal .vv-steps button.on{background:#007AFF!important;color:#fff!important}
+html .vv-modal button.vv-x{width:32px;height:32px;min-height:0;padding:0;border-radius:50%;justify-content:center}
+html .vv-modal .vv-foot button{height:40px;font-size:14.5px;padding:0 14px}
+html[data-view="vv"] .side-btn{display:none!important} /* chọn FWD của Quy trình không dùng ở Việc vặt */
+html .vv .vv-seg button{background:none!important;box-shadow:none!important;color:#55555B!important}
+html .vv .vv-seg button.on{background:#fff!important;color:#1C1C1E!important;box-shadow:0 0 0 .5px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.08)!important}
+html .vv .vv-two button{text-overflow:clip!important;overflow:visible!important;min-width:0}
+html .vv-modal textarea.vv-title{font-size:19px!important;font-weight:700!important;line-height:1.35}
+html .vv-modal textarea.vv-pinbox{font-size:15px!important}
+html .vv-modal .sheet.vv-s{background:#fff!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html .vv-modal textarea.vv-title{min-height:64px}
+@media (max-width:780px){.vv-code{display:none}}
