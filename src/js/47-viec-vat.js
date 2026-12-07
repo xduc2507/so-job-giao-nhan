@@ -4,7 +4,7 @@
    nhưng lúc tải đã tách ra S.vvAll nên Quy trình, Báo cáo, Tổng hợp, Bản tin… không bao giờ thấy.
    Bấm Xong: việc rời danh sách, vào "Pool việc vặt" (tìm lại, mở lại được). */
 Object.assign(SVI,{
-  vv:`<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 5M3.5 12l1.2 1.2L7 11"/><circle cx="5" cy="18" r="1.2"/>`,
+  vv:`<path d="M5.5 6.5h13a1.5 1.5 0 0 1 1.5 1.5v8.5l-4.5 4.5h-10A1.5 1.5 0 0 1 4 19.5V8a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M20 16.5h-3a1.5 1.5 0 0 0-1.5 1.5v3"/><path d="M8 12h8M8 15.5h4.5"/><circle cx="12" cy="4.6" r="2"/><path d="M12 6.6v2.2"/>`, // giấy note có đinh ghim (cùng icon tab Việc vặt)
   vvct:`<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="m9.5 14 2 2 3.5-4"/>`,
   vvtt:`<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4"/><path d="M12 17h.01"/>`,
   vvtk:`<path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="m13.5 7.5 3 3"/>`,
@@ -12,6 +12,10 @@ Object.assign(SVI,{
   vvkh:`<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>`,
   vvok:`<path d="m5 12.5 4.5 4.5L19 7.5"/>`});
 const VVT={ct:"Check chứng từ",tt:"Hỏi thủ tục / HS",tk:"Sửa tờ khai",gt:"Xin giấy tờ",kh:"Khác"};
+/* giấy note: mặc định màu theo loại việc, đổi được từng việc (j.vvColor) */
+const VVC={y:"Vàng",b:"Xanh dương",p:"Hồng",g:"Xanh lá",o:"Cam",v:"Tím"},VVC_T={ct:"y",tt:"b",tk:"p",gt:"g",kh:"v"};
+const vvCol=j=>VVC[j.vvColor]?j.vvColor:(VVC_T[j.vvType]||"y");
+const vvDots=(name,cur,attr)=>`<span class="vv-dots" role="radiogroup" aria-label="Màu giấy">${Object.entries(VVC).map(([k,n])=>`<label class="vv-dot c-${k}" title="${n}"><input type="radio" name="${name}" value="${k}"${k===cur?" checked":""}${attr||""} aria-label="${n}"><i></i></label>`).join("")}</span>`;
 const VVWAIT=["Khách","Hải quan","Cảng / hãng tàu","FWD"];
 S.vvAll=[];S.vv=[];S.vvMine=false;S.vvPool=false;S.vvQ="";S.vvOpen=null;
 const isVV=j=>j&&j.kind==="vv";
@@ -46,14 +50,14 @@ function vvCode(){const d=new Date(),p=`${mineOn()?"VR":"VV"}${String(d.getFullY
   const tag=boss()?"":me().replace(/[^a-z]/g,"").slice(0,2).toUpperCase(),re=new RegExp("^"+p+"-"+tag+"(\\d+)$");let n=0;
   S.vvAll.forEach(j=>{const m=re.exec(String(j.code||"").toUpperCase());if(m)n=Math.max(n,+m[1])});return `${p}-${tag}${pad(n+1)}`}
 function vvSave(j){j.updatedAt=Date.now();queueSave(j)}
-function vvNew(who,text){if(!canEdit()){viewWarn();return null}
+function vvNew(who,text,color){if(!canEdit()){viewWarn();return null}
   text=String(text||"").trim();if(!text){toast("Gõ việc cần làm trước đã.");return null}
   const w=vvWho(who),d=vvDue(text);
   const j={kind:"vv",code:vvCode(),title:text.slice(0,300),fwd:w.fwd,company:w.company,vvType:vvGuess(text),deadline:d.due,dueTime:d.time,
-    vvWait:"",pin:"",log:[],reminders:[],done:false,createdAt:Date.now(),updatedAt:Date.now(),history:[]};
+    vvWait:"",pin:"",log:[],reminders:[],done:false,...(VVC[color]?{vvColor:color}:{}),createdAt:Date.now(),updatedAt:Date.now(),history:[]};
   if(team()){j.createdBy=me();j.createdByName=window.SOJOB_USER||me();j.shared=!mineOn();j.assignee=me();j.assigneeName=window.SOJOB_USER||me()}
   logH(j,{kind:"create",note:"Tạo việc vặt"});
-  j.id=newId();S.vvAll.unshift(j);applySpace();vvSave(j);vvBadge();
+  j.id=newId();S.vvNewId=j.id;S.vvAll.unshift(j);applySpace();vvSave(j);vvBadge();
   return j}
 function vvLogAdd(j,text){text=String(text||"").trim();if(!text)return;if(!canEdit()){viewWarn();return}
   (j.log=j.log||[]).push({at:Date.now(),by:me(),byName:window.SOJOB_USER||me()||"Tôi",text:text.slice(0,2000)});if(j.log.length>150)j.log=j.log.slice(-150);vvSave(j)}
@@ -76,39 +80,41 @@ const vvHot=j=>!j.done&&j.deadline&&j.deadline<=TODAY();
 const vvAv=(n,m)=>{n=String(n||"").trim();if(!n)return `<span class="vv-av no" title="Chưa ai nhận">?</span>`;
   const c=["#0A84FF","#E0457B","#30A46C","#C26A00","#8E44C9","#0B6E7A"][[...String(m||n)].reduce((a,ch)=>a+ch.charCodeAt(0),0)%6];
   return `<span class="vv-av" style="background:${c}" title="${esc(n)}">${esc(n.slice(0,1).toUpperCase())}</span>`};
-function vvRow(j){const L=j.log||[],last=L[L.length-1],ref=j.refCode?`<span class="vv-ref">${svi("folder")}${esc(j.refCode)}</span>`:"",t=j.vvType||"kh";
-  return `<div class="vv-r${j.done?" vv-isdone":""}" data-vv="${esc(j.id)}">
-  <div class="vv-who">${j.fwd?`<span class="vv-fw">${esc(j.fwd)}</span>`:""}<b>${esc(custShort(j)||j.company||(j.fwd?"":"—"))}</b>${ref}${j.vvTk?`<span class="vv-tkno">TK ${esc(j.vvTk)}</span>`:""}</div>
-  <div class="vv-job"><span class="vv-ty t-${t}">${svi("vv"+t)}${VVT[t]||"Khác"}</span>
-    <button type="button" class="vv-t" data-vvo="${esc(j.id)}" title="Mở việc: ghi lưu ý, đổi người giữ, gắn job cũ">${esc(j.title)}</button>
-    ${j.pin?`<div class="vv-pin">${svi("pin")}${esc(j.pin)}</div>`:""}
-    <div class="vv-m">${vvDuePill(j)}${j.vvWait&&!j.done?`<span class="vv-wait">Chờ ${esc(j.vvWait==="FWD"?j.vvWait:j.vvWait.toLowerCase())}</span>`:""}${vvAv(j.assigneeName,j.assignee)}<span class="vv-an">${esc(j.assigneeName||"Chưa ai nhận")}</span></div></div>
-  <div class="vv-pg">${last?`<ol class="vv-ls">${L.map(x=>`<li><div class="vv-lw"><b>${esc(x.byName)}</b> · ${esc(vvAgo(x.at))}</div><div class="vv-lt">${esc(x.text)}</div></li>`).join("")}</ol>`:`<div class="vv-lt vv-none">Chưa có trả lời.</div>`}
-    ${j.done?"":`<form class="vv-add" data-vvadd="${esc(j.id)}"><input name="t" placeholder="Ghi tiến độ / khách trả lời…" autocomplete="off" aria-label="Ghi tiến độ"><button type="submit" class="sm">Ghi</button></form>`}</div>
-  <div class="vv-act">${j.done?`<button type="button" class="sm" data-vvre="${esc(j.id)}">Mở lại</button>`
-    :`<button type="button" class="vv-done" data-vvdone="${esc(j.id)}">${svi("vvok")}Xong</button><span class="vv-two"><button type="button" class="sm" data-vvwait="${esc(j.id)}" title="Đang chờ ai trả lời">Chờ</button><button type="button" class="sm" data-vvrem="${esc(j.id)}" title="Nhắc tôi">${svi("alarm")}</button></span>`}</div>
-</div>`}
+const vvRot=id=>{let h=0;for(const ch of String(id))h=(h*31+ch.charCodeAt(0))|0;return ((Math.abs(h)%9)-4)*.35}; // nghiêng nhẹ, cố định theo việc
+function vvNote(j){const L=j.log||[],last=L[L.length-1],t=j.vvType||"kh",od=!j.done&&j.deadline&&j.deadline<TODAY(),hot=vvHot(j),st=j.done?"done":hot?"hot":j.vvWait?"wait":"";
+  const who=custShort(j)||j.company||"",isNew=S.vvNewId===j.id;
+  return `<article class="vv-note c-${vvCol(j)}${st?" s-"+st:""}${isNew?" vv-land":""}" style="--r:${vvRot(j.id)}deg" data-vvo="${esc(j.id)}" data-vvid="${esc(j.id)}" tabindex="0" aria-label="${esc(j.title)}">
+  <i class="vv-pin3" aria-hidden="true"></i>
+  <div class="vv-paper">${od?`<span class="vv-stamp">QUÁ HẠN</span>`:""}
+    <span class="vv-ty t-${t}">${svi("vv"+t)}${VVT[t]||"Khác"}</span>
+    <div class="vv-nt">${esc(j.title)}</div>
+    ${who||j.fwd?`<div class="vv-nw">${j.fwd?`${esc(j.fwd)}${who?" · ":""}`:""}${who?`<b>${esc(who)}</b>`:""}${j.refCode?` <span class="vv-ref">${svi("folder")}${esc(j.refCode)}</span>`:""}${j.vvTk?` <span class="vv-tkno">TK ${esc(j.vvTk)}</span>`:""}</div>`:""}
+    ${j.pin?`<div class="vv-npin">${svi("pin")}${esc(j.pin)}</div>`:""}
+    ${last?`<div class="vv-nl"><small>${esc(last.byName)} · ${esc(vvAgo(last.at))}${L.length>1?` · ${L.length} lần ghi`:""}</small>${esc(last.text)}</div>`:""}
+    <div class="vv-nf">${vvDuePill(j)}${j.vvWait&&!j.done?`<span class="vv-wait">Chờ ${esc(j.vvWait==="FWD"?j.vvWait:j.vvWait.toLowerCase())}</span>`:""}<span class="vv-sp"></span>${vvAv(j.assigneeName,j.assignee)}
+      ${j.done?`<button type="button" class="vv-reo" data-vvre="${esc(j.id)}" title="Mở lại, dán lại lên bảng">Mở lại</button>`:`<button type="button" class="vv-ok" data-vvdone="${esc(j.id)}" title="Xong: bóc note cất vào Pool" aria-label="Xong">${svi("vvok")}</button>`}</div>
+  </div></article>`}
 function renderVV(el){
   const open=vvOpenL().filter(j=>!S.vvMine||j.assignee===me()||!j.assignee),done=S.vv.filter(j=>j.done);
   const byDue=(a,b)=>String(a.deadline||"9999").localeCompare(String(b.deadline||"9999"))||String(a.dueTime||"").localeCompare(String(b.dueTime||""))||(a.createdAt||0)-(b.createdAt||0);
   const hot=open.filter(vvHot).sort(byDue),wait=open.filter(j=>!vvHot(j)&&j.vvWait).sort(byDue),rest=open.filter(j=>!vvHot(j)&&!j.vvWait).sort(byDue);
-  const grp=(t,L,cls)=>L.length?`<div class="vv-g ${cls||""}">${t} · ${L.length}</div>${L.map(vvRow).join("")}`:"";
-  const hd=`<div class="vv-hd"><div>FWD / Khách hàng</div><div>Việc cần làm</div><div>Trả lời · tiến độ</div><div>Xong?</div></div>`;
+  const grp=(t,L,cls)=>L.length?`<section class="vv-lane ${cls||""}"><h3>${t} <em>${L.length}</em></h3><div class="vv-notes">${L.map(vvNote).join("")}</div></section>`:"";
   const nMine=vvOpenL().filter(j=>j.assignee===me()||!j.assignee).length;
   let body;
   if(S.vvPool){const q=String(S.vvQ||"").trim()?slug(S.vvQ):"",P=done.filter(j=>!q||slug([j.title,j.fwd,j.company,j.refCode,j.vvTk,(j.log||[]).map(x=>x.text).join(" ")].join(" ")).includes(q)).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0));
     body=`<div class="vv-poolbar"><button type="button" class="vv-back" data-vvpool="0">${svi("left")}Việc đang làm</button><h2>Pool việc vặt <small>${done.length} việc đã xong</small></h2>
       <input type="search" id="vvQ" placeholder="Tìm theo khách, FWD, số tờ khai, nội dung…" value="${esc(S.vvQ||"")}" autocomplete="off"></div>
-      <div class="vv-sheet">${P.length?hd+P.slice(0,200).map(vvRow).join(""):`<div class="vv-empty">${q?"Không thấy việc nào khớp.":"Chưa có việc vặt nào xong."}</div>`}</div>
+      <div class="vv-board pool">${P.length?`<div class="vv-notes">${P.slice(0,200).map(vvNote).join("")}</div>`:`<div class="vv-empty">${q?"Không thấy việc nào khớp.":"Chưa có việc vặt nào xong."}</div>`}</div>
       ${P.length>200?`<p class="muted" style="margin:10px 4px">Đang hiện 200 việc mới nhất, gõ tìm để thấy việc cũ hơn.</p>`:""}`}
-  else body=`<div class="vv-sheet">${open.length?hd+grp("Quá hạn &amp; hôm nay",hot,"hot")+grp("Đang chờ người khác trả lời",wait)+grp("Đang làm · sắp tới",rest):
+  else body=`<div class="vv-board">${open.length?grp("Quá hạn &amp; hôm nay",hot,"hot")+grp("Đang chờ người khác trả lời",wait)+grp("Đang làm · sắp tới",rest):
       `<div class="vv-empty"><b>Chưa có việc vặt nào${S.vvMine?" của bạn":""}.</b>Khách nhờ check chứng từ, hỏi thủ tục, sửa tờ khai lô đã xong, xin lại giấy tờ… gõ 1 dòng ở ô trên là xong.</div>`}</div>
-    <button type="button" class="vv-pool" data-vvpool="1"><span class="vv-pi">${svi("vvok")}</span><span><b>Pool việc vặt · ${done.length} việc đã xong</b><small>Việc bấm Xong tự rời khỏi danh sách vào đây · tìm lại theo khách, FWD, số tờ khai</small></span>${svi("rgt")}</button>`;
+    <button type="button" class="vv-pool" data-vvpool="1"><span class="vv-stack" aria-hidden="true"><i class="c-b"></i><i class="c-p"></i><i class="c-y"></i></span><span><b>Pool việc vặt · ${done.length} việc đã xong</b><small>Note bấm ✓ được bóc khỏi bảng, cất vào đây · tìm lại theo khách, FWD, số tờ khai</small></span>${svi("rgt")}</button>`;
   el.innerHTML=`<div class="vv">
     <div class="vv-top"><h1>Việc vặt</h1>
-      ${S.vvPool?"":`<form class="vv-new" id="vvNew"><input name="w" list="vvWhoL" placeholder="FWD / khách" autocomplete="off" aria-label="FWD hoặc khách hàng"><input name="t" placeholder="Việc cần làm… (vd: sửa TK đơn giá dòng 2, mai 10h)" autocomplete="off" aria-label="Việc cần làm"><button type="submit" class="primary">${svi("plus")}Thêm</button><datalist id="vvWhoL">${vvWhoList().map(x=>`<option value="${esc(x)}">`).join("")}</datalist></form>`}
+      ${S.vvPool?"":`<form class="vv-new" id="vvNew"><input name="w" list="vvWhoL" placeholder="FWD / khách" autocomplete="off" aria-label="FWD hoặc khách hàng"><input name="t" placeholder="Việc cần làm… (vd: sửa TK đơn giá dòng 2, mai 10h)" autocomplete="off" aria-label="Việc cần làm">${vvDots("c",S.vvPick||"")}<button type="submit" class="primary">${svi("plus")}Dán note</button><datalist id="vvWhoL">${vvWhoList().map(x=>`<option value="${esc(x)}">`).join("")}</datalist></form>`}
       ${team()&&!S.vvPool?`<div class="vv-seg" role="tablist"><button type="button" role="tab" class="${S.vvMine?"":"on"}" data-vvmine="0">Cả nhóm <em>${vvOpenL().length}</em></button><button type="button" role="tab" class="${S.vvMine?"on":""}" data-vvmine="1">Của tôi <em>${nMine}</em></button></div>`:""}</div>
     ${body}</div>`;
+  S.vvNewId=null;
   if(S.vvPool){const q=$("#vvQ");if(q){q.oninput=()=>{S.vvQ=q.value;const p=q.selectionStart;renderVV(el);const n=$("#vvQ");n.focus();try{n.setSelectionRange(p,p)}catch(e){}}}}
 }
 function vvBadge(){const b=document.getElementById("vvN");if(!b)return;const n=vvOpenL().filter(j=>vvHot(j)&&(j.assignee===me()||!j.assignee)).length;b.hidden=!n;b.textContent=n>99?"99+":n}
@@ -127,6 +133,7 @@ function vvSheet(id,refresh){const j=S.vvAll.find(x=>x.id===id);let d=document.g
     <div class="vv-steps">${["Đang làm",...VVWAIT.map(w=>"Chờ "+(w==="FWD"?w:w.toLowerCase()))].map((t,i)=>{const v=i?VVWAIT[i-1]:"";return `<button type="button" class="${(j.vvWait||"")===v&&!j.done?"on":""}" data-vvset="${esc(v)}">${esc(t)}</button>`}).join("")}</div>
     <label class="vv-l">Lưu ý (luôn hiện ở dòng việc)</label><textarea class="vv-pinbox" data-vf="pin" rows="2" placeholder="Vd: chỉ sửa đơn giá dòng 2, không sửa HS; phí 500.000 đ thu khách">${esc(j.pin||"")}</textarea>
     <div class="vv-grid">
+      <div class="vv-cl"><span>Màu giấy</span>${vvDots("vvc",vvCol(j),' data-vf="vvColor"')}</div>
       <label><span>Loại việc</span><select data-vf="vvType">${Object.entries(VVT).map(([k,v])=>`<option value="${k}" ${k===(j.vvType||"kh")?"selected":""}>${v}</option>`).join("")}</select></label>
       <label><span>Hạn</span><span class="vv-dt"><input type="date" data-vf="deadline" value="${esc(j.deadline||"")}"><input type="time" data-vf="dueTime" value="${esc(j.dueTime||"")}"></span></label>
       <label><span>FWD</span><input data-vf="fwd" list="vvWhoL2" value="${esc(j.fwd||"")}" autocomplete="off"></label>
@@ -159,10 +166,11 @@ async function vvRem(j){const v=await ask({title:"⏰ Nhắc tôi – "+(custSho
   j.reminders=j.reminders.filter(r=>!r.sent||Date.now()-r.at<7*864e5).slice(-20);
   const ts=new Date(at).toLocaleString("vi-VN",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit"});logH(j,{kind:"note",note:"Đặt nhắc lúc "+ts});vvSave(j);vvRe();toast("Đã đặt nhắc lúc "+ts+".")}
 function vvDoneUi(j,row){vvDone(j,true);const fin=()=>{vvRe();if(S.vvOpen===j.id)vvClose()};
-  if(row&&!matchMedia("(prefers-reduced-motion: reduce)").matches){row.classList.add("vv-leaving");setTimeout(fin,1200)}else fin();
+  row=row||document.querySelector(`.vv-note[data-vvid="${CSS.escape(j.id)}"]`);
+  if(row&&!matchMedia("(prefers-reduced-motion: reduce)").matches){row.classList.add("vv-peel");setTimeout(fin,520)}else fin();
   toast("Đã chuyển “"+String(j.title).slice(0,40)+"” vào Pool việc vặt",{kind:"ok",act:"Hoàn tác",fn:()=>{vvDone(j,false);vvRe()}})}
 document.addEventListener("submit",e=>{const f=e.target;
-  if(f.id==="vvNew"){e.preventDefault();const w=f.elements.w.value,t=f.elements.t.value;const j=vvNew(w,t);if(!j)return;renderMain();
+  if(f.id==="vvNew"){e.preventDefault();const w=f.elements.w.value,t=f.elements.t.value,c=(f.querySelector('input[name="c"]:checked')||{}).value||"";S.vvPick=c;const j=vvNew(w,t,c);if(!j)return;renderMain();
     const n=$("#vvNew");if(n){n.elements.w.value=w;n.elements.t.focus()}
     toast("Đã thêm việc vặt"+(j.deadline?" · hạn "+dmShow(j.deadline)+(j.dueTime?" "+j.dueTime:""):"")+" · loại: "+VVT[j.vvType]+". Bấm tên việc để sửa.");return}
   if(f.dataset&&f.dataset.vvadd){e.preventDefault();const j=vvGet(f.dataset.vvadd),i=f.elements.t;if(!j||!i.value.trim())return;vvLogAdd(j,i.value);i.value="";
@@ -177,7 +185,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-vvo],[data
   if(D.vvjob){const x=S.jobs.find(y=>y.code===D.vvjob);if(x){vvClose();openJobAny(x.id)}return}
   if(D.vvset!=null){const j=vvGet(S.vvOpen);if(j){if(j.done)vvDone(j,false);vvSetWait(j,D.vvset)}return}
   const j=vvGet(D.vvdone||D.vvre||D.vvwait||D.vvrem||D.vvdel);if(!j)return;
-  if(D.vvdone){vvDoneUi(j,t.closest(".vv-r"));return}
+  if(D.vvdone){vvDoneUi(j,t.closest(".vv-note"));return}
   if(D.vvre){vvDone(j,false);vvRe();toast("Đã mở lại, việc về danh sách đang làm.");return}
   if(D.vvwait){vvWaitAsk(j);return}
   if(D.vvrem){vvRem(j);return}
@@ -190,8 +198,9 @@ document.addEventListener("change",e=>{const f=e.target.closest&&e.target.closes
   if((j[k]||"")===v)return;
   if(k==="assignee"){j.assignee=v;j.assigneeName=v?whoName(v):"";logH(j,{kind:"note",note:"Giao cho "+(j.assigneeName||"chưa ai")})}
   else{j[k]=v;if(k==="deadline")logH(j,{kind:"note",note:"Đổi hạn: "+(v?dmShow(v):"bỏ hạn")});if(k==="pin")logH(j,{kind:"note",note:"Sửa lưu ý"})}
-  vvSave(j);vvBadge();if(S.view==="vv")renderMain();if(["vvType","deadline","dueTime","assignee"].includes(k))vvSheet(j.id)});
+  vvSave(j);vvBadge();if(S.view==="vv")renderMain();if(["vvType","deadline","dueTime","assignee","vvColor"].includes(k))vvSheet(j.id)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.vvOpen&&!document.querySelector(".modal.ask")){e.stopPropagation();vvClose()}},true);
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("vv-note")){e.preventDefault();vvSheet(e.target.dataset.vvid)}});
 
 /* nhắc khi app đang mở (máy chủ cũng nhắc lên điện thoại qua nhacHen, cùng trường reminders) */
 function vvRemTick(){if(!S.loaded)return;const now=Date.now();
