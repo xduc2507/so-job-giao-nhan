@@ -16,7 +16,7 @@ async function pushSetup(){
   pushDiag("token");const tok=await withTimeout(firebase.messaging().getToken({vapidKey:PUSH_VAPID,serviceWorkerRegistration:reg}),20000,"lấy mã máy");
   if(!tok)return false;
   const oldTok=localStorage.getItem("sojob.pushTok");
-  if(oldTok!==tok||!diagSent.has("saved")){diagSent.add("saved");await db.collection("push").doc(me()).set({tokens:firebase.firestore.FieldValue.arrayUnion(tok),at:Date.now()},{merge:true});
+  {await db.collection("push").doc(me()).set({tokens:firebase.firestore.FieldValue.arrayUnion(tok),at:Date.now()},{merge:true});
     if(oldTok&&oldTok!==tok)try{await db.collection("push").doc(me()).update({tokens:firebase.firestore.FieldValue.arrayRemove(oldTok)})}catch(e){}
     try{localStorage.setItem("sojob.pushTok",tok)}catch(e){}}
   PUSH_ON=true;bellPaint();return true}
@@ -39,7 +39,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-07a";
+const APP_VER="2026-12-07b";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)
@@ -52,10 +52,13 @@ function notifyHint(t,k){try{if(localStorage.getItem(k))return}catch(e){}
   const m=$("#main");if(!m||document.getElementById("nhint"))return;
   m.insertAdjacentHTML("afterbegin",`<div id="nhint" class="nhint" role="status"><i class="fa fa-bell-slash" aria-hidden="true"></i><span>${esc(t)}</span><button type="button" class="ghost sm" data-nhx="${esc(k)}" aria-label="Đóng, không hiện lại">✕</button></div>`)}
 document.addEventListener("click",e=>{const x=e.target.closest("[data-nhx]");if(!x)return;try{localStorage.setItem(x.dataset.nhx,"1")}catch(er){}document.getElementById("nhint")?.remove()});
-function pushGo(){return pushSetup().then(ok=>{if(ok)pushDiag("ok");else pushDiag("no-token")}).catch(e=>{pushDiag("setup",e);toast("Chưa bật được thông báo trên máy này: "+(e.message||e.code||e))})}
+let pushLast=0;
+// Đăng ký máy nhận thông báo. Hỏng (chưa đăng nhập xong, mạng chậm…) thì mở khoá để lần chạm sau / lần mở app sau thử lại, không kẹt cả phiên
+function pushGo(quiet){pushLast=Date.now();return pushSetup().then(ok=>{if(ok){pushDiag("ok");try{localStorage.setItem("sojob.pushAt",String(Date.now()))}catch(e){}}else{pushDiag("no-token");notifyBusy=false}})
+  .catch(e=>{pushDiag("setup",e);notifyBusy=false;if(!quiet)toast("Chưa bật được thông báo trên máy này: "+(e.message||e.code||e))})}
 // Thông báo luôn bật: trình duyệt (nhất là Safari iPhone) chỉ cho hỏi quyền trong lúc người dùng BẤM, nên hỏi ở lần bấm đầu tiên
 function autoNotify(){
-  if(notifyBusy||PUSH_ON||!team()||!S.loaded)return;
+  if(notifyBusy||PUSH_ON||!team()||!S.loaded||!db||!me()||Date.now()-pushLast<60000)return;
   if(!window.Notification||!navigator.serviceWorker){notifyBusy=true;pushDiag("unsupported");
     if(isIOS&&!isStandalone)notifyHint("Để nhận thông báo trên iPhone: bấm Chia sẻ → “Thêm vào MH chính”, rồi mở app Làm hàng FDI từ biểu tượng ngoài màn hình.","sojob.iosHint");return}
   if(Notification.permission==="denied"){notifyBusy=true;pushDiag("denied");notifyHint("Thông báo đang bị chặn trên máy này. Vào Cài đặt → Thông báo → Làm hàng FDI (hoặc cài đặt trang web của trình duyệt), cho phép Thông báo.","sojob.denyHint");return}
@@ -76,7 +79,13 @@ async function checkUpdate(){
 setTimeout(checkUpdate,4000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkUpdate()});
 (function openMark(n){if(team()&&S.loaded&&db&&me()){pushDiag("open");return}if(n<60)setTimeout(()=>openMark(n+1),1000)})(0);
-setTimeout(()=>{if(team()&&window.Notification&&Notification.permission==="granted"&&!notifyBusy){notifyBusy=true;pushGo()}},1500);
+// Mở app: chờ đăng nhập + tải sổ xong (điện thoại có khi mất vài giây) rồi mới đăng ký lại mã máy (mã cũ bị Google thu hồi thì máy chủ đã xoá, phải đăng ký lại mới nhận được)
+(function pushBoot(n){if(PUSH_ON||notifyBusy)return;
+  if(team()&&S.loaded&&db&&me()){if(window.Notification&&Notification.permission==="granted"){notifyBusy=true;pushGo(true)}return}
+  if(n<120)setTimeout(()=>pushBoot(n+1),1000)})(0);
+// App để chạy nền lâu (iPhone giữ app cả ngày): quay lại thì làm mới mã máy, tối đa 6 giờ một lần
+document.addEventListener("visibilitychange",()=>{if(document.hidden||notifyBusy||!team()||!S.loaded||!db||!me()||!window.Notification||Notification.permission!=="granted")return;
+  let at=0;try{at=+localStorage.getItem("sojob.pushAt")||0}catch(e){}if(Date.now()-at<6*3600e3)return;notifyBusy=true;PUSH_ON=false;pushGo(true)});
 
 /* ===================== OneDrive cá nhân — CHỈ Việc riêng của chủ sổ =====================
    - Đăng nhập Microsoft ngay trên trình duyệt của chủ sổ (OAuth PKCE, không có mật khẩu ứng dụng).
