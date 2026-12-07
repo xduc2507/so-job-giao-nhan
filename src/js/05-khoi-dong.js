@@ -307,7 +307,10 @@ function preVal(j,id){
 async function moveAndRender(j,target){const snap=JSON.parse(JSON.stringify(j)),from=j.status;const ok=await moveJob(j,target);
   if(ok)toast(`${j.code}: ${SHORT[from]||from} → ${j.status}`,{kind:"ok",act:"Hoàn tác",fn:()=>{if(j.status!==target)return;Object.keys(j).forEach(k=>{if(!(k in snap))delete j[k]});Object.assign(j,snap);queueSave(j);renderAll(S.sel===j.id);toast(`Đã đưa ${j.code} về “${from}”.`)}});
   if(ok){const m=$("#toast .tt-m");if(m)m.insertAdjacentHTML("afterbegin",svi("ok","tk-ok sym-draw"))} // ✓ vẽ nét khi chuyển xong
-  renderAll(S.sel===j.id)}
+  renderAll(S.sel===j.id);
+  if(ok&&S.view==="board")requestAnimationFrame(()=>{const c=document.querySelector(`.kb [data-drag="${CSS.escape(j.id)}"],.kb [data-open="${CSS.escape(j.id)}"]`);if(!c)return; /* thẻ vừa thả: nháy viền một lần ở chỗ mới, số đếm cột nhún nhẹ */
+    c.classList.remove("kc-land");void c.offsetWidth;c.classList.add("kc-land");setTimeout(()=>c.classList.remove("kc-land"),900);
+    const h=c.closest(".col")?.querySelector(".col-h .n,.col-h .cnt,.col-h i,.col-h b");if(h){h.classList.remove("n-bump");void h.offsetWidth;h.classList.add("n-bump")}})}
 function ask({title,text,fields=[],ok,danger}){
   return new Promise(res=>{
     const d=document.createElement("div");d.className="modal ask";

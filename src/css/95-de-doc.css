@@ -97,3 +97,31 @@ html.ios.mac.lg .kpis .kpi[data-kbsum="late"] small,html.ios.mac.lg .kpis .kpi[d
   html.kb-lock .kb-bar{gap:6px}
   html.kb-lock .kb-bar .sum{font-size:12.5px!important}
 }
+
+/* ===== Chat (12/2026): tên người gửi to, có màu riêng; link bấm được; nút Job; vạch Tin mới ===== */
+.chat .m small.mh{display:flex;align-items:center;flex-wrap:wrap;gap:2px 7px;font-size:12px;color:var(--muted);margin:0 0 3px;white-space:normal;line-height:1.3}
+.chat .m.me small.mh{justify-content:flex-end}
+.chat .m small.mh.first{margin-bottom:5px}
+.chat .m .mh .av{width:24px;height:24px;border-radius:50%;flex:none;display:inline-grid;place-items:center;background:hsl(var(--h,210) 50% 44%);color:#fff;font-style:normal;font-size:11.5px;font-weight:700}
+.chat .m .mh .av .svi{width:14px;height:14px;margin:0}
+.chat .m .mh .mw{font-size:13.5px;font-weight:700;color:hsl(var(--h,210) 55% 32%)}
+.chat .m.cont{margin-top:-4px}
+.chat .m a.mlink{color:var(--accent,#007AFF);font-weight:600;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;word-break:normal}
+.chat .m a.mlink:hover{text-decoration-thickness:2px}
+.chat .m .jchip{max-width:100%;min-width:0}
+.jchip>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jchip .svi{flex:none}
+#tmPick{display:inline-flex!important;align-items:center;gap:5px;font-size:14.5px!important;font-weight:650;padding:0 12px!important;min-height:44px}
+#tmPick .svi{width:18px;height:18px;margin:0!important}
+.tm-in .chatin textarea{min-width:0}
+.tnew{display:flex;align-items:center;gap:10px;margin:8px 0 6px;color:#C8372D;font-size:12.5px;font-weight:700;align-self:stretch}
+.tnew::before,.tnew::after{content:"";flex:1;height:1.5px;background:currentColor;opacity:.45;border-radius:2px}
+/* Chat chung trên laptop: bỏ cột FWD / Công ty (không lọc gì cho chat), khung tin không trải hai mép màn */
+@media (min-width:781px){
+  body.view-team #side{display:none!important}
+  body.view-team:not(.has-detail) .app{grid-template-columns:minmax(0,1fr)!important}
+}
+@media (min-width:1181px){
+  body.view-team.has-detail .app{grid-template-columns:minmax(380px,1fr) minmax(0,600px)!important}
+  body.view-team:not(.has-detail) .teamchat{max-width:980px;margin-left:auto;margin-right:auto;width:100%}
+}

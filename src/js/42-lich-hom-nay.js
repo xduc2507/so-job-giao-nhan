@@ -197,7 +197,7 @@ function tdWait(){const G=[],since=j=>(j.tkCheck&&j.tkCheck.since)||Number(j.sta
     ${g.rows.slice(0,MAX).map(r=>`<button type="button" class="ghost wr${r.late?" late":""}" data-tdopen="${esc(r.j.id)}"><span class="tx"><b><span class="mono">${esc(r.j.code)}</span> ${esc(custShort(r.j))}</b><small>${esc(String(r.d).slice(0,80))}</small></span>${r.s?`<span class="since">${esc(r.s)}</span>`:""}</button>`).join("")}
     ${g.rows.length>MAX?(g.pay?`<button type="button" class="ghost wmore" data-calpay>Xem cả ${g.rows.length} lô ở Báo cáo ›</button>`:`<button type="button" class="ghost wmore" data-tdmode="lich" data-v="tk">Còn ${g.rows.length-MAX} lô nữa ›</button>`):""}</div>`).join("")
     :`<div class="tb-e">Không có lô nào đang phải chờ.</div>`}
-function renderBrief(el,H){const T=TODAY(),h=new Date().getHours(),nm=tdFirst(window.SOJOB_USER||"");
+function renderBrief(el,H){const cupNow=!H.rows.length&&!S.tdCupSeen;const T=TODAY(),h=new Date().getHours(),nm=tdFirst(window.SOJOB_USER||"");
   const A=tdAgenda(T),nTk=calTkCols().reduce((a,c)=>a+c[3].length,0),C=calTkCols(),nHq=C[0][3].length+C[1][3].length;
   const R=H.rows,nb=R.filter(r=>r.lv==="bad").length,lk=(g,t,c)=>`<button type="button" class="ghost lk${c?" r":""}" data-tdgo="${g}">${t}</button>`;
   let s1=R.length?`Hôm nay có ${lk("must",R.length+" việc phải xong")}${nb?`, trong đó ${lk("must",nb+" việc gấp","r")}`:""}.`:`Hôm nay chưa có việc gì gấp.`;
@@ -216,11 +216,11 @@ function renderBrief(el,H){const T=TODAY(),h=new Date().getHours(),nm=tdFirst(wi
     <h1>${sent}</h1>${tdYest()}</section>
     <div class="tb-cols">
       <section class="tb-p" id="td-must"><div class="tb-ph"><h2>${svi("flag")}Phải xong hôm nay</h2><span class="cnt${R.length?"":" z"}">${R.length}</span><span class="sp"></span><span class="tb-hint">gấp nhất ở trên</span></div>
-        ${R.length?`<ol class="mus">${mu}</ol>`:`<div class="tb-e ok">${svi("party")}Không có việc nào gấp. Ngày nhẹ nhàng!</div>`}
+        ${R.length?`<ol class="mus">${mu}</ol>`:`<div class="tb-e ok tb-cup"><svg class="cup${S.tdCupSeen?"":" draw"}" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M14 26h30v14a12 12 0 0 1-12 12h-6a12 12 0 0 1-12-12z"/><path pathLength="1" d="M44 30h4a6 6 0 0 1 0 12h-5"/><path pathLength="1" d="M10 56h40"/><path class="st" pathLength="1" d="M24 19c-2-3 2-5 0-8M32 19c-2-3 2-5 0-8"/></svg><span>Không có việc nào gấp. Ngày nhẹ nhàng!</span></div>`}
         ${R.length>MAX?`<button type="button" class="ghost wmore" data-tdmustall>${S.tdMustAll?"Thu gọn":`Xem thêm ${R.length-MAX} việc`}</button>`:""}${tg}</section>
       <section class="tb-p" id="td-ag"><div class="tb-ph"><h2>${svi("cal")}Lịch trong ngày</h2><span class="sp"></span>${calAdd(T,"Ghi chú")}</div>${A.html}</section>
       <section class="tb-p" id="td-wait"><div class="tb-ph"><h2>${svi("hour")}Đang chờ người khác</h2></div>${tdWait()}</section>
-    </div></div>`}
+    </div></div>`;if(cupNow)S.tdCupSeen=true}
 
 /* ---------- vẽ tab ---------- */
 function renderToday(el){

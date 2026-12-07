@@ -1,0 +1,81 @@
+/* ===== Chuyển động gọn (12/2026), theo docs-research/hinh-dong.md =====
+   Bấm 120ms · đổi tab, toast, menu 200ms · phiếu, hộp thoại 280ms. Không nảy ở nút, tab, phiếu; đi ra nhanh hơn đi vào.
+   Chỉ động transform / opacity (không động filter:blur). Máy bật giảm chuyển động: tắt dịch chuyển, giữ đổi màu. */
+:root{--t-nhanh:120ms;--t-vua:200ms;--t-cham:280ms;--e-ra:cubic-bezier(.2,.8,.2,1);--e-vao:cubic-bezier(.4,0,1,1);--e-doi:cubic-bezier(.4,0,.2,1);--e-nay:cubic-bezier(.3,1.3,.5,1)}
+/* nút, thẻ, viên chọn tab: phản hồi ngay, không dẻo */
+html.ios button{transition:transform var(--t-nhanh) var(--e-doi),background-color var(--t-nhanh) ease,color var(--t-nhanh) ease,filter var(--t-nhanh) ease,opacity var(--t-nhanh) ease}
+html.ios button:active:not(:disabled){transform:scale(.97)!important;transition:transform 80ms var(--e-doi),filter 80ms ease}
+html.ios .kc,html.ios .row,html.ios .g{transition:transform var(--t-nhanh) var(--e-doi),box-shadow var(--t-vua) ease,background-color var(--t-nhanh) ease}
+html.ios .kc:active,html.ios .row:active{transform:scale(.98)!important;transition:transform 80ms var(--e-doi)}
+html.ios .tabs>button,html.ios .top .space>button{transition:color var(--t-vua) ease,transform var(--t-nhanh) var(--e-doi)}
+html.ios .ios-ind{transition:left var(--t-vua) var(--e-doi),width var(--t-vua) var(--e-doi),top var(--t-vua) var(--e-doi),height var(--t-vua) var(--e-doi),transform var(--t-nhanh) var(--e-doi)}
+html.ios .tabs:active>.ios-ind,html.ios .top .space:active>.ios-ind{transform:scale(.98);transition:left var(--t-vua) var(--e-doi),width var(--t-vua) var(--e-doi),transform var(--t-nhanh) var(--e-doi)}
+@media (max-width:780px){html.ios .bar .tabs>button .ic-fa{transition:transform var(--t-nhanh) var(--e-doi)}}
+/* đổi tab: trang mới mờ vào + nhích lên 6px; bỏ trượt ngang (đỡ chóng mặt) */
+::view-transition-group(ios-content){animation-duration:var(--t-vua)}
+html.ios::view-transition-old(ios-content){animation:var(--t-nhanh) ease both cd-out}
+html.ios::view-transition-new(ios-content),html.ios[data-vt="r"]::view-transition-new(ios-content),html.ios[data-vt="l"]::view-transition-new(ios-content){animation:var(--t-vua) var(--e-ra) both cd-rise}
+@keyframes cd-out{to{opacity:0}}
+@keyframes cd-rise{from{opacity:0;transform:translateY(6px)}}
+/* phiếu job: máy tính trượt 24px + mờ vào; điện thoại vẫn đẩy từ phải nhưng ngắn hơn */
+html.ios #detail.ios-in{animation:cd-pane var(--t-cham) var(--e-ra) both}
+@keyframes cd-pane{from{opacity:0;transform:translateX(24px)}}
+html.ios body.view-board.has-detail #detail.ios-in{animation:ios-push .34s var(--e-ra) both}
+@media (max-width:780px){
+  html.ios body.has-detail #detail.ios-in{animation:ios-push .34s var(--e-ra) both}
+  html.ios #main>:not(.bar){transition:transform .34s var(--e-ra)}
+}
+/* hộp thoại */
+html.ios .modal:not([hidden]){animation:ios-dim var(--t-vua) ease both}
+html.ios .modal:not([hidden]) .sheet,html.ios .dbbox .sheet{animation:cd-sheet var(--t-cham) var(--e-ra) both}
+html.ios .modal.ios-out{animation:ios-undim 180ms ease both}
+html.ios .modal.ios-out .sheet{animation:cd-sheet-out 180ms var(--e-vao) both}
+@keyframes cd-sheet{from{opacity:0;transform:scale(.97) translateY(8px)}}
+@keyframes cd-sheet-out{to{opacity:0;transform:scale(.98) translateY(6px)}}
+@media (max-width:780px){
+  html.ios .modal:not([hidden]) .sheet,html.ios .dbbox .sheet{animation:ios-sheet .3s var(--e-ra) both}
+  html.ios .modal.ios-out .sheet{animation:ios-sheet-out .2s var(--e-vao) both}
+}
+html.ios .modal.genie-on .sheet{animation:none!important}
+html.ios .modal.ios-out:has(.sheet[style*="hidden"]) .sheet{animation:none!important}
+/* menu, bảng thông báo, gợi ý: mờ dần + phóng từ 96%, không làm mờ (blur) cho đỡ giật máy yếu */
+html.ios .kmenu,html.ios .npanel:not([hidden]),html.ios .tm-sug,html.ios #chatPops .cpop,html.ios .tmenu{animation:cd-menu 160ms var(--e-ra) both}
+@keyframes cd-menu{from{opacity:0;transform:scale(.96)}}
+/* toast: mờ vào + nhích 8px, ra 150ms; có nút Hoàn tác thì có vạch mảnh co dần cho biết còn bao lâu */
+html.ios #toast:not([hidden]){animation:cd-toast var(--t-vua) var(--e-ra) both}
+html.ios #toast.ios-out{animation:cd-toast-out 150ms var(--e-vao) both}
+@keyframes cd-toast{from{opacity:0;transform:translateX(-50%) translateY(-8px)}to{transform:translateX(-50%)}}
+@keyframes cd-toast-out{from{transform:translateX(-50%)}to{opacity:0;transform:translateX(-50%) translateY(-8px)}}
+#toast{position:fixed;overflow:hidden}
+#toast .tt-bar{position:absolute;left:14px;right:14px;bottom:3px;height:2px;border-radius:2px;background:currentColor;opacity:.28;transform-origin:left;animation:cd-bar 8s linear both;pointer-events:none}
+@keyframes cd-bar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+/* số đỏ: bật nhẹ 8%, không phóng 120% */
+.cbadge.pop,.tbadge.pop{animation:cd-badge 260ms var(--e-nay) both}
+@keyframes cd-badge{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+/* bảng thông báo: dòng chưa đọc có nền hồng nhạt phai dần trong 2,4 giây */
+.npanel .np-i.unread{position:relative}
+.npanel .np-i.unread::after{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(255,59,48,.10);pointer-events:none;animation:cd-new 2.4s ease-out .2s both}
+@keyframes cd-new{from{opacity:1}to{opacity:0}}
+/* khung xám lúc tải: chỉ hiện nếu chờ quá 300ms (mạng nhanh thì không chớp xám) */
+.skel{animation:cd-skel var(--t-vua) ease .3s both}
+@keyframes cd-skel{from{opacity:0}}
+/* job vừa tạo từ email: nháy viền theo màu nhấn */
+@keyframes mjFlash{0%,40%{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent,#007AFF) 55%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+/* Quy trình: cột đích sáng khi kéo qua; thẻ vừa thả nháy viền một lần, số đếm cột nhún */
+.kb .col.over{background:color-mix(in srgb,var(--c,var(--accent)) 7%,transparent)!important;transition:background-color var(--t-nhanh) ease}
+.kb .kc.kc-land{animation:cd-land .9s var(--e-ra) both}
+@keyframes cd-land{0%{box-shadow:0 0 0 3px color-mix(in srgb,var(--c,var(--accent)) 60%,transparent)}100%{box-shadow:0 0 0 3px transparent}}
+.col-h .n.n-bump{display:inline-block;animation:cd-bump 260ms var(--e-nay)}
+@keyframes cd-bump{50%{transform:scale(1.18)}}
+/* tích xong việc: ô xanh, chữ gạch ngang mờ đi */
+.plan-task label{transition:color var(--t-vua) ease,opacity var(--t-vua) ease}
+.plan-task.pdone label{text-decoration:line-through;text-decoration-color:color-mix(in srgb,currentColor 60%,transparent);opacity:.55}
+.plan-task.pdone input{accent-color:#34C759}
+.plan-task.pdone{animation:cd-done 260ms var(--e-ra)}
+@keyframes cd-done{from{background:rgba(52,199,89,.14)}}
+/* giảm chuyển động: tắt dịch chuyển, phóng, lăn; vẫn giữ đổi màu ngắn để biết trạng thái đổi */
+@media (prefers-reduced-motion:reduce){
+  html.ios *,html.ios *::before{transition-property:color,background-color,border-color,opacity!important;transition-duration:.12s!important}
+  #toast .tt-bar{animation:none;opacity:0}
+  .kb .kc.kc-land,.col-h .n.n-bump,.npanel .np-i.unread::after{animation:none}
+}

@@ -308,3 +308,14 @@
   #main .tb .mu>.tb-b.op,#main .tb .mu>.av{display:none}
   #main .tb .mu{grid-template-columns:28px minmax(0,1fr)}
 }
+/* hết việc gấp: cốc cà phê nét màu nhấn tự vẽ một lần (lần sau hiện tĩnh) */
+#main .tb .tb-cup{flex-direction:column;align-items:center;text-align:center;gap:6px;padding:22px 8px 18px}
+#main .tb .tb-cup .cup{width:60px;height:60px;color:var(--accent)}
+#main .tb .tb-cup .cup path{stroke-dasharray:1;stroke-dashoffset:0}
+#main .tb .tb-cup .cup .st{opacity:.55}
+#main .tb .tb-cup .cup.draw path{animation:tbDraw 650ms var(--e-ra,ease) both}
+#main .tb .tb-cup .cup.draw .st{animation-delay:350ms}
+#main .tb .tb-cup .cup.draw+span{animation:tbFade 300ms ease 350ms both}
+@keyframes tbDraw{from{stroke-dashoffset:1}}
+@keyframes tbFade{from{opacity:0;transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){#main .tb .tb-cup .cup.draw path,#main .tb .tb-cup .cup.draw+span{animation:none}}

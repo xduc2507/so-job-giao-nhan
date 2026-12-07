@@ -79,14 +79,16 @@ document.addEventListener("click",async e=>{
 });
 /* ---------- Chat chung: cả nhóm trao đổi, gắn job bấm được ---------- */
 const TEAM_PAGE=200;
-let teamSub=null,teamN=TEAM_PAGE,teamPopFrom=Date.now(),teamMuteOn=false;
+let teamSub=null,teamN=TEAM_PAGE,teamPopFrom=Date.now();
 S.team=[];S.teamJob=null;S.teamDraft="";
 const teamOn=()=>team()&&SPACE!=="mine";
 const teamPickable=()=>S.all.filter(j=>j.shared&&isOpen(j.status)).sort((a,b)=>(b.chatAt||b.createdAt||0)-(a.chatAt||a.createdAt||0));
 const jobLabel=j=>String(j.company||j.title||"").slice(0,32);
 let teamSeen=(()=>{try{return +localStorage.getItem("sojob.teamSeen")||0}catch(e){return 0}})();
 const teamSeenSave=()=>{try{localStorage.setItem("sojob.teamSeen",String(teamSeen))}catch(e){}};
-const teamUnread=()=>S.team.filter(m=>m.by!==me()&&(m.at||0)>teamSeen).length;
+/* mốc đã đọc theo người (teamseen/{email} trên máy chủ), không theo máy: đọc trên điện thoại thì laptop cũng hết chấm đỏ */
+const teamBase=()=>{const r=(S.seen.team||[]).find(x=>String(x.mail||"").toLowerCase()===me());return Math.max(teamSeen,(r&&r.at)||0)};
+const teamUnread=()=>{const b=teamBase();return S.team.filter(m=>m.by!==me()&&(m.at||0)>b).length};
 function teamWatch(){
   seenWatch("team");
   if(!team()||!db||teamSub)return;
@@ -95,7 +97,7 @@ function teamWatch(){
       const list=snap.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(a.at||0)-(b.at||0));
       const fresh=list.filter(m=>(m.at||0)>teamPopFrom&&m.by!==me()&&!m.job);
       S.team=list;teamPopFrom=Math.max(teamPopFrom,...list.map(m=>m.at||0));
-      if(fresh.length&&!(S.view==="team"&&!document.hidden)&&!teamMuteOn&&!mineOn())teamPop(fresh[fresh.length-1],fresh.length);
+      if(fresh.length&&!(S.view==="team"&&!document.hidden)&&!mineOn())teamPop(fresh[fresh.length-1],fresh.length);
       teamPaint();
     },e=>{S.teamErr=e?.message||e?.code||"lỗi";teamPaint()});
   }catch(e){S.teamErr=String(e)}
@@ -115,21 +117,22 @@ function teamBadge(){try{nbellPaint()}catch(e){}const b=$("#teamBadge"),t=docume
 const tmTime=at=>{const d=new Date(at||0),t=new Date();const hm=d.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"});return d.toDateString()===t.toDateString()?hm:hm+" "+d.toLocaleDateString("vi-VN",{day:"2-digit",month:"2-digit"})};
 function teamMsgs(){
   if(S.teamErr&&!S.team.length)return `<div class="none">Chưa đọc được Chat chung: ${esc(S.teamErr)}</div>`;
-  if(!S.team.length)return `<div class="none">Chưa có tin nào. Nhắn cho cả nhóm ở ô bên dưới, bấm nút kẹp giấy hoặc gõ # để gắn job.</div>`;
-  let day="";const sm=seenMap("team",S.team);
+  if(!S.team.length)return `<div class="none">Chưa có tin nào. Nhắn cho cả nhóm ở ô bên dưới, bấm nút Job hoặc gõ # để gắn job.</div>`;
+  let day="",nw=false;const sm=seenMap("team",S.team),T=S.team;
   return (S.team.length>=teamN?`<button class="ghost sm tmore" data-tm="more">Tải thêm tin cũ</button>`:"")+S.team.map((m,i)=>{
     const d=new Date(m.at||0).toLocaleDateString("vi-VN",{weekday:"long",day:"2-digit",month:"2-digit"});const sep=d!==day?`<div class="tday">${esc(d)}</div>`:"";day=d;
     const j=m.job&&S.all.find(x=>x.id===m.job.id);
-    const chip=m.job?`<button class="jchip" data-tmjob="${esc(m.job.id)}" title="Mở job">${svi("folder")}${esc(m.job.code||"")}${m.job.label?" · "+esc(m.job.label):""}${m.from==="job"?" · trong job":""}</button>`:"";
-    return sep+`<div class="m${m.by===me()?" me":""}${mnMine(m)?" tagme":""}" data-mid="${esc(m.id||"")}">${msgReply(m)}<small>${m.by!==me()&&msgBot(m)?svi("bot","in"):""}${esc(m.by===me()?"Bạn":msgWho(m))} · ${tmTime(m.at)}${mnMine(m)?' · <b class="tagme-l">nhắc bạn</b>':""}${m.editedAt?" · đã sửa":""}</small>${chip}${mnText(m)}${msgActs(m)}</div>`+seenRow(sm,m,i===S.team.length-1)}).join("");
+    const chip=m.job?`<button class="jchip" data-tmjob="${esc(m.job.id)}" title="Mở job">${svi("folder")}<span>${esc(m.job.code||"")}${m.job.label?" · "+esc(m.job.label):""}${m.from==="job"?" · trong job":""}</span></button>`:"";
+    const nl=!nw&&S.teamNewFrom!=null&&m.by!==me()&&(m.at||0)>S.teamNewFrom?(nw=true,`<div class="tnew" id="tmNew"><span>Tin mới</span></div>`):"";
+    return sep+nl+`<div class="m${m.by===me()?" me":""}${mnMine(m)?" tagme":""}${msgRun(T,i)||sep?"":" cont"}" data-mid="${esc(m.id||"")}">${msgReply(m)}${msgHead(m,tmTime(m.at),msgRun(T,i)||!!sep)}${chip}${mnText(m)}${msgActs(m)}</div>`+seenRow(sm,m,i===S.team.length-1)}).join("");
 }
 function renderTeam(el){
   if(el.dataset.v!=="team"||!$("#tmList")){
-    el.dataset.v="team";
+    el.dataset.v="team";S.teamNewFrom=teamBase();S.teamNewShown=false;
     el.innerHTML=`<div class="teamchat"><div class="tm-h"><b>${svi("chat")}Chat chung</b><span class="muted tm-note">Cả nhóm trao đổi. Tin nhắn trong job ở Sổ chung cũng hiện ở đây, bấm mã job để mở job.</span></div>
       <div class="chat tm-list" id="tmList"></div>
       <div class="tm-in"><div id="tmJob"></div><div id="tmSug" class="tm-sug" hidden></div>
-        <div class="chatin"><button class="ghost" id="tmPick" title="Gắn job vào tin nhắn">${svi("clip")}</button><textarea id="tmTxt" rows="2" placeholder="Nhắn cho cả nhóm… (gõ # để gắn job)">${esc(S.teamDraft)}</textarea><button class="primary" id="tmSend">${ic("send")}Gửi</button></div></div></div>`;
+        <div class="chatin"><button class="ghost" id="tmPick" title="Gắn job vào tin nhắn (hoặc gõ #)">${svi("folder")}<span>Job</span></button><textarea id="tmTxt" rows="2" placeholder="Nhắn cho cả nhóm…">${esc(S.teamDraft)}</textarea><button class="primary" id="tmSend">${ic("send")}Gửi</button></div></div></div>`;
   }
   teamPaint(true);
 }
@@ -143,9 +146,10 @@ function teamPaint(force){
   if(S.view!=="team")return;
   const L=$("#tmList");if(!L)return;
   const atBottom=force||L.scrollHeight-L.scrollTop-L.clientHeight<80;
-  L.innerHTML=teamMsgs();if(atBottom)L.scrollTop=L.scrollHeight;
-  const mb=$("#tmMute");if(mb){mb.innerHTML=teamMuteOn?svi("belloff")+"Đã tắt báo":svi("bell")+"Đang báo";mb.title=teamMuteOn?"Bấm để bật lại thông báo Chat chung":"Bấm để tắt thông báo Chat chung trên mọi máy của bạn"}
-  const jb=$("#tmJob");if(jb){const j=S.teamJob&&S.all.find(x=>x.id===S.teamJob);jb.innerHTML=j?`<span class="jchip on">${svi("folder")}${esc(j.code)} · ${esc(jobLabel(j))}<button data-tm="unjob" aria-label="Bỏ gắn job">✕</button></span><span class="muted"> Tin này sẽ lưu cả vào Trao đổi của job.</span>`:""}
+  L.innerHTML=teamMsgs();
+  const jb=$("#tmJob");if(jb){const j=S.teamJob&&S.all.find(x=>x.id===S.teamJob);jb.innerHTML=j?`<span class="jchip on">${svi("folder")}<span>${esc(j.code)} · ${esc(jobLabel(j))}</span><button data-tm="unjob" aria-label="Bỏ gắn job">✕</button></span><span class="muted"> Tin này sẽ lưu cả vào Trao đổi của job.</span>`:""}
+  const nw=force&&!S.teamNewShown&&$("#tmNew"); /* mở Chat chung: cuộn tới vạch "Tin mới" (chỗ đọc dở), không nhảy xuống đáy */
+  if(nw){S.teamNewShown=true;L.scrollTop=Math.max(0,nw.offsetTop-L.offsetTop-60)}else if(atBottom)L.scrollTop=L.scrollHeight; /* cuộn sau khi ô nhập đổi cao (gắn job, Trả lời) */
   if(!document.hidden&&S.team.length){const last=Math.max(...S.team.map(m=>m.at||0));seenPush("team",last);if(last>teamSeen){teamSeen=last;teamSeenSave();teamBadge()}}
 }
 function teamSug(q){
@@ -159,6 +163,7 @@ async function teamSend(){
   const t=$("#tmTxt");const text=(t?.value||"").trim();if(!text)return;
   if(text.length>4000)return toast("Tin quá dài (tối đa 4000 ký tự).");
   const j=S.teamJob&&S.all.find(x=>x.id===S.teamJob);
+  S.teamNewFrom=null;
   const msg=Object.assign({text,by:me(),byName:window.SOJOB_USER||me(),at:Date.now()},mnTags("tmTxt",text),replyTake("team"));mnClose();
   const doc=j?Object.assign({job:{id:j.id,code:j.code,label:jobLabel(j)}},msg):msg;
   t.value="";S.teamDraft="";S.teamJob=null;teamSug(null);
@@ -181,10 +186,9 @@ document.addEventListener("click",async e=>{
   if(S.view!=="team")return;
   const c=e.target.closest("[data-tmjob]");if(c){e.preventDefault();openJobAny(c.dataset.tmjob);return}
   const p=e.target.closest("[data-tmpick]");if(p){e.preventDefault();S.teamJob=p.dataset.tmpick;const t=$("#tmTxt");if(t){t.value=t.value.replace(/#\S*$/,"").trimEnd();S.teamDraft=t.value;t.focus()}teamSug(null);teamPaint();return}
-  const b=e.target.closest("#tmSend,#tmPick,#tmMute,[data-tm]");if(!b)return;e.preventDefault();
+  const b=e.target.closest("#tmSend,#tmPick,[data-tm]");if(!b)return;e.preventDefault();
   if(b.id==="tmSend")return teamSend();
   if(b.id==="tmPick"){const box=$("#tmSug");if(box&&!box.hidden)return teamSug(null);teamSug("");$("#tmSugQ")?.focus();return}
-  if(b.id==="tmMute"){teamMuteOn=!teamMuteOn;teamPaint();toast(teamMuteOn?"Đã tắt thông báo Chat chung.":"Đã bật thông báo Chat chung.");try{await db.collection("push").doc(me()).set({muteTeam:teamMuteOn},{merge:true})}catch(x){}return}
   if(b.dataset.tm==="unjob"){S.teamJob=null;teamPaint();return}
   if(b.dataset.tm==="more")return teamMore();
 },true);

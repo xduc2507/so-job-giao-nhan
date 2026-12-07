@@ -192,9 +192,14 @@ $("#kbFab").addEventListener("click",()=>manualJob());
 $("#content").addEventListener("change",e=>{
   if(e.target.id==="kbGroup"){S.group=e.target.value;S.sel=null;renderAll(true);return}
   const td=e.target.dataset.ptodo;
-  if(td){const t=S.todos.find(x=>x.id===td);if(!t)return;t.done=true;t.doneAt=Date.now();saveDoc("todos/"+td,()=>{const b={...t};delete b.id;return b},0);setTimeout(()=>renderPlan($("#content")),250);return}
-  const p=e.target.dataset.ptask;if(!p)return;const[id,i]=p.split(":");const j=S.jobs.find(x=>x.id===id);if(!j)return;
-  j.tasks[+i].done=true;queueSave(j);setTimeout(()=>{renderAll(S.sel===id)},250);
+  /* tích xong: ô tô xanh, chữ gạch ngang, giữ 1,2 giây cho thấy "đã xong" rồi mới bớt khỏi danh sách; bấm nhầm thì Hoàn tác */
+  const row=e.target.closest(".plan-task");if(row&&(td||e.target.dataset.ptask))row.classList.add("pdone");
+  const later=fn=>setTimeout(fn,matchMedia("(prefers-reduced-motion: reduce)").matches?300:1200);
+  if(td){const t=S.todos.find(x=>x.id===td);if(!t)return;const save=()=>saveDoc("todos/"+td,()=>{const b={...t};delete b.id;return b},0);t.done=true;t.doneAt=Date.now();save();later(()=>renderPlan($("#content")));
+    toast("Đã xong: "+String(t.text||t.title||"việc").slice(0,60),{kind:"ok",act:"Hoàn tác",fn:()=>{t.done=false;delete t.doneAt;save();renderPlan($("#content"))}});return}
+  const p=e.target.dataset.ptask;if(!p)return;const[id,i]=p.split(":");const j=S.jobs.find(x=>x.id===id);if(!j)return;const tk=j.tasks[+i];
+  tk.done=true;queueSave(j);later(()=>{renderAll(S.sel===id)});
+  toast("Đã xong: "+String(tk.text||tk.t||"việc").slice(0,60)+" · "+j.code,{kind:"ok",act:"Hoàn tác",fn:()=>{tk.done=false;queueSave(j);renderAll(S.sel===id)}});
 });
 $("#content").addEventListener("input",e=>{
   const sl=e.target.dataset.stall;if(sl){S.stall[sl]=Math.max(0,Math.round(num(e.target.value)));saveTpl();return}

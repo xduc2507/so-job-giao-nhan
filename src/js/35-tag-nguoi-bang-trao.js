@@ -23,8 +23,13 @@ function mnTags(boxId,text){
   delete mnPicked[boxId];
   const o={};if(tags.length)o.tags=tags;if(all)o.tagAll=true;if(names.length)o.tagN=names;return o}
 const mnMine=m=>m.by!==me()&&(m.tagAll||(m.tags||[]).includes(me()));
-function mnText(m){ // chữ tin nhắn đã escape, tô xanh các @Tên
-  let h=emoIc(esc(m.text||""));
+const URL_RE=/\bhttps?:\/\/[^\s<>"']+/gi;
+function mnLink(u){u=u.replace(/[.,;:!?)\]}»"']+$/,"");let host=u;try{const x=new URL(u);host=x.hostname.replace(/^www\./,"")+(x.pathname.length>1||x.search?"/…":"")}catch(e){}
+  return {u,html:`<a class="mlink" href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="${esc(u)}">${esc(host)}</a>`}}
+function mnText(m){ // chữ tin nhắn đã escape, tô xanh các @Tên, link bấm được (mở thẻ mới)
+  const raw=String(m.text||"");let h="",i=0;
+  raw.replace(URL_RE,(x,at)=>{const L=mnLink(x);h+=emoIc(esc(raw.slice(i,at)))+L.html;i=at+L.u.length;return x});
+  h+=emoIc(esc(raw.slice(i)));
   (m.tagN||[]).slice().sort((a,b)=>b.length-a.length).forEach(n=>{const k=esc("@"+n);h=h.split(k).join(`<span class="mtag">${k}</span>`)});
   return h}
 // Khung gợi ý
@@ -107,7 +112,14 @@ function replyTake(ctx){const r=S.reply;if(!r||r.ctx!==ctx)return {};S.reply=nul
 function replyBar(){document.querySelectorAll(".rbar").forEach(x=>x.remove());const r=S.reply;if(!r)return;
   const box=document.querySelector(r.ctx==="job"?"#chatTxt":"#tmTxt")?.closest(".chatin");if(!box)return;
   const d=document.createElement("div");d.className="rbar";d.innerHTML=`<span><b>↩ Trả lời ${esc(r.by===me()?"tin của bạn":r.byName)}</b><span>${esc(r.text)}</span></span><button type="button" class="x" data-mact="unreply" aria-label="Bỏ trả lời">✕</button>`;
-  box.parentElement.insertBefore(d,box)}
+  box.parentElement.insertBefore(d,box);
+  const L=r.ctx==="job"?box.closest(".sec")?.querySelector(".chat"):$("#tmList");if(L)L.scrollTop=L.scrollHeight}
+/* đầu tin: người khác có vòng chữ cái + tên to, cùng màu với dòng "Đã xem"; tin liền mạch của cùng người chỉ ghi giờ; tin của mình chỉ ghi giờ */
+const msgRun=(ms,i)=>{const m=ms[i],p=ms[i-1];return !p||p.by!==m.by||new Date(p.at||0).toDateString()!==new Date(m.at||0).toDateString()||(m.at||0)-(p.at||0)>6e5||!!m.reply}
+function msgHead(m,t,first){const me_=m.by===me(),x=`${mnMine(m)?' · <b class="tagme-l">nhắc bạn</b>':""}${m.editedAt?" · đã sửa":""}`;
+  if(me_||!first)return `<small class="mh">${t}${x}</small>`;
+  const h=avHue(String(m.by||"").toLowerCase()),n=msgWho(m);
+  return `<small class="mh first" style="--h:${h}"><i class="av" aria-hidden="true">${msgBot(m)?svi("bot"):esc(avIni(n))}</i><b class="mw">${esc(n)}</b><span>${t}${x}</span></small>`}
 const msgList=ctx=>ctx==="job"?(S.chat[cur()?.id]||[]):(S.team||[]);
 async function msgDelete(ctx,m){
   if(!db||!(boss()||(m.by===me()&&Date.now()-(m.at||0)<MSG_EDIT_MS)))return;
@@ -117,11 +129,6 @@ async function msgDelete(ctx,m){
     const mir=await msgMirrors(ctx,m);
     await db.doc(ctx==="job"?"jobs/"+cur().id+"/chat/"+m.id:"teamchat/"+m.id).delete();
     for(const p of mir)await db.doc(p).delete().catch(()=>{});
-    toast("Đã xoá tin nhắn.");return;
-    if(ctx==="job"){const j=cur();await db.collection("jobs/"+j.id+"/chat").doc(m.id).delete();
-      const q=await db.collection("teamchat").where("at","==",m.at).get();for(const d of q.docs.filter(d=>d.data().by===m.by&&d.data().job?.id===j.id))await db.collection("teamchat").doc(d.id).delete().catch(()=>{})}
-    else{await db.collection("teamchat").doc(m.id).delete();
-      if(m.job&&m.job.id){const q=await db.collection("jobs/"+m.job.id+"/chat").where("at","==",m.at).get();for(const d of q.docs.filter(d=>d.data().by===m.by))await db.collection("jobs/"+m.job.id+"/chat").doc(d.id).delete().catch(()=>{})}}
     toast("Đã xoá tin nhắn.")
   }catch(e){toast(/permission/i.test(e?.code||e?.message||"")?"Quá 5 phút, không xoá được nữa.":"Chưa xoá được: "+(e?.message||e?.code||e))}}
 document.addEventListener("click",e=>{

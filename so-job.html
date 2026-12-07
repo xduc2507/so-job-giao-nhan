@@ -2369,6 +2369,115 @@ html.ios.mac.lg .kpis .kpi[data-kbsum="late"] small,html.ios.mac.lg .kpis .kpi[d
   html.kb-lock .kb-bar{gap:6px}
   html.kb-lock .kb-bar .sum{font-size:12.5px!important}
 }
+
+/* ===== Chat (12/2026): tên người gửi to, có màu riêng; link bấm được; nút Job; vạch Tin mới ===== */
+.chat .m small.mh{display:flex;align-items:center;flex-wrap:wrap;gap:2px 7px;font-size:12px;color:var(--muted);margin:0 0 3px;white-space:normal;line-height:1.3}
+.chat .m.me small.mh{justify-content:flex-end}
+.chat .m small.mh.first{margin-bottom:5px}
+.chat .m .mh .av{width:24px;height:24px;border-radius:50%;flex:none;display:inline-grid;place-items:center;background:hsl(var(--h,210) 50% 44%);color:#fff;font-style:normal;font-size:11.5px;font-weight:700}
+.chat .m .mh .av .svi{width:14px;height:14px;margin:0}
+.chat .m .mh .mw{font-size:13.5px;font-weight:700;color:hsl(var(--h,210) 55% 32%)}
+.chat .m.cont{margin-top:-4px}
+.chat .m a.mlink{color:var(--accent,#007AFF);font-weight:600;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;word-break:normal}
+.chat .m a.mlink:hover{text-decoration-thickness:2px}
+.chat .m .jchip{max-width:100%;min-width:0}
+.jchip>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jchip .svi{flex:none}
+#tmPick{display:inline-flex!important;align-items:center;gap:5px;font-size:14.5px!important;font-weight:650;padding:0 12px!important;min-height:44px}
+#tmPick .svi{width:18px;height:18px;margin:0!important}
+.tm-in .chatin textarea{min-width:0}
+.tnew{display:flex;align-items:center;gap:10px;margin:8px 0 6px;color:#C8372D;font-size:12.5px;font-weight:700;align-self:stretch}
+.tnew::before,.tnew::after{content:"";flex:1;height:1.5px;background:currentColor;opacity:.45;border-radius:2px}
+/* Chat chung trên laptop: bỏ cột FWD / Công ty (không lọc gì cho chat), khung tin không trải hai mép màn */
+@media (min-width:781px){
+  body.view-team #side{display:none!important}
+  body.view-team:not(.has-detail) .app{grid-template-columns:minmax(0,1fr)!important}
+}
+@media (min-width:1181px){
+  body.view-team.has-detail .app{grid-template-columns:minmax(380px,1fr) minmax(0,600px)!important}
+  body.view-team:not(.has-detail) .teamchat{max-width:980px;margin-left:auto;margin-right:auto;width:100%}
+}
+/* ===== Chuyển động gọn (12/2026), theo docs-research/hinh-dong.md =====
+   Bấm 120ms · đổi tab, toast, menu 200ms · phiếu, hộp thoại 280ms. Không nảy ở nút, tab, phiếu; đi ra nhanh hơn đi vào.
+   Chỉ động transform / opacity (không động filter:blur). Máy bật giảm chuyển động: tắt dịch chuyển, giữ đổi màu. */
+:root{--t-nhanh:120ms;--t-vua:200ms;--t-cham:280ms;--e-ra:cubic-bezier(.2,.8,.2,1);--e-vao:cubic-bezier(.4,0,1,1);--e-doi:cubic-bezier(.4,0,.2,1);--e-nay:cubic-bezier(.3,1.3,.5,1)}
+/* nút, thẻ, viên chọn tab: phản hồi ngay, không dẻo */
+html.ios button{transition:transform var(--t-nhanh) var(--e-doi),background-color var(--t-nhanh) ease,color var(--t-nhanh) ease,filter var(--t-nhanh) ease,opacity var(--t-nhanh) ease}
+html.ios button:active:not(:disabled){transform:scale(.97)!important;transition:transform 80ms var(--e-doi),filter 80ms ease}
+html.ios .kc,html.ios .row,html.ios .g{transition:transform var(--t-nhanh) var(--e-doi),box-shadow var(--t-vua) ease,background-color var(--t-nhanh) ease}
+html.ios .kc:active,html.ios .row:active{transform:scale(.98)!important;transition:transform 80ms var(--e-doi)}
+html.ios .tabs>button,html.ios .top .space>button{transition:color var(--t-vua) ease,transform var(--t-nhanh) var(--e-doi)}
+html.ios .ios-ind{transition:left var(--t-vua) var(--e-doi),width var(--t-vua) var(--e-doi),top var(--t-vua) var(--e-doi),height var(--t-vua) var(--e-doi),transform var(--t-nhanh) var(--e-doi)}
+html.ios .tabs:active>.ios-ind,html.ios .top .space:active>.ios-ind{transform:scale(.98);transition:left var(--t-vua) var(--e-doi),width var(--t-vua) var(--e-doi),transform var(--t-nhanh) var(--e-doi)}
+@media (max-width:780px){html.ios .bar .tabs>button .ic-fa{transition:transform var(--t-nhanh) var(--e-doi)}}
+/* đổi tab: trang mới mờ vào + nhích lên 6px; bỏ trượt ngang (đỡ chóng mặt) */
+::view-transition-group(ios-content){animation-duration:var(--t-vua)}
+html.ios::view-transition-old(ios-content){animation:var(--t-nhanh) ease both cd-out}
+html.ios::view-transition-new(ios-content),html.ios[data-vt="r"]::view-transition-new(ios-content),html.ios[data-vt="l"]::view-transition-new(ios-content){animation:var(--t-vua) var(--e-ra) both cd-rise}
+@keyframes cd-out{to{opacity:0}}
+@keyframes cd-rise{from{opacity:0;transform:translateY(6px)}}
+/* phiếu job: máy tính trượt 24px + mờ vào; điện thoại vẫn đẩy từ phải nhưng ngắn hơn */
+html.ios #detail.ios-in{animation:cd-pane var(--t-cham) var(--e-ra) both}
+@keyframes cd-pane{from{opacity:0;transform:translateX(24px)}}
+html.ios body.view-board.has-detail #detail.ios-in{animation:ios-push .34s var(--e-ra) both}
+@media (max-width:780px){
+  html.ios body.has-detail #detail.ios-in{animation:ios-push .34s var(--e-ra) both}
+  html.ios #main>:not(.bar){transition:transform .34s var(--e-ra)}
+}
+/* hộp thoại */
+html.ios .modal:not([hidden]){animation:ios-dim var(--t-vua) ease both}
+html.ios .modal:not([hidden]) .sheet,html.ios .dbbox .sheet{animation:cd-sheet var(--t-cham) var(--e-ra) both}
+html.ios .modal.ios-out{animation:ios-undim 180ms ease both}
+html.ios .modal.ios-out .sheet{animation:cd-sheet-out 180ms var(--e-vao) both}
+@keyframes cd-sheet{from{opacity:0;transform:scale(.97) translateY(8px)}}
+@keyframes cd-sheet-out{to{opacity:0;transform:scale(.98) translateY(6px)}}
+@media (max-width:780px){
+  html.ios .modal:not([hidden]) .sheet,html.ios .dbbox .sheet{animation:ios-sheet .3s var(--e-ra) both}
+  html.ios .modal.ios-out .sheet{animation:ios-sheet-out .2s var(--e-vao) both}
+}
+html.ios .modal.genie-on .sheet{animation:none!important}
+html.ios .modal.ios-out:has(.sheet[style*="hidden"]) .sheet{animation:none!important}
+/* menu, bảng thông báo, gợi ý: mờ dần + phóng từ 96%, không làm mờ (blur) cho đỡ giật máy yếu */
+html.ios .kmenu,html.ios .npanel:not([hidden]),html.ios .tm-sug,html.ios #chatPops .cpop,html.ios .tmenu{animation:cd-menu 160ms var(--e-ra) both}
+@keyframes cd-menu{from{opacity:0;transform:scale(.96)}}
+/* toast: mờ vào + nhích 8px, ra 150ms; có nút Hoàn tác thì có vạch mảnh co dần cho biết còn bao lâu */
+html.ios #toast:not([hidden]){animation:cd-toast var(--t-vua) var(--e-ra) both}
+html.ios #toast.ios-out{animation:cd-toast-out 150ms var(--e-vao) both}
+@keyframes cd-toast{from{opacity:0;transform:translateX(-50%) translateY(-8px)}to{transform:translateX(-50%)}}
+@keyframes cd-toast-out{from{transform:translateX(-50%)}to{opacity:0;transform:translateX(-50%) translateY(-8px)}}
+#toast{position:fixed;overflow:hidden}
+#toast .tt-bar{position:absolute;left:14px;right:14px;bottom:3px;height:2px;border-radius:2px;background:currentColor;opacity:.28;transform-origin:left;animation:cd-bar 8s linear both;pointer-events:none}
+@keyframes cd-bar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+/* số đỏ: bật nhẹ 8%, không phóng 120% */
+.cbadge.pop,.tbadge.pop{animation:cd-badge 260ms var(--e-nay) both}
+@keyframes cd-badge{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+/* bảng thông báo: dòng chưa đọc có nền hồng nhạt phai dần trong 2,4 giây */
+.npanel .np-i.unread{position:relative}
+.npanel .np-i.unread::after{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(255,59,48,.10);pointer-events:none;animation:cd-new 2.4s ease-out .2s both}
+@keyframes cd-new{from{opacity:1}to{opacity:0}}
+/* khung xám lúc tải: chỉ hiện nếu chờ quá 300ms (mạng nhanh thì không chớp xám) */
+.skel{animation:cd-skel var(--t-vua) ease .3s both}
+@keyframes cd-skel{from{opacity:0}}
+/* job vừa tạo từ email: nháy viền theo màu nhấn */
+@keyframes mjFlash{0%,40%{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent,#007AFF) 55%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+/* Quy trình: cột đích sáng khi kéo qua; thẻ vừa thả nháy viền một lần, số đếm cột nhún */
+.kb .col.over{background:color-mix(in srgb,var(--c,var(--accent)) 7%,transparent)!important;transition:background-color var(--t-nhanh) ease}
+.kb .kc.kc-land{animation:cd-land .9s var(--e-ra) both}
+@keyframes cd-land{0%{box-shadow:0 0 0 3px color-mix(in srgb,var(--c,var(--accent)) 60%,transparent)}100%{box-shadow:0 0 0 3px transparent}}
+.col-h .n.n-bump{display:inline-block;animation:cd-bump 260ms var(--e-nay)}
+@keyframes cd-bump{50%{transform:scale(1.18)}}
+/* tích xong việc: ô xanh, chữ gạch ngang mờ đi */
+.plan-task label{transition:color var(--t-vua) ease,opacity var(--t-vua) ease}
+.plan-task.pdone label{text-decoration:line-through;text-decoration-color:color-mix(in srgb,currentColor 60%,transparent);opacity:.55}
+.plan-task.pdone input{accent-color:#34C759}
+.plan-task.pdone{animation:cd-done 260ms var(--e-ra)}
+@keyframes cd-done{from{background:rgba(52,199,89,.14)}}
+/* giảm chuyển động: tắt dịch chuyển, phóng, lăn; vẫn giữ đổi màu ngắn để biết trạng thái đổi */
+@media (prefers-reduced-motion:reduce){
+  html.ios *,html.ios *::before{transition-property:color,background-color,border-color,opacity!important;transition-duration:.12s!important}
+  #toast .tt-bar{animation:none;opacity:0}
+  .kb .kc.kc-land,.col-h .n.n-bump,.npanel .np-i.unread::after{animation:none}
+}
 /* Tab Hôm nay = Lịch tuần/tháng + Tờ khai + Cần xử lý ngay (12/2026). Dùng var(--accent) (màu nhấn của giao diện macOS). */
 #main .cal{--c-xe:#ECE6F7;--c-xe-i:#4B2A86;--c-do:#FBE3E5;--c-do-i:#A3151F;--c-cam:#FCEBD5;--c-cam-i:#7A3E00;--c-job:#E4EDF6;--c-job-i:#1F4568;--c-hen:#DFF0EC;--c-hen-i:#1B5A53;--c-note:#FFF3C4;--c-note-i:#4A3A00;
   --cal-card:var(--surface,#fff);--cal-line:color-mix(in oklab,var(--line,#ddd) 80%,transparent);
@@ -2679,6 +2788,17 @@ html.ios.mac.lg .kpis .kpi[data-kbsum="late"] small,html.ios.mac.lg .kpis .kpi[d
   #main .tb .mu>.tb-b.op,#main .tb .mu>.av{display:none}
   #main .tb .mu{grid-template-columns:28px minmax(0,1fr)}
 }
+/* hết việc gấp: cốc cà phê nét màu nhấn tự vẽ một lần (lần sau hiện tĩnh) */
+#main .tb .tb-cup{flex-direction:column;align-items:center;text-align:center;gap:6px;padding:22px 8px 18px}
+#main .tb .tb-cup .cup{width:60px;height:60px;color:var(--accent)}
+#main .tb .tb-cup .cup path{stroke-dasharray:1;stroke-dashoffset:0}
+#main .tb .tb-cup .cup .st{opacity:.55}
+#main .tb .tb-cup .cup.draw path{animation:tbDraw 650ms var(--e-ra,ease) both}
+#main .tb .tb-cup .cup.draw .st{animation-delay:350ms}
+#main .tb .tb-cup .cup.draw+span{animation:tbFade 300ms ease 350ms both}
+@keyframes tbDraw{from{stroke-dashoffset:1}}
+@keyframes tbFade{from{opacity:0;transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){#main .tb .tb-cup .cup.draw path,#main .tb .tb-cup .cup.draw+span{animation:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgf" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="b"/><feDisplacementMap in="SourceGraphic" in2="b" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -3055,7 +3175,10 @@ function preVal(j,id){
 async function moveAndRender(j,target){const snap=JSON.parse(JSON.stringify(j)),from=j.status;const ok=await moveJob(j,target);
   if(ok)toast(`${j.code}: ${SHORT[from]||from} → ${j.status}`,{kind:"ok",act:"Hoàn tác",fn:()=>{if(j.status!==target)return;Object.keys(j).forEach(k=>{if(!(k in snap))delete j[k]});Object.assign(j,snap);queueSave(j);renderAll(S.sel===j.id);toast(`Đã đưa ${j.code} về “${from}”.`)}});
   if(ok){const m=$("#toast .tt-m");if(m)m.insertAdjacentHTML("afterbegin",svi("ok","tk-ok sym-draw"))} // ✓ vẽ nét khi chuyển xong
-  renderAll(S.sel===j.id)}
+  renderAll(S.sel===j.id);
+  if(ok&&S.view==="board")requestAnimationFrame(()=>{const c=document.querySelector(`.kb [data-drag="${CSS.escape(j.id)}"],.kb [data-open="${CSS.escape(j.id)}"]`);if(!c)return; /* thẻ vừa thả: nháy viền một lần ở chỗ mới, số đếm cột nhún nhẹ */
+    c.classList.remove("kc-land");void c.offsetWidth;c.classList.add("kc-land");setTimeout(()=>c.classList.remove("kc-land"),900);
+    const h=c.closest(".col")?.querySelector(".col-h .n,.col-h .cnt,.col-h i,.col-h b");if(h){h.classList.remove("n-bump");void h.offsetWidth;h.classList.add("n-bump")}})}
 function ask({title,text,fields=[],ok,danger}){
   return new Promise(res=>{
     const d=document.createElement("div");d.className="modal ask";
@@ -4126,9 +4249,14 @@ $("#kbFab").addEventListener("click",()=>manualJob());
 $("#content").addEventListener("change",e=>{
   if(e.target.id==="kbGroup"){S.group=e.target.value;S.sel=null;renderAll(true);return}
   const td=e.target.dataset.ptodo;
-  if(td){const t=S.todos.find(x=>x.id===td);if(!t)return;t.done=true;t.doneAt=Date.now();saveDoc("todos/"+td,()=>{const b={...t};delete b.id;return b},0);setTimeout(()=>renderPlan($("#content")),250);return}
-  const p=e.target.dataset.ptask;if(!p)return;const[id,i]=p.split(":");const j=S.jobs.find(x=>x.id===id);if(!j)return;
-  j.tasks[+i].done=true;queueSave(j);setTimeout(()=>{renderAll(S.sel===id)},250);
+  /* tích xong: ô tô xanh, chữ gạch ngang, giữ 1,2 giây cho thấy "đã xong" rồi mới bớt khỏi danh sách; bấm nhầm thì Hoàn tác */
+  const row=e.target.closest(".plan-task");if(row&&(td||e.target.dataset.ptask))row.classList.add("pdone");
+  const later=fn=>setTimeout(fn,matchMedia("(prefers-reduced-motion: reduce)").matches?300:1200);
+  if(td){const t=S.todos.find(x=>x.id===td);if(!t)return;const save=()=>saveDoc("todos/"+td,()=>{const b={...t};delete b.id;return b},0);t.done=true;t.doneAt=Date.now();save();later(()=>renderPlan($("#content")));
+    toast("Đã xong: "+String(t.text||t.title||"việc").slice(0,60),{kind:"ok",act:"Hoàn tác",fn:()=>{t.done=false;delete t.doneAt;save();renderPlan($("#content"))}});return}
+  const p=e.target.dataset.ptask;if(!p)return;const[id,i]=p.split(":");const j=S.jobs.find(x=>x.id===id);if(!j)return;const tk=j.tasks[+i];
+  tk.done=true;queueSave(j);later(()=>{renderAll(S.sel===id)});
+  toast("Đã xong: "+String(tk.text||tk.t||"việc").slice(0,60)+" · "+j.code,{kind:"ok",act:"Hoàn tác",fn:()=>{tk.done=false;queueSave(j);renderAll(S.sel===id)}});
 });
 $("#content").addEventListener("input",e=>{
   const sl=e.target.dataset.stall;if(sl){S.stall[sl]=Math.max(0,Math.round(num(e.target.value)));saveTpl();return}
@@ -4738,7 +4866,7 @@ function chatMsgs(id){
   const ms=S.chat[id];if(!ms)return `<div class="none"><span class="spin"></span> Đang tải…</div>`;
   if(!ms.length)return `<div class="none">Chưa có trao đổi nào. Gõ tin bên dưới, mọi người thấy job này đều đọc được.</div>`;
   const sm=seenMap(id,ms);
-  return ms.map((m,i)=>`<div class="m${m.by===me()?" me":""}${mnMine(m)?" tagme":""}" data-mid="${esc(m.id||"")}">${msgReply(m)}<small>${m.by===me()?"":`<b>${msgBot(m)?svi("bot","in"):""}${esc(msgWho(m))}</b> · `}${hm(m.at)}${mnMine(m)?' · <b class="tagme-l">nhắc bạn</b>':""}${m.editedAt?" · đã sửa":""}</small>${mnText(m)}${msgActs(m)}</div>`+seenRow(sm,m,i===ms.length-1)).join("");
+  return ms.map((m,i)=>`<div class="m${m.by===me()?" me":""}${mnMine(m)?" tagme":""}" data-mid="${esc(m.id||"")}">${msgReply(m)}${msgHead(m,hm(m.at),msgRun(ms,i))}${mnText(m)}${msgActs(m)}</div>`+seenRow(sm,m,i===ms.length-1)).join("");
 }
 function dlRow(j){const k=dayDiff(j.deadline),open=isOpen(j.status);
   const tag=!j.deadline?`<span class="dltag none">Chưa đặt hạn</span>`:!open?"":k<0?`<span class="dltag late">${svi("warn")}Quá hạn ${-k} ngày</span>`:k===0?`<span class="dltag today">Hôm nay</span>`:`<span class="dltag ${k<=2?"soon":""}">Còn ${k} ngày</span>`;
@@ -4860,8 +4988,13 @@ function mnTags(boxId,text){
   delete mnPicked[boxId];
   const o={};if(tags.length)o.tags=tags;if(all)o.tagAll=true;if(names.length)o.tagN=names;return o}
 const mnMine=m=>m.by!==me()&&(m.tagAll||(m.tags||[]).includes(me()));
-function mnText(m){ // chữ tin nhắn đã escape, tô xanh các @Tên
-  let h=emoIc(esc(m.text||""));
+const URL_RE=/\bhttps?:\/\/[^\s<>"']+/gi;
+function mnLink(u){u=u.replace(/[.,;:!?)\]}»"']+$/,"");let host=u;try{const x=new URL(u);host=x.hostname.replace(/^www\./,"")+(x.pathname.length>1||x.search?"/…":"")}catch(e){}
+  return {u,html:`<a class="mlink" href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="${esc(u)}">${esc(host)}</a>`}}
+function mnText(m){ // chữ tin nhắn đã escape, tô xanh các @Tên, link bấm được (mở thẻ mới)
+  const raw=String(m.text||"");let h="",i=0;
+  raw.replace(URL_RE,(x,at)=>{const L=mnLink(x);h+=emoIc(esc(raw.slice(i,at)))+L.html;i=at+L.u.length;return x});
+  h+=emoIc(esc(raw.slice(i)));
   (m.tagN||[]).slice().sort((a,b)=>b.length-a.length).forEach(n=>{const k=esc("@"+n);h=h.split(k).join(`<span class="mtag">${k}</span>`)});
   return h}
 // Khung gợi ý
@@ -4944,7 +5077,14 @@ function replyTake(ctx){const r=S.reply;if(!r||r.ctx!==ctx)return {};S.reply=nul
 function replyBar(){document.querySelectorAll(".rbar").forEach(x=>x.remove());const r=S.reply;if(!r)return;
   const box=document.querySelector(r.ctx==="job"?"#chatTxt":"#tmTxt")?.closest(".chatin");if(!box)return;
   const d=document.createElement("div");d.className="rbar";d.innerHTML=`<span><b>↩ Trả lời ${esc(r.by===me()?"tin của bạn":r.byName)}</b><span>${esc(r.text)}</span></span><button type="button" class="x" data-mact="unreply" aria-label="Bỏ trả lời">✕</button>`;
-  box.parentElement.insertBefore(d,box)}
+  box.parentElement.insertBefore(d,box);
+  const L=r.ctx==="job"?box.closest(".sec")?.querySelector(".chat"):$("#tmList");if(L)L.scrollTop=L.scrollHeight}
+/* đầu tin: người khác có vòng chữ cái + tên to, cùng màu với dòng "Đã xem"; tin liền mạch của cùng người chỉ ghi giờ; tin của mình chỉ ghi giờ */
+const msgRun=(ms,i)=>{const m=ms[i],p=ms[i-1];return !p||p.by!==m.by||new Date(p.at||0).toDateString()!==new Date(m.at||0).toDateString()||(m.at||0)-(p.at||0)>6e5||!!m.reply}
+function msgHead(m,t,first){const me_=m.by===me(),x=`${mnMine(m)?' · <b class="tagme-l">nhắc bạn</b>':""}${m.editedAt?" · đã sửa":""}`;
+  if(me_||!first)return `<small class="mh">${t}${x}</small>`;
+  const h=avHue(String(m.by||"").toLowerCase()),n=msgWho(m);
+  return `<small class="mh first" style="--h:${h}"><i class="av" aria-hidden="true">${msgBot(m)?svi("bot"):esc(avIni(n))}</i><b class="mw">${esc(n)}</b><span>${t}${x}</span></small>`}
 const msgList=ctx=>ctx==="job"?(S.chat[cur()?.id]||[]):(S.team||[]);
 async function msgDelete(ctx,m){
   if(!db||!(boss()||(m.by===me()&&Date.now()-(m.at||0)<MSG_EDIT_MS)))return;
@@ -4954,11 +5094,6 @@ async function msgDelete(ctx,m){
     const mir=await msgMirrors(ctx,m);
     await db.doc(ctx==="job"?"jobs/"+cur().id+"/chat/"+m.id:"teamchat/"+m.id).delete();
     for(const p of mir)await db.doc(p).delete().catch(()=>{});
-    toast("Đã xoá tin nhắn.");return;
-    if(ctx==="job"){const j=cur();await db.collection("jobs/"+j.id+"/chat").doc(m.id).delete();
-      const q=await db.collection("teamchat").where("at","==",m.at).get();for(const d of q.docs.filter(d=>d.data().by===m.by&&d.data().job?.id===j.id))await db.collection("teamchat").doc(d.id).delete().catch(()=>{})}
-    else{await db.collection("teamchat").doc(m.id).delete();
-      if(m.job&&m.job.id){const q=await db.collection("jobs/"+m.job.id+"/chat").where("at","==",m.at).get();for(const d of q.docs.filter(d=>d.data().by===m.by))await db.collection("jobs/"+m.job.id+"/chat").doc(d.id).delete().catch(()=>{})}}
     toast("Đã xoá tin nhắn.")
   }catch(e){toast(/permission/i.test(e?.code||e?.message||"")?"Quá 5 phút, không xoá được nữa.":"Chưa xoá được: "+(e?.message||e?.code||e))}}
 document.addEventListener("click",e=>{
@@ -5919,7 +6054,7 @@ function tdWait(){const G=[],since=j=>(j.tkCheck&&j.tkCheck.since)||Number(j.sta
     ${g.rows.slice(0,MAX).map(r=>`<button type="button" class="ghost wr${r.late?" late":""}" data-tdopen="${esc(r.j.id)}"><span class="tx"><b><span class="mono">${esc(r.j.code)}</span> ${esc(custShort(r.j))}</b><small>${esc(String(r.d).slice(0,80))}</small></span>${r.s?`<span class="since">${esc(r.s)}</span>`:""}</button>`).join("")}
     ${g.rows.length>MAX?(g.pay?`<button type="button" class="ghost wmore" data-calpay>Xem cả ${g.rows.length} lô ở Báo cáo ›</button>`:`<button type="button" class="ghost wmore" data-tdmode="lich" data-v="tk">Còn ${g.rows.length-MAX} lô nữa ›</button>`):""}</div>`).join("")
     :`<div class="tb-e">Không có lô nào đang phải chờ.</div>`}
-function renderBrief(el,H){const T=TODAY(),h=new Date().getHours(),nm=tdFirst(window.SOJOB_USER||"");
+function renderBrief(el,H){const cupNow=!H.rows.length&&!S.tdCupSeen;const T=TODAY(),h=new Date().getHours(),nm=tdFirst(window.SOJOB_USER||"");
   const A=tdAgenda(T),nTk=calTkCols().reduce((a,c)=>a+c[3].length,0),C=calTkCols(),nHq=C[0][3].length+C[1][3].length;
   const R=H.rows,nb=R.filter(r=>r.lv==="bad").length,lk=(g,t,c)=>`<button type="button" class="ghost lk${c?" r":""}" data-tdgo="${g}">${t}</button>`;
   let s1=R.length?`Hôm nay có ${lk("must",R.length+" việc phải xong")}${nb?`, trong đó ${lk("must",nb+" việc gấp","r")}`:""}.`:`Hôm nay chưa có việc gì gấp.`;
@@ -5938,11 +6073,11 @@ function renderBrief(el,H){const T=TODAY(),h=new Date().getHours(),nm=tdFirst(wi
     <h1>${sent}</h1>${tdYest()}</section>
     <div class="tb-cols">
       <section class="tb-p" id="td-must"><div class="tb-ph"><h2>${svi("flag")}Phải xong hôm nay</h2><span class="cnt${R.length?"":" z"}">${R.length}</span><span class="sp"></span><span class="tb-hint">gấp nhất ở trên</span></div>
-        ${R.length?`<ol class="mus">${mu}</ol>`:`<div class="tb-e ok">${svi("party")}Không có việc nào gấp. Ngày nhẹ nhàng!</div>`}
+        ${R.length?`<ol class="mus">${mu}</ol>`:`<div class="tb-e ok tb-cup"><svg class="cup${S.tdCupSeen?"":" draw"}" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M14 26h30v14a12 12 0 0 1-12 12h-6a12 12 0 0 1-12-12z"/><path pathLength="1" d="M44 30h4a6 6 0 0 1 0 12h-5"/><path pathLength="1" d="M10 56h40"/><path class="st" pathLength="1" d="M24 19c-2-3 2-5 0-8M32 19c-2-3 2-5 0-8"/></svg><span>Không có việc nào gấp. Ngày nhẹ nhàng!</span></div>`}
         ${R.length>MAX?`<button type="button" class="ghost wmore" data-tdmustall>${S.tdMustAll?"Thu gọn":`Xem thêm ${R.length-MAX} việc`}</button>`:""}${tg}</section>
       <section class="tb-p" id="td-ag"><div class="tb-ph"><h2>${svi("cal")}Lịch trong ngày</h2><span class="sp"></span>${calAdd(T,"Ghi chú")}</div>${A.html}</section>
       <section class="tb-p" id="td-wait"><div class="tb-ph"><h2>${svi("hour")}Đang chờ người khác</h2></div>${tdWait()}</section>
-    </div></div>`}
+    </div></div>`;if(cupNow)S.tdCupSeen=true}
 
 /* ---------- vẽ tab ---------- */
 function renderToday(el){
@@ -6072,14 +6207,16 @@ document.addEventListener("click",async e=>{
 });
 /* ---------- Chat chung: cả nhóm trao đổi, gắn job bấm được ---------- */
 const TEAM_PAGE=200;
-let teamSub=null,teamN=TEAM_PAGE,teamPopFrom=Date.now(),teamMuteOn=false;
+let teamSub=null,teamN=TEAM_PAGE,teamPopFrom=Date.now();
 S.team=[];S.teamJob=null;S.teamDraft="";
 const teamOn=()=>team()&&SPACE!=="mine";
 const teamPickable=()=>S.all.filter(j=>j.shared&&isOpen(j.status)).sort((a,b)=>(b.chatAt||b.createdAt||0)-(a.chatAt||a.createdAt||0));
 const jobLabel=j=>String(j.company||j.title||"").slice(0,32);
 let teamSeen=(()=>{try{return +localStorage.getItem("sojob.teamSeen")||0}catch(e){return 0}})();
 const teamSeenSave=()=>{try{localStorage.setItem("sojob.teamSeen",String(teamSeen))}catch(e){}};
-const teamUnread=()=>S.team.filter(m=>m.by!==me()&&(m.at||0)>teamSeen).length;
+/* mốc đã đọc theo người (teamseen/{email} trên máy chủ), không theo máy: đọc trên điện thoại thì laptop cũng hết chấm đỏ */
+const teamBase=()=>{const r=(S.seen.team||[]).find(x=>String(x.mail||"").toLowerCase()===me());return Math.max(teamSeen,(r&&r.at)||0)};
+const teamUnread=()=>{const b=teamBase();return S.team.filter(m=>m.by!==me()&&(m.at||0)>b).length};
 function teamWatch(){
   seenWatch("team");
   if(!team()||!db||teamSub)return;
@@ -6088,7 +6225,7 @@ function teamWatch(){
       const list=snap.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(a.at||0)-(b.at||0));
       const fresh=list.filter(m=>(m.at||0)>teamPopFrom&&m.by!==me()&&!m.job);
       S.team=list;teamPopFrom=Math.max(teamPopFrom,...list.map(m=>m.at||0));
-      if(fresh.length&&!(S.view==="team"&&!document.hidden)&&!teamMuteOn&&!mineOn())teamPop(fresh[fresh.length-1],fresh.length);
+      if(fresh.length&&!(S.view==="team"&&!document.hidden)&&!mineOn())teamPop(fresh[fresh.length-1],fresh.length);
       teamPaint();
     },e=>{S.teamErr=e?.message||e?.code||"lỗi";teamPaint()});
   }catch(e){S.teamErr=String(e)}
@@ -6108,21 +6245,22 @@ function teamBadge(){try{nbellPaint()}catch(e){}const b=$("#teamBadge"),t=docume
 const tmTime=at=>{const d=new Date(at||0),t=new Date();const hm=d.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"});return d.toDateString()===t.toDateString()?hm:hm+" "+d.toLocaleDateString("vi-VN",{day:"2-digit",month:"2-digit"})};
 function teamMsgs(){
   if(S.teamErr&&!S.team.length)return `<div class="none">Chưa đọc được Chat chung: ${esc(S.teamErr)}</div>`;
-  if(!S.team.length)return `<div class="none">Chưa có tin nào. Nhắn cho cả nhóm ở ô bên dưới, bấm nút kẹp giấy hoặc gõ # để gắn job.</div>`;
-  let day="";const sm=seenMap("team",S.team);
+  if(!S.team.length)return `<div class="none">Chưa có tin nào. Nhắn cho cả nhóm ở ô bên dưới, bấm nút Job hoặc gõ # để gắn job.</div>`;
+  let day="",nw=false;const sm=seenMap("team",S.team),T=S.team;
   return (S.team.length>=teamN?`<button class="ghost sm tmore" data-tm="more">Tải thêm tin cũ</button>`:"")+S.team.map((m,i)=>{
     const d=new Date(m.at||0).toLocaleDateString("vi-VN",{weekday:"long",day:"2-digit",month:"2-digit"});const sep=d!==day?`<div class="tday">${esc(d)}</div>`:"";day=d;
     const j=m.job&&S.all.find(x=>x.id===m.job.id);
-    const chip=m.job?`<button class="jchip" data-tmjob="${esc(m.job.id)}" title="Mở job">${svi("folder")}${esc(m.job.code||"")}${m.job.label?" · "+esc(m.job.label):""}${m.from==="job"?" · trong job":""}</button>`:"";
-    return sep+`<div class="m${m.by===me()?" me":""}${mnMine(m)?" tagme":""}" data-mid="${esc(m.id||"")}">${msgReply(m)}<small>${m.by!==me()&&msgBot(m)?svi("bot","in"):""}${esc(m.by===me()?"Bạn":msgWho(m))} · ${tmTime(m.at)}${mnMine(m)?' · <b class="tagme-l">nhắc bạn</b>':""}${m.editedAt?" · đã sửa":""}</small>${chip}${mnText(m)}${msgActs(m)}</div>`+seenRow(sm,m,i===S.team.length-1)}).join("");
+    const chip=m.job?`<button class="jchip" data-tmjob="${esc(m.job.id)}" title="Mở job">${svi("folder")}<span>${esc(m.job.code||"")}${m.job.label?" · "+esc(m.job.label):""}${m.from==="job"?" · trong job":""}</span></button>`:"";
+    const nl=!nw&&S.teamNewFrom!=null&&m.by!==me()&&(m.at||0)>S.teamNewFrom?(nw=true,`<div class="tnew" id="tmNew"><span>Tin mới</span></div>`):"";
+    return sep+nl+`<div class="m${m.by===me()?" me":""}${mnMine(m)?" tagme":""}${msgRun(T,i)||sep?"":" cont"}" data-mid="${esc(m.id||"")}">${msgReply(m)}${msgHead(m,tmTime(m.at),msgRun(T,i)||!!sep)}${chip}${mnText(m)}${msgActs(m)}</div>`+seenRow(sm,m,i===S.team.length-1)}).join("");
 }
 function renderTeam(el){
   if(el.dataset.v!=="team"||!$("#tmList")){
-    el.dataset.v="team";
+    el.dataset.v="team";S.teamNewFrom=teamBase();S.teamNewShown=false;
     el.innerHTML=`<div class="teamchat"><div class="tm-h"><b>${svi("chat")}Chat chung</b><span class="muted tm-note">Cả nhóm trao đổi. Tin nhắn trong job ở Sổ chung cũng hiện ở đây, bấm mã job để mở job.</span></div>
       <div class="chat tm-list" id="tmList"></div>
       <div class="tm-in"><div id="tmJob"></div><div id="tmSug" class="tm-sug" hidden></div>
-        <div class="chatin"><button class="ghost" id="tmPick" title="Gắn job vào tin nhắn">${svi("clip")}</button><textarea id="tmTxt" rows="2" placeholder="Nhắn cho cả nhóm… (gõ # để gắn job)">${esc(S.teamDraft)}</textarea><button class="primary" id="tmSend">${ic("send")}Gửi</button></div></div></div>`;
+        <div class="chatin"><button class="ghost" id="tmPick" title="Gắn job vào tin nhắn (hoặc gõ #)">${svi("folder")}<span>Job</span></button><textarea id="tmTxt" rows="2" placeholder="Nhắn cho cả nhóm…">${esc(S.teamDraft)}</textarea><button class="primary" id="tmSend">${ic("send")}Gửi</button></div></div></div>`;
   }
   teamPaint(true);
 }
@@ -6136,9 +6274,10 @@ function teamPaint(force){
   if(S.view!=="team")return;
   const L=$("#tmList");if(!L)return;
   const atBottom=force||L.scrollHeight-L.scrollTop-L.clientHeight<80;
-  L.innerHTML=teamMsgs();if(atBottom)L.scrollTop=L.scrollHeight;
-  const mb=$("#tmMute");if(mb){mb.innerHTML=teamMuteOn?svi("belloff")+"Đã tắt báo":svi("bell")+"Đang báo";mb.title=teamMuteOn?"Bấm để bật lại thông báo Chat chung":"Bấm để tắt thông báo Chat chung trên mọi máy của bạn"}
-  const jb=$("#tmJob");if(jb){const j=S.teamJob&&S.all.find(x=>x.id===S.teamJob);jb.innerHTML=j?`<span class="jchip on">${svi("folder")}${esc(j.code)} · ${esc(jobLabel(j))}<button data-tm="unjob" aria-label="Bỏ gắn job">✕</button></span><span class="muted"> Tin này sẽ lưu cả vào Trao đổi của job.</span>`:""}
+  L.innerHTML=teamMsgs();
+  const jb=$("#tmJob");if(jb){const j=S.teamJob&&S.all.find(x=>x.id===S.teamJob);jb.innerHTML=j?`<span class="jchip on">${svi("folder")}<span>${esc(j.code)} · ${esc(jobLabel(j))}</span><button data-tm="unjob" aria-label="Bỏ gắn job">✕</button></span><span class="muted"> Tin này sẽ lưu cả vào Trao đổi của job.</span>`:""}
+  const nw=force&&!S.teamNewShown&&$("#tmNew"); /* mở Chat chung: cuộn tới vạch "Tin mới" (chỗ đọc dở), không nhảy xuống đáy */
+  if(nw){S.teamNewShown=true;L.scrollTop=Math.max(0,nw.offsetTop-L.offsetTop-60)}else if(atBottom)L.scrollTop=L.scrollHeight; /* cuộn sau khi ô nhập đổi cao (gắn job, Trả lời) */
   if(!document.hidden&&S.team.length){const last=Math.max(...S.team.map(m=>m.at||0));seenPush("team",last);if(last>teamSeen){teamSeen=last;teamSeenSave();teamBadge()}}
 }
 function teamSug(q){
@@ -6152,6 +6291,7 @@ async function teamSend(){
   const t=$("#tmTxt");const text=(t?.value||"").trim();if(!text)return;
   if(text.length>4000)return toast("Tin quá dài (tối đa 4000 ký tự).");
   const j=S.teamJob&&S.all.find(x=>x.id===S.teamJob);
+  S.teamNewFrom=null;
   const msg=Object.assign({text,by:me(),byName:window.SOJOB_USER||me(),at:Date.now()},mnTags("tmTxt",text),replyTake("team"));mnClose();
   const doc=j?Object.assign({job:{id:j.id,code:j.code,label:jobLabel(j)}},msg):msg;
   t.value="";S.teamDraft="";S.teamJob=null;teamSug(null);
@@ -6174,10 +6314,9 @@ document.addEventListener("click",async e=>{
   if(S.view!=="team")return;
   const c=e.target.closest("[data-tmjob]");if(c){e.preventDefault();openJobAny(c.dataset.tmjob);return}
   const p=e.target.closest("[data-tmpick]");if(p){e.preventDefault();S.teamJob=p.dataset.tmpick;const t=$("#tmTxt");if(t){t.value=t.value.replace(/#\S*$/,"").trimEnd();S.teamDraft=t.value;t.focus()}teamSug(null);teamPaint();return}
-  const b=e.target.closest("#tmSend,#tmPick,#tmMute,[data-tm]");if(!b)return;e.preventDefault();
+  const b=e.target.closest("#tmSend,#tmPick,[data-tm]");if(!b)return;e.preventDefault();
   if(b.id==="tmSend")return teamSend();
   if(b.id==="tmPick"){const box=$("#tmSug");if(box&&!box.hidden)return teamSug(null);teamSug("");$("#tmSugQ")?.focus();return}
-  if(b.id==="tmMute"){teamMuteOn=!teamMuteOn;teamPaint();toast(teamMuteOn?"Đã tắt thông báo Chat chung.":"Đã bật thông báo Chat chung.");try{await db.collection("push").doc(me()).set({muteTeam:teamMuteOn},{merge:true})}catch(x){}return}
   if(b.dataset.tm==="unjob"){S.teamJob=null;teamPaint();return}
   if(b.dataset.tm==="more")return teamMore();
 },true);
@@ -6362,7 +6501,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-07c";
+const APP_VER="2026-12-07d";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)
@@ -7545,7 +7684,7 @@ function debitPrint(j,d){
   <script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`;
   const w=window.open("","_blank");if(!w)throw new Error("Trình duyệt chặn cửa sổ in. Cho phép cửa sổ bật lên rồi thử lại.");
   w.document.open();w.document.write(html);w.document.close()}
-let tt;function toast(t,o){o=o||{};const el=$("#toast");const k=o.kind||(/^⚠/.test(String(t))?"warn":"");el.className=k?"t-"+k:"";if(o.act){el.innerHTML=`<span class="tt-m">${esc(t)}</span><button type="button" class="tt-a">${esc(o.act)}</button>`;el.querySelector(".tt-a").onclick=e=>{e.stopPropagation();iosHide(el,200);try{o.fn&&o.fn()}catch(x){}}}else el.textContent=t;clearTimeout(el._iosH);el.classList.remove("ios-out");if(!el.hidden&&iosOn()){el.hidden=true;void el.offsetWidth}el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>iosHide(el,320),o.act?8000:Math.min(12000,Math.max(3500,String(t).length*55)))}
+let tt;function toast(t,o){o=o||{};const el=$("#toast");const k=o.kind||(/^⚠/.test(String(t))?"warn":"");el.className=k?"t-"+k:"";if(o.act){el.innerHTML=`<span class="tt-m">${esc(t)}</span><button type="button" class="tt-a">${esc(o.act)}</button><i class="tt-bar" aria-hidden="true"></i>`;el.querySelector(".tt-a").onclick=e=>{e.stopPropagation();iosHide(el,200);try{o.fn&&o.fn()}catch(x){}}}else el.textContent=t;clearTimeout(el._iosH);el.classList.remove("ios-out");if(!el.hidden&&iosOn()){el.hidden=true;void el.offsetWidth}el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>iosHide(el,320),o.act?8000:Math.min(12000,Math.max(3500,String(t).length*55)))}
 
 /* ---------- boot ---------- */
 const OLDST={"Chờ thu tiền":"Nhập Ksmart","Mới":"Mới nhận","Huỷ":DONE,"Đã thu":DONE,"Chờ thông quan":"Đã truyền tờ khai","Chờ trả rỗng":"Bảng kê / debit",[FAIL]:DONE}; // 2026-11-25: đổi/bỏ bước
