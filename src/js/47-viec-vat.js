@@ -94,6 +94,13 @@ function vvNote(j){const L=j.log||[],last=L[L.length-1],t=j.vvType||"kh",od=!j.d
     <div class="vv-nf">${vvDuePill(j)}${j.vvWait&&!j.done?`<span class="vv-wait">Chờ ${esc(j.vvWait==="FWD"?j.vvWait:j.vvWait.toLowerCase())}</span>`:""}<span class="vv-sp"></span>${vvAv(j.assigneeName,j.assignee)}
       ${j.done?`<button type="button" class="vv-reo" data-vvre="${esc(j.id)}" title="Mở lại, dán lại lên bảng">Mở lại</button>`:`<button type="button" class="vv-ok" data-vvdone="${esc(j.id)}" title="Xong: bóc note cất vào Pool" aria-label="Xong">${svi("vvok")}</button>`}</div>
   </div></article>`}
+/* Bảng trắng cao kín màn hình laptop: kéo bảng dài ra đúng bằng phần màn hình còn trống, không sinh thanh cuộn */
+function vvFit(){const b=document.querySelector(".vv-board");if(!b)return;b.style.minHeight="";
+  if(!matchMedia("(min-width:781px)").matches)return;
+  const app=b.closest(".app")||document.body,h=b.offsetHeight,free=Math.floor(innerHeight-app.getBoundingClientRect().bottom-(document.scrollingElement.scrollTop||0))-24;
+  if(free>0)b.style.minHeight=(h+free)+"px"}
+const vvFitSoon=()=>{clearTimeout(vvFit.t);vvFit.t=setTimeout(()=>requestAnimationFrame(vvFit),60)};
+addEventListener("resize",vvFitSoon);
 function renderVV(el){
   const open=vvOpenL().filter(j=>!S.vvMine||j.assignee===me()||!j.assignee),done=S.vv.filter(j=>j.done);
   const byDue=(a,b)=>String(a.deadline||"9999").localeCompare(String(b.deadline||"9999"))||String(a.dueTime||"").localeCompare(String(b.dueTime||""))||(a.createdAt||0)-(b.createdAt||0);
@@ -114,7 +121,7 @@ function renderVV(el){
       ${S.vvPool?"":`<form class="vv-new" id="vvNew"><input name="w" list="vvWhoL" placeholder="FWD / khách" autocomplete="off" aria-label="FWD hoặc khách hàng"><input name="t" placeholder="Việc cần làm… (vd: sửa TK đơn giá dòng 2, mai 10h)" autocomplete="off" aria-label="Việc cần làm">${vvDots("c",S.vvPick||"")}<button type="submit" class="primary">${svi("plus")}Dán note</button><datalist id="vvWhoL">${vvWhoList().map(x=>`<option value="${esc(x)}">`).join("")}</datalist></form>`}
       ${team()&&!S.vvPool?`<div class="vv-seg" role="tablist"><button type="button" role="tab" class="${S.vvMine?"":"on"}" data-vvmine="0">Cả nhóm <em>${vvOpenL().length}</em></button><button type="button" role="tab" class="${S.vvMine?"on":""}" data-vvmine="1">Của tôi <em>${nMine}</em></button></div>`:""}</div>
     ${body}</div>`;
-  S.vvNewId=null;
+  S.vvNewId=null;vvFit();vvFitSoon();
   if(S.vvPool){const q=$("#vvQ");if(q){q.oninput=()=>{S.vvQ=q.value;const p=q.selectionStart;renderVV(el);const n=$("#vvQ");n.focus();try{n.setSelectionRange(p,p)}catch(e){}}}}
 }
 function vvBadge(){const b=document.getElementById("vvN");if(!b)return;const n=vvOpenL().filter(j=>vvHot(j)&&(j.assignee===me()||!j.assignee)).length;b.hidden=!n;b.textContent=n>99?"99+":n}
