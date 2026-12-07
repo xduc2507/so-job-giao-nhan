@@ -92,8 +92,8 @@ function histText(h){
 function renderDetail(force){
   const el=$("#detail"),j=cur();
   if(!force&&j&&el.dataset.id===j.id&&el.contains(document.activeElement))return;
-  if(j&&!el.dataset.id&&genieOk()&&(S.view==="board"||S.view==="archive")){const card=genieCard(j.id);el.classList.remove("ios-in");
-    requestAnimationFrame(()=>{if(!detOverlay()||S.sel!==j.id)return;zoomIn(el,card);gsWatch();GS.ver++;gsSchedule(650)})}
+  if(j&&!el.dataset.id&&thuOk()&&(S.view==="board"||S.view==="archive")){const card=thuCard(j.id);el.classList.remove("ios-in");
+    requestAnimationFrame(()=>{if(!detOverlay()||S.sel!==j.id)return;thuTo(el,card,"in")})}
   else if(j&&el.dataset.id!==j.id&&iosOn()&&!iosCalm()){el.classList.remove("ios-in");void el.offsetWidth;el.classList.add("ios-in");clearTimeout(el._iosT);el._iosT=setTimeout(()=>el.classList.remove("ios-in"),600)}
   el.dataset.id=j?j.id:"";
   document.body.classList.toggle("has-detail",!!j);detNav(!!j);

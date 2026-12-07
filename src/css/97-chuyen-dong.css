@@ -36,7 +36,7 @@ html.ios .modal.ios-out .sheet{animation:cd-sheet-out 180ms var(--e-vao) both}
   html.ios .modal:not([hidden]) .sheet,html.ios .dbbox .sheet{animation:ios-sheet .3s var(--e-ra) both}
   html.ios .modal.ios-out .sheet{animation:ios-sheet-out .2s var(--e-vao) both}
 }
-html.ios .modal.genie-on .sheet{animation:none!important}
+html.ios .modal.thu-on .sheet{animation:none!important}
 html.ios .modal.ios-out:has(.sheet[style*="hidden"]) .sheet{animation:none!important}
 /* menu, bảng thông báo, gợi ý: mờ dần + phóng từ 96%, không làm mờ (blur) cho đỡ giật máy yếu */
 html.ios .kmenu,html.ios .npanel:not([hidden]),html.ios .tm-sug,html.ios #chatPops .cpop,html.ios .tmenu{animation:cd-menu 160ms var(--e-ra) both}
@@ -63,7 +63,7 @@ html.ios #toast.ios-out{animation:cd-toast-out 150ms var(--e-vao) both}
 @keyframes mjFlash{0%,40%{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent,#007AFF) 55%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
 /* Quy trình: cột đích sáng khi kéo qua; thẻ vừa thả nháy viền một lần, số đếm cột nhún */
 .kb .col.over{background:color-mix(in srgb,var(--c,var(--accent)) 7%,transparent)!important;transition:background-color var(--t-nhanh) ease}
-.kb .kc.kc-land{animation:cd-land .9s var(--e-ra) both}
+.kc.kc-land{animation:cd-land .9s var(--e-ra) both}
 @keyframes cd-land{0%{box-shadow:0 0 0 3px color-mix(in srgb,var(--c,var(--accent)) 60%,transparent)}100%{box-shadow:0 0 0 3px transparent}}
 .col-h .n.n-bump{display:inline-block;animation:cd-bump 260ms var(--e-nay)}
 @keyframes cd-bump{50%{transform:scale(1.18)}}
@@ -77,5 +77,5 @@ html.ios #toast.ios-out{animation:cd-toast-out 150ms var(--e-vao) both}
 @media (prefers-reduced-motion:reduce){
   html.ios *,html.ios *::before{transition-property:color,background-color,border-color,opacity!important;transition-duration:.12s!important}
   #toast .tt-bar{animation:none;opacity:0}
-  .kb .kc.kc-land,.col-h .n.n-bump,.npanel .np-i.unread::after{animation:none}
+  .kc.kc-land,.col-h .n.n-bump,.npanel .np-i.unread::after{animation:none}
 }

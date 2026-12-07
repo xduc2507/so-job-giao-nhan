@@ -133,7 +133,7 @@ function renderSpace(){
   const el=$("#space");if(!el)return;el.hidden=!spaceOn();if(!spaceOn())return;
   const alert=v=>S.all.filter(j=>(v==="mine")===isMine(j)&&((lateState(j)&&lateState(j)!=="ok")||chatNew(j))).length;
   const b=(v,t)=>{const n=SPACE===v?0:alert(v);return `<button role="tab" aria-selected="${SPACE===v}" class="${SPACE===v?"on":""}" data-space="${v}">${t}${n?`<span class="n" title="Có ${n} job cần xem">${n}</span>`:""}</button>`};
-  el.innerHTML=b("team",ic("team")+`<span class="sp-t">Sổ chung</span>`)+b("mine",ic("lock"));const lk=el.querySelector('[data-space="mine"]');if(lk){lk.title="Việc riêng";lk.setAttribute("aria-label","Việc riêng");lk.classList.add("sp-lock")}iosInd(el);
+  el.innerHTML=b("team",ic("team"))+b("mine",ic("lock"));[["team","Sổ chung"],["mine","Việc riêng"]].forEach(([v,t])=>{const k=el.querySelector(`[data-space="${v}"]`);if(k){k.title=t;k.setAttribute("aria-label",t);k.classList.add("sp-lock")}});iosInd(el);
 }
 const dirty=new Set(),timers={},chains={};
 
@@ -309,7 +309,7 @@ async function moveAndRender(j,target){const snap=JSON.parse(JSON.stringify(j)),
   if(ok){const m=$("#toast .tt-m");if(m)m.insertAdjacentHTML("afterbegin",svi("ok","tk-ok sym-draw"))} // ✓ vẽ nét khi chuyển xong
   renderAll(S.sel===j.id);
   if(ok&&S.view==="board")requestAnimationFrame(()=>{const c=document.querySelector(`.kb [data-drag="${CSS.escape(j.id)}"],.kb [data-open="${CSS.escape(j.id)}"]`);if(!c)return; /* thẻ vừa thả: nháy viền một lần ở chỗ mới, số đếm cột nhún nhẹ */
-    c.classList.remove("kc-land");void c.offsetWidth;c.classList.add("kc-land");setTimeout(()=>c.classList.remove("kc-land"),900);
+    thuLand(c);
     const h=c.closest(".col")?.querySelector(".col-h .n,.col-h .cnt,.col-h i,.col-h b");if(h){h.classList.remove("n-bump");void h.offsetWidth;h.classList.add("n-bump")}})}
 function ask({title,text,fields=[],ok,danger}){
   return new Promise(res=>{

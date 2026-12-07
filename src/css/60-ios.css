@@ -162,7 +162,7 @@ html.ios #toast:not([hidden]){animation:ios-drop .65s var(--sp-bounce) both}
 html.ios #toast.ios-out{animation:ios-lift .32s var(--ease-in) both}
 @keyframes ios-drop{from{opacity:0;transform:translateX(-50%) translateY(-140%) scale(.9)}to{transform:translateX(-50%)}}
 @keyframes ios-lift{from{transform:translateX(-50%)}to{opacity:0;transform:translateX(-50%) translateY(-140%) scale(.92)}}
-html.ios .modal.genie-on .sheet{animation:none!important}
+html.ios .modal.thu-on .sheet{animation:none!important}
 html.ios .modal.ios-out:has(.sheet[style*="hidden"]) .sheet{animation:none!important}
 @media (prefers-reduced-motion:reduce){html.ios *,html.ios *::before{animation:none!important;transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 /* ===== Quy trình: bảng màu kiểu iOS — mỗi bước một màu hệ thống, cột phủ màu nhạt, thẻ trắng bóng có vạch màu bước; quá hạn đỏ bóng, xong xanh bóng ===== */

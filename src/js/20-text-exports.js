@@ -31,7 +31,7 @@ async function copy(text){
 /* ---------- events: main ---------- */
 /* Tab Quy trình: bấm ra vùng trống bên ngoài phiếu job thì thu phiếu lại */
 /* Chỉ thu phiếu khi NHẤN và THẢ đều ở vùng trống bên ngoài. Bôi chọn chữ trong phiếu rồi kéo chuột ra ngoài (để copy) thì không đóng. */
-const OUTSIDE_SEL="#detail,.kc,.modal,.kmenu,[data-kmenu],.top,#toast,.lb,input,select,textarea,button,a,label,.genie,#chatPops,.npanel,.tmenu";
+const OUTSIDE_SEL="#detail,.kc,.modal,.kmenu,[data-kmenu],.top,#toast,.lb,input,select,textarea,button,a,label,#chatPops,.npanel,.tmenu";
 let downOutside=false;
 document.addEventListener("pointerdown",e=>{const t=e.target;downOutside=!!(t&&t.isConnected&&!t.closest(OUTSIDE_SEL));
   document.body.classList.toggle("sel-in-detail",!!(t&&t.closest&&t.closest("#detail")&&!t.closest("input,textarea,select,button")))},true);

@@ -44,8 +44,8 @@ async function srcDel(j,k,i){
 /* ---------- modal: capture & analyze ---------- */
 let pending=[],ctl=null;
 const M=$("#modal");
-function openModal(){if(!canEdit()){viewWarn();return}M.hidden=false;if(genieOk()){const sh=M.querySelector(".sheet");M.classList.add("genie-on");requestAnimationFrame(()=>zoomTo(sh,$("#btnManual"),"in",()=>M.classList.remove("genie-on")))}note("");renderPending();setTimeout(()=>$("#drop").focus(),30)}
-function closeModal(){if(ctl)ctl.abort();if(genieOk()&&!M.hidden){const sh=M.querySelector(".sheet");M.classList.add("genie-on");zoomTo(sh,$("#btnManual"),"out",()=>{sh.getAnimations().forEach(a=>a.cancel());M.classList.remove("genie-on");M.hidden=true})}else iosHide(M,300);pending.forEach(p=>URL.revokeObjectURL(p.url));pending=[];$("#rawtext").value=""}
+function openModal(){if(!canEdit()){viewWarn();return}M.hidden=false;if(thuOk()){const sh=M.querySelector(".sheet");M.classList.add("thu-on");requestAnimationFrame(()=>thuTo(sh,$("#btnManual"),"in",()=>M.classList.remove("thu-on")))}note("");renderPending();setTimeout(()=>$("#drop").focus(),30)}
+function closeModal(){if(ctl)ctl.abort();if(thuOk()&&!M.hidden){const sh=M.querySelector(".sheet");M.classList.add("thu-on");thuTo(sh,$("#btnManual"),"out",()=>{sh.getAnimations().forEach(a=>a.cancel());M.classList.remove("thu-on");M.hidden=true})}else iosHide(M,300);pending.forEach(p=>URL.revokeObjectURL(p.url));pending=[];$("#rawtext").value=""}
 function addFiles(files){
   const xl=[...files].filter(f=>f&&TK_XL.test(f.name||""));
   if(xl.length){closeModal();(async()=>{for(const f of xl)await tkFromFile(null,f)})();return}
