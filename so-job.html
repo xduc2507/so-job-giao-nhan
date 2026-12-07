@@ -2397,6 +2397,32 @@ html.ios.mac.lg .kpis .kpi[data-kbsum="late"] small,html.ios.mac.lg .kpis .kpi[d
   body.view-team.has-detail .app{grid-template-columns:minmax(380px,1fr) minmax(0,600px)!important}
   body.view-team:not(.has-detail) .teamchat{max-width:980px;margin-left:auto;margin-right:auto;width:100%}
 }
+
+/* ===== Ảnh trong Chat (12/2026) ===== */
+#tmImg{display:inline-flex!important;align-items:center;gap:5px;font-size:14.5px!important;font-weight:650;padding:0 12px!important;min-height:44px;flex:0 0 auto}
+#tmImg .svi{width:18px;height:18px;margin:0!important}
+.tm-imgs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}.tm-imgs[hidden]{display:none}
+.tm-imgs .ti{position:relative;width:64px;height:64px;border-radius:12px;overflow:hidden;background:var(--surface-2,#f2f2f7);display:grid;place-items:center;box-shadow:0 0 0 1px var(--line)}
+.tm-imgs .ti img{width:100%;height:100%;object-fit:cover;display:block}
+.tm-imgs .ti button{position:absolute;top:3px;right:3px;width:22px;height:22px;min-height:22px!important;padding:0!important;border-radius:50%!important;border:0;background:rgba(0,0,0,.6)!important;color:#fff!important;font-size:11px;display:grid;place-items:center;cursor:pointer}
+.chat .m .mimgs{display:grid;gap:4px;margin:2px 0 4px;max-width:320px}
+.chat .m .mimgs.n2{grid-template-columns:1fr 1fr}.chat .m .mimgs.n3{grid-template-columns:1fr 1fr 1fr}
+.chat .m .mimg{display:block;padding:0!important;border:0!important;background:none!important;border-radius:12px!important;overflow:hidden;cursor:zoom-in;min-height:0!important;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.chat .m .mimg img{display:block;width:100%;max-height:260px;object-fit:cover}
+.chat .m .mimgs.n2 .mimg img,.chat .m .mimgs.n3 .mimg img{aspect-ratio:1;height:auto}
+.imgbox{position:fixed;inset:0;z-index:2000;background:rgba(10,10,12,.88);display:grid;place-items:center;padding:24px;animation:ios-dim .2s ease both;cursor:zoom-out}
+.imgbox.out{animation:ios-undim .15s ease both}
+.imgbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.imgbox button{position:absolute;border:0;background:rgba(255,255,255,.16)!important;color:#fff!important;border-radius:50%!important;width:48px;height:48px;min-height:48px!important;padding:0!important;font-size:24px;display:grid;place-items:center;cursor:pointer}
+.imgbox .ib-c{top:calc(14px + env(safe-area-inset-top,0px));right:14px;font-size:18px}
+.imgbox .ib-p{left:14px;top:50%;transform:translateY(-50%)}.imgbox .ib-x2{right:14px;top:50%;transform:translateY(-50%)}
+.imgbox .ib-n{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);color:#fff;font-size:14px;font-weight:600;background:rgba(0,0,0,.4);padding:4px 12px;border-radius:999px}
+@media (max-width:780px){
+  .tm-in .chatin{flex-wrap:nowrap}
+  #tmPick span,#tmImg span{display:none}
+  #tmPick,#tmImg{padding:0 10px!important;min-width:44px}
+  .chat .m .mimgs{max-width:240px}
+}
 /* ===== Chuyển động gọn (12/2026), theo docs-research/hinh-dong.md =====
    Bấm 120ms · đổi tab, toast, menu 200ms · phiếu, hộp thoại 280ms. Không nảy ở nút, tab, phiếu; đi ra nhanh hơn đi vào.
    Chỉ động transform / opacity (không động filter:blur). Máy bật giảm chuyển động: tắt dịch chuyển, giữ đổi màu. */
@@ -4866,7 +4892,7 @@ function chatMsgs(id){
   const ms=S.chat[id];if(!ms)return `<div class="none"><span class="spin"></span> Đang tải…</div>`;
   if(!ms.length)return `<div class="none">Chưa có trao đổi nào. Gõ tin bên dưới, mọi người thấy job này đều đọc được.</div>`;
   const sm=seenMap(id,ms);
-  return ms.map((m,i)=>`<div class="m${m.by===me()?" me":""}${mnMine(m)?" tagme":""}" data-mid="${esc(m.id||"")}">${msgReply(m)}${msgHead(m,hm(m.at),msgRun(ms,i))}${mnText(m)}${msgActs(m)}</div>`+seenRow(sm,m,i===ms.length-1)).join("");
+  return ms.map((m,i)=>`<div class="m${m.by===me()?" me":""}${mnMine(m)?" tagme":""}" data-mid="${esc(m.id||"")}">${msgReply(m)}${msgHead(m,hm(m.at),msgRun(ms,i))}${msgImgs(m)}${mnText(m)}${msgActs(m)}</div>`+seenRow(sm,m,i===ms.length-1)).join("");
 }
 function dlRow(j){const k=dayDiff(j.deadline),open=isOpen(j.status);
   const tag=!j.deadline?`<span class="dltag none">Chưa đặt hạn</span>`:!open?"":k<0?`<span class="dltag late">${svi("warn")}Quá hạn ${-k} ngày</span>`:k===0?`<span class="dltag today">Hôm nay</span>`:`<span class="dltag ${k<=2?"soon":""}">Còn ${k} ngày</span>`;
@@ -5046,6 +5072,18 @@ document.addEventListener("click",e=>{const p=document.getElementById("stpop");i
 document.addEventListener("keydown",e=>{const p=document.getElementById("stpop");if(e.key==="Escape"&&p&&!p.hidden){p.hidden=true;document.querySelector("[data-act=stpop]")?.focus()}});
 /* ---------- Trả lời / xoá tin nhắn (Trao đổi trong job + Chat chung) ---------- */
 S.reply=null; // {ctx:"job"|"team", id, byName, text}
+/* ảnh trong tin (Chat chung, Trao đổi trong job): ảnh nhỏ bấm xem to */
+function msgImgs(m){const L=(m.imgs||[]).filter(u=>/^data:image\//.test(u)||/^https:\/\//.test(u));if(!L.length)return "";
+  return `<div class="mimgs n${Math.min(L.length,3)}">${L.map((u,i)=>`<button type="button" class="mimg" data-mimg="${esc(m.id||"")}" data-i="${i}" aria-label="Xem ảnh ${i+1}"><img src="${esc(u)}" alt="" loading="lazy" decoding="async"></button>`).join("")}</div>`}
+function imgBox(list,i){if(!list||!list.length)return;let k=Math.max(0,Math.min(i,list.length-1));
+  const d=document.createElement("div");d.className="imgbox";d.setAttribute("role","dialog");d.setAttribute("aria-label","Xem ảnh");
+  const paint=()=>{d.innerHTML=`<img src="${esc(list[k])}" alt="Ảnh ${k+1}">${list.length>1?`<span class="ib-n">${k+1} / ${list.length}</span><button type="button" class="ib-p" aria-label="Ảnh trước">‹</button><button type="button" class="ib-x2" aria-label="Ảnh sau">›</button>`:""}<button type="button" class="ib-c" aria-label="Đóng">✕</button>`};
+  const close=()=>{document.removeEventListener("keydown",kd,true);d.classList.add("out");setTimeout(()=>d.remove(),150)};
+  const kd=e=>{if(e.key==="Escape"){e.preventDefault();e.stopPropagation();close()}else if(e.key==="ArrowRight"&&list.length>1){k=(k+1)%list.length;paint()}else if(e.key==="ArrowLeft"&&list.length>1){k=(k-1+list.length)%list.length;paint()}};
+  d.addEventListener("click",e=>{e.stopPropagation();if(e.target.closest(".ib-p")){k=(k-1+list.length)%list.length;paint();return}if(e.target.closest(".ib-x2")){k=(k+1)%list.length;paint();return}close()});
+  document.addEventListener("keydown",kd,true);paint();document.body.appendChild(d)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-mimg]");if(!b)return;e.preventDefault();e.stopPropagation();
+  const id=b.dataset.mimg,m=(S.team||[]).find(x=>x.id===id)||Object.values(S.chat||{}).flat().find(x=>x&&x.id===id);if(m)imgBox(m.imgs||[],+b.dataset.i||0)},true);
 function msgReply(m){const r=m.reply;if(!r)return "";
   return `<button type="button" class="mreply" data-mgo="${esc(r.id||"")}" title="Xem tin gốc"><b>${svi("back","in")}${esc(r.by===me()?"Bạn":nmClean(r.byName||""))}</b><span>${emoIc(esc(r.text||""))}</span></button>`}
 function msgActs(m){if(!m.id||String(m.id).startsWith("tmp"))return "";
@@ -6208,7 +6246,8 @@ document.addEventListener("click",async e=>{
 /* ---------- Chat chung: cả nhóm trao đổi, gắn job bấm được ---------- */
 const TEAM_PAGE=200;
 let teamSub=null,teamN=TEAM_PAGE,teamPopFrom=Date.now();
-S.team=[];S.teamJob=null;S.teamDraft="";
+S.team=[];S.teamJob=null;S.teamDraft="";S.teamImgs=[];
+const TM_IMG_MAX=3; /* ảnh nén ~120 KB, lưu thẳng trong tin (mỗi tin Firestore tối đa 1 MB) */
 const teamOn=()=>team()&&SPACE!=="mine";
 const teamPickable=()=>S.all.filter(j=>j.shared&&isOpen(j.status)).sort((a,b)=>(b.chatAt||b.createdAt||0)-(a.chatAt||a.createdAt||0));
 const jobLabel=j=>String(j.company||j.title||"").slice(0,32);
@@ -6236,10 +6275,10 @@ function teamPop(m,n){
   let box=$("#chatPops");if(!box){box=document.createElement("div");box.id="chatPops";document.body.appendChild(box)}
   box.querySelector('[data-pop="__team"]')?.remove();
   const c=document.createElement("div");c.className="cpop team";c.dataset.pop="__team";
-  popBanner(c,{title:nmClean(fake.chatByName)||"Chat chung",sub:"Chat chung"+(fake.title?" · "+fake.title:""),msg:m.text||""});
+  popBanner(c,{title:nmClean(fake.chatByName)||"Chat chung",sub:"Chat chung"+(fake.title?" · "+fake.title:""),msg:m.text||(m.imgs&&m.imgs.length?"📷 Ảnh":"")});
   c.onclick=e=>{popOut(c);if(!e.target.closest(".cpop-x")){if(SPACE==="mine")setSpace("team").then(()=>{S.view="team";renderMain()});else{S.view="team";renderMain()}}};
   [...box.children].forEach(popOut);box.prepend(c);setTimeout(()=>popOut(c),6000);
-  if(document.hidden&&!PUSH_ON&&window.Notification&&Notification.permission==="granted")try{const no=new Notification(`💬 ${fake.chatByName} · Chat chung`,{body:m.text||"",tag:"teamchat",icon:"icon-192.png"});no.onclick=()=>{window.focus();S.view="team";renderMain();no.close()}}catch(e){}
+  if(document.hidden&&!PUSH_ON&&window.Notification&&Notification.permission==="granted")try{const no=new Notification(`💬 ${fake.chatByName} · Chat chung`,{body:m.text||(m.imgs&&m.imgs.length?"📷 Ảnh":""),tag:"teamchat",icon:"icon-192.png"});no.onclick=()=>{window.focus();S.view="team";renderMain();no.close()}}catch(e){}
 }
 function teamBadge(){try{nbellPaint()}catch(e){}const b=$("#teamBadge"),t=document.querySelector('.tabs [data-view="team"]');if(t)t.hidden=!teamOn();if(!b)return;const n=teamUnread();b.hidden=!n;b.textContent=n>99?"99+":n}
 const tmTime=at=>{const d=new Date(at||0),t=new Date();const hm=d.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"});return d.toDateString()===t.toDateString()?hm:hm+" "+d.toLocaleDateString("vi-VN",{day:"2-digit",month:"2-digit"})};
@@ -6252,15 +6291,15 @@ function teamMsgs(){
     const j=m.job&&S.all.find(x=>x.id===m.job.id);
     const chip=m.job?`<button class="jchip" data-tmjob="${esc(m.job.id)}" title="Mở job">${svi("folder")}<span>${esc(m.job.code||"")}${m.job.label?" · "+esc(m.job.label):""}${m.from==="job"?" · trong job":""}</span></button>`:"";
     const nl=!nw&&S.teamNewFrom!=null&&m.by!==me()&&(m.at||0)>S.teamNewFrom?(nw=true,`<div class="tnew" id="tmNew"><span>Tin mới</span></div>`):"";
-    return sep+nl+`<div class="m${m.by===me()?" me":""}${mnMine(m)?" tagme":""}${msgRun(T,i)||sep?"":" cont"}" data-mid="${esc(m.id||"")}">${msgReply(m)}${msgHead(m,tmTime(m.at),msgRun(T,i)||!!sep)}${chip}${mnText(m)}${msgActs(m)}</div>`+seenRow(sm,m,i===S.team.length-1)}).join("");
+    return sep+nl+`<div class="m${m.by===me()?" me":""}${mnMine(m)?" tagme":""}${msgRun(T,i)||sep?"":" cont"}" data-mid="${esc(m.id||"")}">${msgReply(m)}${msgHead(m,tmTime(m.at),msgRun(T,i)||!!sep)}${chip}${msgImgs(m)}${mnText(m)}${msgActs(m)}</div>`+seenRow(sm,m,i===S.team.length-1)}).join("");
 }
 function renderTeam(el){
   if(el.dataset.v!=="team"||!$("#tmList")){
     el.dataset.v="team";S.teamNewFrom=teamBase();S.teamNewShown=false;
     el.innerHTML=`<div class="teamchat"><div class="tm-h"><b>${svi("chat")}Chat chung</b><span class="muted tm-note">Cả nhóm trao đổi. Tin nhắn trong job ở Sổ chung cũng hiện ở đây, bấm mã job để mở job.</span></div>
       <div class="chat tm-list" id="tmList"></div>
-      <div class="tm-in"><div id="tmJob"></div><div id="tmSug" class="tm-sug" hidden></div>
-        <div class="chatin"><button class="ghost" id="tmPick" title="Gắn job vào tin nhắn (hoặc gõ #)">${svi("folder")}<span>Job</span></button><textarea id="tmTxt" rows="2" placeholder="Nhắn cho cả nhóm…">${esc(S.teamDraft)}</textarea><button class="primary" id="tmSend">${ic("send")}Gửi</button></div></div></div>`;
+      <div class="tm-in"><div id="tmJob"></div><div id="tmImgs" class="tm-imgs"></div><div id="tmSug" class="tm-sug" hidden></div>
+        <div class="chatin"><button class="ghost" id="tmPick" title="Gắn job vào tin nhắn (hoặc gõ #)">${svi("folder")}<span>Job</span></button><button class="ghost" id="tmImg" title="Gửi ảnh: chụp hoặc chọn ảnh (dán ảnh vào ô nhập cũng được)">${svi("cam")}<span>Ảnh</span></button><textarea id="tmTxt" rows="2" placeholder="Nhắn cho cả nhóm…">${esc(S.teamDraft)}</textarea><button class="primary" id="tmSend">${ic("send")}Gửi</button></div></div></div>`;
   }
   teamPaint(true);
 }
@@ -6276,10 +6315,27 @@ function teamPaint(force){
   const atBottom=force||L.scrollHeight-L.scrollTop-L.clientHeight<80;
   L.innerHTML=teamMsgs();
   const jb=$("#tmJob");if(jb){const j=S.teamJob&&S.all.find(x=>x.id===S.teamJob);jb.innerHTML=j?`<span class="jchip on">${svi("folder")}<span>${esc(j.code)} · ${esc(jobLabel(j))}</span><button data-tm="unjob" aria-label="Bỏ gắn job">✕</button></span><span class="muted"> Tin này sẽ lưu cả vào Trao đổi của job.</span>`:""}
+  tmImgsPaint();
   const nw=force&&!S.teamNewShown&&$("#tmNew"); /* mở Chat chung: cuộn tới vạch "Tin mới" (chỗ đọc dở), không nhảy xuống đáy */
   if(nw){S.teamNewShown=true;L.scrollTop=Math.max(0,nw.offsetTop-L.offsetTop-60)}else if(atBottom)L.scrollTop=L.scrollHeight; /* cuộn sau khi ô nhập đổi cao (gắn job, Trả lời) */
   if(!document.hidden&&S.team.length){const last=Math.max(...S.team.map(m=>m.at||0));seenPush("team",last);if(last>teamSeen){teamSeen=last;teamSeenSave();teamBadge()}}
 }
+/* ảnh chờ gửi: chọn / chụp / dán, nén ngay, xem trước có nút bỏ */
+const tmImgIn=document.createElement("input");tmImgIn.type="file";tmImgIn.accept="image/*";tmImgIn.multiple=true;tmImgIn.hidden=true;document.body.appendChild(tmImgIn);
+tmImgIn.addEventListener("change",()=>{const fs=[...tmImgIn.files];tmImgIn.value="";tmImgsAdd(fs)});
+async function tmImgsAdd(fs){fs=fs.filter(f=>/^image\//.test(f.type));if(!fs.length)return;
+  if(!assets){toast("Bản này chưa gửi được ảnh.");return}
+  const room=TM_IMG_MAX-S.teamImgs.length;if(room<=0){toast(`Mỗi tin gửi tối đa ${TM_IMG_MAX} ảnh. Gửi tin này trước rồi gửi tiếp.`);return}
+  if(fs.length>room)toast(`Mỗi tin tối đa ${TM_IMG_MAX} ảnh: chỉ lấy ${room} ảnh đầu.`);
+  S.teamImgBusy=true;tmImgsPaint();
+  try{for(const f of fs.slice(0,room)){try{const r=await assets.upload(f);const u=String(r.url||r.id),tot=S.teamImgs.reduce((x,y)=>x+y.length,0)+u.length;if(/^data:image\//.test(u)&&u.length<330000&&tot<880000)S.teamImgs.push(u);else toast(tot>=880000&&u.length<330000?"Ảnh trong một tin đã gần 1 MB: gửi tin này trước rồi gửi tiếp.":"Ảnh quá lớn, không nén được: "+(f.name||"ảnh"))}catch(e){toast("Không đọc được ảnh "+(f.name||""))}}}
+  finally{S.teamImgBusy=false;tmImgsPaint();$("#tmTxt")?.focus()}}
+function tmImgsPaint(){const box=$("#tmImgs");if(!box)return;
+  box.innerHTML=S.teamImgs.map((u,i)=>`<span class="ti"><img src="${esc(u)}" alt="Ảnh ${i+1}"><button type="button" data-tm="unimg" data-i="${i}" aria-label="Bỏ ảnh ${i+1}">✕</button></span>`).join("")+(S.teamImgBusy?`<span class="ti busy"><span class="spin"></span></span>`:"");
+  box.hidden=!S.teamImgs.length&&!S.teamImgBusy;
+  const L=$("#tmList");if(L&&L.scrollHeight-L.scrollTop-L.clientHeight<140)L.scrollTop=L.scrollHeight}
+function tmImgsToJob(j,imgs){let n=0;for(const u of imgs){if((j.images||[]).length>=12||jobBytes(j)+u.length+200>JOB_MAX)break;(j.images=j.images||[]).push(u);n++}
+  if(n)logH(j,{kind:"note",note:`Thêm ${n} ảnh từ Chat chung`});if(n<imgs.length)toast(`Job ${j.code} đã đủ chỗ: ${n?"chỉ lưu "+n+" ảnh vào job":"chưa lưu được ảnh vào job"} (ảnh vẫn có trong Chat chung).`)}
 function teamSug(q){
   const box=$("#tmSug");if(!box)return;
   if(q===null){box.hidden=true;return}
@@ -6288,17 +6344,19 @@ function teamSug(q){
   box.innerHTML=`<input id="tmSugQ" placeholder="Tìm job: mã, công ty, số TK, B/L…" value="${esc(q)}">`+(list.map(j=>`<button data-tmpick="${esc(j.id)}"><b class="mono">${esc(j.code)}</b> ${esc(jobLabel(j))} <span class="muted">${esc(j.status)}</span></button>`).join("")||`<div class="muted" style="padding:6px">Không có job nào khớp (chỉ gắn được job ở Sổ chung đang mở).</div>`);
 }
 async function teamSend(){
-  const t=$("#tmTxt");const text=(t?.value||"").trim();if(!text)return;
+  const t=$("#tmTxt");const text=(t?.value||"").trim(),imgs=S.teamImgs.slice();if(!text&&!imgs.length)return;
+  if(S.teamImgBusy)return toast("Đang nén ảnh, chờ một chút rồi bấm Gửi.");
   if(text.length>4000)return toast("Tin quá dài (tối đa 4000 ký tự).");
   const j=S.teamJob&&S.all.find(x=>x.id===S.teamJob);
   S.teamNewFrom=null;
-  const msg=Object.assign({text,by:me(),byName:window.SOJOB_USER||me(),at:Date.now()},mnTags("tmTxt",text),replyTake("team"));mnClose();
+  const msg=Object.assign({text,by:me(),byName:window.SOJOB_USER||me(),at:Date.now()},imgs.length?{imgs}:{},mnTags("tmTxt",text),replyTake("team"));mnClose();
   const doc=j?Object.assign({job:{id:j.id,code:j.code,label:jobLabel(j)}},msg):msg;
-  t.value="";S.teamDraft="";S.teamJob=null;teamSug(null);
-  try{await db.collection("teamchat").add(doc)}catch(e){toast("Chưa gửi được: "+(e?.message||e?.code));t.value=text;return}
+  t.value="";S.teamDraft="";S.teamJob=null;S.teamImgs=[];teamSug(null);tmImgsPaint();
+  try{await db.collection("teamchat").add(doc)}catch(e){toast("Chưa gửi được: "+(e?.message||e?.code));t.value=text;S.teamImgs=imgs;tmImgsPaint();return}
   if(j){
     try{await db.collection("jobs/"+j.id+"/chat").add(Object.assign({fromTeam:true},msg));
-      j.chatAt=msg.at;j.chatBy=me();j.chatByName=msg.byName;j.chatLast=text.slice(0,80);j.chatN=(j.chatN||0)+1;queueSave(j,true);chatMarkSeen(j);pushPing(j)}
+      if(imgs.length)tmImgsToJob(j,imgs); /* tin gắn job: ảnh lưu luôn vào "Nguồn gốc & tài liệu" của job */
+      j.chatAt=msg.at;j.chatBy=me();j.chatByName=msg.byName;j.chatLast=(text||"📷 Ảnh").slice(0,80);j.chatN=(j.chatN||0)+1;queueSave(j,true);chatMarkSeen(j);pushPing(j)}
     catch(e){toast("Đã gửi ở Chat chung nhưng chưa lưu được vào job: "+(e?.message||e?.code))}
   }else pushPingTeam();
   teamPaint(true);
@@ -6314,8 +6372,10 @@ document.addEventListener("click",async e=>{
   if(S.view!=="team")return;
   const c=e.target.closest("[data-tmjob]");if(c){e.preventDefault();openJobAny(c.dataset.tmjob);return}
   const p=e.target.closest("[data-tmpick]");if(p){e.preventDefault();S.teamJob=p.dataset.tmpick;const t=$("#tmTxt");if(t){t.value=t.value.replace(/#\S*$/,"").trimEnd();S.teamDraft=t.value;t.focus()}teamSug(null);teamPaint();return}
-  const b=e.target.closest("#tmSend,#tmPick,[data-tm]");if(!b)return;e.preventDefault();
+  const b=e.target.closest("#tmSend,#tmPick,#tmImg,[data-tm]");if(!b)return;e.preventDefault();
   if(b.id==="tmSend")return teamSend();
+  if(b.id==="tmImg"){tmImgIn.click();return}
+  if(b.dataset.tm==="unimg"){S.teamImgs.splice(+b.dataset.i,1);tmImgsPaint();return}
   if(b.id==="tmPick"){const box=$("#tmSug");if(box&&!box.hidden)return teamSug(null);teamSug("");$("#tmSugQ")?.focus();return}
   if(b.dataset.tm==="unjob"){S.teamJob=null;teamPaint();return}
   if(b.dataset.tm==="more")return teamMore();
@@ -6324,6 +6384,7 @@ document.addEventListener("input",e=>{
   if(e.target.id==="tmTxt"){S.teamDraft=e.target.value;const m=/(?:^|\s)#(\S*)$/.exec(e.target.value);teamSug(m?m[1]:null);return}
   if(e.target.id==="tmSugQ"){const q=e.target.value;const box=$("#tmSug");teamSug(q);const i=$("#tmSugQ");if(i){i.focus();i.setSelectionRange(q.length,q.length)}}
 });
+document.addEventListener("paste",e=>{if(e.target.id!=="tmTxt"||S.view!=="team")return;const fs=[...(e.clipboardData?.items||[])].filter(i=>i.kind==="file"&&/^image\//.test(i.type)).map(i=>i.getAsFile()).filter(Boolean);if(fs.length){e.preventDefault();e.stopPropagation();tmImgsAdd(fs)}},true);
 document.addEventListener("keydown",e=>{if(e.target.id==="tmTxt"&&e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();teamSend()}if((e.target.id==="tmTxt"||e.target.id==="tmSugQ")&&e.key==="Escape"){teamSug(null)}});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)teamPaint()});
 /* ---------- Quá hạn: bắt buộc ghi lý do (hoặc gia hạn), chủ sổ duyệt ---------- */
@@ -6501,7 +6562,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-07d";
+const APP_VER="2026-12-07e";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)

@@ -81,6 +81,18 @@ document.addEventListener("click",e=>{const p=document.getElementById("stpop");i
 document.addEventListener("keydown",e=>{const p=document.getElementById("stpop");if(e.key==="Escape"&&p&&!p.hidden){p.hidden=true;document.querySelector("[data-act=stpop]")?.focus()}});
 /* ---------- Trả lời / xoá tin nhắn (Trao đổi trong job + Chat chung) ---------- */
 S.reply=null; // {ctx:"job"|"team", id, byName, text}
+/* ảnh trong tin (Chat chung, Trao đổi trong job): ảnh nhỏ bấm xem to */
+function msgImgs(m){const L=(m.imgs||[]).filter(u=>/^data:image\//.test(u)||/^https:\/\//.test(u));if(!L.length)return "";
+  return `<div class="mimgs n${Math.min(L.length,3)}">${L.map((u,i)=>`<button type="button" class="mimg" data-mimg="${esc(m.id||"")}" data-i="${i}" aria-label="Xem ảnh ${i+1}"><img src="${esc(u)}" alt="" loading="lazy" decoding="async"></button>`).join("")}</div>`}
+function imgBox(list,i){if(!list||!list.length)return;let k=Math.max(0,Math.min(i,list.length-1));
+  const d=document.createElement("div");d.className="imgbox";d.setAttribute("role","dialog");d.setAttribute("aria-label","Xem ảnh");
+  const paint=()=>{d.innerHTML=`<img src="${esc(list[k])}" alt="Ảnh ${k+1}">${list.length>1?`<span class="ib-n">${k+1} / ${list.length}</span><button type="button" class="ib-p" aria-label="Ảnh trước">‹</button><button type="button" class="ib-x2" aria-label="Ảnh sau">›</button>`:""}<button type="button" class="ib-c" aria-label="Đóng">✕</button>`};
+  const close=()=>{document.removeEventListener("keydown",kd,true);d.classList.add("out");setTimeout(()=>d.remove(),150)};
+  const kd=e=>{if(e.key==="Escape"){e.preventDefault();e.stopPropagation();close()}else if(e.key==="ArrowRight"&&list.length>1){k=(k+1)%list.length;paint()}else if(e.key==="ArrowLeft"&&list.length>1){k=(k-1+list.length)%list.length;paint()}};
+  d.addEventListener("click",e=>{e.stopPropagation();if(e.target.closest(".ib-p")){k=(k-1+list.length)%list.length;paint();return}if(e.target.closest(".ib-x2")){k=(k+1)%list.length;paint();return}close()});
+  document.addEventListener("keydown",kd,true);paint();document.body.appendChild(d)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-mimg]");if(!b)return;e.preventDefault();e.stopPropagation();
+  const id=b.dataset.mimg,m=(S.team||[]).find(x=>x.id===id)||Object.values(S.chat||{}).flat().find(x=>x&&x.id===id);if(m)imgBox(m.imgs||[],+b.dataset.i||0)},true);
 function msgReply(m){const r=m.reply;if(!r)return "";
   return `<button type="button" class="mreply" data-mgo="${esc(r.id||"")}" title="Xem tin gốc"><b>${svi("back","in")}${esc(r.by===me()?"Bạn":nmClean(r.byName||""))}</b><span>${emoIc(esc(r.text||""))}</span></button>`}
 function msgActs(m){if(!m.id||String(m.id).startsWith("tmp"))return "";
