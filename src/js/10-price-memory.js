@@ -220,6 +220,7 @@ function morphEl(a,b){
   if(a.isEqualNode(b))return;
   for(const at of [...a.attributes])if(!b.hasAttribute(at.name))a.removeAttribute(at.name);
   for(const at of b.attributes)if(a.getAttribute(at.name)!==at.value)a.setAttribute(at.name,at.value);
+  if(a.hasAttribute("data-keep"))return; // chỗ giữ nút có sẵn (Việc của tôi / Mọi người): không vẽ lại ruột
   if(/^(INPUT|SELECT|TEXTAREA)$/.test(a.nodeName)&&document.activeElement!==a){
     if(a.nodeName==="SELECT"){morphKids(a,b);const o=b.querySelector("option[selected]");a.value=o?o.value:(b.options[0]?.value??"")}
     else if(a.type==="checkbox"||a.type==="radio")a.checked=b.hasAttribute("checked");
@@ -247,14 +248,11 @@ function renderBoard(el){
   }).join("");
   const nf=(S.group!=="__all"?1:0)+(S.svc?1:0);
   const tdn=S.loaded?todayData().n:0,dmn=open.filter(j=>{const d=dueNext(j);return d&&d.days<=2}).length;
-  const kpi=`<div class="kpis" role="group" aria-label="Tóm tắt">
-    <div class="kpi"><span class="ki ki-a">${svi("pkg")}</span><span><b>${open.length}</b><small>Lô đang làm</small></span></div>
-    <button type="button" class="kpi" data-kpi="today"><span class="ki ki-g">${svi("okc")}</span><span><b>${tdn}</b><small>Cần làm hôm nay</small></span></button>
-    ${late?`<button type="button" class="kpi" data-kbsum="late" aria-haspopup="true"><span class="ki ki-r${S.latePrev!=null&&S.latePrevK===S.group+"|"+S.svc+"|"+SPACE&&late>S.latePrev?" sym-wiggle":""}">${svi("warn")}</span><span><b>${late}</b><small>Job trễ</small></span></button>`:`<div class="kpi"><span class="ki ki-r">${svi("warn")}</span><span><b>0</b><small>Job trễ</small></span></div>`}
-    <button type="button" class="kpi" data-kpi="today"><span class="ki ki-y">${svi("alarm")}</span><span><b>${dmn}</b><small>Sắp hết hạn cont</small></span></button></div>`;
+  const lc=S.fLate?{none:0,pend:0}:lateCounts(),kst=(n,t,x)=>`<${x?"button type=\"button\"":"span"} class="kst${x&&x.c?" "+x.c:""}"${x&&x.a?" "+x.a:""}><b>${n}</b>${t}</${x?"button":"span"}>`;
+  const kpi=`<span class="ksts" role="group" aria-label="Tóm tắt">${kst(open.length,"lô đang làm")}${kst(tdn,"cần làm hôm nay",{a:'data-kpi="today"'})}${late?kst(late,"trễ ▾",{c:"bad"+(S.latePrev!=null&&S.latePrevK===S.group+"|"+S.svc+"|"+SPACE&&late>S.latePrev?" sym-wiggle":""),a:'data-kbsum="late" aria-haspopup="true"'}):""}${dmn?kst(dmn,"sắp hết hạn cont",{c:"warn",a:'data-kpi="today"'}):""}${blk?kst(blk,"có vướng mắc ▾",{a:'data-kbsum="blk" aria-haspopup="true"'}):""}</span>${lc.none||lc.pend?`<button type="button" class="kst-late" data-late="on" title="Xem các job trễ bước">${svi("warn")}${[lc.none?`${lc.none} trễ bước chưa ghi lý do`:"",lc.pend?(boss()?`${lc.pend} lý do chờ duyệt`:`${lc.pend} lý do chờ chủ sổ duyệt`):""].filter(Boolean).join(" · ")}</button>`:""}`;
   S.latePrev=late;S.latePrevK=S.group+"|"+S.svc+"|"+SPACE; // ô Job trễ lắc icon khi số trễ tăng (cùng bộ lọc)
-  const _bh=kpi+`<div class="kb-bar"><button type="button" class="sm kb-fbtn${nf?" on":""}" data-kbf aria-expanded="${!!S.kbF}"><i class="fa fa-filter" aria-hidden="true"></i> Lọc${nf?` (${nf})`:""} ${S.kbF?"▴":"▾"}</button><span class="chips2 kg-sw" role="group" aria-label="Kiểu thẻ"><button type="button" data-kgon="1" class="${S.kgon?"on":""}" aria-pressed="${S.kgon}" title="Thẻ gọn: thấy nhiều lô hơn">Gọn</button><button type="button" data-kgon="0" class="${S.kgon?"":"on"}" aria-pressed="${!S.kgon}" title="Thẻ đủ: hiện mọi nhãn">Đủ</button></span>
-    <span class="sum">${open.length} job đang mở${late?` · <button type="button" class="sumlink bad" data-kbsum="late" aria-haspopup="true">${late} job trễ ▾</button>`:""}${blk?` · <button type="button" class="sumlink" data-kbsum="blk" aria-haspopup="true">${blk} có vướng mắc ▾</button>`:""}</span>
+  const _bh=`<div class="kb-bar"><button type="button" class="sm kb-fbtn${nf?" on":""}" data-kbf aria-expanded="${!!S.kbF}"><i class="fa fa-filter" aria-hidden="true"></i> Lọc${nf?` (${nf})`:""} ${S.kbF?"▴":"▾"}</button><span class="chips2 kg-sw" role="group" aria-label="Kiểu thẻ"><button type="button" data-kgon="1" class="${S.kgon?"on":""}" aria-pressed="${S.kgon}" title="Thẻ gọn: thấy nhiều lô hơn">Gọn</button><button type="button" data-kgon="0" class="${S.kgon?"":"on"}" aria-pressed="${!S.kgon}" title="Thẻ đủ: hiện mọi nhãn">Đủ</button></span>
+    ${kpi}<span class="kb-who" data-keep></span>
     <div class="kb-f"${S.kbF?"":" hidden"}><select id="kbGroup" aria-label="Lọc theo FWD / công ty"><option value="__all">Tất cả FWD / cty (${S.jobs.length})</option>${groups.map(g=>`<option value="${esc(g)}" ${S.group===g?"selected":""}>${esc(g)}</option>`).join("")}</select>
     <select id="kbSvc" aria-label="Lọc theo loại dịch vụ"><option value="">Mọi dịch vụ</option>${SERVICES.map(s=>`<option value="${s}" ${S.svc===s?"selected":""}>${s} · ${SERVICE_NAME[s]}</option>`).join("")}</select>
     <button type="button" class="sm${S.bulkOn?" on":""}" data-bulk="toggle" title="Chọn nhiều thẻ để chuyển bước / giao việc cùng lúc">${svi("sqchk")}Chọn nhiều</button>

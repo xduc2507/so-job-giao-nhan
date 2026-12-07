@@ -2,7 +2,6 @@
 /* huy hiệu: đỏ #FF3B30, chữ trắng đậm, viên tròn, viền trắng tách khỏi nền; nảy khi số tăng */
 .cbadge,.tbadge,.nbell .nb,.space button .n{background:#FF3B30!important;color:#fff!important;font-weight:600!important;font-size:12px!important;line-height:20px!important;height:20px!important;min-width:20px!important;padding:0 6px!important;border-radius:10px!important;border:0!important;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .kc .cbadge.corner{position:absolute;top:-7px;right:-7px;z-index:2;box-shadow:0 0 0 2px var(--surface),0 2px 5px rgba(255,59,48,.35)}
-.kb .col-b{padding-top:9px;padding-right:9px}
 .kc:has(>.cbadge.corner) .mn{margin-right:8px}
 .nbell .nb,.tabs .cbadge,.tabs .tbadge{box-shadow:0 0 0 2px var(--surface)}
 .cbadge.pop,.tbadge.pop{animation:ibadge .55s cubic-bezier(.34,1.56,.64,1) both}
@@ -10,7 +9,7 @@
 /* banner: kính mờ bo 22px, icon app bên trái, tên người gửi đậm + "bây giờ", nội dung 3 dòng */
 html.ios #chatPops{top:calc(10px + env(safe-area-inset-top,0px));right:12px;width:min(380px,calc(100vw - 24px));gap:8px}
 @media (max-width:780px){html.ios #chatPops{left:8px;right:8px;width:auto}}
-html.ios #chatPops .cpop{border:0!important;border-radius:22px!important;padding:11px 14px 12px!important;background:rgba(246,246,248,.78)!important;-webkit-backdrop-filter:saturate(180%) blur(26px);backdrop-filter:saturate(180%) blur(26px);
+html.ios #chatPops .cpop{border:0!important;border-radius:22px!important;padding:11px 14px 12px!important;background:rgb(246,246,248)!important;
   box-shadow:0 12px 40px rgba(0,0,0,.18),0 1px 3px rgba(0,0,0,.08)!important;animation:ibanner .65s cubic-bezier(.34,1.3,.64,1) both;transition:transform .35s cubic-bezier(.32,.72,0,1),opacity .3s;touch-action:pan-x;user-select:none}
 
 html.ios #chatPops .cpop+.cpop{transform:scale(.97);opacity:.92}
@@ -30,7 +29,6 @@ html.ios #chatPops .cpop:hover .cpop-x{opacity:1}
 /* huy hiệu trên thanh tab (máy tính): ở góc trên phải icon như tab bar iPhone */
 @media (min-width:781px){
   .bar .tabs{overflow:visible!important}
-  .bar .tabs>button{position:relative}
   .bar .tabs>button .cbadge,.bar .tabs>button .tbadge{position:absolute!important;top:-7px;left:17px;margin:0!important;height:18px!important;min-width:18px!important;line-height:18px!important;font-size:11px!important;padding:0 5px!important;box-shadow:0 0 0 2px var(--bg)!important;z-index:2;pointer-events:none}
 }
 /* Vận chuyển: ô Nhà xe nằm cùng hàng sau nút chọn Xe cont / Xe tải */

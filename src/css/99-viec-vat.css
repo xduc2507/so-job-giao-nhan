@@ -6,13 +6,12 @@
 .vv-top h1{font-size:24px;font-weight:700;margin:0 4px 0 0;letter-spacing:-.01em}
 .vv-new{flex:1;min-width:320px;max-width:860px;display:flex;gap:0;background:#fff;border-radius:12px;box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.05);padding:4px;align-items:center}
 .vv-new:focus-within{box-shadow:0 0 0 2px #007AFF,0 4px 14px rgba(0,122,255,.12)}
-.vv-new input{border:0;background:transparent;font-size:15.5px;height:38px;padding:0 12px;outline:0;min-width:0;color:inherit}
-.vv-new input[name=w]{width:210px;flex:none;border-right:1px solid var(--vv-line);font-weight:600}
+.vv-new input{height:38px;outline:0;min-width:0;color:inherit}
+.vv-new input[name=w]{width:210px;flex:none;font-weight:600}
 .vv-new input[name=t]{flex:1}
-.vv-new button{height:38px;border-radius:9px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
+.vv-new button{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .vv-seg{display:inline-flex;padding:3px;border-radius:10px;background:rgba(118,118,128,.12);margin-left:auto}
-.vv-seg button{border:0;background:none;padding:7px 13px;border-radius:8px;font-weight:600;font-size:14px;color:var(--vv-muted)}
-.vv-seg button.on{background:#fff;color:#1C1C1E;box-shadow:0 0 0 .5px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.08)}
+.vv-seg button{font-weight:600;}
 .vv-seg em{font-style:normal;color:var(--vv-faint);font-weight:600;margin-left:3px}
 
 .vv-sheet{background:#fff;border-radius:14px;box-shadow:0 0 0 .5px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.05);overflow:hidden}
@@ -62,7 +61,7 @@
 .vv-isdone .vv-t{color:var(--vv-muted)}
 .vv-empty{padding:40px 20px;text-align:center;color:var(--vv-muted);font-size:15px;line-height:1.5}
 .vv-empty b{display:block;color:#1C1C1E;font-size:17px;margin-bottom:4px}
-.vv-pool{margin-top:14px;width:100%;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;border:0;background:rgba(255,255,255,.75);box-shadow:0 0 0 .5px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.05);text-align:left;color:inherit}
+.vv-pool{margin-top:14px;width:100%;display:flex;align-items:center;gap:12px;text-align:left;}
 .vv-pool:hover{background:#fff}
 .vv-pool>span:nth-child(2){flex:1}
 .vv-pool b{font-size:15px}.vv-pool small{display:block;color:var(--vv-faint);font-size:13px}
@@ -104,7 +103,7 @@
   .vv{padding:0 0 90px}
   .vv-top h1{display:none}
   .vv-new{min-width:0;flex-basis:100%;flex-wrap:wrap}
-  .vv-new input[name=w]{width:100%;border-right:0;border-bottom:1px solid var(--vv-line)}
+  .vv-new input[name=w]{width:100%;}
   .vv-new input[name=t]{flex:1 1 60%}
   .vv-seg{margin:0;width:100%}.vv-seg button{flex:1}
   .vv-hd{display:none}
@@ -129,11 +128,10 @@ html .vv button.vv-done,html .vv-modal button.vv-done{background:#E7F6EC;color:#
 html .vv button.vv-done:hover,html .vv-modal button.vv-done:hover{background:#D5EFDD}
 html .vv .vv-two button,html .vv .vv-add button,html .vv .vv-act button.sm{font-size:14px;height:34px;padding:0 10px}
 html .vv .vv-add button{height:36px;background:#007AFF;color:#fff;font-weight:600}
-html .vv button.vv-pool{height:auto;padding:12px 16px;font-size:inherit;background:rgba(255,255,255,.75);box-shadow:0 0 0 .5px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.05);border-radius:14px;justify-content:flex-start}
+html .vv button.vv-pool{height:auto;padding:12px 16px;font-size:inherit;justify-content:flex-start}
 html .vv button.vv-pool:hover{background:#fff}
 html .vv button.vv-back{height:36px;padding:0 12px;background:#fff;color:#0062CC;font-size:14.5px}
-html .vv .vv-seg button{height:auto;min-height:0;padding:7px 13px;font-size:14px;background:none}
-html .vv .vv-seg button.on{background:#fff}
+html .vv .vv-seg button{height:auto;min-height:0;padding:7px 13px;font-size:14px;}
 html .vv .vv-new button{height:38px;padding:0 16px;font-size:15px}
 html .vv-modal .vv-steps button{height:36px;padding:0 14px!important;font-size:14.5px;border-radius:999px;background:rgba(118,118,128,.1)!important;color:#55555B!important;box-shadow:none!important}
 html .vv-modal .vv-steps button.on{background:#007AFF!important;color:#fff!important}
@@ -145,7 +143,7 @@ html .vv .vv-seg button.on{background:#fff!important;color:#1C1C1E!important;box
 html .vv .vv-two button{text-overflow:clip!important;overflow:visible!important;min-width:0}
 html .vv-modal textarea.vv-title{font-size:19px!important;font-weight:700!important;line-height:1.35}
 html .vv-modal textarea.vv-pinbox{font-size:15px!important}
-html .vv-modal .sheet.vv-s{background:#fff!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html .vv-modal .sheet.vv-s{background:#fff!important;}
 html .vv-modal textarea.vv-title{min-height:64px}
 @media (max-width:780px){.vv-code{display:none}}
 /* cột Trả lời · tiến độ: hiện hết các lần ghi, cũ trên mới dưới */

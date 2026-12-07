@@ -20,7 +20,6 @@ html.ios body.space-mine .top .space .ios-ind:not(#_m):not(#_n),html.ios body.sp
 html.ios body.space-mine .top .space button.on:not(#_m):not(#_n),html.ios body.space-mine .top .space button.on:not(#_m):not(#_n) *{color:#fff!important}
 @media (max-width:780px){
   .space{flex:0 1 auto;white-space:nowrap}
-  .space button{padding:4px 8px!important}
 }
 
 /* #7 Nút nhỏ: phần bấm được to ra (hình giữ nguyên) — tối thiểu ~36px trên laptop, ~44px trên điện thoại */
@@ -43,7 +42,7 @@ body.perm-view #detail button:disabled{opacity:.35!important;filter:grayscale(1)
 
 /* #3 Hộp hỏi dài (Hoàn thành): nội dung cuộn, nút Chuyển luôn ở đáy hộp */
 .modal.ask .sheet{max-height:calc(100vh - 12vh - 16px);overflow:auto;overscroll-behavior:contain}
-.modal.ask .mrow{position:sticky;bottom:-1px;background:inherit;background-color:var(--surface,#fff);padding-top:8px;padding-bottom:4px;z-index:1}
+.modal.ask .mrow{position:sticky;bottom:-1px;z-index:1}
 
 /* #8 Bảng báo giá trong phiếu nửa màn: không bóp cột, cho cuộn ngang */
 #detail .qwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -85,7 +84,6 @@ html.ios.mac.lg .kpis .kpi[data-kbsum="late"] small,html.ios.mac.lg .kpis .kpi[d
 /* Logo FDI chỉ còn hình (bỏ chữ), nền trong suốt: không cần khung trắng */
 .brand .blogo{background:none!important;padding:0!important;border-radius:0!important}
 .brand .blogo img,html.ios.mac header.top:not(#_m):not(#_n) .brand .blogo img{height:32px!important;width:auto!important}
-@media (max-width:780px){.brand .blogo img{height:28px!important}}
 
 /* Điện thoại – Quy trình (07/12): nút ⋯ nằm gọn trong thẻ, nút + cột tròn 36px, thanh lọc vừa màn 375px */
 @media (max-width:780px){
@@ -127,7 +125,7 @@ html.ios.mac.lg .kpis .kpi[data-kbsum="late"] small,html.ios.mac.lg .kpis .kpi[d
 /* ===== Ảnh trong Chat (12/2026) ===== */
 #tmImg{display:inline-flex!important;align-items:center;gap:5px;font-size:14.5px!important;font-weight:650;padding:0 12px!important;min-height:44px;flex:0 0 auto}
 #tmImg .svi{width:18px;height:18px;margin:0!important}
-.tm-imgs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}.tm-imgs[hidden]{display:none}
+.tm-imgs{gap:8px;flex-wrap:wrap;margin:0 0 6px}.tm-imgs[hidden]{display:none}
 .tm-imgs .ti{position:relative;width:64px;height:64px;border-radius:12px;overflow:hidden;background:var(--surface-2,#f2f2f7);display:grid;place-items:center;box-shadow:0 0 0 1px var(--line)}
 .tm-imgs .ti img{width:100%;height:100%;object-fit:cover;display:block}
 .tm-imgs .ti button{position:absolute;top:3px;right:3px;width:22px;height:22px;min-height:22px!important;padding:0!important;border-radius:50%!important;border:0;background:rgba(0,0,0,.6)!important;color:#fff!important;font-size:11px;display:grid;place-items:center;cursor:pointer}
@@ -149,3 +147,22 @@ html.ios.mac.lg .kpis .kpi[data-kbsum="late"] small,html.ios.mac.lg .kpis .kpi[d
   #tmPick,#tmImg{padding:0 10px!important;min-width:44px}
   .chat .m .mimgs{max-width:240px}
 }
+
+/* Quy trình: một dòng tóm tắt thay 4 ô số + dải lọc trống + thanh báo trễ */
+.kb-bar .ksts{display:inline-flex;align-items:center;gap:0;padding:3px;border-radius:999px;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.1),0 1px 2px rgba(0,0,0,.06)}
+html .kb-bar .kst{display:inline-flex!important;align-items:baseline;gap:5px;height:28px!important;min-height:28px!important;padding:0 11px!important;border:0!important;border-radius:999px!important;background:transparent!important;box-shadow:none!important;color:var(--muted)!important;font-size:13px!important;font-weight:500!important;white-space:nowrap;line-height:28px}
+html .kb-bar .kst b{font-size:15px;font-weight:700;color:#1D1D1F;font-variant-numeric:tabular-nums}
+html .kb-bar .kst+.kst{position:relative}
+html .kb-bar .kst+.kst::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:1px;background:rgba(60,60,67,.14)}
+html .kb-bar button.kst:hover{background:rgba(118,118,128,.1)!important}
+html .kb-bar .kst.bad,html .kb-bar .kst.bad b{color:#D70015!important}
+html .kb-bar .kst.warn b{color:#C93400}
+html .kb-bar .kst-late{display:inline-flex!important;align-items:center;gap:6px;height:30px!important;min-height:30px!important;padding:0 12px!important;border:0!important;border-radius:999px!important;background:#FFF1F0!important;box-shadow:inset 0 0 0 1px rgba(215,0,21,.18)!important;color:#C4000F!important;font-size:13px!important;font-weight:600!important;white-space:nowrap}
+html .kb-bar .kst-late .svi{width:15px;height:15px}
+html .kb-bar .kst-late:hover{background:#FFE4E2!important}
+.kb-bar .kb-who{margin-left:auto;align-items:center;gap:8px}
+.kb-bar .kb-who:empty{display:none}
+@media (max-width:780px){.kb-bar .kb-who{margin-left:0}}
+@media (max-width:780px){html.kb-lock .kb-bar .kb-fbtn{order:1}html.kb-lock .kb-bar .kst-late{order:2}html.kb-lock .kb-bar .ksts{order:3}html.kb-lock .kb-bar .kg-sw{order:4}html.kb-lock .kb-bar .kb-who{order:5}html.kb-lock .kb-bar .kb-f{order:9}}
+/* điện thoại: ô báo nằm ngay trên thanh tab dưới, không đè thanh trên / thanh báo trễ */
+@media (max-width:780px){html.ios #toast{top:auto!important;bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}}

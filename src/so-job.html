@@ -44,7 +44,7 @@ window.sojobBig();</script>
 <!-- font Inter lưu sẵn trong app (bản có cỡ chữ quang học, gần font San Francisco của macOS) -->
 <link rel="preload" href="fonts/inter-latin.woff2?v=20" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-vi.woff2?v=20" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-vi.woff2?v=20) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-latin-ext.woff2?v=20) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-latin.woff2?v=20) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}html.ios{font-optical-sizing:auto}</style>
+<style>/* thứ tự có ý nghĩa: khai báo sau được ưu tiên khi unicode-range chồng nhau → gói vi đứng cuối để ă đ ơ ư không kéo gói latin-ext */@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-latin-ext.woff2?v=20) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-latin.woff2?v=20) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-vi.woff2?v=20) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}html.ios{font-optical-sizing:auto}</style>
 <style>
 /*@include css/10-co-ban.css*/
 /*@include css/20-eport.css*/
@@ -53,9 +53,6 @@ window.sojobBig();</script>
 /*@include css/50-gon-bong-bay.css*/
 /*@include css/60-ios.css*/
 /*@include css/70-macos.css*/
-/*@include css/80-liquid-glass.css*/
-/*@include css/85-thong-bao.css*/
-/*@include css/90-macos-hoan-thien.css*/
 /*@include css/95-de-doc.css*/
 /*@include css/97-chuyen-dong.css*/
 /*@include css/98-lich.css*/
@@ -123,7 +120,6 @@ window.sojobBig();</script>
     </div>
   </div>
 </div>
-<button class="kb-fab" id="kbFab" aria-label="Tạo job nhập tay" title="Tạo job nhập tay">+</button>
 <div id="toast" hidden></div>
 
 <script>

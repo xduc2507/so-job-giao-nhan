@@ -279,9 +279,6 @@ CSS_PARTS = [  # (tên file, dòng chú thích mở đầu phần đó)
     ("50-gon-bong-bay.css", "/* ===== Giao diện gọn 2026-11-25h"),
     ("60-ios.css", "/* ===== Giao diện kiểu iOS (mặc định"),
     ("70-macos.css", "/* ===== Giao diện macOS (12/2026)"),
-    ("80-liquid-glass.css", "/* ===== Liquid Glass (12/2026)"),
-    ("85-thong-bao.css", "/* ===== Trung tâm thông báo (12/2026)"),
-    ("90-macos-hoan-thien.css", "/* ===== Hoàn thiện kiểu macOS (12/2026)"),
 ]
 
 

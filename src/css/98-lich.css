@@ -4,7 +4,6 @@
   display:flex;flex-direction:column;gap:12px;min-width:0}
 #main .cal .svi{width:16px;height:16px;flex:none}
 #main .cal button{font:inherit}
-#main .cal .m-only{display:none}
 
 /* thanh trên */
 #main .cal .cal-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
@@ -17,7 +16,7 @@
 #main .cal .cal-nav button:hover{border-color:var(--accent);color:var(--accent)}
 #main .cal .chips2{flex-wrap:nowrap;gap:2px;padding:3px;border-radius:14px;background:color-mix(in oklab,var(--ink) 7%,transparent)}
 #main .cal .chips2 button{min-height:40px;border:0;border-radius:11px;background:transparent;color:var(--muted);font-size:14.5px;font-weight:600;padding:0 16px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-#main .cal .chips2 button.on{background:var(--cal-card);color:var(--accent);box-shadow:0 1px 2px rgba(40,20,20,.12),0 2px 8px rgba(40,20,20,.06)}
+#main .cal .chips2 button.on{box-shadow:0 1px 2px rgba(40,20,20,.12),0 2px 8px rgba(40,20,20,.06)}
 #main .cal .chips2 button .mono{font-size:12px;font-weight:700;padding:0 6px;border-radius:999px;background:color-mix(in oklab,var(--accent) 14%,transparent);color:var(--accent)}
 
 /* chú thích loại việc (bấm để ẩn/hiện) */
@@ -105,7 +104,7 @@
 #main .cal .hot-h h3 .svi{width:19px;height:19px;color:#C81E2C}
 #main .cal .cnt{min-width:28px;height:26px;padding:0 9px;border-radius:999px;display:inline-grid;place-items:center;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;background:#C81E2C;color:#fff}
 #main .cal .cnt.z{background:#2F8A3E}
-#main .cal .hx{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:10px 10px 10px 12px;border-radius:14px;background:color-mix(in oklab,var(--ink) 4%,var(--cal-card));box-shadow:inset 4px 0 0 #C77700}
+#main .cal .hx{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:10px 10px 10px 12px;border-radius:14px;box-shadow:inset 4px 0 0 #C77700}
 #main .cal .hx.bad{background:#FDF1F1;box-shadow:inset 4px 0 0 #C81E2C}
 #main .cal .hx.warn{background:#FFF6E8}
 #main .cal .hx.ok{background:#ECF7EF;box-shadow:inset 4px 0 0 #2F8A3E}
@@ -123,7 +122,7 @@
 #main .cal .hx-mini .go{margin-left:auto;font-size:18px}
 
 /* thanh đỏ trên điện thoại */
-#main .cal .hot-bar{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;border:0;border-radius:16px;background:#C81E2C;color:#fff;font-size:15.5px;font-weight:700;padding:0 16px;box-shadow:0 6px 18px rgba(200,30,44,.25)}
+#main .cal .hot-bar{align-items:center;gap:10px;width:100%;min-height:52px;border:0;border-radius:16px;background:#C81E2C;color:#fff;font-size:15.5px;font-weight:700;padding:0 16px;box-shadow:0 6px 18px rgba(200,30,44,.25)}
 #main .cal .hot-bar .c{min-width:30px;height:28px;display:grid;place-items:center;padding:0 8px;border-radius:999px;background:#fff;color:#C81E2C;font-variant-numeric:tabular-nums}
 #main .cal .hot-bar .go{margin-left:auto;font-weight:600;opacity:.92;font-size:14.5px}
 #main .cal .hot-bar.z{background:#2F8A3E;box-shadow:none}
@@ -218,7 +217,7 @@
 #main .tb .lk.r:hover{background:rgba(200,30,44,.15)}
 #main .tb .tb-yd{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:15px;color:var(--muted)}
 #main .tb .tb-yd b{color:var(--ink);font-weight:700}
-#main .tb .tb-yd .svi{width:19px;height:19px;color:#2F8A3E}
+#main .tb .tb-yd .svi{width:19px;height:19px;}
 #main .tb .tb-yd.z .svi{color:var(--muted);opacity:.6}
 #main .tb .tb-cols{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
 #main .tb .tb-p{background:var(--cal-card);border-radius:22px;padding:14px 16px 12px;box-shadow:0 1px 2px rgba(60,30,30,.06),0 8px 24px -12px rgba(60,30,30,.18);min-width:0;scroll-margin-top:90px}
@@ -237,7 +236,7 @@
 #main .tb .mus{list-style:none;margin:4px 0 2px;padding:0}
 #main .tb .mu{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--cal-line)}
 #main .tb .mu:first-child{border-top:0}
-#main .tb .mu .no{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13.5px;font-weight:750;font-variant-numeric:tabular-nums;background:color-mix(in oklab,var(--ink) 7%,transparent);color:var(--muted)}
+#main .tb .mu .no{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13.5px;font-weight:750;font-variant-numeric:tabular-nums;}
 #main .tb .mu.bad .no{background:#C81E2C;color:#fff}
 #main .tb .mu.warn .no{background:#FCEBD5;color:#7A3E00}
 #main .tb .mu.ok .no{background:#DDF1E0;color:#1E6E33}
@@ -246,7 +245,7 @@
 #main .tb .mu .mt b{font-size:16px;font-weight:650;line-height:1.3}
 #main .tb .mu .mt small{font-size:13.5px;color:var(--muted);line-height:1.35;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 #main .tb .mu.bad .mt small{color:#A3151F}
-#main .tb .mono{font-family:inherit;font-weight:700;font-variant-numeric:tabular-nums}
+#main .tb .mono{font-weight:700;font-variant-numeric:tabular-nums}
 #main .tb .mu .av,#main .tb .agi .av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12.5px;font-weight:700;flex:none}
 #main .tb .mu>button.primary,#main .tb .mu>.tb-b{min-height:40px;font-size:14px;padding:0 14px;border-radius:12px;white-space:nowrap}
 #main .tb .tb-b{border:1px solid var(--cal-line);background:var(--cal-card);color:var(--accent);font-weight:650}
@@ -261,7 +260,7 @@
 #main .tb .agi:hover{background:color-mix(in oklab,var(--accent) 5%,transparent)}
 #main .tb .agi .h{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;padding-top:1px;color:var(--ink)}
 #main .tb .agi .h .svi{width:17px;height:17px;color:var(--muted);margin-top:2px}
-#main .tb .agi .dot{width:12px;height:12px;border-radius:50%;margin-top:5px;background:var(--c-xe-i);box-shadow:0 0 0 3px var(--cal-card);position:relative;z-index:1}
+#main .tb .agi .dot{width:12px;height:12px;border-radius:50%;margin-top:5px;box-shadow:0 0 0 3px var(--cal-card);position:relative;z-index:1}
 #main .tb .agi.hen .dot{background:var(--c-hen-i)}#main .tb .agi.job .dot{background:var(--c-job-i)}#main .tb .agi.do .dot{background:#C81E2C}#main .tb .agi.cam .dot{background:#D9822B}#main .tb .agi.note .dot{background:#C9A400}
 #main .tb .agi .tx{display:flex;flex-direction:column;gap:1px;min-width:0}
 #main .tb .agi b{font-size:15px;font-weight:650;line-height:1.3}
@@ -293,12 +292,11 @@
   #main .tb .kick{width:100%;font-size:14px}
   #main .tb .tb-top .sp{display:none}
   #main .tb .tb-tool{min-height:40px;padding:0 12px;font-size:14px}
-  #main .tb .tb-top .cal-who{margin-left:auto}
   #main .tb .tb-hero h1{font-size:22px;margin-top:12px;line-height:1.38}
   #main .tb .tb-yd{font-size:14px;align-items:flex-start}#main .tb .tb-yd .svi{margin-top:1px}
   #main .tb .tb-cols{grid-template-columns:minmax(0,1fr);gap:12px}
   #main .tb .tb-p{padding:12px 12px 10px;border-radius:18px}
-  #main .tb .mu{grid-template-columns:28px minmax(0,1fr) auto;gap:8px 10px}
+  #main .tb .mu{gap:8px 10px}
   #main .tb .mu>button.primary,#main .tb .mu>.tb-b{grid-column:2/-1;justify-self:start;min-height:42px}
   #main .tb .tb-hint{display:none}
 }

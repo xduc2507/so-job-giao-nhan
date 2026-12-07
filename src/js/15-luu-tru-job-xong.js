@@ -229,15 +229,15 @@ function mineSummary(){
     <span>Lãi tháng ${ym.slice(5)}: <b>${fmt(lai,"VND")}</b> VND</span>${nT?`<span>Trả Tuấn: ${nT} tk × 50k = <b>${fmt(nT*FEE_TUAN,"VND")}</b></span>`:""}
     <span style="margin-left:auto;display:flex;gap:6px"><button class="sm" data-xl="in">${ic("xlsx")}Nhập từ Excel</button><button class="sm" data-xl="out">${ic("xlsx")}Xuất Excel</button></span></div>`;
 }
+function lateCounts(){let none=0,pend=0;S.jobs.forEach(j=>{const st=lateState(j);if(st==="none")none++;else if(st==="pend")pend++});return {none,pend}}
 function renderLateBar(){
   const el=$("#latebar");if(!el)return;
   renderSpace();
   if(!S.loaded){el.innerHTML="";return}
   const sum=""; // dải tóm tắt Việc riêng đã chuyển vào Báo cáo (mineRpHtml)
-  const open=S.jobs.filter(j=>lateState(j));
-  const none=open.filter(j=>lateState(j)==="none").length,pend=open.filter(j=>lateState(j)==="pend").length;
+  const {none,pend}=lateCounts();
   if(S.fLate){el.innerHTML=sum+`<div class="latebar f">Đang lọc job trễ bước ở các bước hải quan (${none+pend} job)<button class="ghost sm" data-late="off">Bỏ lọc</button></div>`;return}
-  if(!none&&!pend){el.innerHTML=sum;return}
+  if((!none&&!pend)||S.view==="board"){el.innerHTML=sum;return} // Quy trình: báo trễ nằm gọn trong dòng tóm tắt
   const parts=[none?`<b>${none} job trễ bước chưa ghi lý do</b>`:"",pend?(boss()?`<b>${pend} lý do chờ bạn duyệt</b>`:`${pend} lý do chờ chủ sổ duyệt`):""].filter(Boolean).join(" · ");
   el.innerHTML=sum+`<div class="latebar">${svi("warn")}${parts}<button class="sm" data-late="on">Xem</button></div>`;
 }
@@ -265,5 +265,5 @@ let ntfT=0;function notifySoon(){clearTimeout(ntfT);ntfT=setTimeout(()=>{try{lat
     if(t)r.setProperty("--topH",t.offsetHeight+"px");if(b&&b.offsetHeight)r.setProperty("--barH",b.offsetHeight+"px")};
   addEventListener("resize",set);addEventListener("load",()=>{set();try{iosIndAll()}catch(e){}});setTimeout(set,0);try{document.fonts&&document.fonts.ready.then(()=>{try{iosIndAll()}catch(e){}})}catch(e){}
   addEventListener("scroll",()=>{const b=document.querySelector(".bar");if(!b)return;const top=parseFloat(getComputedStyle(b).top)||0;b.classList.toggle("stuck",getComputedStyle(b).position==="sticky"&&b.getBoundingClientRect().top<=top+1&&scrollY>0)},{passive:true})})();
-function renderAll(forceDetail){document.body.classList.toggle("perm-view",!canEdit());renderLateBar();renderSide();renderMain();renderDetail(forceDetail);nbellPaint();try{todayBadge()}catch(e){}}
+function renderAll(forceDetail){document.body.classList.toggle("perm-view",!canEdit());renderLateBar();renderSide();renderMain();whoSeat();renderDetail(forceDetail);nbellPaint();try{todayBadge()}catch(e){}}
 

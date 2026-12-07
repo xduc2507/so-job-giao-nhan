@@ -107,11 +107,17 @@ document.addEventListener("change",e=>{const sel=e.target.closest("[data-asg]");
 S.who=(()=>{try{return localStorage.getItem("sojob.who")||""}catch(e){return ""}})();
 function whoSet(v){S.who=v||"";try{localStorage.setItem("sojob.who",S.who)}catch(x){}renderAll(true)}
 function peopleAll(){const L=[[me(),whoName(me())]];Object.entries(S.people||{}).forEach(([m,v])=>{if(m!==me()&&v&&v.n)L.push([m,v.n])});return L}
-function fMinePaint(){const b=document.getElementById("fMine"),sel=document.getElementById("fWho");const show=team()&&["list","board"].includes(S.view)&&SPACE!=="mine";
+let WHO_EL=null; // nút Việc của tôi / Mọi người: giữ tham chiếu vì vẽ lại dòng tóm tắt có thể gỡ chỗ chứa ra khỏi trang
+function fMinePaint(){const b=WHO_EL?WHO_EL[0]:document.getElementById("fMine"),sel=WHO_EL?WHO_EL[1]:document.getElementById("fWho");const show=team()&&["list","board"].includes(S.view)&&SPACE!=="mine";
   if(b){b.hidden=!show;b.classList.toggle("on",S.who===me());b.setAttribute("aria-pressed",S.who===me()?"true":"false")}
   if(sel){sel.hidden=!show;if(document.activeElement!==sel){const L=peopleAll();if(S.who&&!L.some(x=>x[0]===S.who))L.push([S.who,whoName(S.who)]);
     sel.innerHTML=`<option value="">Mọi người</option>`+L.map(([m,n])=>`<option value="${esc(m)}"${m===S.who?" selected":""}>${esc(n)}${m===me()?" (tôi)":""}</option>`).join("")}}}
 document.addEventListener("click",e=>{if(!e.target.closest("#fMine"))return;whoSet(S.who===me()?"":me())});
+/* Quy trình: "Việc của tôi" + "Mọi người" nằm cuối dòng tóm tắt, thanh lọc trống phía trên bỏ đi */
+function whoSeat(){const b=document.querySelector(".app>.bar,#main>.bar");WHO_EL=WHO_EL||[document.getElementById("fMine"),document.getElementById("fWho")];const [f,w]=WHO_EL;if(!b||!f||!w)return;
+  const slot=S.view==="board"?document.querySelector("#content .kb-who"):null,to=slot||b;
+  if(f.parentElement!==to)to.appendChild(f);if(w.parentElement!==to)to.appendChild(w);
+  b.classList.toggle("bar-empty",!b.querySelector(".tabs")&&![...b.children].some(x=>!x.hidden&&!x.classList.contains("sp")))}
 document.addEventListener("change",e=>{if(e.target.id==="fWho")whoSet(e.target.value)});
 /* ---------- Hôm nay: việc cần làm trước, gom ở một chỗ ---------- */
 S.todayAll=null; // null = mặc định (chủ sổ: cả nhóm; nhân viên: của tôi)
