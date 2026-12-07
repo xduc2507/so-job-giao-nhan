@@ -249,7 +249,6 @@ def page(html):
 
 
 def build(full=False, test=True):
-    import v63_mau; v63_mau.main()  # sinh src/css/96-v63-mau.css (giao diện Rượu vang)
     src = assemble()
     wr(os.path.join(ROOT, "so-job.html"), src)
     out = os.path.join(ROOT, "docs")

@@ -11,10 +11,7 @@ window.sojobTheme=function(){var h=document.documentElement;h.setAttribute("data
 window.sojobTheme();
 /* Chữ to (Cài đặt → Cỡ chữ): chữ và nút to hơn khoảng 120%, chữ phụ đậm hơn; nhớ trên từng máy */
 window.sojobBig=function(v){var h=document.documentElement;try{if(v===undefined)v=localStorage.getItem("sojob.big")==="1";else localStorage.setItem("sojob.big",v?"1":"0")}catch(e){}h.classList.toggle("big",!!v);try{window.dispatchEvent(new Event("resize"))}catch(e){}return !!v};
-window.sojobBig();
-/* giao diện: "v63" (Rượu vang, mặc định từ 12/2026) hoặc "mac" (macOS cũ); chọn trong Cài đặt, lưu trên máy */
-window.sojobTheme=function(v){var h=document.documentElement;try{if(v===undefined)v=localStorage.getItem("sojob.theme")||"v63";else localStorage.setItem("sojob.theme",v)}catch(e){v=v||"v63"}if(v!=="mac")v="v63";h.classList.toggle("v63",v==="v63");try{if(typeof renderAll==="function"&&typeof S!=="undefined"&&S.loaded)renderAll(false)}catch(e){}return v};
-window.sojobTheme();</script>
+window.sojobBig();</script>
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <!-- màn hình khởi động app trên iPhone / iPad (sáng / tối): hết chớp trắng lúc mở -->
 <link rel="apple-touch-startup-image" href="splash/1320x2868-l.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
@@ -60,8 +57,6 @@ window.sojobTheme();</script>
 /*@include css/85-thong-bao.css*/
 /*@include css/90-macos-hoan-thien.css*/
 /*@include css/95-de-doc.css*/
-/*@include css/96-v63-mau.css*/
-/*@include css/97-v63.css*/
 /*@include css/98-lich.css*/
 </style>
 
