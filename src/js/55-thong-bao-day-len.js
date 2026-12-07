@@ -39,7 +39,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-07g";
+const APP_VER="2026-12-07h";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)
@@ -113,7 +113,7 @@ let odSyncP=null,odSyncAt=0;
 function odSync(force){if(odSyncP&&(!force||Date.now()-odSyncAt<5000))return odSyncP;odSyncAt=Date.now();
   odSyncP=odSrv({op:"tok"}).then(odTake).catch(e=>{if(OD.srv===null)OD.srv=false;return {ok:false,msg:e.message||String(e)}});return odSyncP}
 let odLoaded=false;const odInit=()=>{if(!odLoaded&&me()){odLoaded=true;odLoad();odSync().then(()=>{if(S.view==="od")renderMain()})}};
-const odOn=()=>boss()&&(!spaceOn()||SPACE==="mine");
+const odOn=()=>false; // 12/2026: chủ sổ bỏ OneDrive ở Việc riêng (không còn cần). Mã giữ lại; bật lại: boss()&&(!spaceOn()||SPACE==="mine")
 const odJob=j=>!!j&&odOn()&&isMine(j);
 const odReady=()=>{odInit();return OD.srv?OD.linked:OD.srv===false&&!!(OD.rt||OD.tok)};
 const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
@@ -150,9 +150,9 @@ async function odResume(){let p=null,cb=null;try{p=JSON.parse(localStorage.getIt
   if(!q.get("code"))return toast(q.get("error_description")||q.get("error")||"Chưa đăng nhập được OneDrive."),false;
   odInit();if(p.srv)OD.srv=true;await odFinish(q.get("code"),p.ver,p.ru||odRedirect(),!!p.srv);
   toast("Đã nối OneDrive"+(OD.acct?": "+OD.acct:"")+".");
-  if(odOn()||boss()){if(spaceOn()&&SPACE!=="mine"&&typeof setSpace==="function")await setSpace("mine");S.odPick=null;S.odPath=null;S.view="od";S.sel=null;renderAll(true)}
+  if(odOn()){if(spaceOn()&&SPACE!=="mine"&&typeof setSpace==="function")await setSpace("mine");S.odPick=null;S.odPath=null;S.view="od";S.sel=null;renderAll(true)}
   return true}
-{let n=0;const t=setInterval(()=>{if(++n>60)return clearInterval(t);if(!me()||!S.all)return;clearInterval(t);odResume().catch(e=>toast("OneDrive: "+(e.message||e)))},1000)}
+{let n=0;const t=setInterval(()=>{if(++n>60||!odOn())return clearInterval(t);if(!me()||!S.all)return;clearInterval(t);odResume().catch(e=>toast("OneDrive: "+(e.message||e)))},1000)}
 async function odToken(p){
   const r=await fetch(OD_AUTH+"/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(Object.assign({client_id:OD_CLIENT,scope:OD_SCOPE},p))});
   let j={};try{j=await r.json()}catch(e){}

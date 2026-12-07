@@ -148,3 +148,8 @@ html .vv-modal textarea.vv-pinbox{font-size:15px!important}
 html .vv-modal .sheet.vv-s{background:#fff!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 html .vv-modal textarea.vv-title{min-height:64px}
 @media (max-width:780px){.vv-code{display:none}}
+/* cột Trả lời · tiến độ: hiện hết các lần ghi, cũ trên mới dưới */
+.vv-ls{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.vv-ls li{position:relative;padding-left:12px}
+.vv-ls li::before{content:"";position:absolute;left:0;top:6px;bottom:-6px;width:2px;border-radius:1px;background:rgba(0,0,0,.08)}
+.vv-ls li:last-child::before{bottom:2px;background:#007AFF}
