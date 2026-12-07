@@ -88,3 +88,12 @@ html.ios.mac.lg .kpis .kpi[data-kbsum="late"] small,html.ios.mac.lg .kpis .kpi[d
 .brand .blogo{background:none!important;padding:0!important;border-radius:0!important}
 .brand .blogo img,html.ios.mac header.top:not(#_m):not(#_n) .brand .blogo img{height:32px!important;width:auto!important}
 @media (max-width:780px){.brand .blogo img{height:28px!important}}
+
+/* Điện thoại – Quy trình (07/12): nút ⋯ nằm gọn trong thẻ, nút + cột tròn 36px, thanh lọc vừa màn 375px */
+@media (max-width:780px){
+  html .kb .kc .mn{top:6px!important;right:6px!important;margin:0!important;width:36px!important;height:30px!important;min-height:30px!important;padding:0!important;display:grid!important;place-items:center;background:transparent!important;box-shadow:none!important;border-radius:9px!important;color:var(--muted)!important;font-size:16px!important;letter-spacing:1px}
+  html .kb .kc .mn:active{background:rgba(0,0,0,.06)!important}
+  html .kb .col-h .add{width:36px!important;height:36px!important;min-height:36px!important;min-width:36px!important;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center;font-size:20px!important}
+  html.kb-lock .kb-bar{gap:6px}
+  html.kb-lock .kb-bar .sum{font-size:12.5px!important}
+}
