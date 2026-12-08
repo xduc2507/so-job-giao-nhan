@@ -182,7 +182,7 @@ function tdAgenda(T){const L=(calItems(T,T)[T]||[]),now=new Date().toTimeString(
   if(nt.length)out+=`<li class="ag-st">Ghi chú</li>`+nt.map(x=>it(x,"")).join("");
   return {n:timed.length+r2.length,xe:L.filter(x=>x.t==="xe"&&!x.done).length,html:out?`<ol class="ags">${out}</ol>`:`<div class="tb-e">Hôm nay chưa có giờ xe, hẹn hay hạn nào.</div>`}}
 /* việc đang chờ người khác */
-function tdWait(){const G=[],since=j=>(j.tkCheck&&j.tkCheck.since)||Number(j.stageAt)||Date.parse(j.stageAt||"")||0;
+function tdWaitG(){const G=[],since=j=>(j.tkCheck&&j.tkCheck.since)||Number(j.stageAt)||Date.parse(j.stageAt||"")||0;
   const C=calTkCols(),hq=[...C[0][3],...C[1][3]].sort((a,b)=>since(a)-since(b));
   if(hq.length)G.push({ic:"hq",t:"Chờ hải quan",rows:hq.map(j=>{const s=since(j),c=j.tkCheck||{},ln=laneOfJ(j);
     return {j,d:(ln?"Luồng "+ln.toLowerCase()+" · ":"")+(c.ok&&c.status?c.status:SHORT[j.status]||j.status),s:s?tdAgo(s):"",late:s&&Date.now()-s>864e5}})});
@@ -192,7 +192,8 @@ function tdWait(){const G=[],since=j=>(j.tkCheck&&j.tkCheck.since)||Number(j.sta
   if(boss()){const P=S.jobs.filter(j=>j.debitDate&&!j.paidDate).sort((a,b)=>String(a.debitDate).localeCompare(String(b.debitDate)));
     if(P.length){const tot=P.reduce((a,j)=>a+num(j.debitAmount),0),dd=j=>Math.max(0,Math.round((Date.parse(TODAY())-Date.parse(j.debitDate))/864e5));
       G.push({ic:"wallet",t:"Chờ thu tiền",pay:1,sum:`Tổng <b>${esc(fmt(tot,"VND"))}</b> đ · lâu nhất <b>${dd(P[0])}</b> ngày`,rows:P.map(j=>({j,d:(num(j.debitAmount)?fmt(j.debitAmount,j.debitCurrency||"VND")+" "+(j.debitCurrency||"đ"):"chưa ghi số tiền"),s:dd(j)+" ngày",late:dd(j)>30}))})}}
-  const MAX=3;
+  return G}
+function tdWait(){const G=tdWaitG(),MAX=3;
   return G.length?G.map(g=>`<div class="wg"><div class="wh">${svi(g.ic)}<span>${esc(g.t)}</span><span class="c">${g.rows.length}</span></div>${g.sum?`<p class="wsum">${g.sum}</p>`:""}
     ${g.rows.slice(0,MAX).map(r=>`<button type="button" class="ghost wr${r.late?" late":""}" data-tdopen="${esc(r.j.id)}"><span class="tx"><b><span class="mono">${esc(r.j.code)}</span> ${esc(custShort(r.j))}</b><small>${esc(String(r.d).slice(0,80))}</small></span>${r.s?`<span class="since">${esc(r.s)}</span>`:""}</button>`).join("")}
     ${g.rows.length>MAX?(g.pay?`<button type="button" class="ghost wmore" data-calpay>Xem cả ${g.rows.length} lô ở Báo cáo ›</button>`:`<button type="button" class="ghost wmore" data-tdmode="lich" data-v="tk">Còn ${g.rows.length-MAX} lô nữa ›</button>`):""}</div>`).join("")
@@ -224,7 +225,7 @@ function renderBrief(el,H){const cupNow=!H.rows.length&&!S.tdCupSeen;const T=TOD
 
 /* ---------- vẽ tab ---------- */
 function renderToday(el){
-  calSub();if(S.tdMode!=="lich"){renderBrief(el,calHot());return}
+  calSub();if(S.tdMode!=="lich"){renderDesk(el,calHot());return}
   const T=TODAY(),V=S.calV,base=S.calD||T,H=calHot();
   const ws=wkStart(base),ms=mStart(base);
   const title=V==="tuan"?(ws===wkStart(T)?"Tuần này · ":"Tuần ")+`${dm(ws)} – ${dm(addD(ws,6))}/${addD(ws,6).slice(0,4)}`:V==="thang"?`Tháng ${ms.slice(5,7)}/${ms.slice(0,4)}`:"Tờ khai đang mở";
