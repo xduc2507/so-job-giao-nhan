@@ -1,6 +1,7 @@
 /* ===== Giao diện 2 tông (12/2026): chọn trong Cài đặt › Giao diện, lưu theo từng máy (localStorage sojob.th)
    th-navy: Navy #0B3048 · Kem #F2F0E9 · nhấn Chanh #B9F12F
    th-dao : Xanh #8DB9F0 · Tím nhạt #E9E8F8 · nhấn Đào #F5B69E
+   th-vang: Đen than #1C1D20 · Trắng ngà #F2F4F1 · nhấn Vàng #FFC828
    Chỉ đổi màu, không đổi bố cục. Mặc định (không lớp) giữ nguyên macOS xanh. */
 
 /* ---------- Navy · Chanh ---------- */
@@ -37,6 +38,53 @@ html.th-navy.ios button.primary:not(.bad):not(.danger):hover:not(:disabled){back
   html.th-navy.ios .nbell .nb{box-shadow:0 0 0 2px #0B3048}
 }
 
+/* ---------- Đen · Vàng (#1C1D20 · #F2F4F1 · #FFC828): 2 màu nền trầm + 1 màu nhấn vàng cho chỗ cần bấm ---------- */
+html.th-vang.ios{--bg:#F2F4F1;--surface:#FFFFFF;--surface-2:#F2F4F1;--ink:#17181B;--muted:#53565D;--line:rgba(28,29,32,.12);--line-2:rgba(28,29,32,.18);
+  --accent:#1C1D20;--accent-ink:#fff;--accent-soft:rgba(28,29,32,.09);--primary:#1C1D20;--info:#1C1D20;--info-soft:rgba(28,29,32,.09);--nav:#1C1D20;--row-sel:#1C1D20;
+  --ios-glass:#FFFFFF;--ios-fill:rgba(28,29,32,.07);--ios-fill2:rgba(28,29,32,.13);--th-hi:#FFC828;--th-hi-ink:#1C1D20}
+html.th-vang.ios.mac{--mac-blue:#1C1D20;accent-color:#1C1D20;caret-color:#1C1D20}
+html.th-vang.ios body{background:#F2F4F1}
+html.th-vang.ios.mac.lg body{background:radial-gradient(1000px 640px at 6% 0%,rgba(255,200,40,.20) 0,transparent 64%),radial-gradient(1000px 640px at 96% 0%,rgba(28,29,32,.10) 0,transparent 66%),#F2F4F1 fixed!important}
+/* nút chính: vàng, chữ navy (như nút “Bắt đầu” trong mẫu) */
+html.th-vang.ios button.primary:not(.bad):not(.danger),html.th-vang.ios.mac .sheet button.primary:not(.bad):not(.danger),html.th-vang.ios button.go,html.th-vang.ios button.tkbtn,html.th-vang.ios button.debitbtn{background:#FFC828!important;color:#1C1D20!important;font-weight:650!important;box-shadow:inset 0 0 0 .5px rgba(28,29,32,.18),0 1px 2px rgba(28,29,32,.18)!important}
+html.th-vang.ios button.primary:not(.bad):not(.danger) .fa,html.th-vang.ios button.primary:not(.bad):not(.danger) .svi{color:#1C1D20!important}
+html.th-vang.ios button.primary:not(.bad):not(.danger):hover:not(:disabled){background:#FFD45C!important;filter:none}
+@media (min-width:1024px){
+  /* thanh trên màu navy */
+  html.th-vang.ios.mac header.top:not(#_m),html.th-vang.ios.mac.lg header.top:not(#_m){background:#1C1D20!important;box-shadow:0 1px 0 rgba(0,0,0,.2),0 8px 24px -12px rgba(28,29,32,.5)!important}
+  html.th-vang.ios.mac header.top:not(#_m) .brand b{color:#F2F4F1!important}
+  html.th-vang.ios.mac.lg header.top:not(#_m)>.tabs,html.th-vang.ios.mac.lg header.top:not(#_m) #q,html.th-vang.ios.mac.lg header.top:not(#_m)>.space{background:rgba(242,244,241,.09)!important;box-shadow:inset 0 0 0 .5px rgba(242,244,241,.14)!important}
+  html.th-vang.ios.mac.lg header.top:not(#_m)>.tabs>button{color:#F2F4F1!important}
+  html.th-vang.ios.mac header.top:not(#_m)>.tabs>button .ic-fa{color:rgba(242,244,241,.72)!important}
+  html.th-vang.ios.mac.lg header.top:not(#_m)>.tabs>button:hover{background:rgba(242,244,241,.1)!important}
+  html.th-vang.ios.mac.lg header.top:not(#_m)>.tabs>button.on{background:#FFC828!important;color:#1C1D20!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 16px rgba(255,200,40,.35)!important}
+  html.th-vang.ios.mac header.top:not(#_m)>.tabs>button.on .ic-fa{color:#1C1D20!important}
+  html.th-vang.ios.mac header.top:not(#_m)>.tabs>button.on .cbadge,html.th-vang.ios.mac header.top:not(#_m)>.tabs>button.on .tbadge{background:#1C1D20!important;color:#FFC828!important}
+  html.th-vang.ios.mac.lg header.top:not(#_m)>.space button{color:#F2F4F1!important}
+  html.th-vang.ios.mac.lg header.top:not(#_m)>.space button.on{background:rgba(242,244,241,.2)!important;color:#fff!important}
+  html.th-vang.ios.mac.lg header.top:not(#_m) #q{color:#F2F4F1!important}
+  html.th-vang.ios.mac.lg header.top:not(#_m) #q::placeholder{color:rgba(242,244,241,.6)}
+  html.th-vang.ios.mac header.top:not(#_m) #q:focus{box-shadow:0 0 0 3px rgba(255,200,40,.35)!important}
+  html.th-vang.ios.mac header.top:not(#_m) #btnFind,html.th-vang.ios.mac header.top:not(#_m) #btnSettings,html.th-vang.ios.mac header.top:not(#_m) #nbell{color:#F2F4F1!important}
+  html.th-vang.ios.mac.lg header.top:not(#_m) #btnFind:hover,html.th-vang.ios.mac.lg header.top:not(#_m) #btnSettings:hover,html.th-vang.ios.mac.lg header.top:not(#_m) #nbell:hover{background:rgba(242,244,241,.12)!important}
+  html.th-vang.ios.mac.lg header.top:not(#_m) #btnManual{background:#FFC828!important;color:#1C1D20!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 16px rgba(255,200,40,.35)!important}
+  html.th-vang.ios.mac.lg header.top:not(#_m) #btnManual .ic-fa,html.th-vang.ios.mac.lg header.top:not(#_m) #btnManual .fa{color:#1C1D20!important}
+  html.th-vang.ios .nbell .nb{box-shadow:0 0 0 2px #1C1D20}
+}
+
+html.th-vang.ios .kb .kc.on,html.th-dao.ios .kb .kc.on{outline-color:var(--accent)!important}
+html.th-vang #nbell .nbdot,html.th-dao #nbell .nbdot{background:var(--accent)}
+html.th-vang #nbell .nbdot{background:#FFC828;box-shadow:0 0 0 2px #1C1D20}
+html.th-vang.ios.mac .kpis .ki-a,html.th-dao.ios.mac .kpis .ki-a{background:var(--accent)!important}
+html.th-vang.ios.mac .kmenu button:not(#_k):hover:not(:disabled),html.th-dao.ios.mac .kmenu button:not(#_k):hover:not(:disabled){background:var(--accent)!important}
+html.th-vang .npanel .np-lnk,html.th-vang .npanel .np-more,html.th-dao .npanel .np-lnk,html.th-dao .npanel .np-more{color:var(--accent)!important}
+html.th-vang .npanel .unread .np-r b::before,html.th-dao .npanel .unread .np-r b::before,html.th-vang .npanel .g-msg .np-ic,html.th-dao .npanel .g-msg .np-ic{background:var(--accent)}
+html.th-vang.ios .top #btnManual{background:#FFC828!important;color:#1C1D20!important}
+html.th-vang.ios .top #btnManual :is(.fa,.ic-fa,.svi),html.th-vang.ios .top #btnManual svg{color:#1C1D20!important}
+@media (min-width:1024px){html.th-vang.ios.mac header.top:not(#_m) .brand :is(img,svg){background:#F2F4F1;border-radius:50%;padding:3px;box-sizing:content-box}}
+html.th-vang.ios .kb .col.c0{--c:#1C1D20}html.th-dao.ios .kb .col.c0{--c:#2F5AA8}
+html.th-vang .det-bar button,html.th-dao .det-bar button{color:var(--accent)!important}
+
 /* ---------- Xanh · Đào ---------- */
 html.th-dao.ios{--bg:#E9E8F8;--surface:#fff;--surface-2:#F1F0FB;--ink:#1B2240;--muted:#515874;--line:rgba(48,58,120,.12);--line-2:rgba(48,58,120,.18);
   --accent:#2F5AA8;--accent-ink:#fff;--accent-soft:rgba(141,185,240,.24);--primary:#2F5AA8;--info:#2F5AA8;--info-soft:rgba(141,185,240,.24);--nav:#2F5AA8;--row-sel:#2F5AA8;
@@ -61,7 +109,7 @@ html.th-dao.ios button.primary:not(.bad):not(.danger):hover:not(:disabled){backg
 }
 
 /* ---------- Cài đặt › Giao diện: 3 thẻ chọn ---------- */
-.sj-th{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 4px}
+.sj-th{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 4px}
 html .sj-th button{display:flex!important;flex-direction:column;align-items:stretch;gap:8px;height:auto!important;min-height:0!important;padding:10px!important;border-radius:12px!important;background:#fff!important;color:#1C1C1E!important;
   box-shadow:0 0 0 1px rgba(0,0,0,.1)!important;text-align:left;font-weight:600!important;font-size:13.5px!important}
 html .sj-th button.on{box-shadow:0 0 0 2px var(--accent),0 4px 12px rgba(0,0,0,.08)!important}
@@ -69,7 +117,7 @@ html .sj-th button.on{box-shadow:0 0 0 2px var(--accent),0 4px 12px rgba(0,0,0,.
 .sj-th .sw i{border-radius:6px;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08)}
 .sj-th .sw i:first-child{grid-row:1/3}
 .sj-th small{display:block;font-weight:500;color:#6E6E73;font-size:12px}
-@media (max-width:520px){.sj-th{grid-template-columns:1fr}.sj-th .sw{height:40px}}
+@media (max-width:640px){.sj-th{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:360px){.sj-th{grid-template-columns:1fr}.sj-th .sw{height:40px}}
 /* ---------- chỗ còn gắn cứng màu xanh macOS ---------- */
 html.th-navy.ios .kb .kc.on,html.th-dao.ios .kb .kc.on{outline-color:var(--accent)!important}
 html.th-navy #nbell .nbdot,html.th-dao #nbell .nbdot{background:var(--accent)}
