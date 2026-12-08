@@ -133,7 +133,7 @@ function renderSpace(){
   const el=$("#space");if(!el)return;el.hidden=!spaceOn();if(!spaceOn())return;
   const alert=v=>S.all.filter(j=>(v==="mine")===isMine(j)&&((lateState(j)&&lateState(j)!=="ok")||chatNew(j))).length;
   const b=(v,t)=>{const n=SPACE===v?0:alert(v);return `<button role="tab" aria-selected="${SPACE===v}" class="${SPACE===v?"on":""}" data-space="${v}">${t}${n?`<span class="n" title="Có ${n} job cần xem">${n}</span>`:""}</button>`};
-  el.innerHTML=b("team",ic("team")+'<span class="sp-t">Sổ chung</span>')+b("mine",ic("lock")+'<span class="sp-t">Việc riêng</span>');[["team","Sổ chung"],["mine","Việc riêng"]].forEach(([v,t])=>{const k=el.querySelector(`[data-space="${v}"]`);if(k){k.title=t;k.setAttribute("aria-label",t);k.classList.add("sp-lock")}});iosInd(el);
+  el.innerHTML=b("team",ic("team")+'<span class="sp-t sp-lg">Sổ chung</span><span class="sp-t sp-sm">Chung</span>')+b("mine",ic("lock")+'<span class="sp-t sp-lg">Việc riêng</span><span class="sp-t sp-sm">Riêng</span>');[["team","Sổ chung"],["mine","Việc riêng"]].forEach(([v,t])=>{const k=el.querySelector(`[data-space="${v}"]`);if(k){k.title=t;k.setAttribute("aria-label",t);k.classList.add("sp-lock")}});iosInd(el);
 }
 const dirty=new Set(),timers={},chains={};
 

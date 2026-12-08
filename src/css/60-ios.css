@@ -1,9 +1,9 @@
 /* ===== Giao diện kiểu iOS (giao diện duy nhất từ 12/2026). Nền xám #F2F2F7, thẻ trắng bo 14px, kính mờ, màu hệ thống, nút dạng viên, icon nét mảnh (Lucide, ISC) ===== */
 html.ios{--ios-fill:rgba(118,118,128,.12);--ios-fill2:rgba(118,118,128,.20);--ios-glass:#fff;--ios-glass-bd:rgba(255,255,255,.75);--ios-sel:#fff;--ios-pop:rgb(255,255,255);
   --bg:#F2F2F7;--surface:#fff;--surface-2:#F2F2F7;--ink:#1C1C1E;--muted:#8A8A8E;--line:rgba(60,60,67,.13);--line-2:rgba(60,60,67,.18);
-  --accent:#007AFF;--accent-ink:#fff;--accent-soft:rgba(0,122,255,.11);--primary:#007AFF;--info:#007AFF;--info-soft:rgba(0,122,255,.11);--nav:#007AFF;--row-sel:#007AFF;
+  --accent:#0066D6;--accent-ink:#fff;--accent-soft:rgba(0,102,214,.11);--primary:#0066D6;--info:#0066D6;--info-soft:rgba(0,102,214,.11);--nav:#0066D6;--row-sel:#0066D6;
   --ok:#34C759;--ok-soft:rgba(52,199,89,.14);--bad:#FF3B30;--bad-soft:rgba(255,59,48,.11);--warn:#FF9500;--warn-soft:rgba(255,149,0,.14);--teal:#34C759;
-  --violet:#AF52DE;--violet-soft:rgba(175,82,222,.12);--step-on:#007AFF;--step-off:#D1D1D6;
+  --violet:#AF52DE;--violet-soft:rgba(175,82,222,.12);--step-on:#0066D6;--step-off:#D1D1D6;
   --f-body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI Variable Text","Segoe UI",sans-serif;--r:14px;--r-sm:10px;--r-md:12px;--r-lg:16px}
 
 html.ios body{font-family:var(--f-body);letter-spacing:-.005em;-webkit-font-smoothing:antialiased;background:var(--bg)}
@@ -33,7 +33,7 @@ html.ios button.primary:hover:not(:disabled),html.ios button.debitbtn:hover:not(
 html.ios button:active:not(:disabled){transform:scale(.97)!important;box-shadow:none!important;filter:brightness(.94)}
 html.ios :where(button.ghost){border-radius:10px;color:var(--accent)}
 html.ios button.back{border:0!important;}
-html.ios .kb-fab{background:var(--accent)!important;box-shadow:0 8px 24px rgba(0,122,255,.35)!important}
+html.ios .kb-fab{background:var(--accent)!important;box-shadow:0 8px 24px rgba(0,102,214,.35)!important}
 html.ios button.primary .fa,html.ios button.debitbtn .fa,html.ios button.tkbtn .fa,html.ios button.go .fa,html.ios #btnManual .fa{color:#fff}
 /* ô nhập: nền xám nhạt, không viền, bo 10px; khi gõ: nền trắng + viền xanh */
 html.ios input:not([type=checkbox]):not([type=radio]),html.ios select,html.ios textarea{background:rgba(118,118,128,.08);border:1px solid transparent;border-radius:10px;box-shadow:none;min-height:34px;font-size:13.5px;padding:5px 10px}
@@ -160,7 +160,7 @@ html.ios .modal.thu-on .sheet{animation:none!important}
 html.ios .modal.ios-out:has(.sheet[style*="hidden"]) .sheet{animation:none!important}
 @media (prefers-reduced-motion:reduce){html.ios *,html.ios *::before{animation:none!important;transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 /* ===== Quy trình: bảng màu kiểu iOS — mỗi bước một màu hệ thống, cột phủ màu nhạt, thẻ trắng bóng có vạch màu bước; quá hạn đỏ bóng, xong xanh bóng ===== */
-html.ios .kb .col.c0{--c:#007AFF}html.ios .kb .col.c1{--c:#FF9500}html.ios .kb .col.c2{--c:#32ADE6}html.ios .kb .col.c3{--c:#AF52DE}
+html.ios .kb .col.c0{--c:#0066D6}html.ios .kb .col.c1{--c:#FF9500}html.ios .kb .col.c2{--c:#32ADE6}html.ios .kb .col.c3{--c:#AF52DE}
 html.ios .kb .col.c4{--c:#5856D6}html.ios .kb .col.c5{--c:#FF2D55}html.ios .kb .col.c6{--c:#FF6B22}html.ios .kb .col.c7{--c:#E6B800}
 html.ios .kb .col.c8{--c:#00C7BE}html.ios .kb .col.c9{--c:#A2845E}html.ios .kb .col.c10{--c:#8E8E93}html.ios .kb .col.c11{--c:#34C759}
 html.ios .kb .col{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 14%,var(--bg)) 0,color-mix(in srgb,var(--c) 5%,var(--bg)) 160px,color-mix(in srgb,var(--c) 3%,var(--bg)) 100%)!important}
@@ -189,7 +189,7 @@ html.ios .kb .col.c11 .kc{background:linear-gradient(180deg,#5BD87A 0%,#34C759 5
 html.ios .kb .col.c11 .kc .t,html.ios .kb .col.c11 .kc .who,html.ios .kb .col.c11 .kc .who .co{color:#fff!important}
 html.ios .kb .col.c11 .kc .tg span{background:rgba(255,255,255,.24)!important;color:#fff!important;border:0!important}
 /* thẻ đang mở: viền xanh + quầng */
-html.ios .kb .kc.on{outline:2px solid #007AFF!important;outline-offset:1px}
+html.ios .kb .kc.on{outline:2px solid #0066D6!important;outline-offset:1px}
   
 /* icon nét mảnh (thay Font Awesome) */
 .fa{display:inline-block;font-style:normal;line-height:1}
@@ -383,7 +383,7 @@ html.big button.sm{min-height:36px}
 #detail .sec.fold>h3{cursor:pointer;}
 #detail .sec.fold>h3 .acts,#detail .sec.fold>h3 .srcadd{display:none}
 .fold-t{font-size:12.5px;font-weight:600;color:var(--primary);margin-left:8px}
-#detail .sec[data-fk]:not(.fold)>h3 .fold-t.up{cursor:pointer;margin-left:auto;padding:4px 10px;border-radius:999px;background:rgba(0,122,255,.08)}
-#detail .sec[data-fk]:not(.fold)>h3 .fold-t.up:hover{background:rgba(0,122,255,.16)}
+#detail .sec[data-fk]:not(.fold)>h3 .fold-t.up{cursor:pointer;margin-left:auto;padding:4px 10px;border-radius:999px;background:rgba(0,102,214,.08)}
+#detail .sec[data-fk]:not(.fold)>h3 .fold-t.up:hover{background:rgba(0,102,214,.16)}
 #detail .sec[data-fk]:not(.fold)>h3:has(.fold-t.up)>.fold-t.up~*{margin-left:8px}
 

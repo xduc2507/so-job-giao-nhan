@@ -60,7 +60,7 @@ html.ios #toast.ios-out{animation:cd-toast-out 150ms var(--e-vao) both}
 .skel{animation:cd-skel var(--t-vua) ease .3s both}
 @keyframes cd-skel{from{opacity:0}}
 /* job vừa tạo từ email: nháy viền theo màu nhấn */
-@keyframes mjFlash{0%,40%{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent,#007AFF) 55%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes mjFlash{0%,40%{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent,#0066D6) 55%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
 /* Quy trình: cột đích sáng khi kéo qua; thẻ vừa thả nháy viền một lần, số đếm cột nhún */
 .kb .col.over{background:color-mix(in srgb,var(--c,var(--accent)) 7%,transparent)!important;transition:background-color var(--t-nhanh) ease}
 .kc.kc-land{animation:cd-land .9s var(--e-ra) both}

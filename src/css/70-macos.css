@@ -17,7 +17,7 @@ html.ios.mac header.top:not(#_m)>.tabs>button .ic-fa{font-size:15px!important;co
 html.ios.mac header.top:not(#_m)>.tabs>button:hover{background:rgba(0,0,0,.05)!important}
 html.ios.mac header.top:not(#_m)>.tabs>button.on .ic-fa{color:#fff!important}
 html.ios.mac header.top:not(#_m)>.tabs .cbadge,html.ios.mac header.top:not(#_m)>.tabs .tbadge{position:static!important;transform:none!important;margin:0 0 0 2px!important;background:#FF3B30!important;color:#fff!important;border:0!important;box-shadow:none!important}
-html.ios.mac header.top:not(#_m)>.tabs>button.on .cbadge,html.ios.mac header.top:not(#_m)>.tabs>button.on .tbadge{background:#fff!important;color:#007AFF!important}
+html.ios.mac header.top:not(#_m)>.tabs>button.on .cbadge,html.ios.mac header.top:not(#_m)>.tabs>button.on .tbadge{background:#fff!important;color:#0066D6!important}
 /* Sổ chung / khoá */
 html.ios.mac header.top:not(#_m)>.space{flex:none;display:inline-flex;}
 html.ios.mac header.top:not(#_m)>.space[hidden]{display:none!important}
@@ -26,7 +26,7 @@ html.ios.mac header.top:not(#_m)>.space button.on{box-shadow:0 1px 2px rgba(0,0,
 html.ios.mac header.top:not(#_m)>.space .ios-ind{display:none!important}
 /* tìm, tạo job, cài đặt */
 html.ios.mac header.top:not(#_m) #q{flex:0 1 210px!important;min-width:90px!important;height:36px!important;border-radius:999px!important;padding:0 14px!important;font-size:14px!important}
-html.ios.mac header.top:not(#_m) #q:focus{border-color:#007AFF!important;box-shadow:0 0 0 3px rgba(0,122,255,.2)!important;outline:0}
+html.ios.mac header.top:not(#_m) #q:focus{border-color:#0066D6!important;box-shadow:0 0 0 3px rgba(0,102,214,.2)!important;outline:0}
 html.ios.mac header.top:not(#_m) #btnFind,html.ios.mac header.top:not(#_m) #btnSettings,html.ios.mac header.top:not(#_m) #nbell{height:36px!important;min-height:36px!important;border-radius:999px!important;color:#3A3A3C!important;flex:none}
 html.ios.mac header.top:not(#_m) #btnManual{border-radius:999px!important;border:0!important;color:#fff!important;font-weight:600!important;flex:none}
 /* hàng lọc cũ: ẩn khi trống (tab đã lên thanh trên) */
@@ -44,7 +44,7 @@ html.ios.mac .kpis button.kpi:hover{box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 4px 
 html.ios.mac .kpis .kpi>span:last-child{display:contents}
 html.ios.mac .kpis .kpi .ki{grid-column:1;grid-row:1;width:30px!important;height:30px!important;border-radius:50%!important;display:grid!important;place-items:center;color:#fff!important;margin:0!important}
 html.ios.mac .kpis .kpi .ki .svi{width:16px!important;height:16px!important;margin:0!important}
-html.ios.mac .kpis .ki-a{background:#007AFF!important}
+html.ios.mac .kpis .ki-a{background:#0066D6!important}
 html.ios.mac .kpis .ki-g{background:#34C759!important}
 html.ios.mac .kpis .ki-r{background:#FF3B30!important}
 html.ios.mac .kpis .ki-y{background:#FF9500!important}
@@ -119,13 +119,13 @@ html.ios.mac.lg .kpis .kpi:not([data-kbsum="late"]),html.ios.mac.lg .kb-bar .chi
 html.ios.mac.lg header.top:not(#_m)>.tabs{padding:5px!important}
 html.ios.mac.lg header.top:not(#_m)>.tabs>button{color:#1D1D1F!important;font-weight:600!important}
 html.ios.mac.lg header.top:not(#_m)>.tabs>button:hover{background:rgba(255,255,255,.4)!important}
-html.ios.mac.lg header.top:not(#_m)>.tabs>button.on{background:rgba(0,122,255,.88)!important;color:#fff!important;box-shadow:inset 1px 1px 0 rgba(255,255,255,.5),inset -1px -1px 0 rgba(0,0,0,.08),0 4px 14px rgba(0,122,255,.4)!important}
+html.ios.mac.lg header.top:not(#_m)>.tabs>button.on{background:rgba(0,94,198,.96)!important;color:#fff!important;box-shadow:inset 1px 1px 0 rgba(255,255,255,.5),inset -1px -1px 0 rgba(0,0,0,.08),0 4px 14px rgba(0,102,214,.4)!important}
 html.ios.mac.lg header.top:not(#_m)>.space{border-radius:999px!important;padding:3px!important}
 html.ios.mac.lg header.top:not(#_m)>.space button{border-radius:999px!important;color:#1D1D1F!important}
 html.ios.mac.lg header.top:not(#_m)>.space button.on{background:rgba(255,255,255,.85)!important}
 html.ios.mac.lg header.top:not(#_m) #q{color:#1D1D1F!important}
 html.ios.mac.lg header.top:not(#_m) #q::placeholder{color:#3A3A3C}
-html.ios.mac.lg header.top:not(#_m) #btnManual{background:rgba(0,122,255,.9)!important;box-shadow:inset 1px 1px 0 rgba(255,255,255,.5),0 6px 16px rgba(0,122,255,.4)!important}
+html.ios.mac.lg header.top:not(#_m) #btnManual{background:rgba(0,102,214,.9)!important;box-shadow:inset 1px 1px 0 rgba(255,255,255,.5),0 6px 16px rgba(0,102,214,.4)!important}
 /* ô số */
 html.ios.mac.lg .kpis .kpi{border-radius:var(--r-card,12px)!important}
 html.ios.mac.lg .kpis .kpi small{color:#3A3A3C!important}
@@ -153,7 +153,7 @@ html.ios.mac.lg #detail.card{background:rgb(255,255,255)!important;}
 }
 /* ===== Trung tâm thông báo (12/2026) ===== */
 #nbell{position:relative}
-#nbell .nbdot{position:absolute;bottom:-1px;right:-1px;width:11px;height:11px;border-radius:50%;background:#007AFF;box-shadow:0 0 0 2px #fff;pointer-events:none}
+#nbell .nbdot{position:absolute;bottom:-1px;right:-1px;width:11px;height:11px;border-radius:50%;background:#0066D6;box-shadow:0 0 0 2px #fff;pointer-events:none}
 #nbell .nbdot[hidden]{display:none}
 html.ios .npanel,.npanel{position:fixed;top:calc(var(--topH,60px) + 8px);right:16px;z-index:90;width:min(420px,calc(100vw - 32px));max-height:calc(100vh - var(--topH,60px) - 24px);display:flex;flex-direction:column;padding:0!important;overflow:hidden;border:0!important;border-radius:24px!important;background:rgb(255,255,255)!important;box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.9),0 24px 60px rgba(20,30,70,.25),0 2px 6px rgba(20,30,70,.1)!important;color:#1D1D1F}
 .npanel .np-h{display:flex;align-items:center;gap:8px;padding:16px 16px 10px!important;border:0!important;margin:0!important}
@@ -163,31 +163,31 @@ html.ios .npanel,.npanel{position:fixed;top:calc(var(--topH,60px) + 8px);right:1
 .npanel .np-seg button{flex:1;height:32px;min-height:32px!important;border:0!important;border-radius:999px!important;background:transparent!important;box-shadow:none!important;font-size:14px!important;font-weight:600!important;color:#3A3A3C!important;cursor:pointer;padding:0 6px!important}
 .npanel .np-seg button.on{background:#fff!important;color:#1D1D1F!important;box-shadow:0 1px 3px rgba(0,0,0,.12)!important}
 .npanel .np-seg i{font-style:normal;font-size:11.5px;font-weight:700;color:#fff;background:#FF3B30;border-radius:8px;padding:0 6px;margin-left:5px;line-height:17px;display:inline-block}
-.npanel .np-seg i.b{background:#007AFF}
+.npanel .np-seg i.b{background:#0066D6}
 .npanel .np-body{overflow:auto;padding:0 10px 10px;flex:1;min-height:0}
 .npanel .np-g{display:flex;align-items:center;gap:6px;padding:12px 8px 6px;font-size:12.5px;font-weight:700;color:#6E6E73;text-transform:uppercase;letter-spacing:.04em}
 .npanel .np-g b{color:#fff;border-radius:8px;padding:0 6px;font-size:11.5px;line-height:17px;letter-spacing:0}
-.npanel .np-lnk{margin-left:auto;border:0!important;background:none!important;box-shadow:none!important;color:#007AFF!important;font-size:13px!important;font-weight:600!important;text-transform:none;letter-spacing:0;padding:0 4px!important;min-height:0!important;height:auto!important;cursor:pointer}
+.npanel .np-lnk{margin-left:auto;border:0!important;background:none!important;box-shadow:none!important;color:#0066D6!important;font-size:13px!important;font-weight:600!important;text-transform:none;letter-spacing:0;padding:0 4px!important;min-height:0!important;height:auto!important;cursor:pointer}
 .npanel .np-i{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:10px!important;border-radius:16px!important;background:#fff!important;margin:0 0 6px!important;border:0!important;box-shadow:0 1px 2px rgba(0,0,0,.05)!important;cursor:pointer;color:#1D1D1F}
 .npanel .np-i:hover{box-shadow:0 2px 10px rgba(0,0,0,.08)!important}
-.npanel .np-i:focus-visible{outline:2px solid #007AFF;outline-offset:1px}
+.npanel .np-i:focus-visible{outline:2px solid #0066D6;outline-offset:1px}
 .npanel .np-ic{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:700;}
 .npanel .np-ic .svi{width:18px;height:18px;margin:0}
-.npanel .g-act .np-ic{background:#FF3B30}.npanel .g-apv .np-ic{background:#FF9500}.npanel .g-tag .np-ic{background:#AF52DE}.npanel .g-msg .np-ic{background:#007AFF}.npanel .g-soon .np-ic{background:#30B0C7}
+.npanel .g-act .np-ic{background:#FF3B30}.npanel .g-apv .np-ic{background:#FF9500}.npanel .g-tag .np-ic{background:#AF52DE}.npanel .g-msg .np-ic{background:#0066D6}.npanel .g-soon .np-ic{background:#30B0C7}
 .npanel .g-soon.bad .np-ic{background:#FF3B30}
 .npanel .np-i.g-act{background:linear-gradient(180deg,#FFF5F4,#FFECEA)!important;box-shadow:inset 3px 0 0 #FF3B30,0 1px 2px rgba(0,0,0,.05)!important}
 .npanel .np-t{flex:1;min-width:0;display:flex;flex-direction:column}
 .npanel .np-r{display:flex;gap:8px;align-items:baseline}
 .npanel .np-r b{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
 .npanel .np-r time{font-size:12.5px;color:#8E8E93;white-space:nowrap;flex:none}
-.npanel .unread .np-r b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#007AFF;margin-right:6px;vertical-align:1px}
+.npanel .unread .np-r b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#0066D6;margin-right:6px;vertical-align:1px}
 .npanel .np-t small{font-size:13.5px;color:#48484A;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .npanel .np-a{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .npanel .np-b{height:32px;min-height:32px!important;padding:0 14px!important;border-radius:999px!important;border:0!important;font-size:13.5px!important;font-weight:600!important;background:rgba(118,118,128,.13)!important;color:#1D1D1F!important;box-shadow:none!important;cursor:pointer}
-.npanel .np-b.nb-p{background:#007AFF!important;color:#fff!important}.npanel .np-b.nb-r{background:#FF3B30!important;color:#fff!important}.npanel .np-b.nb-g{background:#34C759!important;color:#fff!important}
+.npanel .np-b.nb-p{background:#0066D6!important;color:#fff!important}.npanel .np-b.nb-r{background:#FF3B30!important;color:#fff!important}.npanel .np-b.nb-g{background:#34C759!important;color:#fff!important}
 .npanel .np-b{width:auto!important;flex:none!important}
 .npanel .np-ic .svi{color:#fff!important}
-.npanel .np-more{display:block;width:100%;border:0!important;background:none!important;box-shadow:none!important;color:#007AFF!important;font-size:13.5px!important;font-weight:600!important;padding:4px 0 6px!important;cursor:pointer;min-height:0!important}
+.npanel .np-more{display:block;width:100%;border:0!important;background:none!important;box-shadow:none!important;color:#0066D6!important;font-size:13.5px!important;font-weight:600!important;padding:4px 0 6px!important;cursor:pointer;min-height:0!important}
 .npanel .np-empty{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:36px 24px;color:#6E6E73;font-size:13.5px}
 .npanel .np-empty .svi{width:40px;height:40px;color:#34C759}.npanel .np-empty b{color:#1D1D1F;font-size:15px}
 .npanel .np-f{display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid rgba(0,0,0,.06);font-size:13px;color:#6E6E73;background:rgba(255,255,255,.55)}
@@ -199,7 +199,7 @@ html.ios .npanel,.npanel{position:fixed;top:calc(var(--topH,60px) + 8px);right:1
 .npanel .np-sw i{width:40px;height:24px;border-radius:12px;position:relative;transition:background .2s}
 .npanel .np-sw i::after{content:"";position:absolute;top:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
 .npanel .np-sw input:checked+i{background:#34C759}.npanel .np-sw input:checked+i::after{left:18px}
-.npanel .np-sw input:focus-visible+i{outline:2px solid #007AFF;outline-offset:2px}
+.npanel .np-sw input:focus-visible+i{outline:2px solid #0066D6;outline-offset:2px}
 /* điện thoại: bảng trượt từ dưới lên, gần kín màn */
 @media (max-width:780px){
 html.ios .npanel,.npanel{top:auto;bottom:0;left:0;right:0;width:auto;max-height:88vh;border-radius:24px 24px 0 0!important;padding-bottom:env(safe-area-inset-bottom,0px)!important;animation:np-up .32s cubic-bezier(.2,.8,.2,1) both!important}
@@ -211,7 +211,7 @@ html.ios .npanel,.npanel{top:auto;bottom:0;left:0;right:0;width:auto;max-height:
 #toast .tt-a{margin-left:12px;height:30px;min-height:30px!important;padding:0 14px!important;border-radius:999px!important;border:0!important;background:rgba(255,255,255,.22)!important;color:inherit!important;font-weight:700!important;font-size:13.5px!important;cursor:pointer}
 #toast:has(.tt-a){display:flex;align-items:center}
 /* banner tin nhắn: nút Mở */
-.ib-go{align-self:center;flex:none;height:30px;padding:0 14px;border-radius:999px;background:#007AFF;color:#fff;font-size:13px;font-weight:600;display:inline-flex;align-items:center;margin-right:16px}
+.ib-go{align-self:center;flex:none;height:30px;padding:0 14px;border-radius:999px;background:#0066D6;color:#fff;font-size:13px;font-weight:600;display:inline-flex;align-items:center;margin-right:16px}
 /* máy tính (macOS / Liquid Glass): ô báo + banner gom về góc dưới trái, kiểu kính */
 @media (min-width:1024px){
 html.ios.mac #chatPops{top:calc(var(--topH,64px) + 10px)!important;bottom:auto;left:auto;right:16px!important;width:360px!important}
@@ -224,9 +224,9 @@ html.ios.mac #toast .tt-a{color:#64B5FF!important;background:rgba(255,255,255,.1
 }
 /* ===== Hoàn thiện kiểu macOS (12/2026): menu, hộp thoại, phiếu job nổi, nút, ô nhập, thanh cuộn, hiệu ứng. Chỉ máy tính (≥1024px), ?mac=0 tắt ===== */
 @media (min-width:1024px){
-html.ios.mac{--mac-ease:cubic-bezier(.2,.9,.3,1);--mac-blue:#007AFF;accent-color:#007AFF;caret-color:#007AFF}
+html.ios.mac{--mac-ease:cubic-bezier(.2,.9,.3,1);--mac-blue:#0066D6;accent-color:#0066D6;caret-color:#0066D6}
 html.ios.mac body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-feature-settings:"cv11","ss01"}
-html.ios.mac ::selection{background:rgba(0,122,255,.24)}
+html.ios.mac ::selection{background:rgba(0,102,214,.24)}
 /* thanh cuộn mảnh kiểu macOS */
 html.ios.mac ::-webkit-scrollbar{width:11px;height:11px;background:transparent}
 html.ios.mac ::-webkit-scrollbar-track{background:transparent}
@@ -234,13 +234,13 @@ html.ios.mac ::-webkit-scrollbar-thumb{background:rgba(0,0,0,.22);border-radius:
 html.ios.mac ::-webkit-scrollbar-thumb:hover{background:rgba(0,0,0,.4);background-clip:padding-box;border-width:2px}
 html.ios.mac ::-webkit-scrollbar-corner{background:transparent}
 /* vòng sáng khi chọn bằng phím (focus ring) */
-html.ios.mac :focus-visible{outline:3px solid rgba(0,122,255,.5)!important;outline-offset:1px}
+html.ios.mac :focus-visible{outline:3px solid rgba(0,102,214,.5)!important;outline-offset:1px}
 html.ios.mac input:focus,html.ios.mac select:focus,html.ios.mac textarea:focus{outline:none}
-html.ios.mac input:not([type=checkbox]):not([type=radio]):not([type=range]):focus-visible,html.ios.mac textarea:focus-visible,html.ios.mac select:focus-visible{outline:3.5px solid rgba(0,122,255,.42)!important;outline-offset:0}
+html.ios.mac input:not([type=checkbox]):not([type=radio]):not([type=range]):focus-visible,html.ios.mac textarea:focus-visible,html.ios.mac select:focus-visible{outline:3.5px solid rgba(0,102,214,.42)!important;outline-offset:0}
 /* nút: nhấn thì tối nhẹ, chuyển màu mượt */
 html.ios.mac button,html.ios.mac .kc,html.ios.mac .np-i,html.ios.mac .kpi{transition:background-color .15s,box-shadow .2s var(--mac-ease),transform .2s var(--mac-ease),filter .12s,opacity .15s}
 html.ios.mac button:active:not(:disabled){filter:brightness(.9)}
-html.ios.mac button.primary,html.ios.mac .sheet button.primary{background:linear-gradient(180deg,#2B8CFF,#007AFF)!important;color:#fff!important;border:0!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.35),0 1px 2px rgba(0,80,200,.3)!important}
+html.ios.mac button.primary,html.ios.mac .sheet button.primary{background:linear-gradient(180deg,#2B8CFF,#0066D6)!important;color:#fff!important;border:0!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.35),0 1px 2px rgba(0,80,200,.3)!important}
 /* thẻ job: không nhấc khi rê chuột (thao tác lặp nhiều — HIG Motion), kéo thì nổi lên */
 html.ios.mac .kb .kc:hover{box-shadow:0 0 0 .5px rgba(0,0,0,.1),0 2px 8px rgba(0,0,0,.09)!important}
 html.ios.mac .kb .kc:active{transform:scale(.985)}
@@ -249,7 +249,7 @@ html.ios.mac .kb .col.over{box-shadow:inset 0 0 0 2px var(--c),0 8px 24px rgba(3
 /* menu chuột phải / menu thẻ / chọn bước: kiểu menu macOS (kính mờ, mục rê chuột tô xanh) */
 html.ios.mac .kmenu,html.ios.mac .tm-sug,html.ios.mac .stpop{background:rgb(246,246,248)!important;border:0!important;border-radius:var(--r-card,12px)!important;padding:5px!important;box-shadow:0 0 0 .5px rgba(0,0,0,.18),inset 0 .5px 0 rgba(255,255,255,.9),0 12px 40px rgba(0,0,0,.2)!important;animation:mac-pop .16s var(--mac-ease) both!important}
 html.ios.mac .kmenu button:not(#_k){border-radius:8px!important;padding:7px 12px!important;min-height:34px!important;font-size:14px!important;color:#1D1D1F!important;background:transparent!important;transition:none}
-html.ios.mac .kmenu button:not(#_k):hover:not(:disabled){background:#007AFF!important;color:#fff!important}
+html.ios.mac .kmenu button:not(#_k):hover:not(:disabled){background:#0066D6!important;color:#fff!important}
 html.ios.mac .kmenu button:hover:not(:disabled) i,html.ios.mac .kmenu button:hover:not(:disabled) .svi{color:#fff!important}
 html.ios.mac .kmenu button.bad,html.ios.mac .kmenu .bad{color:#D70015!important}
 html.ios.mac .kmenu button.bad:not(#_k):hover{background:#FF3B30!important;color:#fff!important}

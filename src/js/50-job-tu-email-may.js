@@ -274,7 +274,7 @@ const cbadge=(j,cls)=>{const n=chatUnread(j),k=j.id+(cls||""),o=BADGE_N.get(k);B
 /* ---------- Chuông thông báo trên thanh trên cùng ---------- */
 /* Trung tâm thông báo (12/2026): chia nhóm theo mức gấp, có nút xử lý ngay trong bảng.
    g: act = cần xử lý (quá hạn / trễ bước chưa ghi lý do) · apv = chờ chủ sổ duyệt · tag = nhắc đến bạn · msg = tin nhắn mới · soon = sắp tới (nhắc việc, hạn cont) */
-const NG=[["act","Cần xử lý ngay","#FF3B30"],["apv","Chờ bạn duyệt","#FF9500"],["tag","Nhắc đến bạn","#AF52DE"],["msg","Tin nhắn mới","#007AFF"],["soon","Sắp tới","#8E8E93"]];
+const NG=[["act","Cần xử lý ngay","#FF3B30"],["apv","Chờ bạn duyệt","#FF9500"],["tag","Nhắc đến bạn","#AF52DE"],["msg","Tin nhắn mới","#0066D6"],["soon","Sắp tới","#8E8E93"]];
 const nAgo=t=>{if(!t)return "";const m=Math.round((Date.now()-t)/6e4);if(m<1)return "vừa xong";if(m<60)return m+" phút";const h=Math.round(m/60);if(h<24)return h+" giờ";return Math.round(h/24)+" ngày"};
 const nJt=j=>`${j.code}${j.title?" · "+j.title:""}`;
 function notifItems(){

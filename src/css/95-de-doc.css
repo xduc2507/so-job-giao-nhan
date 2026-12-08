@@ -53,7 +53,7 @@ body.perm-view #detail button:disabled{opacity:.35!important;filter:grayscale(1)
 html.ios{--r-win:16px;--r-card:12px;--r-ctl2:10px;--r-ctl:8px}
 html.ios .modal .sheet,html.ios .dbbox .sheet{border-radius:var(--r-win)!important}
 
-/* #6 Màu trạng thái dùng biến thể "tăng tương phản" của Apple: chữ đỏ / cam / xanh lá / tím nhỏ trên nền trắng đạt ≥ 4,5:1; nền nút vẫn #007AFF */
+/* #6 Màu trạng thái dùng biến thể "tăng tương phản" của Apple: chữ đỏ / cam / xanh lá / tím nhỏ trên nền trắng đạt ≥ 4,5:1; nền nút vẫn #0066D6 */
 html.ios{--bad:#E9152D;--warn:#C55300;--ok:#008932;--violet:#B02FC2}
 html.ios .kc .due-l.bad,html.ios .col-h .sub .bad,html.ios .kb-bar .sum .bad,html.ios .kb-bar .sum button{color:#D70015!important}
 
@@ -102,7 +102,7 @@ html.ios.mac.lg .kpis .kpi[data-kbsum="late"] small,html.ios.mac.lg .kpis .kpi[d
 .chat .m .mh .av .svi{width:14px;height:14px;margin:0}
 .chat .m .mh .mw{font-size:13.5px;font-weight:700;color:hsl(var(--h,210) 55% 32%)}
 .chat .m.cont{margin-top:-4px}
-.chat .m a.mlink{color:var(--accent,#007AFF);font-weight:600;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;word-break:normal}
+.chat .m a.mlink{color:var(--accent,#0066D6);font-weight:600;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;word-break:normal}
 .chat .m a.mlink:hover{text-decoration-thickness:2px}
 .chat .m .jchip{max-width:100%;min-width:0}
 .jchip>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

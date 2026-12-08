@@ -5,7 +5,7 @@
 .vv-top{display:flex;align-items:center;gap:12px;margin:2px 0 12px;flex-wrap:wrap}
 .vv-top h1{font-size:24px;font-weight:700;margin:0 4px 0 0;letter-spacing:-.01em}
 .vv-new{flex:1;min-width:320px;max-width:860px;display:flex;gap:0;background:#fff;border-radius:12px;box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.05);padding:4px;align-items:center}
-.vv-new:focus-within{box-shadow:0 0 0 2px #007AFF,0 4px 14px rgba(0,122,255,.12)}
+.vv-new:focus-within{box-shadow:0 0 0 2px #0066D6,0 4px 14px rgba(0,102,214,.12)}
 .vv-new input{height:38px;outline:0;min-width:0;color:inherit}
 .vv-new input[name=w]{width:210px;flex:none;font-weight:600}
 .vv-new input[name=t]{flex:1}
@@ -29,7 +29,7 @@
 .vv-none{color:var(--vv-faint)}
 .vv-add{display:flex;gap:6px;margin-top:8px}
 .vv-add input{flex:1;min-width:0;height:36px;border-radius:9px;border:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);padding:0 11px;font-size:14.5px;background:#fff;color:inherit;outline:0}
-.vv-add input:focus{box-shadow:inset 0 0 0 2px #007AFF}
+.vv-add input:focus{box-shadow:inset 0 0 0 2px #0066D6}
 .vv-add button{height:36px;padding:0 13px;border-radius:9px}
 .vv-done{height:40px;border-radius:10px;border:0;background:#E7F6EC;color:#1D7A3A;font-weight:700;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:inset 0 0 0 1px rgba(29,122,58,.25);padding:0 12px;white-space:nowrap}
 .vv-done:hover{background:#D5EFDD}
@@ -54,7 +54,7 @@
 .vv-title:hover,.vv-title:focus{background:#F5F6F8;outline:0}
 .vv-steps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
 .vv-steps button{height:34px;padding:0 12px;border-radius:999px;border:0;background:rgba(118,118,128,.1);font-weight:600;font-size:13.5px;color:var(--vv-muted)}
-.vv-steps button.on{background:#007AFF;color:#fff}
+.vv-steps button.on{background:#0066D6;color:#fff}
 .vv-l{display:block;font-size:12px;font-weight:700;color:#6E6E73;letter-spacing:.05em;text-transform:uppercase;margin:14px 0 6px}
 .vv-pinbox{width:100%;border:0;border-radius:10px;background:#FFF8D9;box-shadow:inset 0 0 0 1px rgba(180,140,0,.25);padding:9px 12px;font-family:inherit;font-size:15px;line-height:1.5;resize:vertical;color:inherit}
 .vv-pinbox:focus{outline:2px solid #B58900;outline-offset:1px}
@@ -93,7 +93,7 @@ html .vv button.vv-back{height:36px;padding:0 12px;background:#fff;color:#0062CC
 html .vv .vv-seg button{height:auto;min-height:0;padding:7px 13px;font-size:14px;}
 html .vv .vv-new button{height:38px;padding:0 16px;font-size:15px}
 html .vv-modal .vv-steps button{height:36px;padding:0 14px!important;font-size:14.5px;border-radius:999px;background:rgba(118,118,128,.1)!important;color:#55555B!important;box-shadow:none!important}
-html .vv-modal .vv-steps button.on{background:#007AFF!important;color:#fff!important}
+html .vv-modal .vv-steps button.on{background:#0066D6!important;color:#fff!important}
 html .vv-modal button.vv-x{width:32px;height:32px;min-height:0;padding:0;border-radius:50%;justify-content:center}
 html .vv-modal .vv-foot button{height:40px;font-size:14.5px;padding:0 14px}
 html[data-view="vv"] .side-btn{display:none!important} /* chọn FWD của Quy trình không dùng ở Việc vặt */
@@ -133,7 +133,7 @@ html .vv-modal textarea.vv-title{min-height:64px}
 .vv-paper::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;border-radius:0 0 4px 4px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.035));pointer-events:none}
 .vv-note:hover,.vv-note:focus-visible{transform:translate(var(--dx),calc(var(--dy) - 3px)) rotate(0);z-index:2}
 .vv-note:hover::before,.vv-note:hover::after,.vv-note:focus-visible::before,.vv-note:focus-visible::after{box-shadow:0 18px 14px rgba(40,30,0,.24)}
-.vv-note:focus-visible .vv-paper{box-shadow:0 0 0 2px #007AFF,0 3px 6px -2px rgba(0,0,0,.1)}
+.vv-note:focus-visible .vv-paper{box-shadow:0 0 0 2px #0066D6,0 3px 6px -2px rgba(0,0,0,.1)}
 /* đinh ghim 3D */
 .vv-pin3{--pc:#0A84FF;position:absolute;z-index:3;left:50%;top:-10px;width:24px;height:24px;margin-left:-12px;border-radius:50%;pointer-events:none;
   background:radial-gradient(circle at 34% 28%,#fff 0 7%,color-mix(in srgb,var(--pc) 45%,#fff) 16%,var(--pc) 48%,color-mix(in srgb,var(--pc) 62%,#000) 100%);
@@ -180,8 +180,8 @@ html .vv button.vv-reo{height:28px;min-height:0;padding:0 11px!important;border-
 .vv-dot input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 .vv-dot i{display:block;width:100%;height:100%;border-radius:50%;background:var(--d);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);transition:transform .12s}
 .vv-dot:hover i{transform:scale(1.12)}
-.vv-dot input:checked+i{box-shadow:inset 0 0 0 1px rgba(0,0,0,.14),0 0 0 2px #fff,0 0 0 3.5px #007AFF}
-.vv-dot input:focus-visible+i{outline:2px solid #007AFF;outline-offset:3px}
+.vv-dot input:checked+i{box-shadow:inset 0 0 0 1px rgba(0,0,0,.14),0 0 0 2px #fff,0 0 0 3.5px #0066D6}
+.vv-dot input:focus-visible+i{outline:2px solid #0066D6;outline-offset:3px}
 .vv-dot.c-y{--d:#FFF5A8}.vv-dot.c-b{--d:#D2EAFF}.vv-dot.c-p{--d:#FFD9E5}.vv-dot.c-g{--d:#D5F2CF}.vv-dot.c-o{--d:#FFE2C2}.vv-dot.c-v{--d:#E6DCFF}
 .vv-cl{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:13px;color:#6E6E73;font-weight:600}
 .vv-cl .vv-dots{padding:0}.vv-cl .vv-dot{width:24px;height:24px}
