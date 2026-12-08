@@ -88,7 +88,7 @@ function vvNote(j){const L=j.log||[],last=L[L.length-1],t=j.vvType||"kh",od=!j.d
   <div class="vv-paper">${od?`<span class="vv-stamp">QUÁ HẠN</span>`:""}
     <span class="vv-ty t-${t}">${svi("vv"+t)}${VVT[t]||"Khác"}</span>
     <div class="vv-nt">${esc(j.title)}</div>
-    ${who||j.fwd?`<div class="vv-nw">${j.fwd?`${esc(j.fwd)}${who?" · ":""}`:""}${who?`<b>${esc(who)}</b>`:""}${j.refCode?` <span class="vv-ref">${svi("folder")}${esc(j.refCode)}</span>`:""}${j.vvTk?` <span class="vv-tkno">TK ${esc(j.vvTk)}</span>`:""}</div>`:""}
+    ${who||j.fwd?`<div class="vv-nw">${j.fwd?`${esc(j.fwd)}${who?" · ":""}`:""}${who?`<b>${esc(who)}</b>`:""}${j.refCode&&j.refCode!==j.toJob?` <span class="vv-ref">${svi("folder")}${esc(j.refCode)}</span>`:""}${vvJobOf(j)?` <span class="vv-ref vv-isjob" title="Đã chuyển qua Quy trình">${svi("right")}${esc(j.toJob)}</span>`:""}${j.vvTk?` <span class="vv-tkno">TK ${esc(j.vvTk)}</span>`:""}</div>`:""}
     ${j.pin?`<div class="vv-npin">${svi("pin")}${esc(j.pin)}</div>`:""}
     ${last?`<div class="vv-nl"><small>${esc(last.byName)} · ${esc(vvAgo(last.at))}${L.length>1?` · ${L.length} lần ghi`:""}</small>${esc(last.text)}</div>`:""}
     <div class="vv-nf">${vvDuePill(j)}${j.vvWait&&!j.done?`<span class="vv-wait">Chờ ${esc(j.vvWait==="FWD"?j.vvWait:j.vvWait.toLowerCase())}</span>`:""}<span class="vv-sp"></span>${vvAv(j.assigneeName,j.assignee)}
@@ -156,7 +156,8 @@ function vvSheet(id,refresh){const j=S.vvAll.find(x=>x.id===id);let d=document.g
       ${H.length?`<li class="vv-hist">${H.map(h=>`<div>${esc(vvAgo(h.at))} · ${esc(h.by||"")}: ${esc(h.note||(h.kind==="create"?"Tạo việc":h.kind||""))}</div>`).join("")}</li>`:""}</ul>
     ${remList(Object.assign({},j,{status:"Đang khai báo"}))}
     <div class="vv-foot">${j.done?`<button type="button" class="primary" data-vvre="${esc(j.id)}">Mở lại việc này</button>`:`<button type="button" class="vv-done" data-vvdone="${esc(j.id)}">${svi("vvok")}Xong, vào Pool</button><button type="button" data-vvrem="${esc(j.id)}">${svi("alarm")}Nhắc tôi</button>`}
-      ${(j.refCode&&S.jobs.find(x=>x.code===j.refCode))?`<button type="button" data-vvjob="${esc(j.refCode)}">${svi("folder")}Mở job ${esc(j.refCode)}</button>`:""}
+      ${(j.refCode&&j.refCode!==j.toJob&&S.jobs.find(x=>x.code===j.refCode))?`<button type="button" data-vvjob="${esc(j.refCode)}">${svi("folder")}Mở job ${esc(j.refCode)}</button>`:""}
+      ${vvJobOf(j)?`<button type="button" class="vv-tojob is" data-vvjob="${esc(j.toJob)}">${svi("right")}Đã thành job ${esc(j.toJob)}</button>`:`<button type="button" class="vv-tojob" data-vvtojob="${esc(j.id)}" title="Tạo một lô ở cột Mới nhận của Quy trình, mang theo khách, FWD, số tờ khai và ghi chú">${svi("right")}Chuyển qua Quy trình</button>`}
       <span style="flex:1"></span>${boss()?`<button type="button" class="ghost bad" data-vvdel="${esc(j.id)}">Xoá</button>`:""}</div>
   </div>`}
 function vvClose(){const d=document.getElementById("vvSheet");if(d)d.remove();S.vvOpen=null}
@@ -172,6 +173,21 @@ async function vvRem(j){const v=await ask({title:"⏰ Nhắc tôi – "+(custSho
   (j.reminders=j.reminders||[]).push({id:"r"+Date.now().toString(36),at,by:me(),byName:window.SOJOB_USER||me(),note:String(v.n||"").trim().slice(0,200),sent:false});
   j.reminders=j.reminders.filter(r=>!r.sent||Date.now()-r.at<7*864e5).slice(-20);
   const ts=new Date(at).toLocaleString("vi-VN",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit"});logH(j,{kind:"note",note:"Đặt nhắc lúc "+ts});vvSave(j);vvRe();toast("Đã đặt nhắc lúc "+ts+".")}
+const vvJobOf=j=>j.toJob?S.jobs.find(x=>x.code===j.toJob)||null:null;
+async function vvToJob(j){if(!canEdit()){viewWarn();return}
+  const old=vvJobOf(j);if(old){vvClose();openJobAny(old.id);return}
+  const v=await ask({title:"Chuyển qua Quy trình",text:"Tạo một lô mới ở cột Mới nhận, mang theo khách, FWD, số tờ khai và ghi chú của việc này. Việc vặt được cất vào Pool, bấm vào vẫn mở được sang job.",
+    fields:[{id:"t",label:"Tên lô",value:String(j.title||"").slice(0,120)}],ok:"Tạo job"});
+  if(!v)return;
+  const L=(j.log||[]).map(x=>`${x.byName||""} ${dmy(ymd(new Date(x.at)))}: ${x.text}`);
+  const raw=[`Từ việc vặt ${j.code}: ${j.title}`,j.pin?"Lưu ý: "+j.pin:"",...L].filter(Boolean).join(String.fromCharCode(10)).slice(0,8000);
+  const data={title:String(v.t||j.title).trim().slice(0,120)||j.title,fwd:j.fwd||"",company:j.company||"",tkNo:j.vvTk||"",source:"Khác",summary:j.pin||"",raw,fromVV:j.code};
+  if(team()&&j.assignee){data.assignee=j.assignee;data.assigneeName=j.assigneeName||j.assignee}
+  vvClose();const nj=await createJob(data);if(!nj)return;
+  j.toJob=nj.code;logH(j,{kind:"note",note:"Chuyển qua Quy trình thành job "+nj.code});
+  if(!j.done)vvDone(j,true);else vvSave(j);
+  vvBadge();S.view="board";renderAll(true);openJobAny(nj.id);
+  toast("Đã tạo job "+nj.code+" ở cột Mới nhận. Việc vặt cất vào Pool.",{kind:"ok"})}
 function vvDoneUi(j,row){vvDone(j,true);const fin=()=>{vvRe();if(S.vvOpen===j.id)vvClose()};
   row=row||document.querySelector(`.vv-note[data-vvid="${CSS.escape(j.id)}"]`);
   if(row&&!matchMedia("(prefers-reduced-motion: reduce)").matches){row.classList.add("vv-peel");setTimeout(fin,520)}else fin();
@@ -182,7 +198,7 @@ document.addEventListener("submit",e=>{const f=e.target;
     toast("Đã thêm việc vặt"+(j.deadline?" · hạn "+dmShow(j.deadline)+(j.dueTime?" "+j.dueTime:""):"")+" · loại: "+VVT[j.vvType]+". Bấm tên việc để sửa.");return}
   if(f.dataset&&f.dataset.vvadd){e.preventDefault();const j=vvGet(f.dataset.vvadd),i=f.elements.t;if(!j||!i.value.trim())return;vvLogAdd(j,i.value);i.value="";
     const inSheet=!!f.closest("#vvSheet");if(inSheet)vvSheet(j.id);if(S.view==="vv")renderMain();if(inSheet){const n=document.querySelector("#vvSheet .vv-add input");n&&n.focus()}}},true);
-document.addEventListener("click",e=>{const t=e.target.closest("[data-vvo],[data-vvdone],[data-vvre],[data-vvwait],[data-vvrem],[data-vvpool],[data-vvmine],[data-vvx],[data-vvset],[data-vvdel],[data-vvjob]");
+document.addEventListener("click",e=>{const t=e.target.closest("[data-vvo],[data-vvdone],[data-vvre],[data-vvwait],[data-vvrem],[data-vvpool],[data-vvmine],[data-vvx],[data-vvset],[data-vvdel],[data-vvjob],[data-vvtojob]");
   if(!t){const d=e.target.closest("#vvSheet");if(d&&e.target===d)vvClose();return}
   const D=t.dataset;
   if(D.vvo){vvSheet(D.vvo);return}
@@ -191,7 +207,8 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-vvo],[data
   if(D.vvmine!=null){S.vvMine=D.vvmine==="1";renderMain();return}
   if(D.vvjob){const x=S.jobs.find(y=>y.code===D.vvjob);if(x){vvClose();openJobAny(x.id)}return}
   if(D.vvset!=null){const j=vvGet(S.vvOpen);if(j){if(j.done)vvDone(j,false);vvSetWait(j,D.vvset)}return}
-  const j=vvGet(D.vvdone||D.vvre||D.vvwait||D.vvrem||D.vvdel);if(!j)return;
+  const j=vvGet(D.vvdone||D.vvre||D.vvwait||D.vvrem||D.vvdel||D.vvtojob);if(!j)return;
+  if(D.vvtojob){vvToJob(j);return}
   if(D.vvdone){vvDoneUi(j,t.closest(".vv-note"));return}
   if(D.vvre){vvDone(j,false);vvRe();toast("Đã mở lại, việc về danh sách đang làm.");return}
   if(D.vvwait){vvWaitAsk(j);return}

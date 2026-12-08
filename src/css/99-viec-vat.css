@@ -198,3 +198,8 @@ html .vv button.vv-reo{height:28px;min-height:0;padding:0 11px!important;border-
   .vv-new .vv-dots{order:3;padding:6px 4px 2px}
 }
 @media (prefers-reduced-motion:reduce){.vv-note,.vv-note:hover{transform:none;transition:none}.vv-note.vv-peel{animation:none;opacity:0}.vv-note.vv-land{animation:none}}
+/* Chuyển việc vặt qua Quy trình */
+.vv-foot .vv-tojob{color:#0A64D6;background:#EAF3FF;border-color:transparent}
+.vv-foot .vv-tojob:hover{background:#DCEBFF}
+.vv-foot .vv-tojob.is{color:#1E7A35;background:#E6F6EA}
+.vv-paper .vv-isjob{color:#0A64D6;background:rgba(234,243,255,.85)}
