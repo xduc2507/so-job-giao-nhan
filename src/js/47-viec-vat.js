@@ -62,7 +62,7 @@ function vvNew(who,text,color){if(!canEdit()){viewWarn();return null}
 function vvLogAdd(j,text){text=String(text||"").trim();if(!text)return;if(!canEdit()){viewWarn();return}
   (j.log=j.log||[]).push({at:Date.now(),by:me(),byName:window.SOJOB_USER||me()||"Tôi",text:text.slice(0,2000)});if(j.log.length>150)j.log=j.log.slice(-150);vvSave(j)}
 function vvDone(j,on){if(!canEdit()){viewWarn();return}
-  if(on){j.done=true;j.doneAt=Date.now();j.doneBy=window.SOJOB_USER||me();j.reminders=(j.reminders||[]).filter(r=>r.sent);logH(j,{kind:"note",note:"Xong việc vặt, chuyển vào Pool"})}
+  if(on){j.done=true;j.doneAt=Date.now();j.doneBy=window.SOJOB_USER||me();j.reminders=(j.reminders||[]).filter(r=>r.sent);delete j.vvXY;logH(j,{kind:"note",note:"Xong việc vặt, chuyển vào Pool"})}
   else{j.done=false;delete j.doneAt;delete j.doneBy;logH(j,{kind:"note",note:"Mở lại việc vặt"})}
   vvSave(j);vvBadge()}
 
@@ -80,10 +80,13 @@ const vvHot=j=>!j.done&&j.deadline&&j.deadline<=TODAY();
 const vvAv=(n,m)=>{n=String(n||"").trim();if(!n)return `<span class="vv-av no" title="Chưa ai nhận">?</span>`;
   const c=["#0A84FF","#E0457B","#30A46C","#C26A00","#8E44C9","#0B6E7A"][[...String(m||n)].reduce((a,ch)=>a+ch.charCodeAt(0),0)%6];
   return `<span class="vv-av" style="background:${c}" title="${esc(n)}">${esc(n.slice(0,1).toUpperCase())}</span>`};
+/* Chỗ note đã kéo trên bảng: lệch bao nhiêu so với ô xếp sẵn; đổi nhóm (quá hạn/chờ/đang làm) thì về chỗ mới */
+const vvLane=j=>vvHot(j)?"hot":j.vvWait?"wait":"rest";
+const vvXY=j=>{const p=j.vvXY;return p&&!j.done&&p.l===vvLane(j)&&(p.x||p.y)?p:null};
 const vvRot=id=>{let h=0;for(const ch of String(id))h=(h*31+ch.charCodeAt(0))|0;return ((Math.abs(h)%9)-4)*.35}; // nghiêng nhẹ, cố định theo việc
 function vvNote(j){const L=j.log||[],last=L[L.length-1],t=j.vvType||"kh",od=!j.done&&j.deadline&&j.deadline<TODAY(),hot=vvHot(j),st=j.done?"done":hot?"hot":j.vvWait?"wait":"";
-  const who=custShort(j)||j.company||"",isNew=S.vvNewId===j.id;
-  return `<article class="vv-note c-${vvCol(j)}${st?" s-"+st:""}${isNew?" vv-land":""}" style="--r:${vvRot(j.id)}deg" data-vvo="${esc(j.id)}" data-vvid="${esc(j.id)}" tabindex="0" aria-label="${esc(j.title)}">
+  const who=custShort(j)||j.company||"",isNew=S.vvNewId===j.id,xy=vvXY(j);
+  return `<article class="vv-note c-${vvCol(j)}${st?" s-"+st:""}${isNew?" vv-land":""}${xy?" vv-moved":""}" style="--r:${vvRot(j.id)}deg${xy?`;--dx:${xy.x}px;--dy:${xy.y}px`:""}"data-vvo="${esc(j.id)}" data-vvid="${esc(j.id)}" tabindex="0" aria-label="${esc(j.title)}">
   <i class="vv-pin3" aria-hidden="true"></i>
   <div class="vv-paper">${od?`<span class="vv-stamp">QUÁ HẠN</span>`:""}
     <span class="vv-ty t-${t}">${svi("vv"+t)}${VVT[t]||"Khác"}</span>
@@ -98,7 +101,32 @@ function vvNote(j){const L=j.log||[],last=L[L.length-1],t=j.vvType||"kh",od=!j.d
 function vvFit(){const b=document.querySelector(".vv-board");if(!b)return;b.style.minHeight="";
   if(!matchMedia("(min-width:781px)").matches)return;
   const app=b.closest(".app")||document.body,h=b.offsetHeight,free=Math.floor(innerHeight-app.getBoundingClientRect().bottom-(document.scrollingElement.scrollTop||0))-24;
-  if(free>0)b.style.minHeight=(h+free)+"px"}
+  if(free>0)b.style.minHeight=(h+free)+"px";vvClampAll()}
+/* ---------- kéo note đổi chỗ, chỉ trong khung bảng (laptop, chuột) ---------- */
+const vvWide=()=>matchMedia("(min-width:781px)").matches;
+const vvOff=n=>[parseFloat(n.style.getPropertyValue("--dx"))||0,parseFloat(n.style.getPropertyValue("--dy"))||0];
+function vvBase(n){const r=n.getBoundingClientRect(),[dx,dy]=vvOff(n);return {l:r.left-dx,t:r.top-dy,r:r.right-dx,b:r.bottom-dy}}
+function vvClamp(n,base,x,y){const b=n.closest(".vv-board");if(!b)return [x,y];const br=b.getBoundingClientRect(),cs=getComputedStyle(b),k=v=>parseFloat(cs[v])||0;
+  const L=br.left+k("borderLeftWidth")+6,R=br.right-k("borderRightWidth")-6,T=br.top+k("borderTopWidth")+14,B=br.bottom-k("borderBottomWidth")-6;
+  x=Math.min(Math.max(x,L-base.l),R-base.r);y=Math.min(Math.max(y,T-base.t),B-base.b);return [Math.round(x),Math.round(y)]}
+function vvClampAll(){if(!vvWide())return;document.querySelectorAll(".vv-board .vv-note.vv-moved:not(.vv-drag)").forEach(n=>{const [dx,dy]=vvOff(n),[x,y]=vvClamp(n,vvBase(n),dx,dy);
+  if(x!==dx||y!==dy){n.style.setProperty("--dx",x+"px");n.style.setProperty("--dy",y+"px")}})}
+let vvDrag=null,vvDragEnd=0;
+document.addEventListener("pointerdown",e=>{if(e.button!==0||e.pointerType==="touch"||!vvWide())return;
+  const n=e.target.closest&&e.target.closest(".vv-board:not(.pool) .vv-note");if(!n||e.target.closest("button,a,input,select,textarea")||!canEdit())return;
+  const [dx,dy]=vvOff(n);vvDrag={n,sx:e.clientX,sy:e.clientY,dx,dy,x:dx,y:dy,on:false,pid:e.pointerId}});
+document.addEventListener("pointermove",e=>{const d=vvDrag;if(!d||e.pointerId!==d.pid)return;const mx=e.clientX-d.sx,my=e.clientY-d.sy;
+  if(!d.on){if(Math.hypot(mx,my)<6)return;d.on=true;d.n.classList.add("vv-drag","vv-moved");d.base=vvBase(d.n);document.body.classList.add("vv-dragging");try{d.n.setPointerCapture(e.pointerId)}catch(_){}}
+  e.preventDefault();[d.x,d.y]=vvClamp(d.n,d.base,d.dx+mx,d.dy+my);d.n.style.setProperty("--dx",d.x+"px");d.n.style.setProperty("--dy",d.y+"px")});
+function vvDragStop(e){const d=vvDrag;if(!d||(e&&e.pointerId!==d.pid))return;vvDrag=null;if(!d.on)return;
+  d.n.classList.remove("vv-drag");document.body.classList.remove("vv-dragging");vvDragEnd=Date.now();
+  const j=vvGet(d.n.dataset.vvid);if(!j||(d.x===d.dx&&d.y===d.dy))return;
+  if(d.x||d.y)j.vvXY={x:d.x,y:d.y,l:vvLane(j)};else{delete j.vvXY;d.n.classList.remove("vv-moved")}
+  vvSave(j);const t=document.querySelector("[data-vvtidy]");if(t)t.hidden=false}
+document.addEventListener("pointerup",vvDragStop);document.addEventListener("pointercancel",vvDragStop);
+/* vừa kéo xong thì không tính là bấm mở phiếu */
+document.addEventListener("click",e=>{if(Date.now()-vvDragEnd<250&&e.target.closest&&e.target.closest(".vv-note")){e.stopPropagation();e.preventDefault();vvDragEnd=0}},true);
+function vvTidy(){if(!canEdit()){viewWarn();return}let n=0;S.vv.forEach(j=>{if(j.vvXY){delete j.vvXY;vvSave(j);n++}});renderMain();if(n)toast("Đã xếp gọn lại "+n+" note về chỗ cũ.")}
 const vvFitSoon=()=>{clearTimeout(vvFit.t);vvFit.t=setTimeout(()=>requestAnimationFrame(vvFit),60)};
 addEventListener("resize",vvFitSoon);
 function renderVV(el){
@@ -113,7 +141,7 @@ function renderVV(el){
       <input type="search" id="vvQ" placeholder="Tìm theo khách, FWD, số tờ khai, nội dung…" value="${esc(S.vvQ||"")}" autocomplete="off"></div>
       <div class="vv-board pool">${P.length?`<div class="vv-notes">${P.slice(0,200).map(vvNote).join("")}</div>`:`<div class="vv-empty">${q?"Không thấy việc nào khớp.":"Chưa có việc vặt nào xong."}</div>`}</div>
       ${P.length>200?`<p class="muted" style="margin:10px 4px">Đang hiện 200 việc mới nhất, gõ tìm để thấy việc cũ hơn.</p>`:""}`}
-  else body=`<div class="vv-board">${open.length?grp("Quá hạn &amp; hôm nay",hot,"hot")+grp("Đang chờ người khác trả lời",wait)+grp("Đang làm · sắp tới",rest):
+  else body=`<div class="vv-board"><button type="button" class="vv-tidy" data-vvtidy ${open.some(vvXY)?"":"hidden"} title="Đưa các note đã kéo về chỗ xếp sẵn">${svi("back")}Xếp gọn lại</button>${open.length?grp("Quá hạn &amp; hôm nay",hot,"hot")+grp("Đang chờ người khác trả lời",wait)+grp("Đang làm · sắp tới",rest):
       `<div class="vv-empty"><b>Chưa có việc vặt nào${S.vvMine?" của bạn":""}.</b>Khách nhờ check chứng từ, hỏi thủ tục, sửa tờ khai lô đã xong, xin lại giấy tờ… gõ 1 dòng ở ô trên là xong.</div>`}</div>
     <button type="button" class="vv-pool" data-vvpool="1"><span class="vv-stack" aria-hidden="true"><i class="c-b"></i><i class="c-p"></i><i class="c-y"></i></span><span><b>Pool việc vặt · ${done.length} việc đã xong</b><small>Note bấm ✓ được bóc khỏi bảng, cất vào đây · tìm lại theo khách, FWD, số tờ khai</small></span>${svi("rgt")}</button>`;
   el.innerHTML=`<div class="vv">
@@ -198,11 +226,12 @@ document.addEventListener("submit",e=>{const f=e.target;
     toast("Đã thêm việc vặt"+(j.deadline?" · hạn "+dmShow(j.deadline)+(j.dueTime?" "+j.dueTime:""):"")+" · loại: "+VVT[j.vvType]+". Bấm tên việc để sửa.");return}
   if(f.dataset&&f.dataset.vvadd){e.preventDefault();const j=vvGet(f.dataset.vvadd),i=f.elements.t;if(!j||!i.value.trim())return;vvLogAdd(j,i.value);i.value="";
     const inSheet=!!f.closest("#vvSheet");if(inSheet)vvSheet(j.id);if(S.view==="vv")renderMain();if(inSheet){const n=document.querySelector("#vvSheet .vv-add input");n&&n.focus()}}},true);
-document.addEventListener("click",e=>{const t=e.target.closest("[data-vvo],[data-vvdone],[data-vvre],[data-vvwait],[data-vvrem],[data-vvpool],[data-vvmine],[data-vvx],[data-vvset],[data-vvdel],[data-vvjob],[data-vvtojob]");
+document.addEventListener("click",e=>{const t=e.target.closest("[data-vvo],[data-vvdone],[data-vvre],[data-vvwait],[data-vvrem],[data-vvpool],[data-vvmine],[data-vvx],[data-vvset],[data-vvdel],[data-vvjob],[data-vvtojob],[data-vvtidy]");
   if(!t){const d=e.target.closest("#vvSheet");if(d&&e.target===d)vvClose();return}
   const D=t.dataset;
   if(D.vvo){vvSheet(D.vvo);return}
   if(D.vvx!=null){vvClose();return}
+  if(D.vvtidy!=null){vvTidy();return}
   if(D.vvpool!=null){S.vvPool=D.vvpool==="1";renderMain();window.scrollTo&&window.scrollTo(0,0);return}
   if(D.vvmine!=null){S.vvMine=D.vvmine==="1";renderMain();return}
   if(D.vvjob){const x=S.jobs.find(y=>y.code===D.vvjob);if(x){vvClose();openJobAny(x.id)}return}
