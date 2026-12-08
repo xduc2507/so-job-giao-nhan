@@ -4,7 +4,7 @@
    Chỉ đổi màu, không đổi bố cục. Mặc định (không lớp) giữ nguyên macOS xanh. */
 
 /* ---------- Navy · Chanh ---------- */
-html.th-navy.ios{--bg:#F2F0E9;--surface:#FFFEFB;--surface-2:#F2F0E9;--ink:#0E2233;--muted:#5E6B74;--line:rgba(11,48,72,.12);--line-2:rgba(11,48,72,.18);
+html.th-navy.ios{--bg:#F2F0E9;--surface:#FFFEFB;--surface-2:#F2F0E9;--ink:#0E2233;--muted:#4C5A64;--line:rgba(11,48,72,.12);--line-2:rgba(11,48,72,.18);
   --accent:#0B3048;--accent-ink:#fff;--accent-soft:rgba(11,48,72,.09);--primary:#0B3048;--info:#0B3048;--info-soft:rgba(11,48,72,.09);--nav:#0B3048;--row-sel:#0B3048;
   --ios-glass:#FFFEFB;--ios-fill:rgba(11,48,72,.07);--ios-fill2:rgba(11,48,72,.13);--th-hi:#B9F12F;--th-hi-ink:#0B3048}
 html.th-navy.ios.mac{--mac-blue:#0B3048;accent-color:#0B3048;caret-color:#0B3048}
@@ -38,12 +38,12 @@ html.th-navy.ios button.primary:not(.bad):not(.danger):hover:not(:disabled){back
 }
 
 /* ---------- Xanh · Đào ---------- */
-html.th-dao.ios{--bg:#E9E8F8;--surface:#fff;--surface-2:#F1F0FB;--ink:#1B2240;--muted:#626A86;--line:rgba(48,58,120,.12);--line-2:rgba(48,58,120,.18);
-  --accent:#3D6FC4;--accent-ink:#fff;--accent-soft:rgba(141,185,240,.24);--primary:#3D6FC4;--info:#3D6FC4;--info-soft:rgba(141,185,240,.24);--nav:#3D6FC4;--row-sel:#3D6FC4;
-  --ios-glass:#fff;--ios-fill:rgba(61,111,196,.08);--ios-fill2:rgba(61,111,196,.14);--th-hi:#F5B69E;--th-hi-ink:#5A2512}
-html.th-dao.ios.mac{--mac-blue:#3D6FC4;accent-color:#3D6FC4;caret-color:#3D6FC4}
+html.th-dao.ios{--bg:#E9E8F8;--surface:#fff;--surface-2:#F1F0FB;--ink:#1B2240;--muted:#515874;--line:rgba(48,58,120,.12);--line-2:rgba(48,58,120,.18);
+  --accent:#2F5AA8;--accent-ink:#fff;--accent-soft:rgba(141,185,240,.24);--primary:#2F5AA8;--info:#2F5AA8;--info-soft:rgba(141,185,240,.24);--nav:#2F5AA8;--row-sel:#2F5AA8;
+  --ios-glass:#fff;--ios-fill:rgba(47,90,168,.07);--ios-fill2:rgba(47,90,168,.13);--th-hi:#F5B69E;--th-hi-ink:#5A2512}
+html.th-dao.ios.mac{--mac-blue:#2F5AA8;accent-color:#2F5AA8;caret-color:#2F5AA8}
 html.th-dao.ios body{background:#E9E8F8}
-html.th-dao.ios.mac.lg body{background:radial-gradient(1000px 640px at 6% 0%,rgba(141,185,240,.45) 0,transparent 64%),radial-gradient(900px 600px at 96% 0%,rgba(245,182,158,.38) 0,transparent 64%),#E9E8F8 fixed!important}
+html.th-dao.ios.mac.lg body{background:radial-gradient(1000px 640px at 6% 0%,rgba(141,185,240,.45) 0,transparent 64%),radial-gradient(900px 600px at 96% 0%,rgba(245,182,158,.24) 0,transparent 60%),#E9E8F8 fixed!important}
 /* nút chính: đào, chữ nâu đậm */
 html.th-dao.ios button.primary:not(.bad):not(.danger),html.th-dao.ios.mac .sheet button.primary:not(.bad):not(.danger),html.th-dao.ios button.go,html.th-dao.ios button.tkbtn,html.th-dao.ios button.debitbtn{background:#F5B69E!important;color:#5A2512!important;font-weight:650!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 1px 2px rgba(150,70,40,.22)!important}
 html.th-dao.ios button.primary:not(.bad):not(.danger) .fa,html.th-dao.ios button.primary:not(.bad):not(.danger) .svi{color:#5A2512!important}
@@ -54,7 +54,7 @@ html.th-dao.ios button.primary:not(.bad):not(.danger):hover:not(:disabled){backg
   html.th-dao.ios.mac.lg header.top:not(#_m)>.tabs>button{color:#1B2240!important}
   html.th-dao.ios.mac.lg header.top:not(#_m)>.tabs>button.on{background:linear-gradient(180deg,#A3C6F4,#8DB9F0)!important;color:#10254D!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 14px rgba(141,185,240,.55)!important}
   html.th-dao.ios.mac header.top:not(#_m)>.tabs>button.on .ic-fa{color:#10254D!important}
-  html.th-dao.ios.mac header.top:not(#_m)>.tabs>button.on .cbadge,html.th-dao.ios.mac header.top:not(#_m)>.tabs>button.on .tbadge{background:#fff!important;color:#3D6FC4!important}
+  html.th-dao.ios.mac header.top:not(#_m)>.tabs>button.on .cbadge,html.th-dao.ios.mac header.top:not(#_m)>.tabs>button.on .tbadge{background:#fff!important;color:#2F5AA8!important}
   html.th-dao.ios.mac header.top:not(#_m) #q:focus{box-shadow:0 0 0 3px rgba(141,185,240,.45)!important}
   html.th-dao.ios.mac.lg header.top:not(#_m) #btnManual{background:#F5B69E!important;color:#5A2512!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 16px rgba(245,182,158,.55)!important}
   html.th-dao.ios.mac.lg header.top:not(#_m) #btnManual .ic-fa,html.th-dao.ios.mac.lg header.top:not(#_m) #btnManual .fa{color:#5A2512!important}
@@ -85,4 +85,16 @@ html.th-navy.ios .top #btnManual :is(.fa,.ic-fa,.svi),html.th-navy.ios .top #btn
 html.th-dao.ios .top #btnManual :is(.fa,.ic-fa,.svi),html.th-dao.ios .top #btnManual svg{color:#5A2512!important}
 /* logo trên nền navy: đặt trên đĩa kem cho rõ */
 @media (min-width:1024px){html.th-navy.ios.mac header.top:not(#_m) .brand :is(img,svg){background:#F2F0E9;border-radius:50%;padding:3px;box-sizing:content-box}}
-html.th-navy.ios .kb .col.c0{--c:#0B3048}html.th-dao.ios .kb .col.c0{--c:#3D6FC4}
+html.th-navy.ios .kb .col.c0{--c:#0B3048}html.th-dao.ios .kb .col.c0{--c:#2F5AA8}
+
+/* ---------- Độ tương phản chữ/nền (đo theo WCAG AA: chữ thường ≥ 4.5:1, chữ lớn ≥ 3:1) ---------- */
+/* thẻ lô trễ: đỏ đậm hơn để chữ trắng đủ rõ (cũ 3.5:1 → nay ≥ 4.6:1), áp cho mọi giao diện */
+html:root .kb .kc.kg.late{background:linear-gradient(180deg,#DE2F26 0%,#CF2219 52%,#BC1A12 100%)!important;box-shadow:0 2px 6px rgba(190,26,18,.3)!important}
+/* nút “Không duyệt”, chữ đỏ trên nền vàng nhạt: 3.1 → 4.9 */
+html.ios button.ghost.danger:not(#_x){color:#C02A44!important}
+/* chữ đỏ báo trễ nhỏ, chữ xám dưới Pool */
+html:root .sub>.bad:not(#_x){color:#B8001A!important}
+html:root button.ghost.lk.r{color:#B3141F!important}
+.vv-pool small{color:#545458!important}
+/* thanh dưới phiếu job (điện thoại) theo màu giao diện */
+html.th-navy .det-bar button,html.th-dao .det-bar button{color:var(--accent)!important}
