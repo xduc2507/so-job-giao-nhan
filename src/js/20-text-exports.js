@@ -125,7 +125,7 @@ function dmWire(root){root.querySelectorAll(".dmbox").forEach(b=>{const t=b.quer
   b.querySelector(".dmcal").onclick=()=>{const r=dmParse(t.value);p.value=r||TODAY();try{p.showPicker()}catch(e){p.focus();p.click()}};
   p.onchange=()=>{if(p.value){t.value=dmShow(p.value)+(p.value.slice(0,4)!==String(new Date().getFullYear())?"/"+p.value.slice(2,4):"");t.focus()}}})}
 /* Tạo job nhập tay: khi không có ảnh / email (khách gọi điện, dặn miệng…) */
-async function manualJob(status){if(!canEdit()){viewWarn();return}
+async function manualJob(status,qa){if(!canEdit()){viewWarn();return}
   const known=[...new Set(S.jobs.flatMap(x=>[x.fwd,x.company]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"vi"));
   const st={service:"",hang:"Nhập khẩu",vehicle:"Xe cont"};
   const d=document.createElement("div");d.className="modal ask";
@@ -157,7 +157,7 @@ async function manualJob(status){if(!canEdit()){viewWarn();return}
       ${hq?`<div class="row1"><b>Hàng</b>${chips2("hang",["Nhập khẩu","Xuất khẩu"],st.hang)}</div>`:""}
       ${vc?`<div class="row1"><b>Loại xe</b>${chips2("vehicle",VEHICLES,st.vehicle)}</div>`:""}`};
   chips();dmWire(d);
-  {const ti=f.querySelector("[name=title]");ti.value=dmShow(TODAY())+" - ";setTimeout(()=>{ti.focus();ti.setSelectionRange(ti.value.length,ti.value.length)},30)}
+  {const ti=f.querySelector("[name=title]");ti.value=dmShow(TODAY())+" - ";if(qa)qaFill(f,st,qa,ti);if(qa)chips();setTimeout(()=>{ti.focus();ti.setSelectionRange(ti.value.length,ti.value.length)},30)}
   d.querySelector("#mj-chips").addEventListener("click",e=>{const b=e.target.closest("[data-set]");if(!b)return;e.preventDefault();e.stopPropagation();
     const k=b.dataset.set,v=b.dataset.v;st[k]=k==="service"&&st[k]===v?"":v;chips()});
   return new Promise(res=>{
@@ -217,7 +217,7 @@ $("#content").addEventListener("dragend",e=>{dragId=null;e.target.closest?.("[da
 $("#content").addEventListener("dragover",e=>{const c=e.target.closest("[data-col]");if(!c||!dragId)return;e.preventDefault();document.querySelectorAll(".col.over").forEach(x=>x!==c&&x.classList.remove("over"));c.classList.add("over")});
 $("#content").addEventListener("drop",e=>{const c=e.target.closest("[data-col]");if(!c||!dragId)return;e.preventDefault();
   const j=S.jobs.find(x=>x.id===dragId);dragId=null;if(!j||j.status===c.dataset.col){renderMain();return}
-  moveAndRender(j,c.dataset.col)});
+  moveAndRender(j,c.dataset.col,{drop:1})});
 
 /* Quy trình trên điện thoại: giữ ngón tay lên thẻ ~0,4 giây (máy rung nhẹ) rồi kéo sang cột khác để chuyển bước */
 (function(){let tm=0,drag=null,sx=0,sy=0,ghost=null,lastCol=null,ox=0,oy=0,r0=null,edge=0,ex=0,ey=0,noClick=0;
@@ -239,7 +239,7 @@ $("#content").addEventListener("drop",e=>{const c=e.target.closest("[data-col]")
   document.addEventListener("touchmove",e=>{if(!drag){if(tm){const t=e.touches[0];if(Math.hypot(t.clientX-sx,t.clientY-sy)>8){clearTimeout(tm);tm=0}}return}
     e.preventDefault();const t=e.touches[0];move(t.clientX,t.clientY)},{passive:false});
   document.addEventListener("touchend",()=>{if(!drag){clearTimeout(tm);tm=0;return}const col=lastCol,j=drag.j;clean();drag=null;lastCol=null;
-    if(col&&col.dataset.col&&col.dataset.col!==j.status)moveAndRender(j,col.dataset.col)},{passive:true});
+    if(col&&col.dataset.col&&col.dataset.col!==j.status)moveAndRender(j,col.dataset.col,{drop:1})},{passive:true});
   document.addEventListener("touchcancel",()=>{clean();drag=null;lastCol=null},{passive:true});
   document.addEventListener("contextmenu",e=>{if(drag||tm)e.preventDefault()});
   document.addEventListener("click",e=>{if(Date.now()-noClick<450&&e.target.closest(".kb")){e.preventDefault();e.stopPropagation()}},true)})();

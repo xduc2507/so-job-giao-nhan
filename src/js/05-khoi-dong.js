@@ -304,10 +304,10 @@ function preVal(j,id){
   if(id==="paidDate"||id==="tkDate")return j[id]||TODAY();
   return j[id]||"";
 }
-async function moveAndRender(j,target){const snap=JSON.parse(JSON.stringify(j)),from=j.status;const ok=await moveJob(j,target);
-  if(ok)toast(`${j.code}: ${SHORT[from]||from} → ${j.status}`,{kind:"ok",act:"Hoàn tác",fn:()=>{if(j.status!==target)return;Object.keys(j).forEach(k=>{if(!(k in snap))delete j[k]});Object.assign(j,snap);queueSave(j);renderAll(S.sel===j.id);toast(`Đã đưa ${j.code} về “${from}”.`)}});
+async function moveAndRender(j,target,opt={}){const r0=opt.drop?null:kcRect(j.id),snap=JSON.parse(JSON.stringify(j)),from=j.status;const ok=await moveJob(j,target);
+  if(ok)toast(`${j.code}: ${SHORT[from]||from} → ${j.status}`,{kind:"ok",act:"Hoàn tác",fn:()=>{if(j.status!==target)return;Object.keys(j).forEach(k=>{if(!(k in snap))delete j[k]});const r1=kcRect(j.id);Object.assign(j,snap);queueSave(j);renderAll(S.sel===j.id);kcFlip(j.id,r1);toast(`Đã đưa ${j.code} về “${from}”.`)}});
   if(ok){const m=$("#toast .tt-m");if(m)m.insertAdjacentHTML("afterbegin",svi("ok","tk-ok sym-draw"))} // ✓ vẽ nét khi chuyển xong
-  renderAll(S.sel===j.id);
+  renderAll(S.sel===j.id);if(ok)kcFlip(j.id,r0);
   if(ok&&S.view==="board")requestAnimationFrame(()=>{const c=document.querySelector(`.kb [data-drag="${CSS.escape(j.id)}"],.kb [data-open="${CSS.escape(j.id)}"]`);if(!c)return; /* thẻ vừa thả: nháy viền một lần ở chỗ mới, số đếm cột nhún nhẹ */
     thuLand(c);
     const h=c.closest(".col")?.querySelector(".col-h .n,.col-h .cnt,.col-h i,.col-h b");if(h){h.classList.remove("n-bump");void h.offsetWidth;h.classList.add("n-bump")}})}

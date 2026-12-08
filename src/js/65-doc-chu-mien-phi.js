@@ -258,7 +258,7 @@ function peekEl(){if(!PEEK.el){PEEK.el=document.createElement("div");PEEK.el.id=
     else if(b.dataset.pk==="copy"){const v=b.dataset.v;navigator.clipboard&&navigator.clipboard.writeText(v).then(()=>toast("Đã chép "+v),()=>{})}})}return PEEK.el}
 function peekHTML(j){const dn=dueAll(j),ll=lateLine(j),nx=canEdit()?nextStage(j):null;
   const row=(k,v,cp)=>v?`<dt>${k}</dt><dd>${esc(v)}${cp?` <button type="button" class="ghost sm" data-pk="copy" data-v="${esc(v)}" aria-label="Chép ${k}">${svi("copy")}</button>`:""}</dd>`:"";
-  return `<h4>${esc(j.title||"(chưa có tiêu đề)")}</h4><div class="pk-s">${esc(j.code||"")} · ${esc(j.status)}${j.company?" · "+esc(j.company):""}</div>
+  return `<h4>${esc(j.title||"(chưa có tiêu đề)")}</h4><div class="pk-s">${esc(j.code||"")} · ${esc(j.status)}${j.company?" · "+esc(j.company):""}</div>${peekExtra(j)}
     <dl>${row("Tờ khai",j.tkNo,1)}${row("Luồng",j.lane)}${row("B/L",j.bl,1)}${row("Cont",j.cont)}${row("MST",j.mst,1)}${row("Mã HQ",j.hqCode)}${dn.map(d=>row(d.l,d.text.replace(d.l+" ",""))).join("")}${row("Người làm",team()?whoName(whoOf(j)):"")}</dl>
     ${j.blocker?`<p class="pk-w">⚠ ${esc(j.blocker)}</p>`:""}${ll?`<p class="pk-w">${esc(ll.text)}</p>`:""}
     <div class="pk-a"><button type="button" class="primary sm" data-pk="open">Mở job</button>${nx?`<button type="button" class="ghost sm" data-pk="next">→ ${esc(nx)}</button>`:""}</div>`}
