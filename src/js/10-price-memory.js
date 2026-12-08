@@ -251,7 +251,7 @@ function renderBoard(el){
   const lc=S.fLate?{none:0,pend:0}:lateCounts(),kst=(n,t,x)=>`<${x?"button type=\"button\"":"span"} class="kst${x&&x.c?" "+x.c:""}"${x&&x.a?" "+x.a:""}><b>${n}</b>${t}</${x?"button":"span"}>`;
   const kpi=`<span class="ksts" role="group" aria-label="Tóm tắt">${kst(open.length,"lô đang làm")}${kst(tdn,"cần làm hôm nay",{a:'data-kpi="today"'})}${late?kst(late,"trễ ▾",{c:"bad"+(S.latePrev!=null&&S.latePrevK===S.group+"|"+S.svc+"|"+SPACE&&late>S.latePrev?" sym-wiggle":""),a:'data-kbsum="late" aria-haspopup="true"'}):""}${dmn?kst(dmn,"sắp hết hạn cont",{c:"warn",a:'data-kpi="today"'}):""}${blk?kst(blk,"có vướng mắc ▾",{a:'data-kbsum="blk" aria-haspopup="true"'}):""}</span>${lc.none||lc.pend?`<button type="button" class="kst-late" data-late="on" title="Xem các job trễ bước">${svi("warn")}${[lc.none?`${lc.none} trễ bước chưa ghi lý do`:"",lc.pend?(boss()?`${lc.pend} lý do chờ duyệt`:`${lc.pend} lý do chờ chủ sổ duyệt`):""].filter(Boolean).join(" · ")}</button>`:""}`;
   S.latePrev=late;S.latePrevK=S.group+"|"+S.svc+"|"+SPACE; // ô Job trễ lắc icon khi số trễ tăng (cùng bộ lọc)
-  const _bh=`<div class="kb-bar"><button type="button" class="sm kb-fbtn${nf?" on":""}" data-kbf aria-expanded="${!!S.kbF}"><i class="fa fa-filter" aria-hidden="true"></i> Lọc${nf?` (${nf})`:""} ${S.kbF?"▴":"▾"}</button><span class="chips2 kg-sw" role="group" aria-label="Kiểu thẻ"><button type="button" data-kgon="1" class="${S.kgon?"on":""}" aria-pressed="${S.kgon}" title="Thẻ gọn: thấy nhiều lô hơn">Gọn</button><button type="button" data-kgon="0" class="${S.kgon?"":"on"}" aria-pressed="${!S.kgon}" title="Thẻ đủ: hiện mọi nhãn">Đủ</button></span>
+  const _bh=`${tdBoardStrip()}<div class="kb-bar"><button type="button" class="sm kb-fbtn${nf?" on":""}" data-kbf aria-expanded="${!!S.kbF}"><i class="fa fa-filter" aria-hidden="true"></i> Lọc${nf?` (${nf})`:""} ${S.kbF?"▴":"▾"}</button><span class="chips2 kg-sw" role="group" aria-label="Kiểu thẻ"><button type="button" data-kgon="1" class="${S.kgon?"on":""}" aria-pressed="${S.kgon}" title="Thẻ gọn: thấy nhiều lô hơn">Gọn</button><button type="button" data-kgon="0" class="${S.kgon?"":"on"}" aria-pressed="${!S.kgon}" title="Thẻ đủ: hiện mọi nhãn">Đủ</button></span>
     ${kpi}<span class="kb-who" data-keep></span>
     <div class="kb-f"${S.kbF?"":" hidden"}><select id="kbGroup" aria-label="Lọc theo FWD / công ty"><option value="__all">Tất cả FWD / cty (${S.jobs.length})</option>${groups.map(g=>`<option value="${esc(g)}" ${S.group===g?"selected":""}>${esc(g)}</option>`).join("")}</select>
     <select id="kbSvc" aria-label="Lọc theo loại dịch vụ"><option value="">Mọi dịch vụ</option>${SERVICES.map(s=>`<option value="${s}" ${S.svc===s?"selected":""}>${s} · ${SERVICE_NAME[s]}</option>`).join("")}</select>
@@ -259,7 +259,7 @@ function renderBoard(el){
     <span class="kbw" title="Độ rộng chung các cột (kéo thanh). Kéo mép phải một cột để đổi riêng cột đó, bấm đúp mép để trả về độ rộng chung"><button type="button" class="sm ghost" data-kbw="-" aria-label="Thu hẹp cột">−</button><input type="range" id="kbW" min="150" max="360" step="10" value="${kbColW()}" aria-label="Độ rộng cột"><button type="button" class="sm ghost" data-kbw="+" aria-label="Nới rộng cột">+</button><button type="button" class="sm" data-kbw="fit" title="Chia đều cho vừa màn hình">Vừa màn hình</button></span>${nf?`<button type="button" class="sm ghost" data-kbfx>✕ Bỏ lọc</button>`:""}</div></div>
     <div class="kb-pg" role="tablist" aria-label="Các bước quy trình">${shown.map((st,i)=>`<button type="button" role="tab" data-kbpg="${i}">${esc(COLNAME[st]||st)}<i>${all.filter(j=>j.status===st).length}</i></button>`).join("")}</div>
     <div class="kb" style="--colw:${kbColW()}px">${cols}</div>`;
-  if(el.dataset.v==="board"&&el.querySelector(":scope>.kb"))morphHTML(el,_bh);else el.innerHTML=_bh;el.dataset.v="board";
+  if(el.dataset.v==="board"&&el.querySelector(":scope>.kb"))morphHTML(el,_bh);else el.innerHTML=_bh;el.dataset.v="board";tdBoardApply(el);
   kbPager(el);
 }
 /* điện thoại: Quy trình cố định như app thật — phần đầu đứng yên, bảng vừa khít tới thanh tab dưới, trang không cuộn, chỉ danh sách thẻ trong cột cuộn dọc */
@@ -443,7 +443,7 @@ function renderMain(){
   if(S.view==="mail"){renderMail(el);mjPaint();return}
   if(S.view==="report"){renderReport(el);return}
   if(S.view==="sum"){renderSum(el);return}
-  if(S.view==="today"){renderToday(el);mjPaint();return}
+  if(S.view==="today"){if(S.tdMode!=="lich"){S.view="board";renderMain();return}renderToday(el);mjPaint();return}
   if(S.view==="archive"){renderArchive(el);return}
   if(S.view==="tpl"){
     if(el.dataset.v==="tpl"&&el.contains(document.activeElement))return;

@@ -227,7 +227,7 @@ function kbSumPop(btn){
   const r=btn.getBoundingClientRect();p.style.top=Math.min(r.bottom+6,innerHeight-80)+"px";p.style.left=Math.max(8,Math.min(r.left,innerWidth-p.offsetWidth-8))+"px";
 }
 document.addEventListener("click",e=>{
-  const kp=e.target.closest("[data-kpi]");if(kp){const t=document.querySelector('.tabs button[data-view="today"]');if(t)t.click();return}
+  const kp=e.target.closest("[data-kpi]");if(kp){S.kbTd=S.kbTd==="now"?"":"now";renderMain();return}
   const b=e.target.closest("[data-kbsum]");if(b){e.preventDefault();const o=document.getElementById("kbsumpop");if(o&&o.dataset.k===b.dataset.kbsum){o.remove();return}kbSumPop(b);document.getElementById("kbsumpop").dataset.k=b.dataset.kbsum;return}
   const i=e.target.closest("[data-ksp]");if(i){document.getElementById("kbsumpop")?.remove();openJob(i.dataset.ksp);return}
   if(e.target.closest("[data-ksp-x]")||(document.getElementById("kbsumpop")&&!e.target.closest("#kbsumpop")))document.getElementById("kbsumpop")?.remove()});

@@ -1,0 +1,32 @@
+/* ===== Dải Hôm nay trên bảng Quy trình (12/2026, thay tab Hôm nay) =====
+   Nút Gấp · Cần làm · Xe hôm nay · Chờ hải quan · Chờ khách · Xong hôm nay: bấm để làm mờ các thẻ khác trên bảng.
+   Việc vặt mở tab Việc vặt; Lịch / Tờ khai mở lịch tuần–tháng và bảng tờ khai cũ (S.view="today", S.tdMode="lich"). */
+S.kbTd="";
+function tdBoardSets(){const H=calHot(),T=TODAY(),ids=a=>new Set(a.map(j=>j.id));
+  const W=tdWaitG(),hq=W.filter(g=>/hải quan/i.test(g.t)).flatMap(g=>g.rows.map(w=>w.j)),kh=W.filter(g=>/khách/i.test(g.t)).flatMap(g=>g.rows.map(w=>w.j));
+  const xe=(calItems(T,T)[T]||[]).filter(x=>x.t==="xe"&&x.j).map(x=>x.j);
+  const vv=bdVV().filter(v=>!v.done&&v.deadline&&v.deadline<=T).length;
+  return [["bad","Gấp",ids(H.rows.filter(r=>r.lv==="bad").map(r=>r.j)),"zap","Lô cần xử lý gấp hôm nay"],
+    ["now","Cần làm",ids(H.rows.map(r=>r.j)),"sqchk","Mọi lô cần làm hôm nay"],
+    ["xe","Xe hôm nay",ids(xe),"vc","Lô có xe lấy / giao hàng hôm nay"],
+    ["hq","Chờ hải quan",ids(hq),"hq","Lô đang chờ hải quan"],
+    ["kh","Chờ khách",ids(kh),"chat","Lô đang chờ khách trả lời"],
+    ["done","Xong hôm nay",ids(bdDone().filter(x=>x.k==="job").map(x=>x.j)),"okc","Lô đã tiến bước trong hôm nay"],
+    ["vv","Việc vặt",vv,"vv","Việc vặt quá hạn hoặc đến hạn hôm nay (mở tab Việc vặt)"]]}
+function tdBoardStrip(){if(!S.loaded)return "";const L=tdBoardSets(),nTk=calTkCols().reduce((a,c)=>a+c[3].length,0);
+  if(S.kbTd&&!L.some(x=>x[0]===S.kbTd))S.kbTd="";
+  return `<div class="tdb" role="group" aria-label="Hôm nay"><span class="tdb-l">${svi("sun")}Hôm nay${team()&&!bdAll()?" <small>của tôi</small>":""}</span>${L.map(([k,t,s,ic,tt])=>{const n=typeof s==="number"?s:s.size;
+    return `<button type="button" class="ghost tdb-c k-${k}${S.kbTd===k?" on":""}${n?"":" zero"}" data-kbtd="${k}" aria-pressed="${S.kbTd===k}" title="${tt}">${svi(ic)}<span>${t}</span><b>${n}</b></button>`}).join("")}${S.kbTd?`<button type="button" class="ghost tdb-x" data-kbtd="" aria-label="Bỏ lọc" title="Bỏ lọc">✕</button>`:""}
+    <span class="tdb-sp"></span><button type="button" class="ghost tdb-t" data-tdgo="cal">${svi("cal")}Lịch</button><button type="button" class="ghost tdb-t" data-tdgo="tk">${svi("tk")}Tờ khai${nTk?` <b>${nTk}</b>`:""}</button></div>`}
+function tdBoardApply(el){el.classList.toggle("tdb-on",!!S.kbTd);if(!S.kbTd)return;
+  const f=tdBoardSets().find(x=>x[0]===S.kbTd),s=f&&typeof f[2]!=="number"?f[2]:new Set();
+  el.querySelectorAll(".kb .kc[data-drag]").forEach(c=>c.classList.toggle("td-hi",s.has(c.dataset.drag)));
+  /* đánh dấu bước có lô khớp; vừa bấm lọc thì nhảy tới bước đầu tiên có lô (điện thoại xem từng bước một) */
+  const cols=[...el.querySelectorAll(".kb>.col")],pg=[...el.querySelectorAll(".kb-pg [data-kbpg]")];
+  pg.forEach((b,i)=>b.classList.toggle("td-has",!!(cols[i]&&cols[i].querySelector(".kc.td-hi"))));
+  if(S.kbTdJump){S.kbTdJump=false;const i=cols.findIndex(c=>c.querySelector(".kc.td-hi"));if(i>=0)requestAnimationFrame(()=>{if(pg[i]&&pg[i].offsetWidth)pg[i].click();else{const c=cols[i].querySelector(".kc.td-hi");c&&c.scrollIntoView({block:"nearest",inline:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}})}}
+document.addEventListener("click",e=>{if(S.view!=="board")return;
+  const g=e.target.closest("[data-tdgo]");if(g){e.stopImmediatePropagation();S.view="today";S.tdMode="lich";S.calV=g.dataset.tdgo==="tk"?"tk":S.calV==="tk"?"tuan":S.calV;renderMain();return}
+  const b=e.target.closest("[data-kbtd]");if(!b)return;e.stopImmediatePropagation();
+  const k=b.dataset.kbtd;if(k==="vv"){const t=document.querySelector('.tabs button[data-view="vv"]');if(t)t.click();return}
+  S.kbTd=S.kbTd===k?"":k;S.kbTdJump=!!S.kbTd;renderMain()},true);

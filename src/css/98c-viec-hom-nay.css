@@ -1,0 +1,30 @@
+/* ===== Dải Hôm nay trên bảng Quy trình (12/2026) ===== */
+#main .tdb{display:flex;align-items:center;gap:7px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 0 10px;padding:8px 10px;border-radius:14px;background:var(--surface,#fff);border:1px solid var(--line,#e5e5ea)}
+#main .tdb-l{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:750;color:var(--ink);margin-right:4px}
+#main .tdb-l .svi{width:18px;height:18px;color:var(--accent)}
+#main .tdb-c{display:inline-flex;align-items:center;gap:7px;min-height:38px;flex:none;padding:0 11px;border-radius:11px;border:1px solid var(--line,#e5e5ea);background:var(--surface,#fff);font-size:14px;font-weight:600;white-space:nowrap;color:var(--ink)}
+#main .tdb-c .svi{width:16px;height:16px;color:var(--muted)}
+#main .tdb-c b{font:700 13px/22px ui-monospace,SFMono-Regular,Menlo,monospace;padding:0 7px;border-radius:99px;background:color-mix(in oklab,var(--ink) 8%,transparent)}
+#main .tdb-c.k-bad .svi{color:#D92D20}
+#main .tdb-c.k-bad b{background:#FDE4E1;color:#B3141F}
+#main .tdb-c.k-done .svi{color:#16803C}
+#main .tdb-c.k-done b{background:#DCF5E3;color:#146C34}
+#main .tdb-c.zero{opacity:.55}
+#main .tdb-c:hover{border-color:var(--accent)}
+#main .tdb-c.on{background:var(--ink);border-color:var(--ink);color:var(--surface,#fff)}
+#main .tdb-c.on .svi{color:inherit}
+#main .tdb-c.on b{background:rgba(255,255,255,.2);color:inherit}
+#main .tdb-x{flex:none;width:38px;min-height:38px;padding:0;font-size:16px;border-radius:11px;font-size:14px;font-weight:650;color:var(--accent)}
+#main.tdb-on .kb .kc:not(.td-hi),#main .tdb-on .kb .kc:not(.td-hi){opacity:.28;filter:saturate(.4)}
+#main .tdb-on .kb .kc.td-hi,#main.tdb-on .kb .kc.td-hi{box-shadow:0 0 0 2px var(--accent),0 6px 16px -8px rgba(0,0,0,.3)}
+#main .tdb-l small{font-size:12.5px;font-weight:600;color:var(--muted)}
+#main .tdb-sp{flex:1 0 4px}#main .tdb::-webkit-scrollbar{display:none}#main .tdb-l{flex:none;white-space:nowrap}
+#main .tdb-t{display:inline-flex;align-items:center;gap:7px;flex:none;white-space:nowrap;min-height:38px;padding:0 12px;border-radius:11px;border:1px solid var(--line,#e5e5ea);background:var(--surface,#fff);font-size:14px;font-weight:650;color:var(--ink)}
+#main .tdb-t .svi{width:16px;height:16px;color:var(--accent)}
+#main .tdb-t b{font:700 12px/20px ui-monospace,SFMono-Regular,Menlo,monospace;padding:0 7px;border-radius:99px;background:color-mix(in oklab,var(--accent) 14%,transparent);color:var(--accent)}
+#main .tdb-t:hover{border-color:var(--accent)}
+#main .kb .kc{transition:opacity .2s,filter .2s,box-shadow .2s}
+@media (max-width:640px){#main .tdb{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -2px 8px}#main .tdb::-webkit-scrollbar{display:none}#main .tdb-c,#main .tdb-l,#main .tdb-t,#main .tdb-x{flex:none}#main .tdb-sp{display:none}}
+@media (prefers-reduced-motion:reduce){#main .kb .kc{transition:none}}
+#main .tdb-on .kb-pg [data-kbpg]:not(.td-has){opacity:.45}
+#main .tdb-on .kb-pg [data-kbpg].td-has{box-shadow:inset 0 0 0 2px var(--accent)}

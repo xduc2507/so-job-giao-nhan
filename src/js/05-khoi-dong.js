@@ -75,7 +75,7 @@ function dlPill(s,open=true){const k=dayDiff(s);if(k===null)return"";let cls="",
 const groupKey=j=>(j.fwd||"").trim()||(j.company||"").trim()||NOGROUP;
 const stPill=s=>`<span class="pill st${stIdx(s)}">${esc(s)}</span>`;
 
-const S={all:[],pMine:{},jobs:[],sel:null,group:"__all",svc:"",view:"today",q:"",fStatus:"open",loaded:false,tpl:JSON.parse(JSON.stringify(DEFAULT_TPL)),stall:{...DEFAULT_STALL},partners:{},todos:[]};
+const S={all:[],pMine:{},jobs:[],sel:null,group:"__all",svc:"",view:"board",q:"",fStatus:"open",loaded:false,tpl:JSON.parse(JSON.stringify(DEFAULT_TPL)),stall:{...DEFAULT_STALL},partners:{},todos:[]};
 const stageDays=j=>j.stageAt?Math.floor((Date.now()-j.stageAt)/864e5):null;
 const isOverdue=j=>isOpen(j.status)&&(dayDiff(j.deadline)??0)<0;
 const isStalled=j=>{if(!isOpen(j.status))return false;if(STRICT.includes(j.status))return isStrictLate(j);const n=num(S.stall[j.status]),d=stageDays(j);return n>0&&d!==null&&d>=n};

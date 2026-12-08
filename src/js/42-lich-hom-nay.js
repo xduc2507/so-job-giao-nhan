@@ -135,7 +135,7 @@ function calHotN(){return S.loaded?calHot().rows.length+todayData().tags.length:
 /* ---------- Bản tin sáng (mặc định của tab Hôm nay, 12/2026): một câu tóm tắt + Phải xong hôm nay · Lịch trong ngày · Đang chờ người khác.
    Lịch tuần/tháng và Tờ khai vẫn còn, mở bằng nút "Lịch" / "Tờ khai" ở góc. ---------- */
 const TD_LS="sojob.tdMode";
-S.tdMode=(()=>{try{return localStorage.getItem(TD_LS)==="lich"?"lich":"tin"}catch(e){return "tin"}})();S.tdMustAll=false;
+S.tdMode="tin";S.tdMustAll=false;
 const tdAgo=ms=>{const m=Math.max(0,Math.round((Date.now()-ms)/6e4));if(m<60)return m<2?"vừa xong":m+" phút";const h=Math.round(m/60);return h<48?h+" giờ":Math.round(h/24)+" ngày"};
 const tdFirst=n=>{const w=nmClean(n||"").trim().split(/\s+/);return w[w.length-1]||""};
 const tdAv=j=>{const m=whoOf(j);if(!m||!team())return "";const n=whoName(m);return `<span class="av" style="background:${avColor(m)}" title="${esc(n)}" aria-label="Người giữ: ${esc(n)}">${esc((tdFirst(n)[0]||"?").toUpperCase())}</span>`};
@@ -225,12 +225,12 @@ function renderBrief(el,H){const cupNow=!H.rows.length&&!S.tdCupSeen;const T=TOD
 
 /* ---------- vẽ tab ---------- */
 function renderToday(el){
-  calSub();if(S.tdMode!=="lich"){renderDesk(el,calHot());return}
+  calSub();if(S.tdMode!=="lich"){S.view="board";renderMain();return}
   const T=TODAY(),V=S.calV,base=S.calD||T,H=calHot();
   const ws=wkStart(base),ms=mStart(base);
   const title=V==="tuan"?(ws===wkStart(T)?"Tuần này · ":"Tuần ")+`${dm(ws)} – ${dm(addD(ws,6))}/${addD(ws,6).slice(0,4)}`:V==="thang"?`Tháng ${ms.slice(5,7)}/${ms.slice(0,4)}`:"Tờ khai đang mở";
   const nTk=calTkCols().reduce((a,c)=>a+c[3].length,0);
-  const bar=`<div class="cal-bar"><button type="button" class="ghost cal-back" data-tdmode="tin">${svi("left")}Bản tin</button>
+  const bar=`<div class="cal-bar"><button type="button" class="ghost cal-back" data-tdmode="tin">${svi("left")}Quy trình</button>
     ${V==="tk"?"":`<div class="cal-nav" role="group" aria-label="Chọn ${V==="tuan"?"tuần":"tháng"}"><button type="button" class="ghost" data-calnav="-1" aria-label="${V==="tuan"?"Tuần trước":"Tháng trước"}">${svi("left")}</button><button type="button" class="ghost tdy" data-calnav="0">Hôm nay</button><button type="button" class="ghost" data-calnav="1" aria-label="${V==="tuan"?"Tuần sau":"Tháng sau"}">${svi("rgt")}</button></div>`}
     <h2 class="cal-t">${esc(title)}</h2><span class="sp"></span>
     <div class="chips2 cal-seg" role="group" aria-label="Kiểu xem"><button type="button" data-calv="tuan" class="ghost ${V==="tuan"?"on":""}" aria-pressed="${V==="tuan"}">Tuần</button><button type="button" data-calv="thang" class="ghost ${V==="thang"?"on":""}" aria-pressed="${V==="thang"}">Tháng</button><button type="button" data-calv="tk" class="ghost ${V==="tk"?"on":""}" aria-pressed="${V==="tk"}">${svi("tk")}Tờ khai${nTk?` <span class="mono">${nTk}</span>`:""}</button></div>
