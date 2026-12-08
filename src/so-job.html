@@ -4,7 +4,7 @@
 <script>document.documentElement.classList.add("ios");try{localStorage.removeItem("sojob.ios2");localStorage.removeItem("sojob.desk")}catch(e){} /* giao diện iOS là giao diện duy nhất (12/2026: bỏ ?ios=0 và kiểu app máy tính cũ) */
 try{localStorage.removeItem("sojob.may")}catch(e){} /* đã gỡ giao diện Mây (12/2026) */
 /* giao diện macOS (mặc định): ?mac=0 tắt, ?mac=1 bật lại (nhớ trên máy) */
-(function(){var h=document.documentElement,on=true;try{localStorage.removeItem("sojob.gon");var q=location.search.match(/[?&]mac=([01])/);if(q)localStorage.setItem("sojob.mac",q[1]);on=localStorage.getItem("sojob.mac")!=="0"}catch(e){}if(on&&h.classList.contains("ios"))h.classList.add("mac");var lg=true;try{var r=location.search.match(/[?&]lg=([01])/);if(r)localStorage.setItem("sojob.lg",r[1]);lg=localStorage.getItem("sojob.lg")!=="0"}catch(e){}if(lg&&h.classList.contains("mac"))h.classList.add("lg")})();</script>
+(function(){var h=document.documentElement,on=true;try{localStorage.removeItem("sojob.gon");var q=location.search.match(/[?&]mac=([01])/);if(q)localStorage.setItem("sojob.mac",q[1]);on=localStorage.getItem("sojob.mac")!=="0"}catch(e){}if(on&&h.classList.contains("ios"))h.classList.add("mac");var lg=true;try{var r=location.search.match(/[?&]lg=([01])/);if(r)localStorage.setItem("sojob.lg",r[1]);lg=localStorage.getItem("sojob.lg")!=="0"}catch(e){}if(lg&&h.classList.contains("mac"))h.classList.add("lg");try{var tq=location.search.match(/[?&]th=(navy|dao|0)/);if(tq)localStorage.setItem("sojob.th",tq[1]==="0"?"":tq[1]);var th=localStorage.getItem("sojob.th");if(th==="navy"||th==="dao")h.classList.add("th-"+th)}catch(e){}})();</script>
 <meta name="theme-color" content="#F6F7F9">
 <script>/* giao diện Tự động / Sáng / Tối (Cài đặt → Giao diện), nhớ trên từng máy */
 window.sojobTheme=function(){var h=document.documentElement;h.setAttribute("data-theme","light");h.style.colorScheme="light";try{localStorage.removeItem("sojob.theme")}catch(e){}return "light"}; /* đã bỏ giao diện tối (12/2026) */
@@ -54,6 +54,7 @@ window.sojobBig();</script>
 /*@include css/60-ios.css*/
 /*@include css/70-macos.css*/
 /*@include css/95-de-doc.css*/
+/*@include css/96-giao-dien-mau.css*/
 /*@include css/97-chuyen-dong.css*/
 /*@include css/98-lich.css*/
 /*@include css/99-viec-vat.css*/

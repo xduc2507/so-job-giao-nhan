@@ -5,7 +5,7 @@
 <script>document.documentElement.classList.add("ios");try{localStorage.removeItem("sojob.ios2");localStorage.removeItem("sojob.desk")}catch(e){} /* giao diện iOS là giao diện duy nhất (12/2026: bỏ ?ios=0 và kiểu app máy tính cũ) */
 try{localStorage.removeItem("sojob.may")}catch(e){} /* đã gỡ giao diện Mây (12/2026) */
 /* giao diện macOS (mặc định): ?mac=0 tắt, ?mac=1 bật lại (nhớ trên máy) */
-(function(){var h=document.documentElement,on=true;try{localStorage.removeItem("sojob.gon");var q=location.search.match(/[?&]mac=([01])/);if(q)localStorage.setItem("sojob.mac",q[1]);on=localStorage.getItem("sojob.mac")!=="0"}catch(e){}if(on&&h.classList.contains("ios"))h.classList.add("mac");var lg=true;try{var r=location.search.match(/[?&]lg=([01])/);if(r)localStorage.setItem("sojob.lg",r[1]);lg=localStorage.getItem("sojob.lg")!=="0"}catch(e){}if(lg&&h.classList.contains("mac"))h.classList.add("lg")})();</script>
+(function(){var h=document.documentElement,on=true;try{localStorage.removeItem("sojob.gon");var q=location.search.match(/[?&]mac=([01])/);if(q)localStorage.setItem("sojob.mac",q[1]);on=localStorage.getItem("sojob.mac")!=="0"}catch(e){}if(on&&h.classList.contains("ios"))h.classList.add("mac");var lg=true;try{var r=location.search.match(/[?&]lg=([01])/);if(r)localStorage.setItem("sojob.lg",r[1]);lg=localStorage.getItem("sojob.lg")!=="0"}catch(e){}if(lg&&h.classList.contains("mac"))h.classList.add("lg");try{var tq=location.search.match(/[?&]th=(navy|dao|0)/);if(tq)localStorage.setItem("sojob.th",tq[1]==="0"?"":tq[1]);var th=localStorage.getItem("sojob.th");if(th==="navy"||th==="dao")h.classList.add("th-"+th)}catch(e){}})();</script>
 <meta name="theme-color" content="#F6F7F9">
 <script>/* giao diện Tự động / Sáng / Tối (Cài đặt → Giao diện), nhớ trên từng máy */
 window.sojobTheme=function(){var h=document.documentElement;h.setAttribute("data-theme","light");h.style.colorScheme="light";try{localStorage.removeItem("sojob.theme")}catch(e){}return "light"}; /* đã bỏ giao diện tối (12/2026) */
@@ -2328,6 +2328,94 @@ html .kb-bar .kst-late:hover{background:#FFE4E2!important}
 @media (max-width:780px){html.kb-lock .kb-bar .kb-fbtn{order:1}html.kb-lock .kb-bar .kst-late{order:2}html.kb-lock .kb-bar .ksts{order:3}html.kb-lock .kb-bar .kg-sw{order:4}html.kb-lock .kb-bar .kb-who{order:5}html.kb-lock .kb-bar .kb-f{order:9}}
 /* điện thoại: ô báo nằm ngay trên thanh tab dưới, không đè thanh trên / thanh báo trễ */
 @media (max-width:780px){html.ios #toast{top:auto!important;bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}}
+/* ===== Giao diện 2 tông (12/2026): chọn trong Cài đặt › Giao diện, lưu theo từng máy (localStorage sojob.th)
+   th-navy: Navy #0B3048 · Kem #F2F0E9 · nhấn Chanh #B9F12F
+   th-dao : Xanh #8DB9F0 · Tím nhạt #E9E8F8 · nhấn Đào #F5B69E
+   Chỉ đổi màu, không đổi bố cục. Mặc định (không lớp) giữ nguyên macOS xanh. */
+
+/* ---------- Navy · Chanh ---------- */
+html.th-navy.ios{--bg:#F2F0E9;--surface:#FFFEFB;--surface-2:#F2F0E9;--ink:#0E2233;--muted:#5E6B74;--line:rgba(11,48,72,.12);--line-2:rgba(11,48,72,.18);
+  --accent:#0B3048;--accent-ink:#fff;--accent-soft:rgba(11,48,72,.09);--primary:#0B3048;--info:#0B3048;--info-soft:rgba(11,48,72,.09);--nav:#0B3048;--row-sel:#0B3048;
+  --ios-glass:#FFFEFB;--ios-fill:rgba(11,48,72,.07);--ios-fill2:rgba(11,48,72,.13);--th-hi:#B9F12F;--th-hi-ink:#0B3048}
+html.th-navy.ios.mac{--mac-blue:#0B3048;accent-color:#0B3048;caret-color:#0B3048}
+html.th-navy.ios body{background:#F2F0E9}
+html.th-navy.ios.mac.lg body{background:radial-gradient(1000px 640px at 6% 0%,rgba(185,241,47,.20) 0,transparent 64%),radial-gradient(1000px 640px at 96% 0%,rgba(11,48,72,.10) 0,transparent 66%),#F2F0E9 fixed!important}
+/* nút chính: chanh, chữ navy (như nút “Khám phá” trong mẫu) */
+html.th-navy.ios button.primary:not(.bad):not(.danger),html.th-navy.ios.mac .sheet button.primary:not(.bad):not(.danger),html.th-navy.ios button.go,html.th-navy.ios button.tkbtn,html.th-navy.ios button.debitbtn{background:#B9F12F!important;color:#0B3048!important;font-weight:650!important;box-shadow:inset 0 0 0 .5px rgba(11,48,72,.18),0 1px 2px rgba(11,48,72,.18)!important}
+html.th-navy.ios button.primary:not(.bad):not(.danger) .fa,html.th-navy.ios button.primary:not(.bad):not(.danger) .svi{color:#0B3048!important}
+html.th-navy.ios button.primary:not(.bad):not(.danger):hover:not(:disabled){background:#C8F55A!important;filter:none}
+@media (min-width:1024px){
+  /* thanh trên màu navy */
+  html.th-navy.ios.mac header.top:not(#_m),html.th-navy.ios.mac.lg header.top:not(#_m){background:#0B3048!important;box-shadow:0 1px 0 rgba(0,0,0,.2),0 8px 24px -12px rgba(11,48,72,.5)!important}
+  html.th-navy.ios.mac header.top:not(#_m) .brand b{color:#F2F0E9!important}
+  html.th-navy.ios.mac.lg header.top:not(#_m)>.tabs,html.th-navy.ios.mac.lg header.top:not(#_m) #q,html.th-navy.ios.mac.lg header.top:not(#_m)>.space{background:rgba(242,240,233,.09)!important;box-shadow:inset 0 0 0 .5px rgba(242,240,233,.14)!important}
+  html.th-navy.ios.mac.lg header.top:not(#_m)>.tabs>button{color:#F2F0E9!important}
+  html.th-navy.ios.mac header.top:not(#_m)>.tabs>button .ic-fa{color:rgba(242,240,233,.72)!important}
+  html.th-navy.ios.mac.lg header.top:not(#_m)>.tabs>button:hover{background:rgba(242,240,233,.1)!important}
+  html.th-navy.ios.mac.lg header.top:not(#_m)>.tabs>button.on{background:#B9F12F!important;color:#0B3048!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 16px rgba(185,241,47,.35)!important}
+  html.th-navy.ios.mac header.top:not(#_m)>.tabs>button.on .ic-fa{color:#0B3048!important}
+  html.th-navy.ios.mac header.top:not(#_m)>.tabs>button.on .cbadge,html.th-navy.ios.mac header.top:not(#_m)>.tabs>button.on .tbadge{background:#0B3048!important;color:#B9F12F!important}
+  html.th-navy.ios.mac.lg header.top:not(#_m)>.space button{color:#F2F0E9!important}
+  html.th-navy.ios.mac.lg header.top:not(#_m)>.space button.on{background:rgba(242,240,233,.2)!important;color:#fff!important}
+  html.th-navy.ios.mac.lg header.top:not(#_m) #q{color:#F2F0E9!important}
+  html.th-navy.ios.mac.lg header.top:not(#_m) #q::placeholder{color:rgba(242,240,233,.6)}
+  html.th-navy.ios.mac header.top:not(#_m) #q:focus{box-shadow:0 0 0 3px rgba(185,241,47,.35)!important}
+  html.th-navy.ios.mac header.top:not(#_m) #btnFind,html.th-navy.ios.mac header.top:not(#_m) #btnSettings,html.th-navy.ios.mac header.top:not(#_m) #nbell{color:#F2F0E9!important}
+  html.th-navy.ios.mac.lg header.top:not(#_m) #btnFind:hover,html.th-navy.ios.mac.lg header.top:not(#_m) #btnSettings:hover,html.th-navy.ios.mac.lg header.top:not(#_m) #nbell:hover{background:rgba(242,240,233,.12)!important}
+  html.th-navy.ios.mac.lg header.top:not(#_m) #btnManual{background:#B9F12F!important;color:#0B3048!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 16px rgba(185,241,47,.35)!important}
+  html.th-navy.ios.mac.lg header.top:not(#_m) #btnManual .ic-fa,html.th-navy.ios.mac.lg header.top:not(#_m) #btnManual .fa{color:#0B3048!important}
+  html.th-navy.ios .nbell .nb{box-shadow:0 0 0 2px #0B3048}
+}
+
+/* ---------- Xanh · Đào ---------- */
+html.th-dao.ios{--bg:#E9E8F8;--surface:#fff;--surface-2:#F1F0FB;--ink:#1B2240;--muted:#626A86;--line:rgba(48,58,120,.12);--line-2:rgba(48,58,120,.18);
+  --accent:#3D6FC4;--accent-ink:#fff;--accent-soft:rgba(141,185,240,.24);--primary:#3D6FC4;--info:#3D6FC4;--info-soft:rgba(141,185,240,.24);--nav:#3D6FC4;--row-sel:#3D6FC4;
+  --ios-glass:#fff;--ios-fill:rgba(61,111,196,.08);--ios-fill2:rgba(61,111,196,.14);--th-hi:#F5B69E;--th-hi-ink:#5A2512}
+html.th-dao.ios.mac{--mac-blue:#3D6FC4;accent-color:#3D6FC4;caret-color:#3D6FC4}
+html.th-dao.ios body{background:#E9E8F8}
+html.th-dao.ios.mac.lg body{background:radial-gradient(1000px 640px at 6% 0%,rgba(141,185,240,.45) 0,transparent 64%),radial-gradient(900px 600px at 96% 0%,rgba(245,182,158,.38) 0,transparent 64%),#E9E8F8 fixed!important}
+/* nút chính: đào, chữ nâu đậm */
+html.th-dao.ios button.primary:not(.bad):not(.danger),html.th-dao.ios.mac .sheet button.primary:not(.bad):not(.danger),html.th-dao.ios button.go,html.th-dao.ios button.tkbtn,html.th-dao.ios button.debitbtn{background:#F5B69E!important;color:#5A2512!important;font-weight:650!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 1px 2px rgba(150,70,40,.22)!important}
+html.th-dao.ios button.primary:not(.bad):not(.danger) .fa,html.th-dao.ios button.primary:not(.bad):not(.danger) .svi{color:#5A2512!important}
+html.th-dao.ios button.primary:not(.bad):not(.danger):hover:not(:disabled){background:#F8C6B2!important;filter:none}
+@media (min-width:1024px){
+  html.th-dao.ios.mac.lg header.top:not(#_m){background:rgba(255,255,255,.92)!important;box-shadow:inset 0 1px 0 #fff,0 .5px 0 rgba(48,58,120,.14),0 10px 30px -18px rgba(61,111,196,.45)!important}
+  html.th-dao.ios.mac.lg header.top:not(#_m)>.tabs,html.th-dao.ios.mac.lg header.top:not(#_m) #q,html.th-dao.ios.mac.lg header.top:not(#_m)>.space{background:rgba(141,185,240,.16)!important;box-shadow:inset 0 0 0 .5px rgba(61,111,196,.12)!important}
+  html.th-dao.ios.mac.lg header.top:not(#_m)>.tabs>button{color:#1B2240!important}
+  html.th-dao.ios.mac.lg header.top:not(#_m)>.tabs>button.on{background:linear-gradient(180deg,#A3C6F4,#8DB9F0)!important;color:#10254D!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 14px rgba(141,185,240,.55)!important}
+  html.th-dao.ios.mac header.top:not(#_m)>.tabs>button.on .ic-fa{color:#10254D!important}
+  html.th-dao.ios.mac header.top:not(#_m)>.tabs>button.on .cbadge,html.th-dao.ios.mac header.top:not(#_m)>.tabs>button.on .tbadge{background:#fff!important;color:#3D6FC4!important}
+  html.th-dao.ios.mac header.top:not(#_m) #q:focus{box-shadow:0 0 0 3px rgba(141,185,240,.45)!important}
+  html.th-dao.ios.mac.lg header.top:not(#_m) #btnManual{background:#F5B69E!important;color:#5A2512!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 16px rgba(245,182,158,.55)!important}
+  html.th-dao.ios.mac.lg header.top:not(#_m) #btnManual .ic-fa,html.th-dao.ios.mac.lg header.top:not(#_m) #btnManual .fa{color:#5A2512!important}
+}
+
+/* ---------- Cài đặt › Giao diện: 3 thẻ chọn ---------- */
+.sj-th{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 4px}
+html .sj-th button{display:flex!important;flex-direction:column;align-items:stretch;gap:8px;height:auto!important;min-height:0!important;padding:10px!important;border-radius:12px!important;background:#fff!important;color:#1C1C1E!important;
+  box-shadow:0 0 0 1px rgba(0,0,0,.1)!important;text-align:left;font-weight:600!important;font-size:13.5px!important}
+html .sj-th button.on{box-shadow:0 0 0 2px var(--accent),0 4px 12px rgba(0,0,0,.08)!important}
+.sj-th .sw{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr;gap:4px;height:58px}
+.sj-th .sw i{border-radius:6px;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08)}
+.sj-th .sw i:first-child{grid-row:1/3}
+.sj-th small{display:block;font-weight:500;color:#6E6E73;font-size:12px}
+@media (max-width:520px){.sj-th{grid-template-columns:1fr}.sj-th .sw{height:40px}}
+/* ---------- chỗ còn gắn cứng màu xanh macOS ---------- */
+html.th-navy.ios .kb .kc.on,html.th-dao.ios .kb .kc.on{outline-color:var(--accent)!important}
+html.th-navy #nbell .nbdot,html.th-dao #nbell .nbdot{background:var(--accent)}
+html.th-navy #nbell .nbdot{background:#B9F12F;box-shadow:0 0 0 2px #0B3048}
+html.th-navy.ios.mac .kpis .ki-a,html.th-dao.ios.mac .kpis .ki-a{background:var(--accent)!important}
+html.th-navy.ios.mac .kmenu button:not(#_k):hover:not(:disabled),html.th-dao.ios.mac .kmenu button:not(#_k):hover:not(:disabled){background:var(--accent)!important}
+html.th-navy .npanel .np-lnk,html.th-navy .npanel .np-more,html.th-dao .npanel .np-lnk,html.th-dao .npanel .np-more{color:var(--accent)!important}
+html.th-navy .npanel .unread .np-r b::before,html.th-dao .npanel .unread .np-r b::before,html.th-navy .npanel .g-msg .np-ic,html.th-dao .npanel .g-msg .np-ic{background:var(--accent)}
+/* nút + tạo job: chanh / đào ở mọi cỡ màn hình */
+html.th-navy.ios .top #btnManual{background:#B9F12F!important;color:#0B3048!important}
+html.th-dao.ios .top #btnManual{background:#F5B69E!important;color:#5A2512!important}
+html.th-navy.ios .top #btnManual :is(.fa,.ic-fa,.svi),html.th-navy.ios .top #btnManual svg{color:#0B3048!important}
+html.th-dao.ios .top #btnManual :is(.fa,.ic-fa,.svi),html.th-dao.ios .top #btnManual svg{color:#5A2512!important}
+/* logo trên nền navy: đặt trên đĩa kem cho rõ */
+@media (min-width:1024px){html.th-navy.ios.mac header.top:not(#_m) .brand :is(img,svg){background:#F2F0E9;border-radius:50%;padding:3px;box-sizing:content-box}}
+html.th-navy.ios .kb .col.c0{--c:#0B3048}html.th-dao.ios .kb .col.c0{--c:#3D6FC4}
 /* ===== Chuyển động gọn (12/2026), theo docs-research/hinh-dong.md =====
    Bấm 120ms · đổi tab, toast, menu 200ms · phiếu, hộp thoại 280ms. Không nảy ở nút, tab, phiếu; đi ra nhanh hơn đi vào.
    Chỉ động transform / opacity (không động filter:blur). Máy bật giảm chuyển động: tắt dịch chuyển, giữ đổi màu. */
@@ -2852,7 +2940,7 @@ html .vv-modal textarea.vv-title{min-height:64px}
 .vv-lane h3 em{font-style:normal;color:#8E8E93}
 .vv-lane.hot h3{color:#D70015}
 .vv-notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:34px 26px;align-items:start}
-.vv-note{--bg:var(--n-y);--fg:var(--n-y2);position:relative;z-index:0;transform:rotate(var(--r,0deg));transition:transform .22s var(--e-ra,cubic-bezier(.2,.8,.2,1));cursor:pointer;outline:0}
+.vv-note{--bg:var(--n-y);--fg:var(--n-y2);--dx:0px;--dy:0px;position:relative;z-index:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r,0deg));transition:transform .22s var(--e-ra,cubic-bezier(.2,.8,.2,1));cursor:pointer;outline:0}
 .vv-note.c-b{--bg:var(--n-b);--fg:var(--n-b2)}.vv-note.c-p{--bg:var(--n-p);--fg:var(--n-p2)}.vv-note.c-g{--bg:var(--n-g);--fg:var(--n-g2)}.vv-note.c-o{--bg:var(--n-o);--fg:var(--n-o2)}.vv-note.c-v{--bg:var(--n-v);--fg:var(--n-v2)}
 /* bóng hai góc dưới cong lên */
 .vv-note::before,.vv-note::after{content:"";position:absolute;z-index:-1;bottom:9px;width:46%;height:22px;box-shadow:0 13px 11px rgba(40,30,0,.26);transition:box-shadow .22s,transform .22s}
@@ -2861,7 +2949,7 @@ html .vv-modal textarea.vv-title{min-height:64px}
   background:radial-gradient(70px 22px at 50% 0,rgba(0,0,0,.07),transparent 75%),linear-gradient(176deg,color-mix(in srgb,var(--bg) 55%,#fff) 0%,var(--bg) 30%,var(--bg) 78%,color-mix(in srgb,var(--bg) 92%,#000) 100%);
   box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 1px 1px rgba(0,0,0,.06),0 3px 6px -2px rgba(0,0,0,.1)}
 .vv-paper::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;border-radius:0 0 4px 4px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.035));pointer-events:none}
-.vv-note:hover,.vv-note:focus-visible{transform:rotate(0) translateY(-3px)}
+.vv-note:hover,.vv-note:focus-visible{transform:translate(var(--dx),calc(var(--dy) - 3px)) rotate(0);z-index:2}
 .vv-note:hover::before,.vv-note:hover::after,.vv-note:focus-visible::before,.vv-note:focus-visible::after{box-shadow:0 18px 14px rgba(40,30,0,.24)}
 .vv-note:focus-visible .vv-paper{box-shadow:0 0 0 2px #007AFF,0 3px 6px -2px rgba(0,0,0,.1)}
 /* đinh ghim 3D */
@@ -2901,7 +2989,7 @@ html .vv button.vv-reo{height:28px;min-height:0;padding:0 11px!important;border-
 .vv-board.pool .vv-nt{color:#48484A}
 /* bóc note khi bấm Xong · note mới dán rơi nhẹ xuống */
 .vv-note.vv-peel{animation:vv-peel .5s var(--e-ra,cubic-bezier(.2,.8,.2,1)) forwards;pointer-events:none}
-@keyframes vv-peel{0%{transform:rotate(var(--r))}35%{transform:rotate(calc(var(--r) - 5deg)) translateY(-10px) scale(1.03)}100%{transform:rotate(16deg) translate(30px,70px) scale(.6);opacity:0}}
+@keyframes vv-peel{0%{transform:translate(var(--dx),var(--dy)) rotate(var(--r))}35%{transform:translate(var(--dx),calc(var(--dy) - 10px)) rotate(calc(var(--r) - 5deg)) scale(1.03)}100%{transform:translate(calc(var(--dx) + 30px),calc(var(--dy) + 70px)) rotate(16deg) scale(.6);opacity:0}}
 .vv-note.vv-land{animation:vv-land .45s var(--e-nay,cubic-bezier(.3,1.3,.5,1))}
 @keyframes vv-land{0%{transform:rotate(var(--r)) translateY(-16px) scale(1.05);opacity:0}100%{transform:rotate(var(--r));opacity:1}}
 /* chấm màu giấy: ô thêm việc + phiếu việc */
@@ -2923,7 +3011,8 @@ html .vv button.vv-reo{height:28px;min-height:0;padding:0 11px!important;border-
   .vv-board{border-width:5px;border-radius:18px;padding:22px 14px 26px}
   .vv-board::after{display:none}
   .vv-notes{grid-template-columns:1fr;gap:30px}
-  .vv-note{--r:0deg!important}
+  .vv-note{--r:0deg!important;--dx:0px!important;--dy:0px!important}
+  .vv-tidy{display:none!important}
   .vv-paper{min-height:0}
   .vv-new .vv-dots{order:3;padding:6px 4px 2px}
 }
@@ -2933,6 +3022,45 @@ html .vv button.vv-reo{height:28px;min-height:0;padding:0 11px!important;border-
 .vv-foot .vv-tojob:hover{background:#DCEBFF}
 .vv-foot .vv-tojob.is{color:#1E7A35;background:#E6F6EA}
 .vv-paper .vv-isjob{color:#0A64D6;background:rgba(234,243,255,.85)}
+/* Kéo note đổi chỗ trong bảng */
+.vv-note.vv-moved{z-index:1}
+@media (min-width:781px) and (hover:hover){.vv-board:not(.pool) .vv-note{cursor:grab}}
+.vv-note.vv-drag{z-index:30;cursor:grabbing!important;transition:none;transform:translate(var(--dx),calc(var(--dy) - 6px)) rotate(0) scale(1.03)}
+.vv-note.vv-drag::before,.vv-note.vv-drag::after{box-shadow:0 26px 18px rgba(40,30,0,.22)}
+body.vv-dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
+html .vv button.vv-tidy{position:absolute;z-index:4;top:10px;right:12px;height:28px;min-height:0;padding:0 11px!important;border-radius:999px;font-size:12.5px;font-weight:600;
+  background:#fff!important;color:#3A3A3C!important;box-shadow:0 0 0 .5px rgba(0,0,0,.14),0 1px 2px rgba(0,0,0,.08)!important;display:inline-flex;align-items:center;gap:5px}
+html .vv button.vv-tidy[hidden]{display:none}
+html .vv button.vv-tidy:hover{color:#0062CC!important}
+html .vv button.vv-tidy .svi{width:14px;height:14px}
+/* Nhãn trên note: loại việc · lặp lại · phí */
+.vv-tags{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.vv-stamp~.vv-tags{padding-right:64px}
+.vv-paper .vv-chip{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:999px;font-size:11.5px;font-weight:650;background:rgba(255,255,255,.6);color:#3A3A3C;box-shadow:0 0 0 .5px rgba(0,0,0,.1)}
+.vv-paper .vv-chip .svi{width:12px;height:12px}
+.vv-paper .vv-chip.fee{color:#1D7A3A}
+/* chờ lâu: chữ cam */
+.vv-paper .vv-wait.old{color:#C24E00}
+.vv-paper .vv-wait.old::before{background:#FF9500}
+.vv-hint{display:flex;align-items:center;gap:6px;margin:8px 0 0;font-size:13px;color:#6E6E73}
+.vv-hint .svi{width:14px;height:14px}
+.vv-foot .vv-nudge{color:#C24E00;background:#FFF2E5;border-color:transparent}
+.vv-foot .vv-nudge:hover{background:#FFE6CC}
+/* Bảng phí việc vặt */
+.vv-poolbar .vv-feeb{display:inline-flex;align-items:center;gap:6px}
+.vv-fee .vv-sh h2{margin:0;font-size:19px;flex:none}
+.vv-fee .vv-sh input[type=month]{height:34px;border-radius:9px;border:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);padding:0 10px;font-size:14px;background:#fff}
+.vv-feeg{margin:12px 0 0;border-radius:12px;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.12)}
+.vv-feeg h3{display:flex;justify-content:space-between;gap:10px;margin:0;padding:10px 14px;font-size:14.5px;border-bottom:.5px solid rgba(0,0,0,.1)}
+.vv-feeg h3 b{color:#1D7A3A}
+.vv-feeg table{width:100%;border-collapse:collapse;font-size:13.5px}
+.vv-feeg td{padding:8px 14px;border-top:.5px solid rgba(0,0,0,.06);vertical-align:top}
+.vv-feeg tr:first-child td{border-top:0}
+.vv-feeg tr{cursor:pointer}.vv-feeg tr:hover td{background:#F5F8FF}
+.vv-feeg td:first-child{width:52px;color:#6E6E73;white-space:nowrap}
+.vv-feeg td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.vv-feeg em{font-style:normal;font-size:11.5px;color:#C24E00;font-weight:600}
+.vv-feet{font-size:15px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgf" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="b"/><feDisplacementMap in="SourceGraphic" in2="b" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -6206,6 +6334,21 @@ function vvDue(t){t=String(t||"").toLowerCase();const now=new Date();let d=null;
   const h=t.match(/\b(\d{1,2})(?:h|:)(\d{2})?\b/);let tm="";if(h&&+h[1]<24)tm=pad(+h[1])+":"+pad(+(h[2]||0));
   if(!d&&tm)d=new Date(now);
   return {due:d?ymd(d):"",time:tm}}
+/* việc lặp lại: gõ "hằng tháng" / "mỗi tuần"; tháng thì hiểu thêm "ngày 5" */
+const VVREP={w:"Hằng tuần",m:"Hằng tháng"};
+function vvRepGuess(t){t=String(t||"").toLowerCase();if(/(hằng|hàng|mỗi)\s*tháng/.test(t))return "m";if(/(hằng|hàng|mỗi)\s*tuần/.test(t))return "w";return ""}
+function vvNextDue(d,rep){const x=dOf(d||TODAY());if(rep==="w")x.setDate(x.getDate()+7);
+  else{const day=x.getDate();x.setDate(1);x.setMonth(x.getMonth()+1);x.setDate(Math.min(day,new Date(x.getFullYear(),x.getMonth()+1,0).getDate()))}return ymd(x)}
+function vvMonthDay(t){const m=String(t||"").toLowerCase().match(/ngày\s+(\d{1,2})(?!\s*[\/\d])/);if(!m||+m[1]<1||+m[1]>31)return "";
+  const n=new Date(),last=y=>new Date(y.getFullYear(),y.getMonth()+1,0).getDate();let d=new Date(n.getFullYear(),n.getMonth(),1);d.setDate(Math.min(+m[1],last(d)));
+  if(ymd(d)<TODAY()){d=new Date(n.getFullYear(),n.getMonth()+1,1);d.setDate(Math.min(+m[1],last(d)))}return ymd(d)}
+/* tự nhận số tờ khai và mã job có trong câu gõ */
+function vvSpot(t){t=String(t||"");const r={tk:"",job:null};
+  const m=t.match(/(?:\btk|tờ khai)\s*(?:số\s*)?(\d{5,12})\b/i)||t.match(/\b([13]\d{11})\b/);if(m)r.tk=m[1];
+  for(const c of t.toUpperCase().match(/[A-Z0-9]{2,}-[A-Z0-9]{2,}/g)||[]){const j=S.jobs.find(x=>String(x.code||"").toUpperCase()===c);if(j){r.job=j;break}}
+  return r}
+function vvCopy(text,msg){const ok=()=>toast(msg||"Đã chép, dán vào Zalo hoặc email.",{kind:"ok"}),fb=()=>{try{prompt("Chép đoạn này:",text)}catch(e){}};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(ok,fb);else fb()}
 /* FWD hay khách: tên đã có trong sổ là FWD thì ghi vào FWD, còn lại là khách */
 function vvWho(s){s=String(s||"").trim();if(!s)return {fwd:"",company:""};
   const k=slug(s),fw=new Set(S.jobs.concat(S.vv).map(j=>slug(j.fwd||"")).filter(Boolean));
@@ -6219,17 +6362,26 @@ function vvCode(){const d=new Date(),p=`${mineOn()?"VR":"VV"}${String(d.getFullY
 function vvSave(j){j.updatedAt=Date.now();queueSave(j)}
 function vvNew(who,text,color){if(!canEdit()){viewWarn();return null}
   text=String(text||"").trim();if(!text){toast("Gõ việc cần làm trước đã.");return null}
-  const w=vvWho(who),d=vvDue(text);
-  const j={kind:"vv",code:vvCode(),title:text.slice(0,300),fwd:w.fwd,company:w.company,vvType:vvGuess(text),deadline:d.due,dueTime:d.time,
-    vvWait:"",pin:"",log:[],reminders:[],done:false,...(VVC[color]?{vvColor:color}:{}),createdAt:Date.now(),updatedAt:Date.now(),history:[]};
+  const sp=vvSpot(text),rep=vvRepGuess(text),w=String(who||"").trim()||!sp.job?vvWho(who):{fwd:sp.job.fwd||"",company:sp.job.company||""},d=vvDue(text);
+  const due=d.due||(rep==="m"?vvMonthDay(text):"")||(rep?TODAY():"");
+  const j={kind:"vv",code:vvCode(),title:text.slice(0,300),fwd:w.fwd,company:w.company,vvType:vvGuess(text),deadline:due,dueTime:d.time,
+    vvWait:"",pin:"",log:[],reminders:[],done:false,...(VVC[color]?{vvColor:color}:{}),...(sp.tk?{vvTk:sp.tk}:{}),...(sp.job?{refCode:sp.job.code}:{}),...(rep?{vvRep:rep}:{}),createdAt:Date.now(),updatedAt:Date.now(),history:[]};
   if(team()){j.createdBy=me();j.createdByName=window.SOJOB_USER||me();j.shared=!mineOn();j.assignee=me();j.assigneeName=window.SOJOB_USER||me()}
   logH(j,{kind:"create",note:"Tạo việc vặt"});
   j.id=newId();S.vvNewId=j.id;S.vvAll.unshift(j);applySpace();vvSave(j);vvBadge();
   return j}
+/* việc lặp lại: xong kỳ này thì dán ngay note kỳ sau (giữ khách, loại, màu, lưu ý, phí, người giữ) */
+function vvSpawnNext(j){let due=vvNextDue(j.deadline||TODAY(),j.vvRep);for(let i=0;due<TODAY()&&i<60;i++)due=vvNextDue(due,j.vvRep);
+  const n={kind:"vv",code:vvCode(),title:j.title,fwd:j.fwd||"",company:j.company||"",vvType:j.vvType||"kh",deadline:due,dueTime:j.dueTime||"",vvWait:"",pin:j.pin||"",log:[],reminders:[],done:false,
+    vvRep:j.vvRep,...(j.vvColor?{vvColor:j.vvColor}:{}),...(j.vvFee?{vvFee:j.vvFee}:{}),createdAt:Date.now(),updatedAt:Date.now(),history:[]};
+  if("shared" in j)n.shared=j.shared;
+  if(team()){n.createdBy=me();n.createdByName=window.SOJOB_USER||me();n.assignee=j.assignee||"";n.assigneeName=j.assigneeName||""}
+  logH(n,{kind:"create",note:"Tự dán từ việc lặp "+(j.code||"")});n.id=newId();S.vvAll.unshift(n);applySpace();vvSave(n);return n}
 function vvLogAdd(j,text){text=String(text||"").trim();if(!text)return;if(!canEdit()){viewWarn();return}
   (j.log=j.log||[]).push({at:Date.now(),by:me(),byName:window.SOJOB_USER||me()||"Tôi",text:text.slice(0,2000)});if(j.log.length>150)j.log=j.log.slice(-150);vvSave(j)}
 function vvDone(j,on){if(!canEdit()){viewWarn();return}
-  if(on){j.done=true;j.doneAt=Date.now();j.doneBy=window.SOJOB_USER||me();j.reminders=(j.reminders||[]).filter(r=>r.sent);logH(j,{kind:"note",note:"Xong việc vặt, chuyển vào Pool"})}
+  if(on){j.done=true;j.doneAt=Date.now();j.doneBy=window.SOJOB_USER||me();j.reminders=(j.reminders||[]).filter(r=>r.sent);delete j.vvXY;logH(j,{kind:"note",note:"Xong việc vặt, chuyển vào Pool"});
+    if(VVREP[j.vvRep]&&!j.vvRepNext){const n=vvSpawnNext(j);if(n){j.vvRepNext=n.id;logH(j,{kind:"note",note:"Dán note kỳ sau "+n.code+", hạn "+dmShow(n.deadline)})}}}
   else{j.done=false;delete j.doneAt;delete j.doneBy;logH(j,{kind:"note",note:"Mở lại việc vặt"})}
   vvSave(j);vvBadge()}
 
@@ -6243,29 +6395,65 @@ function vvDuePill(j){if(j.done)return `<span class="vv-due ok">Xong ${esc(vvAgo
   if(diff===1)return `<span class="vv-due">Mai${tm}</span>`;
   if(diff<7)return `<span class="vv-due">${WDF[wdI(d)]}${tm}</span>`;
   return `<span class="vv-due">${dmShow(d)}${tm}</span>`}
+const vvWaitDays=j=>j.vvWaitAt?Math.max(0,Math.round((dOf(TODAY())-dOf(ymd(new Date(j.vvWaitAt))))/864e5)):0;
+const vvWaitWho=j=>j.vvWait==="FWD"?"FWD":String(j.vvWait||"").toLowerCase();
+function vvWaitChip(j){const n=vvWaitDays(j);
+  return `<span class="vv-wait${n>=2?" old":""}"${n>=2?` title="Chờ ${n} ngày rồi, nên hỏi lại"`:""}>Chờ ${esc(vvWaitWho(j))}${n?` · ${n} ngày`:""}${j.vvNudge?` · đã nhắc ${j.vvNudge}`:""}</span>`}
+function vvNudgeText(j){const what=[j.title,j.vvTk&&!String(j.title).includes(j.vvTk)?"TK "+j.vvTk:"",j.refCode?"lô "+j.refCode:""].filter(Boolean).join(" · ");
+  return ["Chào anh/chị,","Bên em vẫn đang chờ phản hồi về việc: "+what+(j.vvWaitAt?" (từ ngày "+dmShow(ymd(new Date(j.vvWaitAt)))+")":"")+".","Anh/chị xem giúp em và báo lại sớm nhé. Em cảm ơn!"].join(String.fromCharCode(10))}
+function vvNudge(j){if(!canEdit()){viewWarn();return}vvCopy(vvNudgeText(j),"Đã chép tin nhắc lại, dán vào Zalo hoặc email.");
+  j.vvNudge=(j.vvNudge||0)+1;j.vvNudgeAt=Date.now();logH(j,{kind:"note",note:"Nhắc lại "+vvWaitWho(j)+" lần "+j.vvNudge});vvSave(j);vvRe()}
 const vvHot=j=>!j.done&&j.deadline&&j.deadline<=TODAY();
 const vvAv=(n,m)=>{n=String(n||"").trim();if(!n)return `<span class="vv-av no" title="Chưa ai nhận">?</span>`;
   const c=["#0A84FF","#E0457B","#30A46C","#C26A00","#8E44C9","#0B6E7A"][[...String(m||n)].reduce((a,ch)=>a+ch.charCodeAt(0),0)%6];
   return `<span class="vv-av" style="background:${c}" title="${esc(n)}">${esc(n.slice(0,1).toUpperCase())}</span>`};
+/* Chỗ note đã kéo trên bảng: lệch bao nhiêu so với ô xếp sẵn; đổi nhóm (quá hạn/chờ/đang làm) thì về chỗ mới */
+const vvLane=j=>vvHot(j)?"hot":j.vvWait?"wait":"rest";
+const vvXY=j=>{const p=j.vvXY;return p&&!j.done&&p.l===vvLane(j)&&(p.x||p.y)?p:null};
 const vvRot=id=>{let h=0;for(const ch of String(id))h=(h*31+ch.charCodeAt(0))|0;return ((Math.abs(h)%9)-4)*.35}; // nghiêng nhẹ, cố định theo việc
 function vvNote(j){const L=j.log||[],last=L[L.length-1],t=j.vvType||"kh",od=!j.done&&j.deadline&&j.deadline<TODAY(),hot=vvHot(j),st=j.done?"done":hot?"hot":j.vvWait?"wait":"";
-  const who=custShort(j)||j.company||"",isNew=S.vvNewId===j.id;
-  return `<article class="vv-note c-${vvCol(j)}${st?" s-"+st:""}${isNew?" vv-land":""}" style="--r:${vvRot(j.id)}deg" data-vvo="${esc(j.id)}" data-vvid="${esc(j.id)}" tabindex="0" aria-label="${esc(j.title)}">
+  const who=custShort(j)||j.company||"",isNew=S.vvNewId===j.id,xy=vvXY(j);
+  return `<article class="vv-note c-${vvCol(j)}${st?" s-"+st:""}${isNew?" vv-land":""}${xy?" vv-moved":""}" style="--r:${vvRot(j.id)}deg${xy?`;--dx:${xy.x}px;--dy:${xy.y}px`:""}"data-vvo="${esc(j.id)}" data-vvid="${esc(j.id)}" tabindex="0" aria-label="${esc(j.title)}">
   <i class="vv-pin3" aria-hidden="true"></i>
   <div class="vv-paper">${od?`<span class="vv-stamp">QUÁ HẠN</span>`:""}
-    <span class="vv-ty t-${t}">${svi("vv"+t)}${VVT[t]||"Khác"}</span>
+    <div class="vv-tags"><span class="vv-ty t-${t}">${svi("vv"+t)}${VVT[t]||"Khác"}</span>${VVREP[j.vvRep]?`<span class="vv-chip" title="Việc lặp lại">${svi("refresh")}${VVREP[j.vvRep]}</span>`:""}${j.vvFee?`<span class="vv-chip fee" title="Phí thu khách">${fmt(j.vvFee)} đ</span>`:""}</div>
     <div class="vv-nt">${esc(j.title)}</div>
     ${who||j.fwd?`<div class="vv-nw">${j.fwd?`${esc(j.fwd)}${who?" · ":""}`:""}${who?`<b>${esc(who)}</b>`:""}${j.refCode&&j.refCode!==j.toJob?` <span class="vv-ref">${svi("folder")}${esc(j.refCode)}</span>`:""}${vvJobOf(j)?` <span class="vv-ref vv-isjob" title="Đã chuyển qua Quy trình">${svi("right")}${esc(j.toJob)}</span>`:""}${j.vvTk?` <span class="vv-tkno">TK ${esc(j.vvTk)}</span>`:""}</div>`:""}
     ${j.pin?`<div class="vv-npin">${svi("pin")}${esc(j.pin)}</div>`:""}
     ${last?`<div class="vv-nl"><small>${esc(last.byName)} · ${esc(vvAgo(last.at))}${L.length>1?` · ${L.length} lần ghi`:""}</small>${esc(last.text)}</div>`:""}
-    <div class="vv-nf">${vvDuePill(j)}${j.vvWait&&!j.done?`<span class="vv-wait">Chờ ${esc(j.vvWait==="FWD"?j.vvWait:j.vvWait.toLowerCase())}</span>`:""}<span class="vv-sp"></span>${vvAv(j.assigneeName,j.assignee)}
+    <div class="vv-nf">${vvDuePill(j)}${j.vvWait&&!j.done?vvWaitChip(j):""}<span class="vv-sp"></span>${vvAv(j.assigneeName,j.assignee)}
       ${j.done?`<button type="button" class="vv-reo" data-vvre="${esc(j.id)}" title="Mở lại, dán lại lên bảng">Mở lại</button>`:`<button type="button" class="vv-ok" data-vvdone="${esc(j.id)}" title="Xong: bóc note cất vào Pool" aria-label="Xong">${svi("vvok")}</button>`}</div>
   </div></article>`}
 /* Bảng trắng cao kín màn hình laptop: kéo bảng dài ra đúng bằng phần màn hình còn trống, không sinh thanh cuộn */
 function vvFit(){const b=document.querySelector(".vv-board");if(!b)return;b.style.minHeight="";
   if(!matchMedia("(min-width:781px)").matches)return;
   const app=b.closest(".app")||document.body,h=b.offsetHeight,free=Math.floor(innerHeight-app.getBoundingClientRect().bottom-(document.scrollingElement.scrollTop||0))-24;
-  if(free>0)b.style.minHeight=(h+free)+"px"}
+  if(free>0)b.style.minHeight=(h+free)+"px";vvClampAll()}
+/* ---------- kéo note đổi chỗ, chỉ trong khung bảng (laptop, chuột) ---------- */
+const vvWide=()=>matchMedia("(min-width:781px)").matches;
+const vvOff=n=>[parseFloat(n.style.getPropertyValue("--dx"))||0,parseFloat(n.style.getPropertyValue("--dy"))||0];
+function vvBase(n){const r=n.getBoundingClientRect(),[dx,dy]=vvOff(n);return {l:r.left-dx,t:r.top-dy,r:r.right-dx,b:r.bottom-dy}}
+function vvClamp(n,base,x,y){const b=n.closest(".vv-board");if(!b)return [x,y];const br=b.getBoundingClientRect(),cs=getComputedStyle(b),k=v=>parseFloat(cs[v])||0;
+  const L=br.left+k("borderLeftWidth")+6,R=br.right-k("borderRightWidth")-6,T=br.top+k("borderTopWidth")+14,B=br.bottom-k("borderBottomWidth")-6;
+  x=Math.min(Math.max(x,L-base.l),R-base.r);y=Math.min(Math.max(y,T-base.t),B-base.b);return [Math.round(x),Math.round(y)]}
+function vvClampAll(){if(!vvWide())return;document.querySelectorAll(".vv-board .vv-note.vv-moved:not(.vv-drag)").forEach(n=>{const [dx,dy]=vvOff(n),[x,y]=vvClamp(n,vvBase(n),dx,dy);
+  if(x!==dx||y!==dy){n.style.setProperty("--dx",x+"px");n.style.setProperty("--dy",y+"px")}})}
+let vvDrag=null,vvDragEnd=0;
+document.addEventListener("pointerdown",e=>{if(e.button!==0||e.pointerType==="touch"||!vvWide())return;
+  const n=e.target.closest&&e.target.closest(".vv-board:not(.pool) .vv-note");if(!n||e.target.closest("button,a,input,select,textarea")||!canEdit())return;
+  const [dx,dy]=vvOff(n);vvDrag={n,sx:e.clientX,sy:e.clientY,dx,dy,x:dx,y:dy,on:false,pid:e.pointerId}});
+document.addEventListener("pointermove",e=>{const d=vvDrag;if(!d||e.pointerId!==d.pid)return;const mx=e.clientX-d.sx,my=e.clientY-d.sy;
+  if(!d.on){if(Math.hypot(mx,my)<6)return;d.on=true;d.n.classList.add("vv-drag","vv-moved");d.base=vvBase(d.n);document.body.classList.add("vv-dragging");try{d.n.setPointerCapture(e.pointerId)}catch(_){}}
+  e.preventDefault();[d.x,d.y]=vvClamp(d.n,d.base,d.dx+mx,d.dy+my);d.n.style.setProperty("--dx",d.x+"px");d.n.style.setProperty("--dy",d.y+"px")});
+function vvDragStop(e){const d=vvDrag;if(!d||(e&&e.pointerId!==d.pid))return;vvDrag=null;if(!d.on)return;
+  d.n.classList.remove("vv-drag");document.body.classList.remove("vv-dragging");vvDragEnd=Date.now();
+  const j=vvGet(d.n.dataset.vvid);if(!j||(d.x===d.dx&&d.y===d.dy))return;
+  if(d.x||d.y)j.vvXY={x:d.x,y:d.y,l:vvLane(j)};else{delete j.vvXY;d.n.classList.remove("vv-moved")}
+  vvSave(j);const t=document.querySelector("[data-vvtidy]");if(t)t.hidden=false}
+document.addEventListener("pointerup",vvDragStop);document.addEventListener("pointercancel",vvDragStop);
+/* vừa kéo xong thì không tính là bấm mở phiếu */
+document.addEventListener("click",e=>{if(Date.now()-vvDragEnd<250&&e.target.closest&&e.target.closest(".vv-note")){e.stopPropagation();e.preventDefault();vvDragEnd=0}},true);
+function vvTidy(){if(!canEdit()){viewWarn();return}let n=0;S.vv.forEach(j=>{if(j.vvXY){delete j.vvXY;vvSave(j);n++}});renderMain();if(n)toast("Đã xếp gọn lại "+n+" note về chỗ cũ.")}
 const vvFitSoon=()=>{clearTimeout(vvFit.t);vvFit.t=setTimeout(()=>requestAnimationFrame(vvFit),60)};
 addEventListener("resize",vvFitSoon);
 function renderVV(el){
@@ -6275,12 +6463,12 @@ function renderVV(el){
   const grp=(t,L,cls)=>L.length?`<section class="vv-lane ${cls||""}"><h3>${t} <em>${L.length}</em></h3><div class="vv-notes">${L.map(vvNote).join("")}</div></section>`:"";
   const nMine=vvOpenL().filter(j=>j.assignee===me()||!j.assignee).length;
   let body;
-  if(S.vvPool){const q=String(S.vvQ||"").trim()?slug(S.vvQ):"",P=done.filter(j=>!q||slug([j.title,j.fwd,j.company,j.refCode,j.vvTk,(j.log||[]).map(x=>x.text).join(" ")].join(" ")).includes(q)).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0));
+  if(S.vvPool){const q=String(S.vvQ||"").trim()?normName(S.vvQ):"",P=done.filter(j=>!q||normName([j.code,j.title,j.fwd,j.company,j.refCode,j.vvTk,j.pin,(j.log||[]).map(x=>x.text).join(" ")].join(" ")).includes(q)).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0));
     body=`<div class="vv-poolbar"><button type="button" class="vv-back" data-vvpool="0">${svi("left")}Việc đang làm</button><h2>Pool việc vặt <small>${done.length} việc đã xong</small></h2>
-      <input type="search" id="vvQ" placeholder="Tìm theo khách, FWD, số tờ khai, nội dung…" value="${esc(S.vvQ||"")}" autocomplete="off"></div>
+      <input type="search" id="vvQ" placeholder="Tìm theo khách, FWD, số tờ khai, nội dung…" value="${esc(S.vvQ||"")}" autocomplete="off"><button type="button" class="vv-feeb" data-vvfee>${svi("rcpt")}Phí việc vặt</button></div>
       <div class="vv-board pool">${P.length?`<div class="vv-notes">${P.slice(0,200).map(vvNote).join("")}</div>`:`<div class="vv-empty">${q?"Không thấy việc nào khớp.":"Chưa có việc vặt nào xong."}</div>`}</div>
       ${P.length>200?`<p class="muted" style="margin:10px 4px">Đang hiện 200 việc mới nhất, gõ tìm để thấy việc cũ hơn.</p>`:""}`}
-  else body=`<div class="vv-board">${open.length?grp("Quá hạn &amp; hôm nay",hot,"hot")+grp("Đang chờ người khác trả lời",wait)+grp("Đang làm · sắp tới",rest):
+  else body=`<div class="vv-board"><button type="button" class="vv-tidy" data-vvtidy ${open.some(vvXY)?"":"hidden"} title="Đưa các note đã kéo về chỗ xếp sẵn">${svi("back")}Xếp gọn lại</button>${open.length?grp("Quá hạn &amp; hôm nay",hot,"hot")+grp("Đang chờ người khác trả lời",wait)+grp("Đang làm · sắp tới",rest):
       `<div class="vv-empty"><b>Chưa có việc vặt nào${S.vvMine?" của bạn":""}.</b>Khách nhờ check chứng từ, hỏi thủ tục, sửa tờ khai lô đã xong, xin lại giấy tờ… gõ 1 dòng ở ô trên là xong.</div>`}</div>
     <button type="button" class="vv-pool" data-vvpool="1"><span class="vv-stack" aria-hidden="true"><i class="c-b"></i><i class="c-p"></i><i class="c-y"></i></span><span><b>Pool việc vặt · ${done.length} việc đã xong</b><small>Note bấm ✓ được bóc khỏi bảng, cất vào đây · tìm lại theo khách, FWD, số tờ khai</small></span>${svi("rgt")}</button>`;
   el.innerHTML=`<div class="vv">
@@ -6315,14 +6503,17 @@ function vvSheet(id,refresh){const j=S.vvAll.find(x=>x.id===id);let d=document.g
       ${team()?`<label><span>Người giữ</span><select data-vf="assignee"><option value="">Chưa ai nhận</option>${P.map(([m,n])=>`<option value="${esc(m)}" ${m===j.assignee?"selected":""}>${esc(n)}</option>`).join("")}</select></label>`:""}
       <label><span>Job cũ (nếu có)</span><input data-vf="refCode" list="vvJobL" value="${esc(j.refCode||"")}" placeholder="Mã job, vd FDI-0416" autocomplete="off"></label>
       <label><span>Số tờ khai</span><input data-vf="vvTk" value="${esc(j.vvTk||"")}" inputmode="numeric" autocomplete="off"></label>
+      <label><span>Lặp lại</span><select data-vf="vvRep"><option value="">Không lặp</option>${Object.entries(VVREP).map(([k,v])=>`<option value="${k}" ${k===j.vvRep?"selected":""}>${v}</option>`).join("")}</select></label>
+      <label><span>Phí thu khách (đ)</span><input data-vf="vvFee" value="${j.vvFee?fmt(j.vvFee):""}" inputmode="numeric" placeholder="Để trống nếu không tính phí" autocomplete="off"></label>
     </div>
+    ${VVREP[j.vvRep]&&!j.done?`<p class="vv-hint">${svi("refresh")}Bấm Xong thì app tự dán note kỳ sau, hạn ${dmShow(vvNextDue(j.deadline||TODAY(),j.vvRep))}.</p>`:""}
     <datalist id="vvWhoL2">${vvWhoList().map(x=>`<option value="${esc(x)}">`).join("")}</datalist><datalist id="vvJobL">${jobsL.map(x=>`<option value="${esc(x.code)}">${esc(custShort(x))} · ${esc(x.title||"")}</option>`).join("")}</datalist>
     <label class="vv-l">Trả lời · tiến độ</label>
     ${j.done?"":`<form class="vv-add big" data-vvadd="${esc(j.id)}"><input name="t" placeholder="Ghi tiến độ / khách trả lời… Enter để lưu" autocomplete="off"><button type="submit" class="primary sm">Ghi</button></form>`}
     <ul class="vv-tl">${L.map(x=>`<li>${vvAv(x.byName,x.by)}<div><div class="vv-lw"><b>${esc(x.byName)}</b> · ${esc(vvAgo(x.at))}</div><div class="vv-bub">${esc(x.text)}</div></div></li>`).join("")||`<li class="vv-none">Chưa có ghi chú.</li>`}
       ${H.length?`<li class="vv-hist">${H.map(h=>`<div>${esc(vvAgo(h.at))} · ${esc(h.by||"")}: ${esc(h.note||(h.kind==="create"?"Tạo việc":h.kind||""))}</div>`).join("")}</li>`:""}</ul>
     ${remList(Object.assign({},j,{status:"Đang khai báo"}))}
-    <div class="vv-foot">${j.done?`<button type="button" class="primary" data-vvre="${esc(j.id)}">Mở lại việc này</button>`:`<button type="button" class="vv-done" data-vvdone="${esc(j.id)}">${svi("vvok")}Xong, vào Pool</button><button type="button" data-vvrem="${esc(j.id)}">${svi("alarm")}Nhắc tôi</button>`}
+    <div class="vv-foot">${j.done?`<button type="button" class="primary" data-vvre="${esc(j.id)}">Mở lại việc này</button>`:`<button type="button" class="vv-done" data-vvdone="${esc(j.id)}">${svi("vvok")}Xong, vào Pool</button>${j.vvWait?`<button type="button" class="vv-nudge" data-vvnudge="${esc(j.id)}" title="Chép sẵn tin hỏi lại để dán vào Zalo / email">${svi("chat")}Nhắc lại ${esc(vvWaitWho(j))}</button>`:""}<button type="button" data-vvrem="${esc(j.id)}">${svi("alarm")}Nhắc tôi</button>`}
       ${(j.refCode&&j.refCode!==j.toJob&&S.jobs.find(x=>x.code===j.refCode))?`<button type="button" data-vvjob="${esc(j.refCode)}">${svi("folder")}Mở job ${esc(j.refCode)}</button>`:""}
       ${vvJobOf(j)?`<button type="button" class="vv-tojob is" data-vvjob="${esc(j.toJob)}">${svi("right")}Đã thành job ${esc(j.toJob)}</button>`:`<button type="button" class="vv-tojob" data-vvtojob="${esc(j.id)}" title="Tạo một lô ở cột Mới nhận của Quy trình, mang theo khách, FWD, số tờ khai và ghi chú">${svi("right")}Chuyển qua Quy trình</button>`}
       <span style="flex:1"></span>${boss()?`<button type="button" class="ghost bad" data-vvdel="${esc(j.id)}">Xoá</button>`:""}</div>
@@ -6333,7 +6524,7 @@ function vvClose(){const d=document.getElementById("vvSheet");if(d)d.remove();S.
 const vvGet=id=>S.vvAll.find(x=>x.id===id);
 async function vvWaitAsk(j){const v=await ask({title:"Đang chờ ai trả lời?",fields:[{id:"w",label:"Chờ",type:"select",options:["Không chờ ai (đang làm)",...VVWAIT],value:j.vvWait||"Không chờ ai (đang làm)"}],ok:"Lưu"});
   if(!v)return;vvSetWait(j,v.w===""||/^Không/.test(v.w)?"":v.w)}
-function vvSetWait(j,w){if(!canEdit()){viewWarn();return}if((j.vvWait||"")===w)return;j.vvWait=w;logH(j,{kind:"note",note:w?"Chờ "+w.toLowerCase():"Đang làm"});vvSave(j);vvRe()}
+function vvSetWait(j,w){if(!canEdit()){viewWarn();return}if((j.vvWait||"")===w)return;j.vvWait=w;if(w)j.vvWaitAt=Date.now();else delete j.vvWaitAt;delete j.vvNudge;logH(j,{kind:"note",note:w?"Chờ "+w.toLowerCase():"Đang làm"});vvSave(j);vvRe()}
 async function vvRem(j){const v=await ask({title:"⏰ Nhắc tôi – "+(custShort(j)||j.code),text:"Đến giờ, điện thoại sẽ báo kèm ghi chú (app đang mở thì hiện ngay trên màn hình).",ok:"Đặt nhắc",
     fields:[{id:"o",label:"Khi nào",type:"select",options:REM_OPT,value:REM_OPT[4]},{id:"c",label:"Giờ cụ thể (nếu chọn “Chọn giờ…”)",type:"datetime-local"},{id:"n",label:"Nhắc việc gì",value:j.title.slice(0,120)}]});
   if(!v)return;const at=remAt(v.o,v.c);if(!at||at<Date.now()-6e4)return toast("Giờ nhắc chưa đúng, chọn lại.");
@@ -6355,26 +6546,31 @@ async function vvToJob(j){if(!canEdit()){viewWarn();return}
   if(!j.done)vvDone(j,true);else vvSave(j);
   vvBadge();S.view="board";renderAll(true);openJobAny(nj.id);
   toast("Đã tạo job "+nj.code+" ở cột Mới nhận. Việc vặt cất vào Pool.",{kind:"ok"})}
-function vvDoneUi(j,row){vvDone(j,true);const fin=()=>{vvRe();if(S.vvOpen===j.id)vvClose()};
+function vvDoneUi(j,row){const had=j.vvRepNext;vvDone(j,true);const nx=!had&&j.vvRepNext?vvGet(j.vvRepNext):null;const fin=()=>{vvRe();if(S.vvOpen===j.id)vvClose()};
   row=row||document.querySelector(`.vv-note[data-vvid="${CSS.escape(j.id)}"]`);
   if(row&&!matchMedia("(prefers-reduced-motion: reduce)").matches){row.classList.add("vv-peel");setTimeout(fin,520)}else fin();
-  toast("Đã chuyển “"+String(j.title).slice(0,40)+"” vào Pool việc vặt",{kind:"ok",act:"Hoàn tác",fn:()=>{vvDone(j,false);vvRe()}})}
+  toast("Đã chuyển “"+String(j.title).slice(0,40)+"” vào Pool việc vặt"+(nx?". Đã dán note kỳ sau, hạn "+dmShow(nx.deadline):""),{kind:"ok",act:"Hoàn tác",fn:()=>{vvDone(j,false);vvRe()}})}
 document.addEventListener("submit",e=>{const f=e.target;
   if(f.id==="vvNew"){e.preventDefault();const w=f.elements.w.value,t=f.elements.t.value,c=(f.querySelector('input[name="c"]:checked')||{}).value||"";S.vvPick=c;const j=vvNew(w,t,c);if(!j)return;renderMain();
     const n=$("#vvNew");if(n){n.elements.w.value=w;n.elements.t.focus()}
-    toast("Đã thêm việc vặt"+(j.deadline?" · hạn "+dmShow(j.deadline)+(j.dueTime?" "+j.dueTime:""):"")+" · loại: "+VVT[j.vvType]+". Bấm tên việc để sửa.");return}
+    toast("Đã thêm việc vặt"+(j.deadline?" · hạn "+dmShow(j.deadline)+(j.dueTime?" "+j.dueTime:""):"")+" · loại: "+VVT[j.vvType]+(j.vvTk?" · TK "+j.vvTk:"")+(j.refCode?" · gắn job "+j.refCode:"")+(j.vvRep?" · lặp "+VVREP[j.vvRep].toLowerCase():"")+". Bấm tên việc để sửa.");return}
   if(f.dataset&&f.dataset.vvadd){e.preventDefault();const j=vvGet(f.dataset.vvadd),i=f.elements.t;if(!j||!i.value.trim())return;vvLogAdd(j,i.value);i.value="";
     const inSheet=!!f.closest("#vvSheet");if(inSheet)vvSheet(j.id);if(S.view==="vv")renderMain();if(inSheet){const n=document.querySelector("#vvSheet .vv-add input");n&&n.focus()}}},true);
-document.addEventListener("click",e=>{const t=e.target.closest("[data-vvo],[data-vvdone],[data-vvre],[data-vvwait],[data-vvrem],[data-vvpool],[data-vvmine],[data-vvx],[data-vvset],[data-vvdel],[data-vvjob],[data-vvtojob]");
+document.addEventListener("click",e=>{const t=e.target.closest("[data-vvo],[data-vvdone],[data-vvre],[data-vvwait],[data-vvrem],[data-vvpool],[data-vvmine],[data-vvx],[data-vvset],[data-vvdel],[data-vvjob],[data-vvtojob],[data-vvtidy],[data-vvnudge],[data-vvfee],[data-vvfeex],[data-vvfeecp]");
   if(!t){const d=e.target.closest("#vvSheet");if(d&&e.target===d)vvClose();return}
   const D=t.dataset;
   if(D.vvo){vvSheet(D.vvo);return}
   if(D.vvx!=null){vvClose();return}
+  if(D.vvtidy!=null){vvTidy();return}
+  if(D.vvfee!=null){vvFeeView();return}
+  if(D.vvfeex!=null){vvFeeClose();return}
+  if(D.vvfeecp!=null){vvFeeCopy();return}
   if(D.vvpool!=null){S.vvPool=D.vvpool==="1";renderMain();window.scrollTo&&window.scrollTo(0,0);return}
   if(D.vvmine!=null){S.vvMine=D.vvmine==="1";renderMain();return}
   if(D.vvjob){const x=S.jobs.find(y=>y.code===D.vvjob);if(x){vvClose();openJobAny(x.id)}return}
   if(D.vvset!=null){const j=vvGet(S.vvOpen);if(j){if(j.done)vvDone(j,false);vvSetWait(j,D.vvset)}return}
-  const j=vvGet(D.vvdone||D.vvre||D.vvwait||D.vvrem||D.vvdel||D.vvtojob);if(!j)return;
+  const j=vvGet(D.vvdone||D.vvre||D.vvwait||D.vvrem||D.vvdel||D.vvtojob||D.vvnudge);if(!j)return;
+  if(D.vvnudge){vvNudge(j);return}
   if(D.vvtojob){vvToJob(j);return}
   if(D.vvdone){vvDoneUi(j,t.closest(".vv-note"));return}
   if(D.vvre){vvDone(j,false);vvRe();toast("Đã mở lại, việc về danh sách đang làm.");return}
@@ -6385,11 +6581,15 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-vvo],[data
     (chains[path]||Promise.resolve()).then(()=>db&&db.doc(path).delete()).catch(()=>toast("Chưa xoá được, thử lại."));vvClose();vvRe();toast("Đã xoá việc vặt.")}});
 document.addEventListener("change",e=>{const f=e.target.closest&&e.target.closest("#vvSheet [data-vf]");if(!f)return;const j=vvGet(S.vvOpen);if(!j)return;if(!canEdit()){viewWarn();vvSheet(j.id);return}
   const k=f.dataset.vf;let v=String(f.value||"").trim();if(k==="title"&&!v){f.value=j.title;return}
+  if(k==="vvFee"){const n=+v.replace(/\D/g,"")||0;if((j.vvFee||0)!==n){if(n)j.vvFee=n;else delete j.vvFee;logH(j,{kind:"note",note:n?"Phí thu khách "+fmt(n)+" đ":"Bỏ phí thu khách"});vvSave(j);if(S.view==="vv")renderMain()}vvSheet(j.id);return}
+  if(k==="vvRep"&&v&&!j.deadline){j.deadline=TODAY()}
   if(k==="vvTk")v=v.replace(/\D/g,"").slice(0,12);
   if((j[k]||"")===v)return;
   if(k==="assignee"){j.assignee=v;j.assigneeName=v?whoName(v):"";logH(j,{kind:"note",note:"Giao cho "+(j.assigneeName||"chưa ai")})}
   else{j[k]=v;if(k==="deadline")logH(j,{kind:"note",note:"Đổi hạn: "+(v?dmShow(v):"bỏ hạn")});if(k==="pin")logH(j,{kind:"note",note:"Sửa lưu ý"})}
-  vvSave(j);vvBadge();if(S.view==="vv")renderMain();if(["vvType","deadline","dueTime","assignee","vvColor"].includes(k))vvSheet(j.id)});
+  vvSave(j);vvBadge();if(S.view==="vv")renderMain();if(["vvType","deadline","dueTime","assignee","vvColor","vvRep"].includes(k))vvSheet(j.id)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("vvFeeM")&&!document.querySelector(".modal.ask")){e.stopPropagation();vvFeeClose()}},true);
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="vvFeeMon")vvFeeView(e.target.value)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.vvOpen&&!document.querySelector(".modal.ask")){e.stopPropagation();vvClose()}},true);
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("vv-note")){e.preventDefault();vvSheet(e.target.dataset.vvid)}});
 
@@ -6403,6 +6603,24 @@ async function vvOpenAny(id){const j=vvGet(id);if(!j)return false;const inTeam=!
   if(inTeam&&SPACE==="mine")await setSpace("team");if(!inTeam&&SPACE!=="mine")await setSpace("mine");
   S.vvPool=!!j.done;S.view="vv";renderMain();vvSheet(id);return true}
 function vvFix(j){if(!Array.isArray(j.history))j.history=[];if(!Array.isArray(j.log))j.log=[];if(!VVT[j.vvType])j.vvType="kh";j.done=!!j.done;return j}
+/* ---------- Phí việc vặt theo tháng: gom theo khách để đưa vào bảng kê phí ---------- */
+function vvFeeRows(mon){return S.vv.filter(j=>j.vvFee&&j.done&&j.doneAt&&ymd(new Date(j.doneAt)).slice(0,7)===mon)
+  .map(j=>({j,k:custShort(j)||j.company||j.fwd||"(chưa ghi khách)",d:ymd(new Date(j.doneAt))}))
+  .sort((a,b)=>a.k.localeCompare(b.k,"vi")||a.d.localeCompare(b.d))}
+function vvFeeView(mon){mon=mon||S.vvFeeMon||TODAY().slice(0,7);S.vvFeeMon=mon;const R=vvFeeRows(mon),G={};R.forEach(r=>(G[r.k]=G[r.k]||[]).push(r));
+  const sum=L=>L.reduce((a,r)=>a+(+r.j.vvFee||0),0),tot=sum(R);
+  let d=document.getElementById("vvFeeM");if(!d){d=document.createElement("div");d.id="vvFeeM";d.className="modal vv-modal";d.addEventListener("click",e=>{if(e.target===d)vvFeeClose()});document.body.appendChild(d)}
+  d.innerHTML=`<div class="sheet vv-s vv-fee" role="dialog" aria-modal="true" aria-label="Phí việc vặt">
+    <div class="vv-sh"><h2>Phí việc vặt</h2><input type="month" id="vvFeeMon" value="${esc(mon)}" aria-label="Tháng"><button type="button" class="vv-x" data-vvfeex aria-label="Đóng">✕</button></div>
+    <p class="muted">Các việc vặt đã xong có ghi phí thu khách, tính theo ngày bấm Xong. Bấm Chép bảng rồi dán vào Excel bảng kê.</p>
+    ${R.length?Object.entries(G).map(([k,L])=>`<section class="vv-feeg"><h3><span>${esc(k)}</span><b>${fmt(sum(L))} đ</b></h3><table>${L.map(r=>`<tr data-vvo="${esc(r.j.id)}"><td>${dmShow(r.d)}</td><td>${esc(r.j.title)}${r.j.vvTk?` <span class="muted">· TK ${esc(r.j.vvTk)}</span>`:""}</td><td class="n">${fmt(r.j.vvFee)}</td></tr>`).join("")}</table></section>`).join("")
+      :`<div class="vv-none">Tháng ${esc(mon.slice(5)+"/"+mon.slice(0,4))} chưa có việc vặt đã xong nào ghi phí. Mở việc, điền ô “Phí thu khách”, bấm Xong là hiện ở đây.</div>`}
+    <div class="vv-foot"><b class="vv-feet">Tổng ${fmt(tot)} đ · ${R.length} việc</b><span style="flex:1"></span>${R.length?`<button type="button" class="primary" data-vvfeecp>${svi("copy")}Chép bảng</button>`:""}<button type="button" data-vvfeex>Đóng</button></div>
+  </div>`}
+function vvFeeClose(){const d=document.getElementById("vvFeeM");if(d)d.remove()}
+function vvFeeCopy(){const T=String.fromCharCode(9),N=String.fromCharCode(10),R=vvFeeRows(S.vvFeeMon||TODAY().slice(0,7));
+  const L=[["Khách","Ngày xong","Việc","Số tờ khai","Phí (đ)"].join(T),...R.map(r=>[r.k,dmy(r.d),String(r.j.title).replace(/\s+/g," "),r.j.vvTk||"",r.j.vvFee].join(T))];
+  vvCopy(L.join(N),"Đã chép "+R.length+" dòng, dán vào Excel.")}
 /* ---------- Job từ email (máy chủ AI đọc thư mới → "chờ duyệt"; bấm Tạo job → job ở cột Mới nhận, Sổ chung) ---------- */
 S.mj=[];let mjSub=null;
 function mjWatch(){
@@ -6801,7 +7019,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-07l";
+const APP_VER="2026-12-08b";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)
@@ -7688,21 +7906,26 @@ function ckFind(q){q=String(q||"").trim().toLowerCase();if(!q)return S.jobs.filt
 /* tìm chung: lô (cả lưu trữ) + email chờ duyệt + tìm trong hộp thư; lô có số tờ khai mở được dòng Tổng hợp */
 function ckItems(q){const L=ckFind(q).map(j=>({t:"job",j}));q=String(q||"").trim();if(!q)return L;
   const ql=q.toLowerCase(),qd=ql.replace(/\D/g,"");
+  /* việc vặt của sổ đang mở (kể cả đã cất vào Pool) */
+  if(typeof vvOpenAny==="function"){const qn=normName(q);(S.vv||[]).filter(j=>normName([j.code,j.title,j.company,j.fwd,j.vvTk,j.refCode,j.pin,(j.log||[]).map(x=>x.text).join(" ")].join(" ")).includes(qn))
+    .sort((a,b)=>(a.done-b.done)||((b.updatedAt||0)-(a.updatedAt||0))).slice(0,5).forEach(j=>L.push({t:"vv",j}))}
   if(mailOn()){(S.mj||[]).filter(x=>{const a=x.ai||{},t=[x.s,x.from,x.fromN,a.tieuDe,a.congTy,a.fwd,a.bl,a.cont,a.tkNo,a.mst].join(" ").toLowerCase();return t.includes(ql)||(qd.length>=4&&[a.bl,a.tkNo,a.mst,a.cont].some(v=>String(v||"").replace(/\D/g,"").includes(qd)))}).slice(0,5).forEach(x=>L.push({t:"mj",x}));
     if(q.length>=3)L.push({t:"mail",q})}
   return L}
 function ckGo(it){ckClose();
   if(it.t==="job"){if(!["list","board","team"].includes(S.view)){S.view="board";renderAll(true)}openJobAny(it.j.id);return}
+  if(it.t==="vv"){vvOpenAny(it.j.id);return}
   if(it.t==="mj"){S.mjFocus=it.x.id;S.view="mail";renderMain();return}
   if(it.t==="mail"){S.mail.folder="inbox";S.mail.q=it.q;S.mail.list=null;S.view="mail";renderMain();try{mailLoad()}catch(e){}}}
 function ckSum(j){ckClose();S.sumMode="";S.sumFwd="";S.sumMst="";S.sumMonth=String(jobDate(j)).slice(0,7);S.view="sum";renderMain();
   requestAnimationFrame(()=>{const b=document.querySelector(`#content [data-smopen="${CSS.escape(j.id)}"]`),tr=b&&b.closest("tr");if(tr){tr.scrollIntoView({block:"center",behavior:"smooth"});tr.classList.add("mj-flash");setTimeout(()=>tr.classList.remove("mj-flash"),2600)}})}
 function ckOpen(){if(!S.jobs)return;peekHide(0);
-  if(!CK){CK=document.createElement("div");CK.id="cmdk";CK.hidden=true;CK.innerHTML=`<div class="ck-b" role="dialog" aria-label="Tìm kiếm"><input type="search" placeholder="Số tờ khai, B/L, cont, MST, tên khách, mã job…" aria-label="Tìm"><ul role="listbox"></ul><div class="ck-h">↑ ↓ chọn · Enter mở · Esc đóng · tìm lô, email chờ duyệt và hộp thư</div></div>`;document.body.appendChild(CK);
+  if(!CK){CK=document.createElement("div");CK.id="cmdk";CK.hidden=true;CK.innerHTML=`<div class="ck-b" role="dialog" aria-label="Tìm kiếm"><input type="search" placeholder="Số tờ khai, B/L, cont, MST, tên khách, mã job…" aria-label="Tìm"><ul role="listbox"></ul><div class="ck-h">↑ ↓ chọn · Enter mở · Esc đóng · tìm lô, việc vặt, email chờ duyệt và hộp thư</div></div>`;document.body.appendChild(CK);
     const inp=CK.querySelector("input"),ul=CK.querySelector("ul");
     const draw=()=>{const L=ckItems(inp.value);CK._L=L;CK._i=Math.min(CK._i||0,Math.max(0,L.length-1));let last="";
-      ul.innerHTML=L.length?L.map((it,i)=>{const on=i===CK._i?"on":"",g=it.t==="job"?(inp.value.trim()?"Lô hàng":"Lô mới cập nhật"):"Email",hd=g!==last?`<li class="ck-g" role="presentation">${g}</li>`:"";last=g;
+      ul.innerHTML=L.length?L.map((it,i)=>{const on=i===CK._i?"on":"",g=it.t==="job"?(inp.value.trim()?"Lô hàng":"Lô mới cập nhật"):it.t==="vv"?"Việc vặt":"Email",hd=g!==last?`<li class="ck-g" role="presentation">${g}</li>`:"";last=g;
         if(it.t==="job"){const j=it.j,sum=mineOn()&&String(j.tkNo||"").trim();return hd+`<li role="option" data-ck="${i}" class="${on}" aria-selected="${!!on}"><span class="mono">${esc(j.code||"")}</span><b>${esc(j.title||"(chưa có tiêu đề)")}</b><small>${esc(j.status)}${isArch(j)?" · lưu trữ":""}${j.tkNo?" · TK "+esc(j.tkNo):""}${j.bl?" · B/L "+esc(j.bl):""}${j.cont?" · "+esc(String(j.cont).slice(0,40)):""}${j.company?" · "+esc(j.company):""}</small>${sum?`<span class="ck-a"><button type="button" class="ghost" data-cksum="${esc(j.id)}">${svi("file")}Dòng Tổng hợp</button></span>`:""}</li>`}
+        if(it.t==="vv"){const j=it.j;return hd+`<li role="option" data-ck="${i}" class="${on}" aria-selected="${!!on}"><span class="mono">${esc(j.code||"")}</span><b>${esc(j.title||"")}</b><small>${j.done?"Đã xong · trong Pool":j.vvWait?"Chờ "+esc(String(j.vvWait).toLowerCase()):"Đang làm"}${j.company||j.fwd?" · "+esc(j.company||j.fwd):""}${j.vvTk?" · TK "+esc(j.vvTk):""}</small></li>`}
         if(it.t==="mj"){const x=it.x,a=x.ai||{};return hd+`<li role="option" data-ck="${i}" class="${on}" aria-selected="${!!on}"><span class="ck-k">chờ duyệt</span><b>${esc(a.tieuDe||x.s||"(không tiêu đề)")}</b><small>${esc(x.fromN||x.from||"")}${a.bl?" · B/L "+esc(a.bl):""}${a.tkNo?" · TK "+esc(a.tkNo):""}</small></li>`}
         return hd+`<li role="option" data-ck="${i}" class="${on}" aria-selected="${!!on}"><b>${svi("mail")}Tìm “${esc(it.q)}” trong hộp thư</b><small>Mở tab Email với kết quả tìm</small></li>`}).join(""):`<div class="ck-e">Không thấy gì khớp “${esc(inp.value)}”.</div>`};
     CK._draw=draw;inp.addEventListener("input",()=>{CK._i=0;draw()});
