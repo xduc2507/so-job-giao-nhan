@@ -119,8 +119,9 @@ function calHot(){const D=todayData(),seen=new Set(),rows=[],g=k=>(D.G.find(x=>x
     st:j=>({lv:"warn",why:"Trễ bước "+(SHORT[j.status]||j.status),act:null}),
     due:j=>({lv:"warn",why:"Đến hạn xử lý hôm nay",act:null}),
     blk:j=>({lv:"warn",why:"Vướng: "+j.blocker,act:null}),
-    ret:j=>({lv:"bad",why:"Bị trả về: "+j.returnNote,act:null})};
-  [["dem0",g("dem").filter(j=>dueNext(j).days<=0)],["ln",g("ln")],["od",g("od")],["kt",g("kt")],["mv",g("mv")],["tq",g("tq")],["dem",g("dem")],["st",g("st")],["due",g("due")],["blk",g("blk")],["ret",g("ret")]]
+    ret:j=>({lv:"bad",why:"Bị trả về: "+j.returnNote,act:null}),
+    urg:j=>({lv:"bad",why:"Lô đánh dấu gấp",act:null})};
+  [["dem0",g("dem").filter(j=>dueNext(j).days<=0)],["ln",g("ln")],["od",g("od")],["kt",g("kt")],["mv",g("mv")],["tq",g("tq")],["dem",g("dem")],["st",g("st")],["due",g("due")],["blk",g("blk")],["ret",g("ret")],["urg",g("urg")]]
     .forEach(([k,js])=>js.forEach(j=>{if(seen.has(j.id))return;seen.add(j.id);rows.push(Object.assign({j,k:k==="dem0"?"dem":k},R[k==="dem0"?"dem":k](j)))}));
   return {rows,tags:D.tags,pay:boss()?g("pay"):[]}}
 function calHotHtml(H,cls){const MAX=6,L=S.calHotAll?H.rows:H.rows.slice(0,MAX);

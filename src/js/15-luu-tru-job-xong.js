@@ -237,7 +237,7 @@ function renderLateBar(){
   const sum=""; // dải tóm tắt Việc riêng đã chuyển vào Báo cáo (mineRpHtml)
   const {none,pend}=lateCounts();
   if(S.fLate){el.innerHTML=sum+`<div class="latebar f">Đang lọc job trễ bước ở các bước hải quan (${none+pend} job)<button class="ghost sm" data-late="off">Bỏ lọc</button></div>`;return}
-  if((!none&&!pend)||S.view==="board"){el.innerHTML=sum;return} // Quy trình: báo trễ nằm gọn trong dòng tóm tắt
+  if(!none&&!pend||true){el.innerHTML=sum;return} // 12/2026: báo trễ chỉ còn ở hàng tóm tắt Quy trình, các tab khác không hiện dải // Quy trình: báo trễ nằm gọn trong dòng tóm tắt
   const parts=[none?`<b>${none} job trễ bước chưa ghi lý do</b>`:"",pend?(boss()?`<b>${pend} lý do chờ bạn duyệt</b>`:`${pend} lý do chờ chủ sổ duyệt`):""].filter(Boolean).join(" · ");
   el.innerHTML=sum+`<div class="latebar">${svi("warn")}${parts}<button class="sm" data-late="on">Xem</button></div>`;
 }

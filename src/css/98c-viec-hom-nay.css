@@ -28,3 +28,22 @@
 @media (prefers-reduced-motion:reduce){#main .kb .kc{transition:none}}
 #main .tdb-on .kb-pg [data-kbpg]:not(.td-has){opacity:.45}
 #main .tdb-on .kb-pg [data-kbpg].td-has{box-shadow:inset 0 0 0 2px var(--accent)}
+
+/* ===== Thẻ trễ (12/2026): thẻ trắng viền trái đỏ; chỉ lô đánh Gấp mới đỏ cả thẻ ===== */
+html .kb .kc.kg.lt:not(#_l){border-left:4px solid #D92D20!important;box-shadow:0 1px 2px rgba(20,20,40,.06),inset 0 0 0 1px rgba(217,45,32,.18)!important}
+html .kb .kc.kg.lt .kg-wr,html .kb .kc.kg.lt .kg-wr .svi{color:#B3141F!important;font-weight:700}
+html .kb .kc.kg.lt .kg-3 .tm{color:#B3141F!important}
+
+/* ===== Rà giao diện 12/2026 ===== */
+/* điện thoại: phiếu job chỉ còn nút Chuyển bước ở đáy (nút trên vẫn giữ để mở bảng chọn bước) */
+@media (max-width:780px){html body .acts>button.go[data-act="stpop"]:not(#_x){display:none!important}}
+/* chữ Sổ chung / Việc riêng cạnh biểu tượng, chỉ trên màn rộng */
+.space .sp-t{display:none}
+@media (min-width:1280px){.space .sp-t{display:inline;margin-left:6px;font-size:13.5px;font-weight:600}}
+/* hộp thư lỗi / chưa kết nối */
+.mb-err{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;margin:28px 16px;padding:22px 18px;border-radius:14px;border:1px dashed var(--line,#ddd);color:var(--muted)}
+.mb-err>.svi{width:30px;height:30px;color:var(--accent)}
+.mb-err b{font-size:15.5px;color:var(--ink)}
+.mb-err span{font-size:13.5px;line-height:1.5;max-width:300px}
+.mb-err button{display:inline-flex;align-items:center;gap:6px;margin-top:4px}
+.mb-err button .svi{width:15px;height:15px}
