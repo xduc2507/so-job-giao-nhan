@@ -7,7 +7,7 @@ function ckFind(q){q=String(q||"").trim().toLowerCase();if(!q)return S.jobs.filt
     const w=q.split(/\s+/).filter(Boolean);return w.length>1&&w.every(x=>t.includes(x))?1:0};
   return S.jobs.map(j=>[hit(j),j]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]||(isOpen(b[1].status)-isOpen(a[1].status))||((b[1].updatedAt||0)-(a[1].updatedAt||0))).slice(0,12).map(x=>x[1])}
 /* tìm chung: lô (cả lưu trữ) + email chờ duyệt + tìm trong hộp thư; lô có số tờ khai mở được dòng Tổng hợp */
-function ckItems(q){const L=ckActs(q).concat(ckFind(q).map(j=>({t:"job",j})));q=String(q||"").trim();if(!q)return L;
+function ckItems(q){const L=(String(q||"").trim()?ckActs(q):ckTpls()).concat(ckFind(q).map(j=>({t:"job",j})));q=String(q||"").trim();if(!q)return L;
   const ql=q.toLowerCase(),qd=ql.replace(/\D/g,"");
   /* việc vặt của sổ đang mở (kể cả đã cất vào Pool) */
   if(typeof vvOpenAny==="function"){const qn=normName(q);(S.vv||[]).filter(j=>normName([j.code,j.title,j.company,j.fwd,j.vvTk,j.refCode,j.pin,(j.log||[]).map(x=>x.text).join(" ")].join(" ")).includes(qn))
@@ -15,7 +15,7 @@ function ckItems(q){const L=ckActs(q).concat(ckFind(q).map(j=>({t:"job",j})));q=
   if(mailOn()){(S.mj||[]).filter(x=>{const a=x.ai||{},t=[x.s,x.from,x.fromN,a.tieuDe,a.congTy,a.fwd,a.bl,a.cont,a.tkNo,a.mst].join(" ").toLowerCase();return t.includes(ql)||(qd.length>=4&&[a.bl,a.tkNo,a.mst,a.cont].some(v=>String(v||"").replace(/\D/g,"").includes(qd)))}).slice(0,5).forEach(x=>L.push({t:"mj",x}));
     if(q.length>=3)L.push({t:"mail",q})}
   return L}
-function ckGo(it){ckClose();if(it.t==="act"){it.run();return}
+function ckGo(it){if(it.t==="tpl"){ckTpl(it);return}ckClose();if(it.t==="act"){it.run();return}
   if(it.t==="job"){if(!["list","board","team"].includes(S.view)){S.view="board";renderAll(true)}openJobAny(it.j.id);return}
   if(it.t==="vv"){vvOpenAny(it.j.id);return}
   if(it.t==="mj"){S.mjFocus=it.x.id;S.view="mail";renderMain();return}
@@ -26,8 +26,8 @@ function ckOpen(){if(!S.jobs)return;peekHide(0);
   if(!CK){CK=document.createElement("div");CK.id="cmdk";CK.hidden=true;CK.innerHTML=`<div class="ck-b" role="dialog" aria-label="Tìm kiếm"><input type="search" placeholder="Số tờ khai, B/L, cont, MST, tên khách, mã job…" aria-label="Tìm"><ul role="listbox"></ul><div class="ck-h">↑ ↓ chọn · Enter mở · Esc đóng · lệnh: <b>1234 tiếp</b> <b>gấp 1234</b> <b>giao 1234 Lan</b> <b>vv …</b> <b>lô mới …</b></div></div>`;document.body.appendChild(CK);
     const inp=CK.querySelector("input"),ul=CK.querySelector("ul");
     const draw=()=>{const L=ckItems(inp.value);CK._L=L;CK._i=Math.min(CK._i||0,Math.max(0,L.length-1));let last="";
-      ul.innerHTML=L.length?L.map((it,i)=>{const on=i===CK._i?"on":"",g=it.t==="act"?"Thao tác":it.t==="job"?(inp.value.trim()?"Lô hàng":"Lô mới cập nhật"):it.t==="vv"?"Việc vặt":"Email",hd=g!==last?`<li class="ck-g" role="presentation">${g}</li>`:"";last=g;
-        if(it.t==="act")return hd+`<li role="option" data-ck="${i}" class="${on} ck-act" aria-selected="${!!on}"><span class="ck-k">${svi(it.ic||"right")}</span><b>${esc(it.l)}</b><small>${esc(it.d||"")}</small></li>`;
+      ul.innerHTML=L.length?L.map((it,i)=>{const on=i===CK._i?"on":"",g=it.t==="act"?"Thao tác":it.t==="tpl"?"Lệnh nhanh":it.t==="job"?(inp.value.trim()?"Lô hàng":"Lô mới cập nhật"):it.t==="vv"?"Việc vặt":"Email",hd=g!==last?`<li class="ck-g" role="presentation">${g}</li>`:"";last=g;
+        if(it.t==="act"||it.t==="tpl")return hd+`<li role="option" data-ck="${i}" class="${on} ck-act" aria-selected="${!!on}"><span class="ck-k">${svi(it.ic||"right")}</span><b>${esc(it.l)}</b><small>${esc(it.d||"")}</small></li>`;
         if(it.t==="job"){const j=it.j,sum=mineOn()&&String(j.tkNo||"").trim();return hd+`<li role="option" data-ck="${i}" class="${on}" aria-selected="${!!on}"><span class="mono">${esc(j.code||"")}</span><b>${esc(j.title||"(chưa có tiêu đề)")}</b><small>${esc(j.status)}${isArch(j)?" · lưu trữ":""}${j.tkNo?" · TK "+esc(j.tkNo):""}${j.bl?" · B/L "+esc(j.bl):""}${j.cont?" · "+esc(String(j.cont).slice(0,40)):""}${j.company?" · "+esc(j.company):""}</small>${sum?`<span class="ck-a"><button type="button" class="ghost" data-cksum="${esc(j.id)}">${svi("file")}Dòng Tổng hợp</button></span>`:""}</li>`}
         if(it.t==="vv"){const j=it.j;return hd+`<li role="option" data-ck="${i}" class="${on}" aria-selected="${!!on}"><span class="mono">${esc(j.code||"")}</span><b>${esc(j.title||"")}</b><small>${j.done?"Đã xong · trong Pool":j.vvWait?"Chờ "+esc(String(j.vvWait).toLowerCase()):"Đang làm"}${j.company||j.fwd?" · "+esc(j.company||j.fwd):""}${j.vvTk?" · TK "+esc(j.vvTk):""}</small></li>`}
         if(it.t==="mj"){const x=it.x,a=x.ai||{};return hd+`<li role="option" data-ck="${i}" class="${on}" aria-selected="${!!on}"><span class="ck-k">chờ duyệt</span><b>${esc(a.tieuDe||x.s||"(không tiêu đề)")}</b><small>${esc(x.fromN||x.from||"")}${a.bl?" · B/L "+esc(a.bl):""}${a.tkNo?" · TK "+esc(a.tkNo):""}</small></li>`}

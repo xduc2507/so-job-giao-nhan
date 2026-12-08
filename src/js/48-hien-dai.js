@@ -50,37 +50,49 @@ function ckActs(q){q=String(q||"").trim();if(q.length<3||!S.loaded||!canEdit())r
   if((m=qn.match(/^gap\s+(\S+)$/))){ckJobs(m[1]).forEach(j=>{const on=j.priority==="Gấp";
     A.push({t:"act",ic:"zap",l:`${on?"Bỏ Gấp":"Đánh Gấp"} · ${lb(j)}`,d:j.status,run:()=>hdUrg(j)})});return A}
   if((m=q.match(/^giao\s+(\S+)\s+(.+)$/i))&&team()){const who=normName(m[2]),P=peopleAll().filter(([id,n])=>normName(n).includes(who)||normName(id).startsWith(who));
-    ckJobs(m[1]).forEach(j=>P.slice(0,3).forEach(([id,n])=>{if(whoOf(j)===id)return;
+    ckJobs(m[1]).filter(j=>!(boss()&&isMine(j))).forEach(j=>P.slice(0,3).forEach(([id,n])=>{if(whoOf(j)===id)return;
       A.push({t:"act",ic:"user",l:`Giao ${j.code} cho ${n}`,d:String(j.title||"").slice(0,60),run:()=>hdAsg(j,id,n)})}));return A}
   if((m=q.match(/^(\S+)\s+(.+)$/))){ckJobs(m[1]).forEach(j=>{const s=ckStage(j,m[2]);if(!s||s===j.status)return;
     A.push({t:"act",ic:"right",l:`${j.code} → ${SHORT[s]||s}`,d:`Đang ở “${SHORT[j.status]||j.status}”${j.title?" · "+String(j.title).slice(0,48):""}`,run:()=>moveAndRender(j,s)})})}
   return A}
 function hdUrg(j){const old=j.priority||"";j.priority=old==="Gấp"?"Thường":"Gấp";logH(j,{kind:"note",note:j.priority==="Gấp"?"Đánh dấu gấp":"Bỏ đánh dấu gấp"});queueSave(j);renderAll(S.sel===j.id);
   toast(`${j.code}: ${j.priority==="Gấp"?"đã đánh Gấp":"đã bỏ Gấp"}`,{kind:"ok",act:"Hoàn tác",fn:()=>{j.priority=old;queueSave(j);renderAll(S.sel===j.id)}})}
-function hdAsg(j,id,n){const o=whoOf(j),on=j.assigneeName||"";j.assignee=id;j.assigneeName=n;logH(j,{kind:"note",note:"Giao cho "+n});queueSave(j);renderAll(S.sel===j.id);
+function hdAsg(j,id,n){if(boss()&&isMine(j)){toast("Lô Việc riêng không giao cho người khác được.");return}const o=whoOf(j),on=j.assigneeName||"";j.assignee=id;j.assigneeName=n;logH(j,{kind:"note",note:"Giao cho "+n});queueSave(j);renderAll(S.sel===j.id);
   if(id!==me())postJobMsg(j,`📌 Giao job này cho @${n}`,{tags:[id],tagN:[n]});
   toast(`Đã giao ${j.code} cho ${n}.`,{kind:"ok",act:"Hoàn tác",fn:()=>{j.assignee=o;j.assigneeName=on;logH(j,{kind:"note",note:"Hoàn tác giao việc"});queueSave(j);renderAll(S.sel===j.id)}})}
 
 /* ---------- 4. tạo lô nhanh từ một dòng chữ ---------- */
-function qaParse(text){const t=String(text||"").trim(),o={title:t},n=normName(t);let m;
-  const C=[];if((m=t.match(/(\d+)\s*[x×*]\s*(20|40|45)\s*'?\s*(hc|hq|gp|dc|rf|ot|fr|dv)?\b/i)))C.push(`${m[1]}x${m[2]}${(m[3]||"").toUpperCase().replace("HQ","HC")}`);
-  else if((m=n.match(/(\d+)\s*(?:cont|container|cnt)\s*(20|40|45)?/)))C.push(`${m[1]}x${m[2]||"40"}`);
-  const cn=t.toUpperCase().match(/\b[A-Z]{4}\d{7}\b/g);if(cn)C.push(...cn);if(C.length)o.cont=C.join(" ");
-  if((m=n.match(/(?:han|deadline|dl|truoc)\s*:?\s*(\d{1,2})\s*[\/.\-]\s*(\d{1,2})/)))o.deadline=`${m[1].padStart(2,"0")}/${m[2].padStart(2,"0")}`;
-  else if(/\b(?:han|trong)\s+hom nay\b/.test(n))o.deadline=dmShow(TODAY());
-  else if(/\b(?:han|truoc)\s+(?:ngay\s+)?mai\b/.test(n)){const d=new Date();d.setDate(d.getDate()+1);o.deadline=dmShow(ymd(d))}
+/* bỏ chữ loại hình công ty để khớp tên khách ngắn: "CÔNG TY TNHH HÒA PHÁT" ~ "Hòa Phát" */
+const QA_LEGAL=/\b(?:cong ty|cty|c ty|tnhh|mtv|co phan|cp|jsc|co|ltd|limited|company|corp|corporation|inc|tm|dv|xnk|sx|thuong mai|dich vu|xuat nhap khau|san xuat|viet nam|vietnam|vn)\b/g;
+const qaCore=s=>normName(s).replace(/[^a-z0-9 ]/g," ").replace(QA_LEGAL," ").replace(/\s+/g," ").trim();
+function qaWho(n){const T=" "+normName(n).replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ")+" ",seen=new Set();let best=null;
+  S.jobs.forEach(j=>[["fwd",j.fwd],["company",j.company]].forEach(([k,v])=>{if(!v||seen.has(k+v))return;seen.add(k+v);
+    const full=normName(v).replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim(),core=qaCore(v),w=core.split(" ").filter(Boolean);let sc=0;
+    if(full.length>=3&&T.includes(" "+full+" "))sc=1000+full.length;
+    else if(core.length>=3&&T.includes(" "+core+" "))sc=500+core.length;
+    else for(let L=w.length-1;L>=2&&!sc;L--)for(let i=0;i+L<=w.length;i++){const ph=w.slice(i,i+L).join(" ");if(ph.length>=5&&T.includes(" "+ph+" ")){sc=100+ph.length;break}}
+    if(sc&&(!best||sc>best[2]))best=[k,v,sc]}));
+  return best}
+function qaParse(text){const t=String(text||"").trim(),o={},n=normName(t);let m,rest=t;const cut=re=>{rest=rest.replace(re," ")};
+  const C=[];if((m=t.match(/(\d+)\s*[x×*]\s*(20|40|45)\s*'?\s*(hc|hq|gp|dc|rf|ot|fr|dv)?\b/i))){C.push(`${m[1]}x${m[2]}${(m[3]||"").toUpperCase().replace("HQ","HC")}`);cut(m[0])}
+  else if((m=n.match(/(\d+)\s*(?:cont|container|cnt)\s*(20|40|45)?/))){C.push(`${m[1]}x${m[2]||"40"}`);cut(/\d+\s*(?:cont|container|cnt)\s*(?:20|40|45)?/i)}
+  const cn=t.toUpperCase().match(/\b[A-Z]{4}\d{7}\b/g);if(cn){C.push(...cn);cut(/\b[A-Za-z]{4}\d{7}\b/g)}if(C.length)o.cont=C.join(" ");
+  if((m=n.match(/(?:han|deadline|dl|truoc)\s*:?\s*(\d{1,2})\s*[\/.\-]\s*(\d{1,2})/))){o.deadline=`${m[1].padStart(2,"0")}/${m[2].padStart(2,"0")}`;cut(/(?:hạn|han|deadline|dl|trước|truoc)\s*:?\s*\d{1,2}\s*[\/.\-]\s*\d{1,2}/i)}
+  else if(/\b(?:han|trong)\s+hom nay\b/.test(n)){o.deadline=dmShow(TODAY());cut(/(?:hạn|han|trong)\s+(?:hôm|hom)\s+nay/i)}
+  else if(/\b(?:han|truoc)\s+(?:ngay\s+)?mai\b/.test(n)){const d=new Date();d.setDate(d.getDate()+1);o.deadline=dmShow(ymd(d));cut(/(?:hạn|han|trước|truoc)\s+(?:ngày\s+|ngay\s+)?mai/i)}
   if(/\bhq\s*\+\s*(?:vc|xe)\b|khai\b.*\b(?:van chuyen|keo xe|xe)\b|\b(?:van chuyen|xe)\b.*\bkhai\b/.test(n))o.service="HQ+VC";
   else if(/\b(?:vc|van chuyen|keo xe|trucking|xe tai|xe cont|giao hang)\b/.test(n))o.service="VC";
   else if(/\b(?:hq|khai|to khai|thong quan|hai quan)\b/.test(n))o.service="HQ";
   if(o.service&&o.service!=="VC")o.hang=/\b(?:xuat|export)\b/.test(n)?"Xuất khẩu":"Nhập khẩu";
-  if((m=t.match(/\b(?:b\/?l|bill|booking|bkg|hbl|mbl)\s*(?:no\.?|số|so)?\s*:?\s*([A-Z0-9][A-Z0-9\-]{5,})/i)))o.bl=m[1].toUpperCase();
-  if((m=t.match(/\b([13]\d{11})\b/)))o.tkNo=m[1];
-  if((m=n.match(/\bmst\s*:?\s*(\d{10}(?:-?\d{3})?)\b/)))o.mst=m[1];
-  /* tên khách: ưu tiên tên đã có trong sổ (dài nhất khớp được), sau đó "Cty …" / "công ty …" */
-  const K=[];S.jobs.forEach(j=>{[["fwd",j.fwd],["company",j.company]].forEach(([k,v])=>{if(v&&normName(v).length>=3)K.push([k,v,normName(v)])})});
-  const hit=K.filter(x=>(" "+n+" ").includes(" "+x[2]+" ")).sort((a,b)=>b[2].length-a[2].length)[0];
+  if((m=t.match(/\b(?:b\/?l|bill|booking|bkg|hbl|mbl)\s*(?:no\.?|số|so)?\s*:?\s*([A-Z0-9][A-Z0-9\-]{5,})/i))){o.bl=m[1].toUpperCase();cut(m[0])}
+  if((m=t.match(/(?:\b(?:tk|tờ khai|to khai)\s*:?\s*)?\b([13]\d{11})\b/i))){o.tkNo=m[1];cut(m[0])}
+  if((m=n.match(/\bmst\s*:?\s*(\d{10}(?:-?\d{3})?)\b/))){o.mst=m[1];cut(/\bmst\s*:?\s*\d{10}(?:-?\d{3})?/i)}
+  /* tên khách: tên đã có trong sổ (khớp cả tên, tên bỏ "công ty/tnhh…", hoặc ≥ 2 chữ liền nhau), sau đó "Cty …" / "công ty …" */
+  const hit=qaWho(t);
   if(hit)o[hit[0]]=hit[1];
   else if((m=t.match(/\b(?:cty|c\.ty|công ty|cong ty)\s+(.+?)(?=\s*(?:[,;]|\d+\s*[x×*]\s*\d|\bhạn\b|\bhan\b|\bb\/?l\b|\btk\b|\bmst\b|$))/i)))o.company=("Cty "+m[1].trim()).replace(/\s+/g," ");
+  /* tiêu đề: phần chữ còn lại sau khi tách cont, số cont, hạn, B/L, tờ khai, MST */
+  o.title=rest.replace(/\s+/g," ").replace(/^[\s,;·\-–]+|[\s,;·\-–]+$/g,"").replace(/\s*([,;])\s*(?=[,;]|$)/g,"").trim()||t;
   return o}
 function qaSum(p){return [p.fwd||p.company,p.cont,p.service&&({HQ:"Hải quan",VC:"Vận chuyển","HQ+VC":"Hải quan + Vận chuyển"})[p.service],p.deadline&&"hạn "+p.deadline,p.bl&&"B/L "+p.bl,p.tkNo&&"TK "+p.tkNo,p.mst&&"MST "+p.mst].filter(Boolean).join(" · ")}
 function qaFill(f,st,p,ti){if(p.title)ti.value=dmShow(TODAY())+" - "+p.title;
@@ -107,3 +119,12 @@ function rpSpark(el){const box=el.querySelector(".rp-k");if(!box||!S.rpMonth)ret
     else if(c)d=`<em class="rp-d">▲ mới<i>${pl} chưa có</i></em>`;
     t.insertAdjacentHTML("beforeend",`<span class="rp-tr" title="${ms.map((m,i)=>"T"+(+m.slice(5))+": "+(k==="dv"?fmt(v[i],"VND"):v[i])).join(" · ")}">${hdSpark(v,badUp?"bad":"")}${d}</span>`)})}
 {const _rr=renderReport;renderReport=function(el){_rr(el);try{rpSpark(el)}catch(e){console.warn(e)}}}
+
+/* đổi cỡ cửa sổ qua mốc điện thoại (780px): vẽ lại bảng để dải Hôm nay gộp / tách đúng hàng */
+{let ph=innerWidth<=780,tm=0;addEventListener("resize",()=>{clearTimeout(tm);tm=setTimeout(()=>{const p=innerWidth<=780;if(p===ph)return;ph=p;if(S.view==="board"&&S.loaded&&!document.querySelector(".modal:not([hidden]),.det:not([hidden])"))renderMain()},150)})}
+
+/* ---------- Ctrl+K: lệnh nhanh có mẫu khi ô tìm còn trống ---------- */
+const CK_TPL=[["right","Chuyển bước một lô","gõ số lô rồi tên bước, VD 0417 tiếp · 0417 kiểm hóa"," tiếp",0],["zap","Đánh Gấp một lô","VD gấp 0417","gấp ",4],
+  ["user","Giao lô cho người khác","VD giao 0417 Lan","giao ",5],["sqchk","Thêm việc vặt","VD vv gọi khách lấy invoice","vv ",3],["pen","Tạo lô mới từ một dòng chữ","VD lô mới Hòa Phát 2x40HC hạn 12/12 khai + xe","lô mới ",7]];
+function ckTpls(){return canEdit()&&S.loaded?CK_TPL.filter(x=>x[0]!=="user"||team()).map(([ic,l,d,fill,at])=>({t:"tpl",ic,l,d,fill,at})):[]}
+function ckTpl(it){const inp=CK&&CK.querySelector("input");if(!inp)return;inp.value=it.fill;inp.focus();inp.setSelectionRange(it.at,it.at);CK._i=0;CK._draw()}

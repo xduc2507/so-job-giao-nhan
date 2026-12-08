@@ -40,3 +40,5 @@ html .modal .fld input.qa-fill:not(#_q){background:color-mix(in oklab,var(--acce
 .rp-k .rp-d.g{color:#146C34}.rp-k .rp-d.b{color:#B3141F}
 .rp-k .rp-d i{font-style:normal;font-weight:500;font-size:11.5px;color:#5E5E66;overflow:hidden;text-overflow:ellipsis}
 @media (prefers-reduced-motion:reduce){.kb.kc-flyw{display:none!important}}
+/* nút số 0 trên dải Hôm nay vẫn có chữ ngắn (Xe 0, Xong 0) để không phải rê chuột mới hiểu */
+#main .tdb-c .tdb-t0{display:none}#main .tdb-c.zero .tdb-t0{display:inline}

@@ -71,6 +71,34 @@ app.addEventListener("load",async()=>{
   t("isLate: đã Hoàn thành dù quá hạn → không trễ",()=>!isLate({id:"o",status:E("DONE"),deadline:ymd(-9),stageAt:now-20*DAY}));
   S.stall[ST]=oldStall;
 
+  /* ---------- qaParse: tạo lô từ một dòng chữ ---------- */
+  const qa=E("qaParse"),oldJobs=S.jobs;
+  S.jobs=[{id:"k1",company:"CÔNG TY TNHH HÒA PHÁT",fwd:"",status:"Báo giá"},{id:"k2",fwd:"Sun Logistics",company:"",status:"Báo giá"}];
+  t("qaParse: số lượng + loại cont và số cont",()=>qa("Cty Minh Long 2x40HC MSKU1234567").cont==="2x40HC MSKU1234567");
+  t("qaParse: \"3 cont 20\" → 3x20",()=>qa("Hàng máy 3 cont 20").cont==="3x20");
+  t("qaParse: hạn 5/1 → 05/01",()=>qa("lô gạch hạn 5/1").deadline==="05/01");
+  t("qaParse: khai + xe → Hải quan + Vận chuyển, Nhập khẩu",()=>{const p=qa("khai + xe 1x40");return p.service==="HQ+VC"&&p.hang==="Nhập khẩu"});
+  t("qaParse: kéo xe → chỉ Vận chuyển",()=>qa("kéo xe về kho 1x20").service==="VC");
+  t("qaParse: khai xuất → Hải quan, Xuất khẩu",()=>{const p=qa("khai xuất 2x40");return p.service==="HQ"&&p.hang==="Xuất khẩu"});
+  t("qaParse: B/L, tờ khai 12 số, MST",()=>{const p=qa("B/L HPH2612345 tk 105123456789 mst 0101234567");return p.bl==="HPH2612345"&&p.tkNo==="105123456789"&&p.mst==="0101234567"});
+  t("qaParse: gõ tên ngắn \"Hòa Phát\" nhận ra khách đã lưu",()=>qa("Hòa Phát 1x40 khai").company==="CÔNG TY TNHH HÒA PHÁT");
+  t("qaParse: FWD đã lưu vào ô FWD",()=>qa("sun logistics 2x20 kéo xe").fwd==="Sun Logistics");
+  t("qaParse: tiêu đề bỏ cont, hạn, B/L, tờ khai",()=>qa("Cty Minh Long 2x40HC MSKU1234567 hạn 12/12 B/L HPH2612345 tk 105123456789").title==="Cty Minh Long");
+  t("qaParse: khách lạ \"Cty …\" vào ô Công ty",()=>qa("Cty Minh Long, 1x20").company==="Cty Minh Long");
+
+  /* ---------- Ctrl+K: lệnh chuyển bước, giao việc không chạm Việc riêng ---------- */
+  const ckStage=E("ckStage"),ckActs=E("ckActs"),route=E("route"),oldLoaded=S.loaded,oldPeople=S.people;
+  const J=x=>Object.assign({id:"c"+Math.random(),code:"FDI-0417",title:"Lô thử",status:"Đang khai báo",service:"HQ",shared:true,createdBy:"nv@x.vn",stageAt:now},x);
+  t("ckStage: \"tiep\" → bước kế tiếp trong tuyến",()=>{const j=J();return ckStage(j,"tiep")===E("nextStage")(j)});
+  t("ckStage: \"kiem hoa\" → Kiểm hóa",()=>ckStage(J(),"kiem hoa")==="Kiểm hóa");
+  S.loaded=true;S.people={"lan@x.vn":{n:"Lan"}};
+  S.jobs=[J({id:"pub"})];
+  t("ckActs: giao lô Sổ chung cho Lan → có lệnh",()=>ckActs("giao 0417 Lan").some(a=>/Lan/.test(a.l)));
+  S.jobs=[J({id:"pri",shared:false,createdBy:"boss@x.vn"})];
+  t("ckActs: lô Việc riêng của chủ sổ → không có lệnh giao",()=>ckActs("giao 0417 Lan").length===0);
+  t("ckActs: \"0417 tiếp\" → có lệnh chuyển bước",()=>{S.jobs=[J({id:"m"})];return ckActs("0417 tiếp").some(a=>a.t==="act")});
+  S.jobs=oldJobs;S.loaded=oldLoaded;S.people=oldPeople;
+
   const n=R.filter(Boolean).length,s=document.getElementById("sum");
   s.textContent=n===R.length?`Đạt ${n}/${R.length}`:`HỎNG ${R.length-n}/${R.length}`;s.className="sum "+(n===R.length?"ok":"bad");
   document.title=s.textContent;window.RESULT={pass:n,total:R.length};

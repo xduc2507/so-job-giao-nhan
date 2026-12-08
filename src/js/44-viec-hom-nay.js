@@ -1,7 +1,7 @@
 /* ===== Dải Hôm nay trên bảng Quy trình (12/2026, thay tab Hôm nay) =====
    Nút Gấp · Cần làm · Xe hôm nay · Chờ hải quan · Chờ khách · Xong hôm nay: bấm để làm mờ các thẻ khác trên bảng.
    Việc vặt mở tab Việc vặt; Lịch / Tờ khai mở lịch tuần–tháng và bảng tờ khai cũ (S.view="today", S.tdMode="lich"). */
-S.kbTd="";
+S.kbTd="";const TDB_SH={xe:"Xe",hq:"Chờ HQ",kh:"Chờ khách",done:"Xong",vv:"Việc vặt",bad:"Gấp",now:"Cần làm"};
 function tdBoardSets(){const H=calHot(),T=TODAY(),ids=a=>new Set(a.map(j=>j.id));
   const W=tdWaitG(),hq=W.filter(g=>/hải quan/i.test(g.t)).flatMap(g=>g.rows.map(w=>w.j)),kh=W.filter(g=>/khách/i.test(g.t)).flatMap(g=>g.rows.map(w=>w.j));
   const xe=(calItems(T,T)[T]||[]).filter(x=>x.t==="xe"&&x.j).map(x=>x.j);
@@ -19,7 +19,7 @@ function tdBoardSets(){const H=calHot(),T=TODAY(),ids=a=>new Set(a.map(j=>j.id))
 function tdBoardStrip(inBar){if(!S.loaded)return "";const L=tdBoardSets(),nTk=calTkCols().reduce((a,c)=>a+c[3].length,0);
   if(S.kbTd&&!L.some(x=>x[0]===S.kbTd))S.kbTd="";
   return `<${inBar?"span":"div"} class="tdb${inBar?" tdb-in":""}" role="group" aria-label="Hôm nay"><span class="tdb-l">${svi("sun")}Hôm nay${team()&&!bdAll()?" <small>của tôi</small>":""}</span>${L.map(([k,t,s,ic,tt])=>{const n=typeof s==="number"?s:s.size;
-    return `<button type="button" class="ghost tdb-c k-${k}${S.kbTd===k?" on":""}${n?"":" zero"}" data-kbtd="${k}" aria-pressed="${S.kbTd===k}" title="${t}: ${n} · ${tt}">${svi(ic)}<span class="tdb-t1">${t}</span><b>${n}</b></button>`}).join("")}${S.kbTd?`<button type="button" class="ghost tdb-x" data-kbtd="" aria-label="Bỏ lọc" title="Bỏ lọc">✕</button>`:""}
+    return `<button type="button" class="ghost tdb-c k-${k}${S.kbTd===k?" on":""}${n?"":" zero"}" data-kbtd="${k}" aria-pressed="${S.kbTd===k}" title="${t}: ${n} · ${tt}">${svi(ic)}<span class="tdb-t1">${t}</span><span class="tdb-t0">${TDB_SH[k]||t}</span><b>${n}</b></button>`}).join("")}${S.kbTd?`<button type="button" class="ghost tdb-x" data-kbtd="" aria-label="Bỏ lọc" title="Bỏ lọc">✕</button>`:""}
     <span class="tdb-sp"></span><button type="button" class="ghost tdb-t" data-tdgo="cal">${svi("cal")}Lịch</button><button type="button" class="ghost tdb-t" data-tdgo="tk">${svi("tk")}Tờ khai${nTk?` <b>${nTk}</b>`:""}</button></${inBar?"span":"div"}>`}
 function tdBoardApply(el){el.classList.toggle("tdb-on",!!S.kbTd);if(!S.kbTd)return;
   const f=tdBoardSets().find(x=>x[0]===S.kbTd),s=f&&typeof f[2]!=="number"?f[2]:new Set();
