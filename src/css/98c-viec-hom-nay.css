@@ -9,7 +9,7 @@
 #main .tdb-c.k-bad b{background:#FDE4E1;color:#B3141F}
 #main .tdb-c.k-done .svi{color:#16803C}
 #main .tdb-c.k-done b{background:#DCF5E3;color:#146C34}
-#main .tdb-c.zero{opacity:.55}
+#main .tdb-c.zero{color:var(--muted);font-weight:500;background:transparent}#main .tdb-c.zero b{background:transparent;color:var(--muted)}
 #main .tdb-c:hover{border-color:var(--accent)}
 #main .tdb-c.on{background:var(--ink);border-color:var(--ink);color:var(--surface,#fff)}
 #main .tdb-c.on .svi{color:inherit}
