@@ -37,10 +37,6 @@ html .kb .kc.kg.lt .kg-3 .tm{color:#B3141F!important}
 /* ===== Rà giao diện 12/2026 ===== */
 /* điện thoại: phiếu job chỉ còn nút Chuyển bước ở đáy (nút trên vẫn giữ để mở bảng chọn bước) */
 @media (max-width:780px){html body .acts>button.go[data-act="stpop"]:not(#_x){display:none!important}}
-/* chữ Sổ chung / Việc riêng cạnh biểu tượng, chỉ trên màn rộng */
-.space .sp-t{display:none;margin-left:5px;font-size:13.5px;font-weight:600}
-.space .sp-sm{display:inline}
-@media (min-width:1280px){.space .sp-lg{display:inline}.space .sp-sm{display:none}}
 /* hộp thư lỗi / chưa kết nối */
 .mb-err{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;margin:28px 16px;padding:22px 18px;border-radius:14px;border:1px dashed var(--line,#ddd);color:var(--muted)}
 .mb-err>.svi{width:30px;height:30px;color:var(--accent)}

@@ -2929,10 +2929,6 @@ html .kb .kc.kg.lt .kg-3 .tm{color:#B3141F!important}
 /* ===== Rà giao diện 12/2026 ===== */
 /* điện thoại: phiếu job chỉ còn nút Chuyển bước ở đáy (nút trên vẫn giữ để mở bảng chọn bước) */
 @media (max-width:780px){html body .acts>button.go[data-act="stpop"]:not(#_x){display:none!important}}
-/* chữ Sổ chung / Việc riêng cạnh biểu tượng, chỉ trên màn rộng */
-.space .sp-t{display:none;margin-left:5px;font-size:13.5px;font-weight:600}
-.space .sp-sm{display:inline}
-@media (min-width:1280px){.space .sp-lg{display:inline}.space .sp-sm{display:none}}
 /* hộp thư lỗi / chưa kết nối */
 .mb-err{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;margin:28px 16px;padding:22px 18px;border-radius:14px;border:1px dashed var(--line,#ddd);color:var(--muted)}
 .mb-err>.svi{width:30px;height:30px;color:var(--accent)}
@@ -3453,7 +3449,7 @@ function renderSpace(){
   const el=$("#space");if(!el)return;el.hidden=!spaceOn();if(!spaceOn())return;
   const alert=v=>S.all.filter(j=>(v==="mine")===isMine(j)&&((lateState(j)&&lateState(j)!=="ok")||chatNew(j))).length;
   const b=(v,t)=>{const n=SPACE===v?0:alert(v);return `<button role="tab" aria-selected="${SPACE===v}" class="${SPACE===v?"on":""}" data-space="${v}">${t}${n?`<span class="n" title="Có ${n} job cần xem">${n}</span>`:""}</button>`};
-  el.innerHTML=b("team",ic("team")+'<span class="sp-t sp-lg">Sổ chung</span><span class="sp-t sp-sm">Chung</span>')+b("mine",ic("lock")+'<span class="sp-t sp-lg">Việc riêng</span><span class="sp-t sp-sm">Riêng</span>');[["team","Sổ chung"],["mine","Việc riêng"]].forEach(([v,t])=>{const k=el.querySelector(`[data-space="${v}"]`);if(k){k.title=t;k.setAttribute("aria-label",t);k.classList.add("sp-lock")}});iosInd(el);
+  el.innerHTML=b("team",ic("team"))+b("mine",ic("lock"));[["team","Sổ chung"],["mine","Việc riêng"]].forEach(([v,t])=>{const k=el.querySelector(`[data-space="${v}"]`);if(k){k.title=t;k.setAttribute("aria-label",t);k.classList.add("sp-lock")}});iosInd(el);
 }
 const dirty=new Set(),timers={},chains={};
 
@@ -7393,7 +7389,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-08l";
+const APP_VER="2026-12-09a";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)
