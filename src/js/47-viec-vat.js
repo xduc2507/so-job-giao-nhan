@@ -58,7 +58,7 @@ function vvCopy(text,msg){const ok=()=>toast(msg||"Đã chép, dán vào Zalo ho
 function vvWho(s){s=String(s||"").trim();if(!s)return {fwd:"",company:""};
   const k=slug(s),fw=new Set(S.jobs.concat(S.vv).map(j=>slug(j.fwd||"")).filter(Boolean));
   if(fw.has(k)){const f=S.jobs.concat(S.vv).find(j=>slug(j.fwd||"")===k);return {fwd:f.fwd,company:""}}
-  const c=S.jobs.concat(S.vv).find(j=>slug(j.company||"")===k||slug(custShort(j))===k);
+  const c=S.jobs.concat(S.vv).find(j=>slug(j.company||"")===k||(j.company&&slug(custShort(j))===k));
   return {fwd:"",company:c?c.company:s}}
 function vvWhoList(){const L=new Set();S.jobs.concat(S.vv).forEach(j=>{if(j.fwd)L.add(String(j.fwd).trim());if(j.company)L.add(String(j.company).trim())});return [...L].filter(Boolean).sort((a,b)=>a.localeCompare(b,"vi")).slice(0,400)}
 function vvCode(){const d=new Date(),p=`${mineOn()?"VR":"VV"}${String(d.getFullYear()).slice(2)}${pad(d.getMonth()+1)}${pad(d.getDate())}`;
@@ -117,7 +117,7 @@ const vvLane=j=>vvHot(j)?"hot":j.vvWait?"wait":"rest";
 const vvXY=j=>{const p=j.vvXY;return p&&!j.done&&p.l===vvLane(j)&&(p.x||p.y)?p:null};
 const vvRot=id=>{let h=0;for(const ch of String(id))h=(h*31+ch.charCodeAt(0))|0;return ((Math.abs(h)%9)-4)*.35}; // nghiêng nhẹ, cố định theo việc
 function vvNote(j){const L=j.log||[],last=L[L.length-1],t=j.vvType||"kh",od=!j.done&&j.deadline&&j.deadline<TODAY(),hot=vvHot(j),st=j.done?"done":hot?"hot":j.vvWait?"wait":"";
-  const who=custShort(j)||j.company||"",isNew=S.vvNewId===j.id,xy=vvXY(j);
+  const who=j.company?custShort(j)||j.company:"",isNew=S.vvNewId===j.id,xy=vvXY(j);
   return `<article class="vv-note c-${vvCol(j)}${st?" s-"+st:""}${isNew?" vv-land":""}${xy?" vv-moved":""}" style="--r:${vvRot(j.id)}deg${xy?`;--dx:${xy.x}px;--dy:${xy.y}px`:""}"data-vvo="${esc(j.id)}" data-vvid="${esc(j.id)}" tabindex="0" aria-label="${esc(j.title)}">
   <i class="vv-pin3" aria-hidden="true"></i>
   <div class="vv-paper">${od?`<span class="vv-stamp">QUÁ HẠN</span>`:""}
@@ -310,7 +310,7 @@ async function vvOpenAny(id){const j=vvGet(id);if(!j)return false;const inTeam=!
 function vvFix(j){if(!Array.isArray(j.history))j.history=[];if(!Array.isArray(j.log))j.log=[];if(!VVT[j.vvType])j.vvType="kh";j.done=!!j.done;return j}
 /* ---------- Phí việc vặt theo tháng: gom theo khách để đưa vào bảng kê phí ---------- */
 function vvFeeRows(mon){return S.vv.filter(j=>j.vvFee&&j.done&&j.doneAt&&ymd(new Date(j.doneAt)).slice(0,7)===mon)
-  .map(j=>({j,k:custShort(j)||j.company||j.fwd||"(chưa ghi khách)",d:ymd(new Date(j.doneAt))}))
+  .map(j=>({j,k:(j.company?custShort(j):"")||j.fwd||"(chưa ghi khách)",d:ymd(new Date(j.doneAt))}))
   .sort((a,b)=>a.k.localeCompare(b.k,"vi")||a.d.localeCompare(b.d))}
 function vvFeeView(mon){mon=mon||S.vvFeeMon||TODAY().slice(0,7);S.vvFeeMon=mon;const R=vvFeeRows(mon),G={};R.forEach(r=>(G[r.k]=G[r.k]||[]).push(r));
   const sum=L=>L.reduce((a,r)=>a+(+r.j.vvFee||0),0),tot=sum(R);
