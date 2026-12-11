@@ -3376,6 +3376,37 @@ html.ios body:not(#_i) .npanel .np-a button,html.ios body:not(#_i) .npanel .np-a
 html.ios body:not(#_i) .npanel .np-i{border-radius:14px!important;background:#fff!important;box-shadow:0 0 0 .5px rgba(0,0,0,.08)!important;border:0!important}
 html.ios body:not(#_i) .npanel .np-i.bad{box-shadow:inset 3px 0 0 var(--ired),0 0 0 .5px rgba(0,0,0,.08)!important}
 }
+
+/* ===== Kính mờ trở lại trên điện thoại (bị gỡ ở bản 07/12): nền loang màu rất nhạt để kính có cái mà nhoè; thanh trên, thanh tab, nút tròn, menu, thông báo là kính trong có viền sáng ===== */
+@media (max-width:780px){
+:root{--gl:rgba(255,255,255,.58);--gl2:rgba(255,255,255,.72);--gl-hi:inset 1px 1px 0 rgba(255,255,255,.95),inset -1px -1px 0 rgba(255,255,255,.45),0 0 0 .5px rgba(0,0,0,.07);--gl-bf:blur(22px) saturate(1.9)}
+html.ios body:not(.space-mine):not(#_i){background:radial-gradient(440px 380px at 0% 0%,#C4DBFF 0,transparent 72%),radial-gradient(440px 400px at 100% 16%,#E2CCFF 0,transparent 72%),radial-gradient(480px 440px at 100% 100%,#FFD7C2 0,transparent 72%),radial-gradient(480px 440px at 0% 82%,#C2EEE2 0,transparent 72%),#F0F1F7!important;background-attachment:fixed!important}
+/* thanh trên: kính trong, chữ nằm trên lớp nhoè */
+html.ios body:not(.space-mine):not(#_i) header.top:not(#_t){background:rgba(246,246,250,.62)!important;-webkit-backdrop-filter:var(--gl-bf);backdrop-filter:var(--gl-bf);border-bottom:0!important;box-shadow:0 .5px 0 rgba(0,0,0,.08)!important}
+html.ios body.space-mine:not(#_i) header.top:not(#_t){-webkit-backdrop-filter:var(--gl-bf);backdrop-filter:var(--gl-bf)}
+/* nút tròn và nút đổi sổ: giọt kính */
+html.ios body:not(#_i) header.top:not(#_t) #btnFind,html.ios body:not(#_i) header.top:not(#_t) #nbell,html.ios body:not(#_i) header.top:not(#_t)>.space{background:var(--gl)!important;-webkit-backdrop-filter:blur(12px) saturate(1.9);backdrop-filter:blur(12px) saturate(1.9);box-shadow:var(--gl-hi),0 4px 12px rgba(30,40,80,.10)!important;border:0!important}
+html.ios body:not(#_i) header.top:not(#_t)>.space{border-radius:999px!important;padding:2px!important}
+html.ios body:not(#_i) header.top:not(#_t)>.space .ios-ind,html.ios body:not(#_i) header.top:not(#_t)>.space button.on:not(:has(~.ios-ind)){border-radius:999px!important;background:rgba(255,255,255,.95)!important;box-shadow:0 1px 4px rgba(0,0,0,.12)!important}
+html.ios body:not(#_i) header.top:not(#_t) #btnManual{background:linear-gradient(180deg,#2E8BFF,#0066D6)!important;box-shadow:inset 1px 1px 0 rgba(255,255,255,.55),inset -1px -1px 0 rgba(0,0,0,.08),0 6px 16px rgba(0,102,214,.38)!important}
+/* thanh tab dưới: kính trong nổi */
+html.ios body:not(#_i) .bar .tabs{background:var(--gl)!important;-webkit-backdrop-filter:var(--gl-bf)!important;backdrop-filter:var(--gl-bf)!important;border:0!important;box-shadow:var(--gl-hi),0 10px 30px rgba(30,40,80,.16),0 1px 3px rgba(0,0,0,.06)!important}
+html.ios body:not(#_i) .bar .tabs>.ios-ind{background:rgba(255,255,255,.75)!important;box-shadow:inset 1px 1px 0 #fff,0 0 0 .5px rgba(0,0,0,.06),0 2px 8px rgba(30,40,80,.12)!important}
+/* menu Thêm, thông báo, menu thẻ, banner tin nhắn: kính */
+html.ios body:not(#_i) .tmenu,html.ios body:not(#_i) .npanel:not([hidden]),html.ios body:not(#_i) .kmenu,html.ios body:not(#_i) #chatPops .cpop{background:rgba(255,255,255,.7)!important;-webkit-backdrop-filter:blur(30px) saturate(1.9)!important;backdrop-filter:blur(30px) saturate(1.9)!important;box-shadow:inset 1px 1px 0 rgba(255,255,255,.9),0 0 0 .5px rgba(0,0,0,.1),0 14px 40px rgba(0,0,0,.2)!important;border:0!important}
+/* nền sau hộp thoại: tối và nhoè nhẹ */
+html.ios body:not(#_i) .modal:not([hidden]){-webkit-backdrop-filter:blur(6px) saturate(1.2);backdrop-filter:blur(6px) saturate(1.2)}
+/* dải Hôm nay, dải bước, các nút viên: viên kính (không nhoè từng viên cho nhẹ máy) */
+html.ios body:not(#_i) #main .tdb-c:not(.on):not(.k-bad),html.ios body:not(#_i) #main .tdb-c.k-bad.zero,html.ios body:not(#_i) #main .tdb-t,html.ios body:not(#_i) #main .kb-pg [data-kbpg]:not(.on):not([aria-selected=true]){background:var(--gl2)!important;box-shadow:var(--gl-hi),0 2px 8px rgba(30,40,80,.06)!important}
+html.ios body:not(#_i) #main .tdb-c.k-bad:not(.zero){background:rgba(255,236,234,.85)!important;box-shadow:inset 1px 1px 0 #fff,0 0 0 .5px rgba(255,59,48,.2),0 2px 8px rgba(255,59,48,.12)!important}
+html.ios body:not(#_i) #main .kb-pg [data-kbpg].on,html.ios body:not(#_i) #main .kb-pg [data-kbpg][aria-selected=true]{box-shadow:inset 1px 1px 0 rgba(255,255,255,.5),0 4px 12px rgba(0,102,214,.3)!important}
+/* cột Quy trình: tấm kính nhuộm màu bước; thẻ trắng giữ đặc cho dễ đọc */
+html.ios body.view-board:not(#_i) .kb>.col{box-shadow:inset 1px 1px 0 rgba(255,255,255,.8),0 0 0 .5px rgba(0,0,0,.05),0 6px 20px rgba(30,40,80,.08)!important}
+html.ios body:not(#_i) .kb .kc .kn,html.ios body:not(#_i) .kb .col-h .add{box-shadow:inset 1px 1px 0 #fff,0 0 0 .5px rgba(0,0,0,.06)!important}
+/* để nền loang lộ ra sau dải nút */
+html.ios body:not(#_i) #content.card:not(#_c){background:transparent!important;box-shadow:none!important;border:0!important}
+html.ios body:not(#_i) #main .tdb.tdb-in{background:transparent!important;box-shadow:none!important;border:0!important}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgf" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="b"/><feDisplacementMap in="SourceGraphic" in2="b" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -7525,7 +7556,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-11e";
+const APP_VER="2026-12-11f";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)
