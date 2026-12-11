@@ -119,6 +119,8 @@ function whoSeat(){const b=document.querySelector(".app>.bar,#main>.bar");WHO_EL
   if(f.parentElement!==to)to.appendChild(f);if(w.parentElement!==to)to.appendChild(w);
   b.classList.toggle("bar-empty",!b.querySelector(".tabs")&&![...b.children].some(x=>!x.hidden&&!x.classList.contains("sp")))}
 document.addEventListener("change",e=>{if(e.target.id==="fWho")whoSet(e.target.value)});
+/* đổi tab chỉ gọi renderMain: đặt lại "Việc của tôi / Mọi người" vào dòng tóm tắt mỗi lần vẽ, không thì nó rơi ra thanh trống phía trên */
+{const _rm=renderMain;renderMain=function(){const r=_rm.apply(this,arguments);try{whoSeat()}catch(e){}return r}}
 /* ---------- Hôm nay: việc cần làm trước, gom ở một chỗ ---------- */
 S.todayAll=null; // null = mặc định (chủ sổ: cả nhóm; nhân viên: của tôi)
 const RE_TQ=/thông quan|giải phóng|mang hàng về/i;

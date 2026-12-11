@@ -50,3 +50,18 @@ html.ios.mac.lg body:not(#_a):not(#_g) .npanel .np-i{background:rgba(255,255,255
 html.ios.mac.lg body:not(#_a):not(#_g) .modal:not([hidden]){-webkit-backdrop-filter:blur(8px) saturate(1.2);backdrop-filter:blur(8px) saturate(1.2)}
 html.ios.mac.lg body:not(#_a):not(#_g) .modal .sheet{background:rgba(250,250,253,.86)!important;-webkit-backdrop-filter:blur(30px) saturate(1.9);backdrop-filter:blur(30px) saturate(1.9);border-radius:18px!important;box-shadow:inset 1px 1px 0 rgba(255,255,255,.9),0 0 0 .5px rgba(0,0,0,.1),0 24px 60px rgba(0,0,0,.25)!important}
 }
+
+/* ===== Sửa lệch (11/12): số đỏ trên nút đổi sổ thành chấm số nhỏ ở góc, nút Tìm không lòi chữ ở màn rộng, bỏ nút Đăng xuất ở thanh trên (đã có trong Cài đặt) ===== */
+html.ios #space.space{overflow:visible!important}
+html.ios #space.space button{position:relative!important;overflow:visible!important}
+html.ios #space.space button .n{position:absolute!important;top:-5px!important;right:-5px!important;left:auto!important;min-width:17px!important;height:17px!important;line-height:17px!important;padding:0 4px!important;margin:0!important;border-radius:999px!important;background:#FF3B30!important;color:#fff!important;font:700 10.5px/17px -apple-system,"Inter",system-ui,sans-serif!important;text-align:center;box-shadow:0 0 0 2px #fff!important;z-index:3;pointer-events:none}
+@media (min-width:1024px){
+html.ios.mac header.top:not(#_m) #btnFind .st-lb,html.ios.mac header.top:not(#_m) #btnFind span:not(.svi){display:none!important}
+html.ios.mac.lg body:not(#_a):not(#_g) header.top:not(#_m) #btnFind,html.ios.mac.lg body:not(#_a):not(#_g) header.top:not(#_m) #btnSettings,html.ios.mac.lg body:not(#_a):not(#_g) header.top:not(#_m) #nbell{padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:0!important;flex:none!important}
+html.ios.mac header.top #sj-user{display:none!important}
+/* nút đổi sổ luôn đứng sát nhóm bên phải (trước ô tìm), không trôi giữa thanh ở màn rộng */
+html.ios.mac.lg body:not(#_a):not(#_g) header.top:not(#_m)>.tabs{margin-right:0!important}
+html.ios.mac.lg body:not(#_a):not(#_g) header.top:not(#_m)>.space{margin-left:auto!important;margin-right:4px!important}
+html.ios.mac.lg body:not(#_a):not(#_g) header.top:not(#_m)>.space:not([hidden])~#q{margin-left:6px!important}
+html.ios.mac.lg body:not(#_a):not(#_g) header.top:not(#_m) .brand{flex:none!important}
+}
