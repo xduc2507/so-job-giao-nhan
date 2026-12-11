@@ -95,7 +95,8 @@ async function tkCheck(id){const j=S.all.find(x=>x.id===id);if(!j)return;
   try{const L=await tkLatest(q),o=L.o;
     if(L.tk!==String(j.tkNo||"")){const old=j.tkNo;j.tkNo=L.tk;q.tk=L.tk;logH(j,{kind:"note",note:`Số tờ khai cập nhật theo lần sửa mới nhất: ${old||"(trống)"} → ${L.tk}`});
       const el=document.getElementById("f-tkNo");if(el)el.value=L.tk;toast(`Tờ khai đã sửa ${L.tk.slice(-1)} lần: đã đổi số tờ khai thành ${L.tk}.`)}
-    j.tkCheck=Object.assign({at:Date.now(),q:q.tk},j.tkCheck&&j.tkCheck.laneBao?{laneBao:j.tkCheck.laneBao}:{},o.ok?{ok:true,mv:!!o.mv,status:o.status,lane:o.lane,kind:o.kind,tkNo:o.tkNo,url:o.url}:{ok:false,msg:o.msg});
+    const _ck=j.tkCheck||{},_keep={};["laneBao","tqBao","ketBao","probeAt"].forEach(k=>{if(_ck[k])_keep[k]=_ck[k]});if(!_keep.tqBao&&_ck.auto&&_ck.ok&&/thông quan|giải phóng|mang hàng về/i.test(_ck.status||""))_keep.tqBao=_ck.q; // giữ dấu "máy chủ đã báo" (luồng, thông quan…): bấm kiểm tra tay không làm máy chủ bỏ lỡ hay báo trùng
+    j.tkCheck=Object.assign({at:Date.now(),q:q.tk},_keep,o.ok?{ok:true,mv:!!o.mv,status:o.status,lane:o.lane,kind:o.kind,tkNo:o.tkNo,url:o.url}:{ok:false,msg:o.msg});
     if(o.ok)tkLogAdd(j,o,q.tk);
     if(o.ok&&["Xanh","Vàng","Đỏ"].includes(o.lane)&&!j.lane){j.lane=o.lane;autoRule(j,"lane:"+o.lane)}
     logH(j,{kind:"note",note:"Kiểm tra tờ khai: "+(o.ok?`${o.status||"có mã vạch"}${o.lane?", luồng "+o.lane:""}`:o.msg)});

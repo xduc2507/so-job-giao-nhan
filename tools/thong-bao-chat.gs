@@ -205,6 +205,15 @@ function guiToi(mails, title, body, data, link, tag) { // gửi 1 thông báo t�
 function homNay() { return Utilities.formatDate(new Date(), TZ, "yyyy-MM-dd"); }
 function dm(s) { return s ? s.slice(8, 10) + "/" + s.slice(5, 7) : ""; }
 var RE_TQ = /thông quan|giải phóng|mang hàng về/i;
+/* Đã báo thông quan cho tờ khai này chưa (sửa 11/12/2026): trước đây dựa vào "lần tra trước đã thông quan",
+ * nên khi ai đó bấm "Kiểm tra trạng thái tờ khai" trong app và thấy thông quan trước máy chủ thì máy chủ coi như đã báo, không gửi.
+ * Giờ ghi dấu riêng tkCheck.tqBao = số TK đã báo. Bản cũ chưa có dấu: lần tra do máy chủ ghi (auto) là đã báo;
+ * lần tra bấm tay quá 24 giờ thì thôi, không báo dồn lô cũ. */
+function daBaoTQ_(cu, tk) {
+  if (cu && cu.tqBao) return String(cu.tqBao).slice(0, 11) === String(tk).slice(0, 11);
+  if (!cu || !cu.ok || !RE_TQ.test(cu.status || "")) return false;
+  return !!cu.auto || Date.now() - (cu.at || 0) > 864e5;
+}
 /* Tình trạng máy chủ (chủ sổ xem ở Cài đặt): mỗi việc tự động ghi lúc bắt đầu (bd) và lúc chạy xong (at, giây chạy, ghi chú).
  * bd mới hơn at quá 7 phút = lượt trước bị Google dừng giữa chừng. */
 function suKhoe_(ten, o) {
@@ -242,7 +251,7 @@ function theoDoiToKhai() {
     if ((tk.length !== 12 && tk.length !== 11) || !mst || hq.length !== 4 || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
     if (tk.length === 11) tk += "0"; // chưa ghi lần sửa: bản gốc
     var cu = j.tkCheck || {};
-    if (cu.ok && RE_TQ.test(cu.status || "") && cu.q === tk && now - (cu.at || 0) < 3 * 3600e3) { boQua++; return; } // đã thông quan, mới tra trong 3 giờ
+    if (cu.ok && RE_TQ.test(cu.status || "") && cu.q === tk && now - (cu.at || 0) < 3 * 3600e3 && daBaoTQ_(cu, tk)) { boQua++; return; } // đã thông quan, mới tra trong 3 giờ
     P.push({ j: j, tk: tk, base: tk.slice(0, 11), s: Number(tk.slice(11)) || 0, mst: mst, hq: hq, d: d, probe: now - (cu.probeAt || 0) >= 3600e3, o: null, mode: "dau" });
   });
   /* Sửa 2026-12-04 (lượt chạy hay quá 6 phút khi trang tra cứu chậm, mất hết kết quả):
@@ -308,6 +317,8 @@ function theoDoiToKhai() {
       var moi = o.ok ? { at: Date.now(), q: tk, ok: true, mv: !!o.mv, status: o.status || "", lane: o.lane || "", kind: o.kind || "", tkNo: o.tkNo || "", url: o.url || "", auto: true }
                      : { at: Date.now(), q: tk, ok: false, msg: o.msg || "", auto: true };
       moi.probeAt = probe ? Date.now() : (cu.probeAt || 0);
+      if (cu.tqBao) moi.tqBao = cu.tqBao; // giữ dấu đã báo thông quan
+      var baoTQ = thongQuan && !daBaoTQ_(cu, tk); if (baoTQ) moi.tqBao = tk; // ghi dấu cùng lần ghi kết quả, báo ở dưới
       // cùng một trạng thái (chưa thông quan) từ lúc nào: quá 24 giờ thì báo người phụ trách một lần
       if (o.ok) { moi.since = cu.ok && cu.status === moi.status && cu.since ? cu.since : Date.now(); if (cu.ketBao && cu.ketBao === tk + "|" + moi.status) moi.ketBao = cu.ketBao; }
       var ketLau = o.ok && !thongQuan && Date.now() - moi.since > 864e5 && !moi.ketBao;
@@ -337,9 +348,8 @@ function theoDoiToKhai() {
           (j.title ? String(j.title).slice(0, 60) + "\n" : "") + moi.status, { job: j._id }, APP + "?job=" + encodeURIComponent(j._id), "ket-" + j._id);
         kq.push(j.code + ": kẹt " + gio24 + " giờ, đã báo");
       }
-      var daBao = cu.ok && RE_TQ.test(cu.status || "");
-      if (thongQuan && !daBao) buoc("báo thông quan " + (j.code || j._id));
-      if (thongQuan && !daBao) {
+      if (baoTQ) buoc("báo thông quan " + (j.code || j._id));
+      if (baoTQ) {
         var w = String(j.assignee || j.createdBy || "").toLowerCase();
         ghiTraoDoi(j, "✅ Tờ khai đã " + String(o.status || "thông quan").toLowerCase() + (o.lane ? " (luồng " + o.lane + ")" : "") + ": lấy mã vạch, điều xe hoặc làm bảng kê." + (w ? " @" + (j.assigneeName || j.createdByName || w.split("@")[0]) : ""), w);
         var n = guiToi([owner, w].filter(function (x, i, s) { return x && s.indexOf(x) === i && (x === owner || nguoiThayJob(j, owner, tv).indexOf(x) >= 0); }), "✅ " + (j.code || "") + " đã " + String(o.status || "thông quan").toLowerCase(),
