@@ -65,3 +65,13 @@ html.ios.mac.lg body:not(#_a):not(#_g) header.top:not(#_m)>.space{margin-left:au
 html.ios.mac.lg body:not(#_a):not(#_g) header.top:not(#_m)>.space:not([hidden])~#q{margin-left:6px!important}
 html.ios.mac.lg body:not(#_a):not(#_g) header.top:not(#_m) .brand{flex:none!important}
 }
+/* ===== Sửa theo lần chấm 11/12 lần 2 (máy tính) ===== */
+@media (min-width:1024px){
+/* ô nhắn tin trong phiếu lô dính đáy khung phiếu, khỏi cuộn hết phiếu mới nhắn được */
+html.ios.mac body:not(#_a):not(#_g) #detail .chatin{position:sticky!important;bottom:0!important;z-index:3;margin-left:-14px;margin-right:-14px;padding:10px 14px!important;background:rgba(255,255,255,.78)!important;-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);box-shadow:0 -.5px 0 rgba(0,0,0,.12)}
+}
+/* màn lớn: chữ thẻ lô to hơn thay cho phóng to đã bỏ */
+@media (min-width:1800px){
+html.ios.mac body:not(#_a):not(#_g) .kb .kc .t{font-size:15.5px!important}
+html.ios.mac body:not(#_a):not(#_g) .kb .kc .kg-2,html.ios.mac body:not(#_a):not(#_g) .kb .kc .kg-2 span,html.ios.mac body:not(#_a):not(#_g) .kb .kc .ft .who,html.ios.mac body:not(#_a):not(#_g) .kb .kc .kg-3>span{font-size:13.5px!important}
+}

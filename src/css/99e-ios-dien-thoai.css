@@ -112,3 +112,20 @@ html.ios body:not(#_a):not(#_z) .kb .kc>.cbadge.corner{top:4px!important;right:4
 html.ios .kb .kc:has(>.cbadge.corner) .mn{margin-right:20px!important}
 /* nút số 0 ở dải Hôm nay: chữ xám đậm hơn, đạt 4,5:1 */
 html.ios body:not(#_a):not(#_z) #main .tdb-c.zero,html.ios body:not(#_a):not(#_z) #main .tdb-c.zero b{color:#6E6E73!important}
+/* ===== Sửa theo lần chấm 11/12 lần 2 (điện thoại) ===== */
+@media (max-width:780px){
+/* Báo cáo: bỏ khoảng trống thừa dưới ô FWD; bảng rộng hơn màn thì cuộn ngang, tiêu đề cột không gãy 3 dòng */
+html.ios[data-view="report"] body:not(#_i) main#main{gap:0!important}
+html.ios[data-view="report"] body:not(#_i) #content .rp{padding-top:4px!important}
+html.ios body:not(#_i) .rp .rp-load{overflow-x:auto!important;-webkit-overflow-scrolling:touch;max-width:100%}
+html.ios body:not(#_i) .rp .rp-load h3{position:sticky;left:0}
+html.ios body:not(#_i) .rp table.rp-t th{white-space:nowrap!important}
+/* phiếu lô: FWD và Công ty mỗi ô một hàng, tên công ty không bị cắt */
+html.ios body:not(#_i) #detail .d-head .grid2{grid-template-columns:1fr!important}
+/* nút đổi sổ: hình giữ 38×34, vùng bấm nới ra đủ 44px */
+html.ios body:not(#_i) header.top:not(#_t)>.space button{position:relative!important;overflow:visible!important}
+html.ios body:not(#_i) header.top:not(#_t)>.space button::after{content:"";position:absolute;inset:-5px -3px}
+}
+/* bấm thông báo thông quan / luồng: nút Chuyển bước nhấp nháy vài nhịp cho dễ thấy */
+@keyframes notiHl{0%,100%{box-shadow:0 0 0 0 rgba(52,199,89,0)}50%{box-shadow:0 0 0 7px rgba(52,199,89,.35)}}
+html.ios body .noti-hl{animation:notiHl 1.1s ease-in-out 4!important;outline:2px solid #34C759!important;outline-offset:2px}

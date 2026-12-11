@@ -293,7 +293,7 @@ function chatPop(j){
   box.querySelector(`[data-pop="${j.id}"]`)?.remove();
   const c=document.createElement("div");c.className="cpop";c.dataset.pop=j.id;c.setAttribute("role","status");
   popBanner(c,{title:nmClean(j.chatByName||j.chatBy)||"Tin nhắn",sub:`${j.code}${j.title?" · "+String(j.title).slice(0,50):""}`,msg:j.chatLast||"",go:"Mở"});
-  c.onclick=e=>{popOut(c);if(!e.target.closest(".cpop-x"))openJobAny(j.id)};
+  c.onclick=e=>{popOut(c);if(!e.target.closest(".cpop-x"))notiOpen({job:j.id,go:"chat"})};
   [...box.children].forEach(popOut);box.prepend(c);
   setTimeout(()=>popOut(c),6000);
 }
@@ -310,7 +310,24 @@ let urlJobDone=false;
 function openFromUrl(){
   if(urlJobDone)return;{const vw=new URLSearchParams(location.search).get("view");if(vw==="today"){urlJobDone=true;S.view0=true;S.view="today";try{history.replaceState(null,"",location.pathname)}catch(e){}setTimeout(renderMain,0);return}}if(new URLSearchParams(location.search).get("view")==="mail"){urlJobDone=true;S.view0=true;S.view="mail";S.mjFocus=new URLSearchParams(location.search).get("mj")||null;try{history.replaceState(null,"",location.pathname)}catch(e){}setTimeout(renderMain,0);return}if(new URLSearchParams(location.search).get("view")==="team"){urlJobDone=true;S.view0=true;S.view="team";try{history.replaceState(null,"",location.pathname)}catch(e){}setTimeout(renderMain,0);return}const id=new URLSearchParams(location.search).get("job");if(!id){urlJobDone=true;return}
   if(!S.all.some(x=>x.id===id)&&!S.vvAll.some(x=>x.id===id))return;urlJobDone=true;
+  const go=new URLSearchParams(location.search).get("go");
   try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
-  setTimeout(()=>openJobAny(id),0)}
-if(navigator.serviceWorker)navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&e.data.openJob)openJobAny(e.data.openJob)});
+  setTimeout(()=>Promise.resolve(openJobAny(id)).then(()=>{if(go)notiGo(go)}),0)}
+/* bấm thông báo: mở đúng chỗ trong phiếu lô. go=chat: khung Trao đổi (máy tính đặt sẵn con trỏ vào ô nhắn);
+   go=step: nhấp nháy nút Chuyển bước (thông quan, luồng, đứng yên) */
+function notiGo(go,tries){tries=tries||0;const d=document.querySelector("#detail");if(!d)return;
+  const again=()=>{if(tries<25)setTimeout(()=>notiGo(go,tries+1),160)};
+  if(go==="chat"){const t=d.querySelector("#chatTxt");if(!t)return again();
+    const sec=t.closest(".sec")||t;sec.scrollIntoView({block:window.matchMedia("(min-width:781px)").matches?"start":"end",behavior:"smooth"});
+    const L=sec.querySelector&&sec.querySelector(".chat");if(L)L.scrollTop=L.scrollHeight;
+    if(window.matchMedia("(min-width:781px)").matches)setTimeout(()=>t.focus({preventScroll:true}),450);return}
+  if(go==="step"){const b=d.querySelector('.det-bar [data-dbar="stpop"]')||d.querySelector('[data-act="stpop"]');if(!b)return again();
+    d.scrollTo({top:0,behavior:"smooth"});b.classList.remove("noti-hl");void b.offsetWidth;b.classList.add("noti-hl");setTimeout(()=>b.classList.remove("noti-hl"),4600)}}
+function notiOpen(D){D=D||{};
+  if(D.job){Promise.resolve(openJobAny(D.job)).then(()=>{if(D.go)notiGo(D.go)});return}
+  if(D.view&&["today","mail","team"].includes(D.view)){S.view0=true;S.view=D.view;if(D.view==="mail")S.mjFocus=D.mj||null;setTimeout(renderMain,0)}}
+if(navigator.serviceWorker)navigator.serviceWorker.addEventListener("message",e=>{const d=e.data||{};
+  if(d.openJob||d.view){notiOpen({job:d.openJob,go:d.go,view:d.view,mj:d.mj});return}
+  const fm=d.firebaseMessaging||(d.messageType==="notification-clicked"?{type:"notification-clicked",payload:d}:null);
+  if(fm&&fm.type==="notification-clicked")notiOpen((fm.payload&&fm.payload.data)||{})});
 

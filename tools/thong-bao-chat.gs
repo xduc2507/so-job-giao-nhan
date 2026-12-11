@@ -80,10 +80,11 @@ function guiThongBao(jobId, token) {
   nguoi = nguoi.filter(function (x, i, a) { return x && a.indexOf(x) === i && x !== msg.by; });
   var title = "💬 " + (msg.byName || msg.by) + " · " + (job.code || "");
   var titleTag = "🔔 " + (msg.byName || msg.by) + " nhắc đến bạn · " + (job.code || "");
-  var body = (job.title ? String(job.title).slice(0, 60) + "\n" : "") + String(msg.text).slice(0, 160);
+  var lo = [ctyNgan_(job.company) || job.fwd || "", job.title ? String(job.title).slice(0, 50) : ""].filter(function (x) { return x; }).join(" · ");
+  var body = (lo ? lo + "\n" : "") + String(msg.text).slice(0, 160);
   var sent = 0, loi = [], det = [];
   nguoi.forEach(function (mail) {
-    var r = guiMay(mail, { title: duocTag(msg, mail) ? titleTag : title, body: body, data: { job: jobId }, link: APP + "?job=" + encodeURIComponent(jobId), tag: "job-" + jobId });
+    var r = guiMay(mail, { title: duocTag(msg, mail) ? titleTag : title, body: body, data: { job: jobId, go: "chat" }, link: linkJob_(jobId, "chat"), tag: "job-" + jobId });
     sent += r.sent; loi = loi.concat(r.loi); det.push(mail.slice(0, 3) + "…:" + r.may + (r.xoa ? "(-" + r.xoa + ")" : ""));
   });
   return { ok: true, sent: sent, to: nguoi.length, loi: loi, det: det };
@@ -205,6 +206,11 @@ function guiToi(mails, title, body, data, link, tag) { // gửi 1 thông báo t�
 function homNay() { return Utilities.formatDate(new Date(), TZ, "yyyy-MM-dd"); }
 function dm(s) { return s ? s.slice(8, 10) + "/" + s.slice(5, 7) : ""; }
 var RE_TQ = /thông quan|giải phóng|mang hàng về/i;
+/* Thông báo (12/12/2026): dòng đầu ghi khách + số tờ khai để đọc trên màn khoá khỏi mở app;
+ * link có go=chat (mở khung Trao đổi) hoặc go=step (nhấp nháy nút Chuyển bước) để bấm vào là tới đúng chỗ. */
+function dongLo_(j, tk) { return [ctyNgan_(j.company) || j.fwd || "", tk ? "TK " + tk : ""].filter(function (x) { return x; }).join(" · "); }
+function linkJob_(id, go) { return APP + "?job=" + encodeURIComponent(id) + (go ? "&go=" + go : ""); }
+function thanLo_(j, tk, them) { return [dongLo_(j, tk), j.title ? String(j.title).slice(0, 60) : "", them || ""].filter(function (x) { return x; }).join("\n"); }
 /* Đã báo thông quan cho tờ khai này chưa (sửa 11/12/2026): trước đây dựa vào "lần tra trước đã thông quan",
  * nên khi ai đó bấm "Kiểm tra trạng thái tờ khai" trong app và thấy thông quan trước máy chủ thì máy chủ coi như đã báo, không gửi.
  * Giờ ghi dấu riêng tkCheck.tqBao = số TK đã báo. Bản cũ chưa có dấu: lần tra do máy chủ ghi (auto) là đã báo;
@@ -337,7 +343,7 @@ function theoDoiToKhai() {
         var wl = String(j.assignee || j.createdBy || "").toLowerCase(), viec = o.lane === "Đỏ" ? "hẹn lịch kiểm hoá với hải quan, báo khách chuẩn bị hàng" : "chuẩn bị bộ chứng từ giấy nộp hải quan kiểm tra";
         if (!daDang) ghiTraoDoi(j, (o.lane === "Đỏ" ? "🔴" : "🟡") + " Tờ khai luồng " + o.lane.toLowerCase() + ": " + viec + "." + (wl ? " @" + (j.assigneeName || j.createdByName || wl.split("@")[0]) : ""), wl || null);
         var nl = guiToi([owner, wl].filter(function (x, i, s) { return x && s.indexOf(x) === i && (x === owner || nguoiThayJob(j, owner, tv).indexOf(x) >= 0); }), (o.lane === "Đỏ" ? "🔴 " : "🟡 ") + (j.code || "") + " luồng " + o.lane.toLowerCase(),
-          (j.title ? String(j.title).slice(0, 60) + "\n" : "") + "Cần " + viec + ".", { job: j._id }, APP + "?job=" + encodeURIComponent(j._id), "ln-" + j._id);
+          thanLo_(j, tk, "Cần " + viec + "."), { job: j._id, go: "step" }, linkJob_(j._id, "step"), "ln-" + j._id);
         kq.push(j.code + ": luồng " + o.lane + " báo " + nl);
       }
       if (ketLau) {
@@ -345,7 +351,7 @@ function theoDoiToKhai() {
         var wk = String(j.assignee || j.createdBy || "").toLowerCase(), gio24 = Math.round((Date.now() - moi.since) / 3600e3);
         ghiTraoDoi(j, "⏳ Tờ khai " + tk + " vẫn \"" + moi.status + "\" hơn " + gio24 + " giờ: kiểm tra với hải quan hoặc kho bãi xem vướng gì." + (wk ? " @" + (j.assigneeName || j.createdByName || wk.split("@")[0]) : ""), wk || null);
         guiToi([owner, wk].filter(function (x, i, s) { return x && s.indexOf(x) === i && (x === owner || nguoiThayJob(j, owner, tv).indexOf(x) >= 0); }), "⏳ " + (j.code || "") + " tờ khai đứng yên hơn " + gio24 + " giờ",
-          (j.title ? String(j.title).slice(0, 60) + "\n" : "") + moi.status, { job: j._id }, APP + "?job=" + encodeURIComponent(j._id), "ket-" + j._id);
+          thanLo_(j, tk, moi.status), { job: j._id, go: "step" }, linkJob_(j._id, "step"), "ket-" + j._id);
         kq.push(j.code + ": kẹt " + gio24 + " giờ, đã báo");
       }
       if (baoTQ) buoc("báo thông quan " + (j.code || j._id));
@@ -353,8 +359,8 @@ function theoDoiToKhai() {
         var w = String(j.assignee || j.createdBy || "").toLowerCase();
         ghiTraoDoi(j, "✅ Tờ khai đã " + String(o.status || "thông quan").toLowerCase() + (o.lane ? " (luồng " + o.lane + ")" : "") + ": lấy mã vạch, điều xe hoặc làm bảng kê." + (w ? " @" + (j.assigneeName || j.createdByName || w.split("@")[0]) : ""), w);
         var n = guiToi([owner, w].filter(function (x, i, s) { return x && s.indexOf(x) === i && (x === owner || nguoiThayJob(j, owner, tv).indexOf(x) >= 0); }), "✅ " + (j.code || "") + " đã " + String(o.status || "thông quan").toLowerCase(),
-          (j.title ? String(j.title).slice(0, 60) + "\n" : "") + (o.lane ? "Luồng " + o.lane + " · " : "") + "Bấm để mở job, lấy mã vạch và chuyển bước.",
-          { job: j._id }, APP + "?job=" + encodeURIComponent(j._id), "tk-" + j._id);
+          thanLo_(j, tk, (o.lane ? "Luồng " + o.lane + " · " : "") + "Bấm để lấy mã vạch và chuyển bước."),
+          { job: j._id, go: "step" }, linkJob_(j._id, "step"), "tk-" + j._id);
         kq.push(j.code + ": báo " + n);
       } else kq.push(j.code + ": " + (o.ok ? o.status : o.msg));
   }
@@ -678,7 +684,7 @@ function thuMoiChay(P) {
     jobs = jobs || docHet("jobs").filter(function (x) { return x.shared && x.status !== "Hoàn thành" && x.status !== "Thất bại"; });
     var code = (String(m.s).match(/FDI\d{6}-\d+/i) || [])[0];
     var j = code ? jobs.filter(function (x) { return String(x.code || "").toUpperCase() === code.toUpperCase(); })[0] : null;
-    if (j) { ganThu(m, j); ghiTraoDoi(j, "✉ Email mới từ " + (m.fromN || m.from) + ": " + m.s); guiToi(nguoi, "✉ " + (m.fromN || m.from) + " · " + j.code, m.s, { job: j._id }, APP + "?job=" + encodeURIComponent(j._id), "mail"); kq.push(m.s + " → " + j.code); xong(m); return; }
+    if (j) { ganThu(m, j); ghiTraoDoi(j, "✉ Email mới từ " + (m.fromN || m.from) + ": " + m.s); guiToi(nguoi, "✉ " + (m.fromN || m.from) + " · " + j.code, [ctyNgan_(j.company) || j.fwd || "", m.s].filter(function (x) { return x; }).join("\n"), { job: j._id, go: "chat" }, linkJob_(j._id, "chat"), "mail"); kq.push(m.s + " → " + j.code); xong(m); return; }
     var nghi = Number(P.getProperty("AI_NGHI") || 0) > Date.now(); // AI vừa lỗi liên tục: tạm không gọi 30 phút, thư vẫn vào chờ duyệt
     var o = null; if (!nghi) { try { o = thuDocAI(m, A, jobs); } catch (e) { Logger.log("AI lỗi: " + e); } }
     if (!o) { // AI chưa đọc được: thử lại lần sau, quá 3 lần thì vẫn đưa vào chờ duyệt
