@@ -4,7 +4,7 @@
 <script>document.documentElement.classList.add("ios");try{localStorage.removeItem("sojob.ios2");localStorage.removeItem("sojob.desk")}catch(e){} /* giao diện iOS là giao diện duy nhất (12/2026: bỏ ?ios=0 và kiểu app máy tính cũ) */
 try{localStorage.removeItem("sojob.may")}catch(e){} /* đã gỡ giao diện Mây (12/2026) */
 /* giao diện macOS (mặc định): ?mac=0 tắt, ?mac=1 bật lại (nhớ trên máy) */
-(function(){var h=document.documentElement,on=true;try{localStorage.removeItem("sojob.gon");var q=location.search.match(/[?&]mac=([01])/);if(q)localStorage.setItem("sojob.mac",q[1]);on=localStorage.getItem("sojob.mac")!=="0"}catch(e){}if(on&&h.classList.contains("ios"))h.classList.add("mac");var lg=true;try{var r=location.search.match(/[?&]lg=([01])/);if(r)localStorage.setItem("sojob.lg",r[1]);lg=localStorage.getItem("sojob.lg")!=="0"}catch(e){}if(lg&&h.classList.contains("mac"))h.classList.add("lg");try{var tq=location.search.match(/[?&]th=(navy|dao|vang|0)/);if(tq)localStorage.setItem("sojob.th",tq[1]==="0"?"":tq[1]);var th=localStorage.getItem("sojob.th");if(th==="navy"||th==="dao"||th==="vang")h.classList.add("th-"+th)}catch(e){}})();</script>
+(function(){var h=document.documentElement,on=true;try{localStorage.removeItem("sojob.gon");var q=location.search.match(/[?&]mac=([01])/);if(q)localStorage.setItem("sojob.mac",q[1]);on=localStorage.getItem("sojob.mac")!=="0"}catch(e){}if(on&&h.classList.contains("ios"))h.classList.add("mac");var lg=true;try{var r=location.search.match(/[?&]lg=([01])/);if(r)localStorage.setItem("sojob.lg",r[1]);lg=localStorage.getItem("sojob.lg")!=="0"}catch(e){}if(lg&&h.classList.contains("mac"))h.classList.add("lg");try{localStorage.removeItem("sojob.th")}catch(e){}})();</script>
 <meta name="theme-color" content="#F6F7F9">
 <script>/* giao diện Tự động / Sáng / Tối (Cài đặt → Giao diện), nhớ trên từng máy */
 window.sojobTheme=function(){var h=document.documentElement;h.setAttribute("data-theme","light");h.style.colorScheme="light";try{localStorage.removeItem("sojob.theme")}catch(e){}return "light"}; /* đã bỏ giao diện tối (12/2026) */
@@ -62,6 +62,7 @@ window.sojobBig();</script>
 /*@include css/99b-hien-dai.css*/
 /*@include css/99c-dep-hon.css*/
 /*@include css/99d-macos-that.css*/
+/*@include css/99e-ios-dien-thoai.css*/
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgf" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="b"/><feDisplacementMap in="SourceGraphic" in2="b" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></svg>

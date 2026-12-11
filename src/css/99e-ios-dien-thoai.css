@@ -1,0 +1,65 @@
+/* ===== Điện thoại kiểu iOS (11/12/2026): tiêu đề màn hình ở thanh trên, nút tròn kính, menu Thêm một khối, dải Hôm nay dạng viên xám, ô số Báo cáo 2 cột ===== */
+@media (max-width:780px){
+:root{--if:rgba(118,118,128,.12);--if2:rgba(118,118,128,.2);--isep:rgba(60,60,67,.18);--ired:#FF3B30}
+
+/* thanh trên: tiêu đề màn hình bên trái (như thanh điều hướng iOS), nút tròn bên phải */
+html.ios body:not(#_i) header.top:not(#_t){gap:8px!important;padding-left:16px!important;padding-right:12px!important}
+html.ios body:not(#_i) header.top:not(#_t)::before{order:-1;flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:22px;font-weight:750;letter-spacing:-.02em;color:#000;line-height:1.1}
+html.ios[data-view="board"] header.top::before{content:"Quy trình"}
+html.ios[data-view="team"] header.top::before{content:"Chat chung"}
+html.ios[data-view="vv"] header.top::before{content:"Việc vặt"}
+html.ios[data-view="mail"] header.top::before{content:"Email"}
+html.ios[data-view="report"] header.top::before{content:"Báo cáo"}
+html.ios[data-view="sum"] header.top::before{content:"Tổng hợp"}
+html.ios[data-view="today"] header.top::before{content:"Hôm nay"}
+html.ios[data-view="list"] header.top::before{content:"Danh sách"}
+html.ios[data-view="od"] header.top::before{content:"OneDrive"}
+html.ios[data-view="archive"] header.top::before{content:"Lưu trữ"}
+html.ios[data-view="cal"] header.top::before{content:"Lịch"}
+html.ios body.space-mine:not(#_i) header.top:not(#_t)::before{color:#3B1670}
+html.ios body:not(#_i) header.top:not(#_t)>.space{order:1;margin:0!important;flex:none}
+html.ios body:not(#_i) header.top:not(#_t)>.space button{width:34px!important;min-width:34px!important;padding:0!important;justify-content:center}
+html.ios body:not(#_i) header.top:not(#_t) #btnFind{order:2}
+html.ios body:not(#_i) header.top:not(#_t) #nbell{order:3}
+html.ios body:not(#_i) header.top:not(#_t) #btnManual{order:4}
+/* Cài đặt đã có trong menu Thêm: bỏ khỏi thanh trên cho gọn */
+html.ios body:not(#_i) header.top:not(#_t) #btnSettings{display:none!important}
+html.ios body:not(#_i) header.top:not(#_t) #btnFind,html.ios body:not(#_i) header.top:not(#_t) #nbell{width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;padding:0!important;border-radius:50%!important;background:var(--if)!important;border:0!important;box-shadow:none!important;color:#1C1C1E!important;justify-content:center;flex:none}
+html.ios body:not(#_i) header.top:not(#_t) #btnFind svg{width:17px;height:17px}
+html.ios body:not(#_i) header.top:not(#_t) #btnManual{width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;border-radius:50%!important;box-shadow:0 2px 6px rgba(0,102,214,.28)!important;flex:none}
+html.ios body:not(#_i) header.top:not(#_t) #btnManual .bm-t{display:none!important}
+html.ios body:not(#_i) header.top:not(#_t) #nbell .nb{top:-3px!important;right:-3px!important;min-width:18px!important;height:18px!important;line-height:18px!important;font-size:11px!important;padding:0 5px!important;border:2px solid #fff!important;box-shadow:none!important;background:var(--ired)!important}
+html.ios body:not(#_i) header.top:not(#_t) #nbell .nbdot{right:0!important;bottom:0!important;width:9px!important;height:9px!important;border:2px solid #fff!important}
+
+/* menu Thêm: một khối kính trắng, các dòng ngăn bằng đường kẻ mảnh (như menu ngữ cảnh iOS) */
+html.ios body:not(#_i) .tmenu{min-width:230px;padding:0!important;border:0!important;border-radius:14px!important;overflow:hidden;background:rgba(255,255,255,.88)!important;-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 12px 40px rgba(0,0,0,.2)!important;display:flex;flex-direction:column;gap:0!important}
+html.ios body:not(#_i) .tmenu button{min-height:46px!important;margin:0!important;padding:0 16px!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font-size:16px!important;font-weight:400!important;color:#000!important;justify-content:space-between;flex-direction:row-reverse;gap:12px}
+html.ios body:not(#_i) .tmenu button+button{box-shadow:inset 0 .5px 0 var(--isep)!important}
+html.ios body:not(#_i) .tmenu button .ic-fa,html.ios body:not(#_i) .tmenu button .svi{color:#000!important;opacity:.8;font-size:17px!important;width:20px!important;text-align:center}
+html.ios body:not(#_i) .tmenu button:active{background:rgba(0,0,0,.06)!important}
+html.ios body:not(#_i) .tmenu button.on{color:#0066D6!important;font-weight:600!important}
+html.ios body:not(#_i) .tmenu button.on .ic-fa{color:#0066D6!important}
+
+/* dải Hôm nay và dải bước: viên xám không viền */
+html.ios body:not(#_i) #main .tdb-c,html.ios body:not(#_i) #main .tdb-t{min-height:34px!important;padding:0 12px!important;border:0!important;border-radius:999px!important;background:var(--if)!important;box-shadow:none!important;font-size:14.5px!important;font-weight:600!important;color:#1C1C1E!important}
+html.ios body:not(#_i) #main .tdb-c b,html.ios body:not(#_i) #main .tdb-t b{background:transparent!important;padding:0!important;color:#6E6E73!important;font-weight:600!important}
+html.ios body:not(#_i) #main .tdb-c.k-bad:not(.zero){background:rgba(255,59,48,.12)!important;color:#C4211A!important}
+html.ios body:not(#_i) #main .tdb-c.k-bad:not(.zero) b,html.ios body:not(#_i) #main .tdb-c.k-bad .svi{color:#C4211A!important}
+html.ios body:not(#_i) #main .tdb-c.zero{color:#6E6E73!important;font-weight:500!important}
+html.ios body:not(#_i) #main .tdb-c.on{background:#1C1C1E!important;color:#fff!important}
+html.ios body:not(#_i) #main .tdb-c.on b,html.ios body:not(#_i) #main .tdb-c.on .svi{color:#fff!important}
+html.ios body:not(#_i) #main .kb-bar.kb-bar-td{background:transparent!important;border:0!important;box-shadow:none!important;padding:2px 0 6px!important}
+html.ios body:not(#_i) #main .kb-pg [data-kbpg]{border-radius:999px!important;border:0!important;box-shadow:none!important}
+html.ios body:not(#_i) #main .kb-pg [data-kbpg]:not(.on):not([aria-selected=true]){background:var(--if)!important;color:#1C1C1E!important}
+
+/* Báo cáo: ô số 2 cột */
+html.ios body:not(#_i) .rp-k{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+html.ios body:not(#_i) .rp-k>div{border:0!important;border-radius:14px!important;background:#fff!important;box-shadow:0 0 0 .5px rgba(0,0,0,.08)!important;padding:12px!important;min-width:0}
+html.ios body:not(#_i) .rp-k>div:first-child{grid-column:1/-1}
+html.ios body:not(#_i) .rp-k b{font-size:24px!important}
+
+/* bảng thông báo trên điện thoại: nút bo vừa, thẻ trắng */
+html.ios body:not(#_i) .npanel .np-a button,html.ios body:not(#_i) .npanel .np-a a{border-radius:999px!important;min-height:32px!important;font-size:14px!important}
+html.ios body:not(#_i) .npanel .np-i{border-radius:14px!important;background:#fff!important;box-shadow:0 0 0 .5px rgba(0,0,0,.08)!important;border:0!important}
+html.ios body:not(#_i) .npanel .np-i.bad{box-shadow:inset 3px 0 0 var(--ired),0 0 0 .5px rgba(0,0,0,.08)!important}
+}

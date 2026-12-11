@@ -66,4 +66,4 @@ html .kb .kc .mn:not(#_a){min-width:34px;min-height:34px}
 /* điện thoại: ô Tìm chỉ còn biểu tượng để chừa chỗ cho chữ Chung / Riêng */
 @media (max-width:640px){html header.top #btnFind:not(#_f){width:36px;min-width:36px;padding:0;justify-content:center}html header.top #btnFind .st-lb,html header.top #btnFind span:not(.svi){display:none!important}html header.top #btnFind .svi{margin:0}.space button{padding:4px 8px}}
 /* giao diện Mặc định: chữ xanh trên nền tím nhạt đậm thêm cho đạt 4.5:1 */
-html.ios:not(.th-navy):not(.th-dao):not(.th-vang) #fMine:not(.on):not(#_x),html.ios:not(.th-navy):not(.th-dao):not(.th-vang) .vv-pool b{color:#0052AD!important}
+html.ios #fMine:not(.on):not(#_x),html.ios .vv-pool b{color:#0052AD!important}
