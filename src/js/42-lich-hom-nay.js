@@ -59,7 +59,7 @@ function calItems(from,to){
   calPool().forEach(j=>{const nm=custShort(j);
     if(/^\d{4}-\d{2}-\d{2}/.test(j.pickAt||"")){const d=j.pickAt.slice(0,10),hm=j.pickAt.slice(11,16),si=stIdx(j.status),done=!isOpen(j.status)||si>vd,run=j.status==="Đang vận chuyển";
       put(d,{t:"xe",ord:1,tm:hm||"99",a:(hm||"Trong ngày")+(done?" · đã giao":run?" · đang chạy":""),b:nm,j,done})}
-    dueAll(j).forEach(x=>put(x.d,{t:x.days<=0?"do":"cam",ord:0,tm:"",a:x.k==="lfd"?"Hết lưu bãi":x.k==="det"?"Trả rỗng":"Cut-off",b:nm,j}));
+    dueAll(j).forEach(x=>put(x.d,{t:x.days<=0?"do":"cam",ord:0,tm:"",a:x.k==="lfd"?"Hết lưu bãi":x.k==="det"?"Trả rỗng":x.k==="ktcn"?"Nộp KTCN":"Cut-off",b:nm,j}));
     if(j.deadline&&isOpen(j.status))put(j.deadline,{t:"job",ord:0,tm:"",a:"Hạn xử lý",b:nm,j});
     (j.reminders||[]).forEach(r=>{if(!r.at)return;const dt=new Date(r.at),hm=dt.toTimeString().slice(0,5);
       put(isoD(dt),{t:"hen",ord:1,tm:hm,a:hm+(r.note?" · "+String(r.note).slice(0,60):""),b:nm,j,done:!!r.sent&&r.at<Date.now()})})});
@@ -110,18 +110,19 @@ function calTk(){const C=calTkCols(),last=Math.max(0,...calPool().map(j=>(j.tkCh
 /* ---------- Cần xử lý ngay: mỗi job một dòng, lý do gấp nhất, một nút ---------- */
 function calHot(){const D=todayData(),seen=new Set(),rows=[],g=k=>(D.G.find(x=>x.k===k)||{js:[]}).js,vd=stIdx("Đang vận chuyển");
   const R={
-    dem:j=>{const x=dueNext(j),vc=svcOf(j)!=="HQ",noCar=vc&&!j.pickAt&&stIdx(j.status)<vd;return {lv:x.days<=0?"bad":"warn",why:x.short+(noCar?", chưa có xe":""),act:canEdit()?(noCar?{k:"pick",lb:"Đặt giờ xe"}:x.k==="det"?{k:"empty",lb:"Đã trả rỗng"}:null):null}},
+    dem:j=>{const x=contDue(j),vc=svcOf(j)!=="HQ",noCar=vc&&!j.pickAt&&stIdx(j.status)<vd;return {lv:x.days<=0?"bad":"warn",why:x.short+(x.fee?" · ước "+feeShort(x.fee):"")+(noCar?", chưa có xe":""),act:canEdit()?(noCar?{k:"pick",lb:"Đặt giờ xe"}:x.k==="det"?{k:"empty",lb:"Đã trả rỗng"}:null):null}},
     ln:j=>({lv:laneOfJ(j)==="Đỏ"?"bad":"warn",why:"Luồng "+laneOfJ(j).toLowerCase()+", chưa thông quan",act:canEdit()&&remOn(j)?{k:"hen",lb:laneOfJ(j)==="Đỏ"?"Hẹn kiểm hoá":"Nhắc nộp CT"}:null}),
     od:j=>{const s=odState(j);return {lv:"bad",why:"Quá hạn xử lý"+(s==="none"?", chưa ghi lý do":s==="pend"?", lý do chờ duyệt":""),act:s==="pend"&&boss()?{k:"open",lb:"Duyệt lý do"}:s==="none"&&canEdit()?{k:"lydo",lb:"Ghi lý do"}:null}},
     kt:j=>({lv:"warn",why:`Tờ khai đứng yên ${Math.round((Date.now()-j.tkCheck.since)/3600e3)} giờ`,act:null}),
     mv:j=>({lv:"warn",why:"Thông quan, chưa lấy mã vạch",act:canEdit()?{k:"mv",lb:"Đã lấy mã vạch"}:null}),
-    tq:j=>({lv:"ok",why:"Đã thông quan, chờ chuyển bước",act:null,nx:canEdit()?tkNext(j):null}),
+    tq:j=>({lv:"ok",why:tqWhy(j),act:null,nx:canEdit()?tkNext(j):null}),
+    ktcn:j=>({lv:dayDiff(ktcnDue(j))<=3?"bad":"warn",why:ktcnWhy(j),act:canEdit()?{k:"ktcn",lb:"Đã nộp KTCN"}:null}),
     st:j=>({lv:"warn",why:"Trễ bước "+(SHORT[j.status]||j.status),act:null}),
     due:j=>({lv:"warn",why:"Đến hạn xử lý hôm nay",act:null}),
     blk:j=>({lv:"warn",why:"Vướng: "+j.blocker,act:null}),
     ret:j=>({lv:"bad",why:"Bị trả về: "+j.returnNote,act:null}),
     urg:j=>({lv:"bad",why:"Lô đánh dấu gấp",act:null})};
-  [["dem0",g("dem").filter(j=>dueNext(j).days<=0)],["ln",g("ln")],["od",g("od")],["kt",g("kt")],["mv",g("mv")],["tq",g("tq")],["dem",g("dem")],["st",g("st")],["due",g("due")],["blk",g("blk")],["ret",g("ret")],["urg",g("urg")]]
+  [["dem0",g("dem").filter(j=>contDue(j).days<=0)],["ktcn",g("ktcn")],["ln",g("ln")],["od",g("od")],["kt",g("kt")],["mv",g("mv")],["tq",g("tq")],["dem",g("dem")],["st",g("st")],["due",g("due")],["blk",g("blk")],["ret",g("ret")],["urg",g("urg")]]
     .forEach(([k,js])=>js.forEach(j=>{if(seen.has(j.id))return;seen.add(j.id);rows.push(Object.assign({j,k:k==="dem0"?"dem":k},R[k==="dem0"?"dem":k](j)))}));
   return {rows,tags:D.tags,pay:boss()?g("pay"):[]}}
 function calHotHtml(H,cls){const MAX=6,L=S.calHotAll?H.rows:H.rows.slice(0,MAX);
@@ -142,7 +143,8 @@ const tdFirst=n=>{const w=nmClean(n||"").trim().split(/\s+/);return w[w.length-1
 const tdAv=j=>{const m=whoOf(j);if(!m||!team())return "";const n=whoName(m);return `<span class="av" style="background:${avColor(m)}" title="${esc(n)}" aria-label="Người giữ: ${esc(n)}">${esc((tdFirst(n)[0]||"?").toUpperCase())}</span>`};
 /* câu việc cần làm (động từ trước), lý do để ở dòng dưới */
 function tdTask(r){const j=r.j;
-  if(r.k==="dem"){const x=dueNext(j)||{};return x.k==="det"?"Trả rỗng cont"+(j.cont?" "+String(j.cont).split(/[,;\n]/)[0].trim():""):x.k==="cutoff"?"Hạ hàng trước giờ cut-off":r.act&&r.act.k==="pick"?"Đặt xe kéo hàng ra khỏi bãi":"Kéo hàng ra trước khi hết lưu bãi"}
+  if(r.k==="ktcn")return "Nộp kết quả kiểm tra chuyên ngành cho hải quan";
+  if(r.k==="dem"){const x=contDue(j)||{};return x.k==="det"?"Trả rỗng cont"+(j.cont?" "+String(j.cont).split(/[,;\n]/)[0].trim():""):x.k==="cutoff"?"Hạ hàng trước giờ cut-off":r.act&&r.act.k==="pick"?"Đặt xe kéo hàng ra khỏi bãi":"Kéo hàng ra trước khi hết lưu bãi"}
   if(r.k==="ln")return laneOfJ(j)==="Đỏ"?"Hẹn hải quan kiểm hoá tờ khai luồng đỏ":"Nộp chứng từ giấy tờ khai luồng vàng";
   if(r.k==="od"){const s=odState(j);return s==="pend"?(boss()?"Duyệt lý do lô quá hạn":"Chờ duyệt lý do lô quá hạn"):s==="none"?"Ghi lý do lô quá hạn xử lý":"Đẩy lô quá hạn xử lý"}
   if(r.k==="kt")return "Hỏi hải quan vì sao tờ khai đứng yên";
@@ -269,5 +271,6 @@ document.addEventListener("click",e=>{if(S.view!=="today")return;
   if(e.target.closest("[data-calhotall]")){S.calHotAll=!S.calHotAll;renderMain();return}
   if(e.target.closest("[data-calhotopen]")){S.calHotOpen=!S.calHotOpen;renderMain();return}
   if(e.target.closest("[data-calpay]")){S.view="report";renderAll(true);return}
-  const ta=e.target.closest("[data-tdact]");if(ta&&["pick","empty"].includes(ta.dataset.tdact)){e.stopImmediatePropagation();const j=S.all.find(x=>x.id===ta.dataset.id);if(!j)return;if(!canEdit()){viewWarn();return}
+  const ta=e.target.closest("[data-tdact]");if(ta&&ta.dataset.tdact==="ktcn"){e.stopImmediatePropagation();const j=S.all.find(x=>x.id===ta.dataset.id);if(j)ktcnMark(j);return}
+  if(ta&&["pick","empty"].includes(ta.dataset.tdact)){e.stopImmediatePropagation();const j=S.all.find(x=>x.id===ta.dataset.id);if(!j)return;if(!canEdit()){viewWarn();return}
     if(ta.dataset.tdact==="pick")calPick(j);else{j.emptyAt=TODAY();logH(j,{kind:"note",note:"Đã trả rỗng "+dmy(j.emptyAt)});queueSave(j);renderAll(true);toast("Đã ghi trả rỗng "+j.code)}}},true);

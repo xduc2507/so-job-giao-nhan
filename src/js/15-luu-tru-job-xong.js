@@ -199,7 +199,7 @@ function lateBox(j){const st0=lateState(j);if(!st0)return "";const inner=lateBox
   return `<details class="lbox-d ${cls}" data-lbid="${esc(j.id)}"${open?" open":""}><summary>${svi("warn")}Trễ ${lateDays(j)} ngày ở “${esc(j.status)}”<span class="lb-m">${esc(sm)}</span></summary>${inner}</details>`}
 function lateBox0(j){
   let st=lateState(j);if(!st)return "";const a=j.lateAck||{},nx=nextStage(j)||"bước sau";const editing=S.lateEdit===j.id&&st==="pend";if(editing)st="none";
-  const head=`Trễ ${lateDays(j)} ngày ở “${esc(j.status)}” (vào bước ${hm(j.stageAt)}, mốc ${num(S.stall[j.status])} ngày, báo lúc 00:00 mỗi ngày, không tính Chủ nhật)`;
+  const head=`Trễ ${lateDays(j)} ngày ở “${esc(j.status)}” (vào bước ${hm(j.stageAt)}, mốc ${num(S.stall[j.status])} ngày, báo lúc 00:00 mỗi ngày, không tính Chủ nhật và ngày nghỉ lễ)`;
   if(st==="ok")return `<div class="lbox ok"><h4>${head}</h4><div>Đã duyệt lý do: <b>${esc(a.reason)}</b> · ${esc(a.byName||"")} ghi ${hm(a.at)}, ${esc(a.approvedByName||"chủ sổ")} duyệt ${hm(a.approvedAt)}. Hỏi lại lúc ${hm(nextAsk(a.approvedAt||0))} nếu chưa chuyển bước.</div></div>`;
   if(st==="pend")return `<div class="lbox pend"><h4>${head} · lý do chờ duyệt</h4><div>Lý do: <b>${esc(a.reason)}</b> · ${esc(a.byName||"")} ghi ${hm(a.at)}</div>
     <div class="lrow">${boss()?`<button class="sm primary" data-act="lateOk">Duyệt</button><button class="sm ghost danger" data-act="lateNo">Không duyệt</button>`:`<span style="color:var(--muted)">Cảnh báo hết khi chủ sổ duyệt.</span>`}<button class="sm ghost" data-act="lateEdit">Sửa lý do</button></div></div>`;

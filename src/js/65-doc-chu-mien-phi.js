@@ -77,7 +77,7 @@ function tkNext(j){const c=j.tkCheck;if(!c||!c.ok||!isOpen(j.status))return null
   else if(st==="Đang khai báo")t="Đã truyền tờ khai";
   return t&&stIdx(t)>stIdx(st)?t:null}
 function tkSugHtml(j){const t=tkNext(j);if(!t||!canEdit())return "";const c=j.tkCheck;
-  const why=RE_TQ.test(c.status||"")?`Tờ khai đã ${esc(String(c.status).toLowerCase())}${c.lane?" (luồng "+esc(c.lane)+")":""}`:c.lane?`Tờ khai đã phân luồng ${esc(c.lane.toLowerCase())}`:"Tờ khai đã có trên hệ thống hải quan";
+  const why=RE_TQ.test(c.status||"")?`Tờ khai đã ${esc(String(c.status).toLowerCase())}${c.lane?" (luồng "+esc(c.lane)+")":""}${tqKind(c.status)==="bq"?", chưa thông quan: còn nộp kết quả KTCN":tqKind(c.status)==="gp"?", chưa thông quan":""}`:c.lane?`Tờ khai đã phân luồng ${esc(c.lane.toLowerCase())}`:"Tờ khai đã có trên hệ thống hải quan";
   return `<div class="tk-sug">${svi("okc")}<span>${why}.</span><button type="button" class="primary sm" data-st="${esc(t)}">→ ${esc(t)}</button></div>`}
 /* ---------- mã vạch: tờ khai thông quan / có mã vạch mà chưa lấy thì nhắc; lấy xong thì đánh dấu ---------- */
 const mvTq=j=>{const c=j.tkCheck;return !!(c&&c.ok&&(c.mv||RE_TQ.test(c.status||"")))};

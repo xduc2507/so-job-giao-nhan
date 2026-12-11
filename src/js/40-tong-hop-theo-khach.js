@@ -123,17 +123,33 @@ document.addEventListener("change",e=>{if(e.target.id==="fWho")whoSet(e.target.v
 {const _rm=renderMain;renderMain=function(){const r=_rm.apply(this,arguments);try{whoSeat()}catch(e){}return r}}
 /* ---------- Hôm nay: việc cần làm trước, gom ở một chỗ ---------- */
 S.todayAll=null; // null = mặc định (chủ sổ: cả nhóm; nhân viên: của tôi)
-const RE_TQ=/thông quan|giải phóng|mang hàng về/i;
+const RE_TQ=/thông quan|giải phóng|mang hàng về|bảo quản/i; // hàng được đi (lấy mã vạch, điều xe)
+/* 12/12/2026: tách loại. "bq" mang hàng về bảo quản: CHƯA thông quan, còn phải nộp kết quả kiểm tra chuyên ngành (KTCN);
+   "gp" giải phóng hàng: chưa thông quan, chờ xác định thuế; "tq" thông quan thật. */
+const tqKind=s=>{s=String(s||"");return /bảo quản|mang hàng về/i.test(s)?"bq":/giải phóng/i.test(s)?"gp":/thông quan/i.test(s)?"tq":""};
+/* hạn nộp kết quả KTCN: tính theo ngày lịch từ lúc thấy "mang hàng về bảo quản" (số ngày chủ sổ đặt, mặc định 30) */
+const ktcnDue=j=>j&&j.bqAt&&!j.ktcnDone?ymd(new Date(j.bqAt+(S.ktcnDays||30)*864e5)):"";
+const contDue=j=>dueAll(j).find(x=>x.k!=="ktcn")||null;
+const tqWhy=j=>{const k=tqKind(j.tkCheck&&j.tkCheck.status);return k==="bq"?"Mang về bảo quản (chưa thông quan)"+(ktcnDue(j)?", nộp KTCN trước "+dmy(ktcnDue(j)):""):k==="gp"?"Giải phóng hàng (chưa thông quan)":"Đã thông quan, chờ chuyển bước"};
+const ktcnWhy=j=>{const d=ktcnDue(j),n=dayDiff(d);return `Nộp KTCN ${n<0?"quá hạn "+(-n)+" ngày":n===0?"hạn hôm nay":"còn "+n+" ngày"} (${dmy(d)})`};
+async function ktcnMark(j){if(!canEdit()){viewWarn();return}
+  const ok=await ask({title:"Đã nộp kết quả kiểm tra chuyên ngành?",text:`${j.code}: xác nhận đã nộp kết quả KTCN cho hải quan. App thôi nhắc hạn ${dmy(ktcnDue(j))}.`,ok:"Đã nộp"});if(!ok)return;
+  j.ktcnDone=Date.now();logH(j,{kind:"note",note:"Đã nộp kết quả kiểm tra chuyên ngành"});queueSave(j);renderAll(S.sel===j.id);toast("Đã ghi nộp KTCN "+j.code,{kind:"ok"})}
+function bqMark(j,status){const k=tqKind(status);
+  if(k==="bq"&&!j.bqAt&&!j.ktcnDone){j.bqAt=Date.now();logH(j,{kind:"note",note:`Mang hàng về bảo quản: hạn nộp kết quả kiểm tra chuyên ngành ${dmy(ktcnDue(j))}`});return true}
+  if(k==="tq"&&j.bqAt&&!j.ktcnDone){j.ktcnDone=Date.now();logH(j,{kind:"note",note:"Tờ khai đã thông quan: xong phần kết quả kiểm tra chuyên ngành"});return true}
+  return false}
 function todayData(){
   const all=S.todayAll??boss(),T=TODAY();
   const pool=S.jobs.filter(j=>isOpen(j.status)&&(all||!team()||whoOf(j)===me()));
   const tqDone=j=>(HQWAIT.includes(j.status)||j.status==="Đang khai báo")&&j.tkCheck&&j.tkCheck.ok&&RE_TQ.test(j.tkCheck.status||"");
   const G=[
-    {k:"tq",ic:svi("okc"),t:"Đã thông quan, chờ chuyển bước",d:"Lấy mã vạch, điều xe hoặc làm bảng kê",js:pool.filter(tqDone),cls:"ok"},
+    {k:"tq",ic:svi("okc"),t:"Hàng đã được đi, chờ chuyển bước",d:"Thông quan, giải phóng hàng hoặc mang về bảo quản: lấy mã vạch, điều xe hoặc làm bảng kê",js:pool.filter(tqDone),cls:"ok",why:j=>tqWhy(j)},
+    {k:"ktcn",ic:svi("file"),t:"Hạn nộp kết quả kiểm tra chuyên ngành",d:"Hàng đã mang về bảo quản, chưa thông quan. Nộp kết quả KTCN cho hải quan trước hạn, trễ thì khách có thể bị cấm mang hàng về bảo quản",js:pool.filter(j=>{const d=ktcnDue(j);return d&&dayDiff(d)<=7}).sort((a,b)=>dayDiff(ktcnDue(a))-dayDiff(ktcnDue(b))),cls:"bad",why:j=>ktcnWhy(j),act:j=>canEdit()?{k:"ktcn",lb:"✓ Đã nộp KTCN"}:null},
     {k:"ln",ic:svi("stop"),t:"Luồng đỏ / vàng: chưa thông quan",d:"Đỏ: hẹn lịch kiểm hoá, báo khách chuẩn bị hàng. Vàng: nộp bộ chứng từ giấy cho hải quan",js:pool.filter(j=>laneOfJ(j)&&(HQWAIT.includes(j.status)||j.status==="Đang khai báo")&&!tqDone(j)&&!(j.tkCheck&&RE_TQ.test(j.tkCheck.status||""))).sort((a,b)=>(laneOfJ(a)==="Đỏ"?0:1)-(laneOfJ(b)==="Đỏ"?0:1)),cls:"bad",why:j=>"Luồng "+laneOfJ(j).toLowerCase(),act:j=>canEdit()&&remOn(j)?{k:"hen",lb:laneOfJ(j)==="Đỏ"?"⏰ Hẹn kiểm hoá":"⏰ Nhắc nộp chứng từ"}:null},
     {k:"kt",ic:svi("hour"),t:"Tờ khai đứng yên quá 24 giờ",d:"Cùng một trạng thái hải quan hơn 24 giờ: hỏi hải quan hoặc kho bãi xem vướng gì",js:pool.filter(j=>tkStuck(j)),cls:"warn",why:j=>`${j.tkCheck.status} · ${Math.round((Date.now()-j.tkCheck.since)/3600e3)} giờ`},
     {k:"mv",ic:svi("pkg"),t:"Thông quan, chưa lấy mã vạch",d:"Lấy mã vạch rồi bấm “Đã lấy mã vạch”",js:pool.filter(j=>mvMissing(j)&&!tqDone(j)),cls:"warn",act:j=>canEdit()?{k:"mv",lb:"✓ Đã lấy mã vạch"}:null},
-    {k:"dem",ic:svi("alarm"),t:"Sắp hết hạn lưu bãi / trả rỗng / cut-off",d:"Còn 2 ngày trở xuống hoặc đã quá: điều xe, trả rỗng hoặc báo khách",js:pool.filter(j=>{const d=dueNext(j);return d&&d.days<=2}).sort((a,b)=>dueNext(a).days-dueNext(b).days),cls:"bad",why:j=>dueNext(j).text},
+    {k:"dem",ic:svi("alarm"),t:"Sắp hết hạn lưu bãi / trả rỗng / cut-off",d:"Còn 2 ngày trở xuống hoặc đã quá: điều xe, trả rỗng hoặc báo khách",js:pool.filter(j=>{const d=contDue(j);return d&&d.days<=2}).sort((a,b)=>contDue(a).days-contDue(b).days),cls:"bad",why:j=>{const x=contDue(j);return x.text+(x.fee?" · ước "+feeShort(x.fee)+" phí lưu":"")}},
     {k:"od",ic:svi("warn"),t:"Trễ hạn xử lý",d:"Đã qua hạn xử lý: ghi lý do hoặc gia hạn",js:pool.filter(j=>isOverdue(j)),cls:"bad",why:j=>{const s=odState(j),a=j.odAck||{};return s==="pend"?"Lý do chờ duyệt: "+a.reason:s==="ok"?"Lý do đã duyệt: "+a.reason:""},act:j=>{const s=odState(j);return s==="pend"&&boss()?{k:"open",lb:"Duyệt lý do"}:s==="none"&&canEdit()?{k:"lydo",lb:"✎ Ghi lý do"}:null}},
     {k:"due",ic:svi("alarm"),t:"Đến hạn hôm nay",d:"",js:pool.filter(j=>j.deadline===T)},
     {k:"st",ic:svi("hour"),t:"Trễ bước",d:"Nằm ở một bước quá số ngày cho phép",js:pool.filter(j=>!isOverdue(j)&&isLate(j)),cls:"warn"},
@@ -154,6 +170,7 @@ async function tdReason(j){ // Hôm nay → Ghi lý do quá hạn: dùng chung l
   if(!v)return;odAckSave(j,String(v.r||"").trim().slice(0,200),String(v.d||"").trim())}
 document.addEventListener("click",e=>{if(S.view!=="today")return;
   const ta=e.target.closest("[data-tdact]");if(ta){const j=S.all.find(x=>x.id===ta.dataset.id);if(!j)return;if(!canEdit()){viewWarn();return}const k=ta.dataset.tdact;
+    if(k==="ktcn"){ktcnMark(j);return}
     if(k==="lydo")tdReason(j);else if(k==="open"){S.view="board";openJobAny(j.id)}else if(k==="mv"){mvMark(j,true);renderAll(true);toast("Đã đánh dấu lấy mã vạch "+j.code)}else if(k==="hen")remAdd(j,laneOfJ(j)==="Đỏ"?"Kiểm hoá tờ khai "+(j.tkNo||"")+": báo khách chuẩn bị hàng":"Nộp bộ chứng từ giấy tờ khai "+(j.tkNo||""));return}
   const nx=e.target.closest("[data-tdnx]");if(nx){const j=S.all.find(x=>x.id===nx.dataset.tdnx);if(j&&tkNext(j)===nx.dataset.to){nx.disabled=true;moveAndRender(j,nx.dataset.to)}return}
   const o=e.target.closest("[data-tdopen]");if(o){S.view="board";openJobAny(o.dataset.tdopen);return}
@@ -244,3 +261,4 @@ function rpLoad(){
     ${R.map(r=>`<tr><td><button type="button" class="sumlink" data-rpwho="${esc(r.m)}">${svi("user")}${esc(r.m?whoName(r.m):"Chưa giao")}</button></td><td class="num"><b>${r.n}</b></td><td style="width:30%"><span class="ldbar"><i style="width:${Math.round(r.n/mx*100)}%"></i></span></td><td class="num${r.od?" bad":""}">${r.od||""}</td><td class="num${r.st?" warn":""}">${r.st||""}</td><td class="num">${r.urg||""}</td><td class="num">${r.blk||""}</td></tr>`).join("")}
     </tbody></table></div>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-rpwho]");if(!b)return;S.view="board";whoSet(b.dataset.rpwho)});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ktcndone]");if(!b)return;e.preventDefault();const j=S.all.find(x=>x.id===b.dataset.ktcndone);if(j)ktcnMark(j)});

@@ -49,6 +49,7 @@ renderAll(true);
     const by=d.exists?d.data().byType:null;
     S.tpl=Object.assign(JSON.parse(JSON.stringify(DEFAULT_TPL)),by?JSON.parse(JSON.stringify(by)):{});
     S.stall=Object.assign({...DEFAULT_STALL},d.exists&&d.data().stall?JSON.parse(JSON.stringify(d.data().stall)):{});
+    holiSet(d.exists&&Array.isArray(d.data().holidays)?d.data().holidays:DEFAULT_HOLI);S.ktcnDays=d.exists&&num(d.data().ktcnDays)>0?num(d.data().ktcnDays):30;
     if(!(d.exists&&d.data().stallV2)){STRICT.forEach(k=>S.stall[k]=DEFAULT_STALL[k]);if(boss()&&d.exists)saveTpl()}
     if(S.view==="board"||S.view==="plan")renderMain();
     if(S.view==="tpl")renderMain();renderDetail();

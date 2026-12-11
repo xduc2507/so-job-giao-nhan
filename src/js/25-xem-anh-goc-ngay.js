@@ -265,8 +265,9 @@ function lotSec(j){
       ${truck?LF("cbm","Số khối (m³)",j.cbm,"VD: 12,5"):LF("yard","Bãi hạ cont",j.yard,"VD: Phước Long")}
       ${truck?"":`<div class="fld seg w2"><span>Hoàn cược</span>${chips2("deposit",["Chưa hoàn","Đã hoàn","Không có cược"],j.deposit||"",["Chưa hoàn","Đã hoàn","Không cược"])}</div>`}</div>${hq||truck?"":contEd(j)}`;
   const xk=j.type==="Khai HQ xuất",dn=dueNext(j);
-  const dueBlk=truck?"":`<div class="sub due-h">Hạn cont${dn?` <span class="due-l ${dn.cls}">${svi("alarm")}${esc(dn.text)}</span>`:""}</div>
-    <div class="lg cg">${xk?LF("cutoff","Cut-off",j.cutoff,"","","date"):LF("lfd","Hạn lưu bãi (miễn phí cuối)",j.lfd,"","","date")}${LF("det","Hạn trả rỗng",j.det,"","","date")}${LF("emptyAt","Đã trả rỗng ngày",j.emptyAt,"","","date")}</div>`;
+  const cd=contDue(j);
+  const dueBlk=truck?"":`<div class="sub due-h">Hạn cont${cd?` <span class="due-l ${cd.cls}">${svi("alarm")}${esc(cd.text)}</span>`:""}${cd&&cd.fee?` <span class="due-l bad due-fee2" title="${contN(j)} cont × ${fmt(num(j.demRate),"VND")} đ × ${-cd.days} ngày quá hạn. Chỉ là ước, không phải hoá đơn.">Ước phí lưu ${fmt(cd.fee,"VND")} đ</span>`:""}</div>
+    <div class="lg cg">${xk?LF("cutoff","Cut-off",j.cutoff,"","","date"):LF("lfd","Hạn lưu bãi (miễn phí cuối)",j.lfd,"","","date")}${LF("det","Hạn trả rỗng",j.det,"","","date")}${LF("emptyAt","Đã trả rỗng ngày",j.emptyAt,"","","date")}${xk?"":LF("demRate","Phí lưu ước / cont / ngày (đ)",num(j.demRate)?fmt(num(j.demRate),"VND"):"",demHint(j))}</div>`;
   const mineBlk=spaceOn()&&isMine(j)?`<div class="sub">Việc riêng · thu chi</div>
     <div class="row1"><b>Thực hiện</b>${chips2("doer",["R","Tuấn","CHUNG THÁNG"],j.doer||"",["Tự trình HQ","Tuấn","CHUNG THÁNG"])}</div>
     <div class="g2">${LF("qty","Số lượng (cont / kiện)",j.qty,"VD: 2")}${LF("debitAmount","Thu (đ)",num(j.debitAmount)?fmt(j.debitAmount,"VND"):"","VD: 500.000")}${LF("cost","Chi (đ)",j.cost?fmt(j.cost,"VND"):"","VD: 300.000")}</div>

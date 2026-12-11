@@ -263,7 +263,7 @@ async function mstFindJob(j,force,btn){const m=String(j.mst||"").replace(/[^\d-]
 D.addEventListener("change",e=>{if(e.target.dataset.f!=="mst")return;const j=cur();if(j)setTimeout(()=>{mstAutoNow(j);mstFindJob(j,false)},300)});
 D.addEventListener("change",e=>{const t=e.target;if(t.dataset.f!=="tkNo")return;const j=cur();if(!j)return;
   const v=String(t.value).replace(/\D/g,"");if(/^\d{11}$/.test(v)){t.value=v+"0";j.tkNo=v+"0";queueSave(j);toast("Số tờ khai 11 số: đã thêm số 0 ở cuối (bản gốc). Bấm Kiểm tra trạng thái để dò lần sửa mới nhất.")}});
-const LISTF=["vehicle","yard","cbm","title","fwd","company","deadline","priority","type","mode","pol","pod","debitAmount","debitCurrency","service","blocker","bl","cont","lane","deposit","tkNo","truck","carrier","cargo"];
+const LISTF=["vehicle","yard","cbm","title","fwd","company","deadline","priority","type","mode","pol","pod","debitAmount","debitCurrency","service","blocker","bl","cont","lane","deposit","tkNo","truck","carrier","cargo","demRate","lfd","det","emptyAt","cutoff"];
 function syncStages(j){const b=D.querySelector("#stagebar");if(b)b.innerHTML=stagesHtml(j)}
 D.addEventListener("input",e=>{
   if(e.target.id==="chatTxt"){const j=cur();if(j)S.chatDraft[j.id]=e.target.value;return}
@@ -273,6 +273,7 @@ D.addEventListener("input",e=>{
     if(f==="vat")v=num(v);
     if(f==="cost")v=roundMoney(num(String(v).replace(/[.,\s]/g,"")),"VND");
     if(f==="debitAmount")v=roundMoney(num(String(v).replace(/[.,\s]/g,"")),"VND");
+    if(f==="demRate")v=roundMoney(num(String(v).replace(/[.,\s]/g,"")),"VND")||"";
     j[f]=v;
     if(f==="debitDate"&&v&&isOpen(j.status)&&stIdx(j.status)<stIdx("Nhập Ksmart")){setStatus(j,"Nhập Ksmart","auto","Điền ngày gửi debit");syncStages(j)}
     if(f==="paidDate"&&v&&isOpen(j.status)){if(needDeposit(j)&&!["Đã hoàn","Không có cược"].includes(j.deposit))toast("Đã ghi ngày trả. Lô có vận chuyển chưa hoàn cược nên chưa chuyển Hoàn thành.");else{setStatus(j,DONE,"auto","Điền ngày khách trả");renderDetail(true)}}
@@ -307,3 +308,13 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   S.tEdit=j.id+":"+b.dataset.tedit;renderDetail(true);const x=document.getElementById("t-"+b.dataset.tedit);if(x){x.focus();x.setSelectionRange(x.value.length,x.value.length)}});
 D.addEventListener("keydown",e=>{if(e.target.dataset&&e.target.dataset.t!==undefined&&(e.key==="Enter"||e.key==="Escape")&&!e.isComposing){e.preventDefault();e.target.blur()}});
 D.addEventListener("focusout",e=>{if(!(e.target.dataset&&e.target.dataset.t!==undefined))return;const k=S.tEdit;setTimeout(()=>{if(S.tEdit===k&&!document.activeElement?.closest(".task.ed"))tEditEnd()},180)});
+/* ngày nghỉ lễ: đọc khi rời ô (không đọc giữa lúc đang gõ) */
+/* Ngày nghỉ lễ, Tết + hạn nộp KTCN (12/12/2026): chủ sổ sửa trong Cài đặt (static-shim gọi sojobHoli vào ô #sj-holi) */
+window.sojobHoli=el=>{if(!boss()||!S.loaded){el.textContent="Chỉ chủ sổ sửa được.";return}
+  el.innerHTML=`<p>Những ngày này không tính vào số ngày trễ (giống Chủ nhật), và không gửi nhắc 8 giờ sáng. Mỗi dòng một ngày, hoặc một khoảng như <code>04/02/2027 - 10/02/2027</code>. Hạn lưu bãi, trả rỗng vẫn đếm đủ ngày vì hãng tàu tính phí cả ngày lễ.</p>
+  <textarea id="holiTxt" rows="${Math.max(5,holiText().split("\n").length+1)}" placeholder="01/01/2027" aria-label="Ngày nghỉ lễ, Tết">${esc(holiText())}</textarea>
+  <label class="fld ktcn-d"><span>Hạn nộp kết quả kiểm tra chuyên ngành sau khi mang hàng về bảo quản (ngày)</span><input id="ktcnD" type="number" min="1" max="120" step="1" inputmode="numeric" value="${esc(S.ktcnDays||30)}"></label>`;
+  const t=el.querySelector("#holiTxt"),k=el.querySelector("#ktcnD");
+  t.addEventListener("change",()=>{const o=holiParse(t.value);holiSet(o.L);saveTpl();t.value=holiText();renderAll();
+    toast(o.bad.length?"Không hiểu dòng: "+o.bad.slice(0,3).join(", ")+". Các dòng khác đã lưu.":"Đã lưu "+o.L.length+" ngày nghỉ.",o.bad.length?{kind:"warn"}:{kind:"ok"})});
+  k.addEventListener("change",()=>{const n=Math.round(num(k.value));if(n>=1&&n<=120){S.ktcnDays=n;saveTpl();renderAll();toast("Hạn nộp KTCN: "+n+" ngày",{kind:"ok"})}else k.value=S.ktcnDays||30})};

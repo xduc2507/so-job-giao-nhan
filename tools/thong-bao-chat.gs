@@ -205,7 +205,13 @@ function guiToi(mails, title, body, data, link, tag) { // gửi 1 thông báo t�
 }
 function homNay() { return Utilities.formatDate(new Date(), TZ, "yyyy-MM-dd"); }
 function dm(s) { return s ? s.slice(8, 10) + "/" + s.slice(5, 7) : ""; }
-var RE_TQ = /thông quan|giải phóng|mang hàng về/i;
+var RE_TQ = /thông quan|giải phóng|mang hàng về|bảo quản/i; // hàng được đi (lấy mã vạch, điều xe)
+/* 12/12/2026: tách loại. "bq" mang hàng về bảo quản: CHƯA thông quan, còn phải nộp kết quả kiểm tra chuyên ngành (KTCN);
+ * "gp" giải phóng hàng: chưa thông quan, chờ xác định thuế; "tq" thông quan thật. Giống tqKind trong app. */
+function tqKind_(s) { s = String(s || ""); return /bảo quản|mang hàng về/i.test(s) ? "bq" : /giải phóng/i.test(s) ? "gp" : /thông quan/i.test(s) ? "tq" : ""; }
+function caiDat_() { var m = docFs("meta/templates") || {}; return { nghi: Array.isArray(m.holidays) ? m.holidays : [], ktcn: Number(m.ktcnDays) > 0 ? Number(m.ktcnDays) : 30 }; }
+function soCont_(j) { var c = String(j.cont || ""), n = (c.match(/[A-Z]{4}\d{7}/gi) || []).length; if (n) return n; var m = c.match(/(\d+)\s*[x×]\s*(20|40|45)/gi); return m ? m.reduce(function (a, x) { return a + (Number(x.match(/\d+/)[0]) || 0); }, 0) || 1 : 1; }
+function tien_(v) { return v >= 1e6 ? (Math.round(v / 1e5) / 10).toLocaleString("vi-VN") + " triệu" : Math.round(v / 1e3) + " nghìn"; }
 /* Thông báo (12/12/2026): dòng đầu ghi khách + số tờ khai để đọc trên màn khoá khỏi mở app;
  * link có go=chat (mở khung Trao đổi) hoặc go=step (nhấp nháy nút Chuyển bước) để bấm vào là tới đúng chỗ. */
 function dongLo_(j, tk) { return [ctyNgan_(j.company) || j.fwd || "", tk ? "TK " + tk : ""].filter(function (x) { return x; }).join(" · "); }
@@ -217,7 +223,7 @@ function thanLo_(j, tk, them) { return [dongLo_(j, tk), j.title ? String(j.title
  * lần tra bấm tay quá 24 giờ thì thôi, không báo dồn lô cũ. */
 function daBaoTQ_(cu, tk) {
   if (cu && cu.tqBao) return String(cu.tqBao).slice(0, 11) === String(tk).slice(0, 11);
-  if (!cu || !cu.ok || !RE_TQ.test(cu.status || "")) return false;
+  if (!cu || !cu.ok || tqKind_(cu.status) !== "tq") return false;
   return !!cu.auto || Date.now() - (cu.at || 0) > 864e5;
 }
 /* Tình trạng máy chủ (chủ sổ xem ở Cài đặt): mỗi việc tự động ghi lúc bắt đầu (bd) và lúc chạy xong (at, giây chạy, ghi chú).
@@ -244,20 +250,20 @@ var TK_LUOT = 30, TK_HAN = 150e3; // mỗi lượt theo dõi tờ khai: tối đ
 function theoDoiToKhai() {
   var gio = Number(Utilities.formatDate(new Date(), TZ, "H"));
   if (gio < 7 || gio >= 19) return { ok: true, msg: "Ngoài giờ" };
-  var owner = chuSo(), tv = thanhVien(), kq = [], now = Date.now(), KHONG = /không tồn tại/i, boQua = 0, ket = 0;
+  var owner = chuSo(), tv = thanhVien(), kq = [], now = Date.now(), KHONG = /không tồn tại/i, boQua = 0, ket = 0, CD = caiDat_();
   suKhoe_("tk", { bd: now });
   /* Gom các tờ khai cần tra. Tối ưu (2026-12-02, để tra 15 phút/lần mà vẫn trong hạn 90 phút chạy tự động mỗi ngày):
    * - hỏi song song (UrlFetchApp.fetchAll, 10 tờ khai một đợt) thay vì lần lượt;
    * - tờ khai đã thông quan: chỉ tra lại sau 3 giờ;
    * - dò "có bản sửa tiếp không": 1 giờ một lần cho mỗi tờ khai (số đang ghi không tồn tại thì vẫn lùi về bản có thật ngay). */
   var P = [];
-  docHet("jobs").filter(function (j) { return ["Đang khai báo", "Đã truyền tờ khai", "Trình tờ khai cho Hải quan", "Kiểm hóa"].indexOf(j.status) >= 0; }).forEach(function (j) { // từ Đang khai báo (đã có số TK): truyền rồi mà quên chuyển bước vẫn được theo dõi
+  docHet("jobs").filter(function (j) { return ["Đang khai báo", "Đã truyền tờ khai", "Trình tờ khai cho Hải quan", "Kiểm hóa"].indexOf(j.status) >= 0 || (j.bqAt && !j.ktcnDone && j.status !== "Hoàn thành" && j.status !== "Thất bại"); }).forEach(function (j) { // từ Đang khai báo (đã có số TK): truyền rồi mà quên chuyển bước vẫn được theo dõi
     var tk = String(j.tkNo || "").replace(/\D/g, ""), mst = String(j.mst || "").replace(/[^\d-]/g, ""), hq = String(j.hqCode || "").toUpperCase().trim();
     var d = String(j.tkDate || ""), m = d.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/); if (m) d = m[3] + "-" + ("0" + m[2]).slice(-2) + "-" + ("0" + m[1]).slice(-2);
     if ((tk.length !== 12 && tk.length !== 11) || !mst || hq.length !== 4 || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
     if (tk.length === 11) tk += "0"; // chưa ghi lần sửa: bản gốc
     var cu = j.tkCheck || {};
-    if (cu.ok && RE_TQ.test(cu.status || "") && cu.q === tk && now - (cu.at || 0) < 3 * 3600e3 && daBaoTQ_(cu, tk)) { boQua++; return; } // đã thông quan, mới tra trong 3 giờ
+    if (cu.ok && RE_TQ.test(cu.status || "") && cu.q === tk && now - (cu.at || 0) < 3 * 3600e3 && (daBaoTQ_(cu, tk) || (tqKind_(cu.status) !== "tq" && String(cu.bqBao || "").slice(0, 11) === tk.slice(0, 11)))) { boQua++; return; } // đã thông quan, mới tra trong 3 giờ
     P.push({ j: j, tk: tk, base: tk.slice(0, 11), s: Number(tk.slice(11)) || 0, mst: mst, hq: hq, d: d, probe: now - (cu.probeAt || 0) >= 3600e3, o: null, mode: "dau" });
   });
   /* Sửa 2026-12-04 (lượt chạy hay quá 6 phút khi trang tra cứu chậm, mất hết kết quả):
@@ -324,12 +330,19 @@ function theoDoiToKhai() {
                      : { at: Date.now(), q: tk, ok: false, msg: o.msg || "", auto: true };
       moi.probeAt = probe ? Date.now() : (cu.probeAt || 0);
       if (cu.tqBao) moi.tqBao = cu.tqBao; // giữ dấu đã báo thông quan
-      var baoTQ = thongQuan && !daBaoTQ_(cu, tk); if (baoTQ) moi.tqBao = tk; // ghi dấu cùng lần ghi kết quả, báo ở dưới
+      var loai = o.ok ? tqKind_(o.status) : "";
+      if (cu.bqBao) moi.bqBao = cu.bqBao;
+      var baoTQ = thongQuan && loai === "tq" && !daBaoTQ_(cu, tk); if (baoTQ) moi.tqBao = tk; // ghi dấu cùng lần ghi kết quả, báo ở dưới
+      // mang về bảo quản / giải phóng hàng: báo riêng một lần (chưa thông quan); bản cũ đã báo kiểu "thông quan" (có tqBao) thì thôi
+      var baoBQ = thongQuan && loai !== "tq" && String(cu.bqBao || "").slice(0, 11) !== tk.slice(0, 11) && !(cu.tqBao && String(cu.tqBao).slice(0, 11) === tk.slice(0, 11)); if (baoBQ) moi.bqBao = tk;
       // cùng một trạng thái (chưa thông quan) từ lúc nào: quá 24 giờ thì báo người phụ trách một lần
       if (o.ok) { moi.since = cu.ok && cu.status === moi.status && cu.since ? cu.since : Date.now(); if (cu.ketBao && cu.ketBao === tk + "|" + moi.status) moi.ketBao = cu.ketBao; }
       var ketLau = o.ok && !thongQuan && Date.now() - moi.since > 864e5 && !moi.ketBao;
       if (ketLau) moi.ketBao = tk + "|" + moi.status;
-      var up = { tkCheck: moi }; if (o.ok && ["Xanh", "Vàng", "Đỏ"].indexOf(o.lane) >= 0 && !j.lane) up.lane = o.lane;
+      var up = { tkCheck: moi };
+      if (loai === "bq" && !j.bqAt && !j.ktcnDone) up.bqAt = Date.now(); // app tính hạn nộp KTCN từ mốc này
+      if (loai === "tq" && j.bqAt && !j.ktcnDone) up.ktcnDone = Date.now(); // thông quan thật: xong phần KTCN, thôi nhắc
+      if (o.ok && ["Xanh", "Vàng", "Đỏ"].indexOf(o.lane) >= 0 && !j.lane) up.lane = o.lane;
       // dòng thời gian tờ khai: ghi mỗi lần trạng thái / luồng / lần sửa đổi khác lần trước
       var L = Array.isArray(j.tkLog) ? j.tkLog.slice(-29) : [], la = L[L.length - 1] || {};
       if (o.ok && (la.s !== (o.status || "") || la.l !== (o.lane || "") || la.q !== tk)) { L.push({ at: Date.now(), s: o.status || "", l: o.lane || "", q: tk }); up.tkLog = L; }
@@ -359,9 +372,18 @@ function theoDoiToKhai() {
         var w = String(j.assignee || j.createdBy || "").toLowerCase();
         ghiTraoDoi(j, "✅ Tờ khai đã " + String(o.status || "thông quan").toLowerCase() + (o.lane ? " (luồng " + o.lane + ")" : "") + ": lấy mã vạch, điều xe hoặc làm bảng kê." + (w ? " @" + (j.assigneeName || j.createdByName || w.split("@")[0]) : ""), w);
         var n = guiToi([owner, w].filter(function (x, i, s) { return x && s.indexOf(x) === i && (x === owner || nguoiThayJob(j, owner, tv).indexOf(x) >= 0); }), "✅ " + (j.code || "") + " đã " + String(o.status || "thông quan").toLowerCase(),
-          thanLo_(j, tk, (o.lane ? "Luồng " + o.lane + " · " : "") + "Bấm để lấy mã vạch và chuyển bước."),
+          thanLo_(j, tk, j.bqAt ? "Đã thông quan chính thức sau khi mang về bảo quản: thôi nhắc nộp KTCN." : (o.lane ? "Luồng " + o.lane + " · " : "") + "Bấm để lấy mã vạch và chuyển bước."),
           { job: j._id, go: "step" }, linkJob_(j._id, "step"), "tk-" + j._id);
         kq.push(j.code + ": báo " + n);
+      } else if (baoBQ) {
+        buoc("báo " + (loai === "bq" ? "mang về bảo quản " : "giải phóng hàng ") + (j.code || j._id));
+        var wb = String(j.assignee || j.createdBy || "").toLowerCase(), hanKt = loai === "bq" ? dm(Utilities.formatDate(new Date(Date.now() + CD.ktcn * 864e5), TZ, "yyyy-MM-dd")) : "";
+        var viecB = loai === "bq" ? "Hàng được mang về bảo quản, CHƯA thông quan: lấy mã vạch, điều xe; nộp kết quả kiểm tra chuyên ngành cho hải quan trước " + hanKt + "."
+                                  : "Giải phóng hàng, CHƯA thông quan (hải quan còn xác định thuế): lấy mã vạch, điều xe.";
+        ghiTraoDoi(j, "📦 Tờ khai " + String(o.status || "").toLowerCase() + (o.lane ? " (luồng " + o.lane + ")" : "") + ". " + viecB + (wb ? " @" + (j.assigneeName || j.createdByName || wb.split("@")[0]) : ""), wb);
+        var nb = guiToi([owner, wb].filter(function (x, i, s) { return x && s.indexOf(x) === i && (x === owner || nguoiThayJob(j, owner, tv).indexOf(x) >= 0); }), "📦 " + (j.code || "") + (loai === "bq" ? " mang hàng về bảo quản" : " giải phóng hàng"),
+          thanLo_(j, tk, viecB), { job: j._id, go: "step" }, linkJob_(j._id, "step"), "tk-" + j._id);
+        kq.push(j.code + ": " + loai + " báo " + nb);
       } else kq.push(j.code + ": " + (o.ok ? o.status : o.msg));
   }
   suKhoe_("tk", { at: Date.now(), giay: Math.round((Date.now() - now) / 1000), n: P.length, con: Math.max(0, con), het: het, ket: ket });
@@ -370,7 +392,10 @@ function theoDoiToKhai() {
 
 /* 2) Nhắc việc 8h sáng: chủ sổ nhận tổng hợp Sổ chung; nhân viên nhận các lô do mình tạo */
 function nhacViecSang() {
-  var owner = chuSo(), tv = thanhVien(), today = homNay();
+  var owner = chuSo(), tv = thanhVien(), today = homNay(), CD = caiDat_();
+  if (CD.nghi.indexOf(today) >= 0) { Logger.log("Ngày nghỉ lễ: không nhắc"); return { ok: true, msg: "Ngày nghỉ" }; } // 12/12/2026: nghỉ lễ, Tết thì không nhắc
+  var ngay_ = function (s) { return Math.round((Date.parse(s + "T00:00:00Z") - Date.parse(today + "T00:00:00Z")) / 864e5); };
+  var hanKt_ = function (j) { return j.bqAt && !j.ktcnDone ? Utilities.formatDate(new Date(j.bqAt + CD.ktcn * 864e5), TZ, "yyyy-MM-dd") : ""; };
   var mo = docHet("jobs").filter(function (j) { return j.status !== "Hoàn thành" && j.status !== "Thất bại" && j.status !== "Mới nhận" && !laViecRieng(j, owner); }); // Mới nhận: chưa nhắc đến hạn / quá hạn
   var nguoi = [owner].concat(tv).filter(function (x, i, s) { return x && s.indexOf(x) === i; }), kq = [];
   var han15 = Utilities.formatDate(new Date(Date.now() - 15 * 864e5), TZ, "yyyy-MM-dd");
@@ -380,12 +405,29 @@ function nhacViecSang() {
     var hn = cua.filter(function (j) { return j.deadline === today; });
     var qh = cua.filter(function (j) { return j.deadline && j.deadline < today && !(j.odAck && j.odAck.deadline === j.deadline && !j.odAck.rejected); });
     var no = mail === owner ? docNo : [];
-    if (!hn.length && !qh.length && !no.length) return;
+    // hạn nộp kết quả KTCN (mang hàng về bảo quản): còn 7 ngày trở xuống hoặc đã quá
+    var kt = cua.filter(function (j) { var h = hanKt_(j); return h && ngay_(h) <= 7; });
+    // cont quá hạn lưu bãi / trả rỗng (ngày lịch, kể cả ngày lễ), kèm phí lưu ước nếu lô có ghi giá
+    var cq = [];
+    cua.forEach(function (j) {
+      var xk = j.type === "Khai HQ xuất";
+      [["lfd", "lưu bãi"], ["det", "trả rỗng"]].forEach(function (k) {
+        var d = j[k[0]]; if (!/^\d{4}-\d{2}-\d{2}$/.test(d || "")) return;
+        if (k[0] === "lfd" && (xk || ["Đang vận chuyển", "Bảng kê / debit", "Nhập Ksmart"].indexOf(j.status) >= 0)) return;
+        if (k[0] === "det" && j.emptyAt) return;
+        var n = ngay_(d); if (n >= 0) return;
+        var phi = Number(String(j.demRate || "").replace(/\D/g, "")) || 0;
+        cq.push(j.code + " quá " + k[1] + " " + (-n) + " ngày" + (phi ? " ≈ " + tien_(phi * soCont_(j) * -n) : ""));
+      });
+    });
+    if (!hn.length && !qh.length && !no.length && !kt.length && !cq.length) return;
     var dong = [];
+    if (kt.length) dong.push("Nộp kết quả KTCN: " + kt.slice(0, 5).map(function (j) { var n = ngay_(hanKt_(j)); return j.code + (n < 0 ? " (quá " + (-n) + " ngày)" : " (hạn " + dm(hanKt_(j)) + ")"); }).join(", ") + (kt.length > 5 ? "…" : ""));
+    if (cq.length) dong.push("Cont quá hạn: " + cq.slice(0, 5).join(", ") + (cq.length > 5 ? "…" : ""));
     if (no.length) dong.push("Công nợ quá 15 ngày: " + no.slice(0, 5).map(function (j) { return j.code + " (gửi " + dm(j.debitDate) + ")"; }).join(", ") + (no.length > 5 ? "…" : ""));
     if (hn.length) dong.push("Đến hạn hôm nay: " + hn.slice(0, 5).map(function (j) { return j.code; }).join(", ") + (hn.length > 5 ? "…" : ""));
     if (qh.length) dong.push("Quá hạn chưa ghi lý do: " + qh.slice(0, 5).map(function (j) { return j.code + " (hạn " + dm(j.deadline) + ")"; }).join(", ") + (qh.length > 5 ? "…" : ""));
-    var n = guiToi([mail], "☀ Nhắc việc: " + hn.length + " lô đến hạn, " + qh.length + " lô quá hạn" + (no.length ? ", " + no.length + " lô nợ lâu" : ""), dong.join("\n"), { view: "today" }, APP + "?view=today", "nhac-sang");
+    var n = guiToi([mail], "☀ Nhắc việc: " + hn.length + " lô đến hạn, " + qh.length + " lô quá hạn" + (kt.length ? ", " + kt.length + " lô nộp KTCN" : "") + (cq.length ? ", " + cq.length + " cont quá hạn" : "") + (no.length ? ", " + no.length + " lô nợ lâu" : ""), dong.join("\n"), { view: "today" }, APP + "?view=today", "nhac-sang");
     kq.push(mail.slice(0, 3) + "…: " + n);
   });
   Logger.log(kq.join(" | ") || "Không có gì cần nhắc"); return { ok: true, kq: kq };

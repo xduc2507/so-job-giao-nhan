@@ -57,9 +57,16 @@ function dueAll(j){if(!j||!isOpen(j.status))return [];const xk=j.type==="Khai HQ
     if(k==="det"&&j.emptyAt)return;
     if(k==="cutoff"&&(!xk||si>=stIdx("Bảng kê / debit")))return;
     const days=Math.round((Date.parse(d+"T00:00:00")-T)/864e5);
-    const short=`${l} ${days<0?`quá ${-days} ngày`:days===0?"hết hôm nay":`còn ${days} ngày`}`;out.push({k,l,d,days,cls:days<0?"bad":days<=2?"warn":"",short,text:`${short} (${dmy(d)})`})});
+    const short=`${l} ${days<0?`quá ${-days} ngày`:days===0?"hết hôm nay":`còn ${days} ngày`}`;out.push({k,l,d,days,cls:days<0?"bad":days<=2?"warn":"",short,text:`${short} (${dmy(d)})`,fee:k==="lfd"||k==="det"?demFee(j,days):0})});
+  const kd=ktcnDue(j);if(kd){const days=Math.round((Date.parse(kd+"T00:00:00")-T)/864e5),short=`Nộp KTCN ${days<0?`quá ${-days} ngày`:days===0?"hết hôm nay":`còn ${days} ngày`}`;
+    out.push({k:"ktcn",l:"Nộp KTCN",d:kd,days,cls:days<0?"bad":days<=7?"warn":"",short,text:`${short} (${dmy(kd)}): hàng mang về bảo quản, nộp kết quả kiểm tra chuyên ngành cho hải quan`,fee:0})}
   return out.sort((a,b)=>a.days-b.days)}
 const dueNext=j=>dueAll(j)[0]||null;
+/* Phí lưu cont tạm tính (12/12/2026): quá hạn lưu bãi / trả rỗng × số cont × giá một cont một ngày (ô "Phí lưu ước" trong lô). Chỉ là ước, không phải hoá đơn. */
+function contN(j){try{const n=cnGet(j).nums.filter(Boolean).length;if(n)return n}catch(e){}const m=String(j.cont||"").match(/(\d+)\s*[x×]\s*(20|40|45)/gi);return m?m.reduce((a,x)=>a+(+x.match(/\d+/)[0]||0),0)||1:1}
+const demFee=(j,days)=>days<0&&num(j.demRate)>0?contN(j)*(-days)*num(j.demRate):0;
+const demHint=j=>{const o=S.jobs.filter(x=>x.id!==j.id&&num(x.demRate)>0&&((j.company&&x.company===j.company)||(j.fwd&&x.fwd===j.fwd))).sort((a,b)=>(b.stageAt||0)-(a.stageAt||0))[0];return o?"Lần trước "+fmt(num(o.demRate),"VND"):"VD: 600.000"};
+const feeShort=v=>v>=1e6?(Math.round(v/1e5)/10).toLocaleString("vi-VN")+" triệu":Math.round(v/1e3).toLocaleString("vi-VN")+" nghìn";
 const num=v=>{if(typeof v==="number")return isFinite(v)?v:0;let t=String(v??"").replace(/[^\d.\-]/g,"");if((t.match(/\./g)||[]).length>1||/^\-?\d{1,3}\.\d{3}$/.test(t))t=t.replace(/\./g,"");const n=Number(t);return isFinite(n)?n:0};
 /* Tiền: VND làm tròn đồng chẵn, ngoại tệ 2 số lẻ; VAT làm tròn riêng rồi mới cộng (khớp hoá đơn) */
 const roundMoney=(v,c)=>(c||"VND")==="VND"?Math.round(Number(v)||0):Math.round((Number(v)||0)*100)/100;
@@ -75,7 +82,7 @@ function dlPill(s,open=true){const k=dayDiff(s);if(k===null)return"";let cls="",
 const groupKey=j=>(j.fwd||"").trim()||(j.company||"").trim()||NOGROUP;
 const stPill=s=>`<span class="pill st${stIdx(s)}">${esc(s)}</span>`;
 
-const S={all:[],pMine:{},jobs:[],sel:null,group:"__all",svc:"",view:"board",q:"",fStatus:"open",loaded:false,tpl:JSON.parse(JSON.stringify(DEFAULT_TPL)),stall:{...DEFAULT_STALL},partners:{},todos:[]};
+const S={all:[],pMine:{},jobs:[],sel:null,group:"__all",svc:"",view:"board",q:"",fStatus:"open",loaded:false,tpl:JSON.parse(JSON.stringify(DEFAULT_TPL)),stall:{...DEFAULT_STALL},ktcnDays:30,partners:{},todos:[]};
 const stageDays=j=>j.stageAt?Math.floor((Date.now()-j.stageAt)/864e5):null;
 const isOverdue=j=>isOpen(j.status)&&(dayDiff(j.deadline)??0)<0;
 const isStalled=j=>{if(!isOpen(j.status))return false;if(STRICT.includes(j.status))return isStrictLate(j);const n=num(S.stall[j.status]),d=stageDays(j);return n>0&&d!==null&&d>=n};
@@ -87,13 +94,29 @@ const LATE_REASONS={
   "Đã truyền tờ khai":["Chờ hệ thống phân luồng","Chờ nộp thuế / bảo lãnh","Hải quan yêu cầu bổ sung","Lỗi hệ thống VNACCS / ECUS"],
   "Trình tờ khai cho Hải quan":["Luồng vàng, chờ duyệt hồ sơ","Hải quan yêu cầu bổ sung","Chờ nộp thuế / bảo lãnh","Chờ kết quả kiểm tra chuyên ngành"],
   "Kiểm hóa":["Luồng đỏ, chờ lịch kiểm hoá","Chờ kết quả kiểm tra chuyên ngành","Hải quan yêu cầu bổ sung","Chờ nộp thuế / bảo lãnh"]};
-function workMs(a,b){let t=0,x=a;while(x<b){const d=new Date(x),e=Math.min(b,new Date(d.getFullYear(),d.getMonth(),d.getDate()+1).getTime());if(d.getDay()!==0)t+=e-x;x=e}return t}
+/* Ngày nghỉ (12/12/2026): Chủ nhật + ngày nghỉ lễ, Tết của hải quan (chủ sổ sửa ở Cài đặt → Mẫu việc). Đếm trễ bỏ qua các ngày này.
+   Hạn lưu bãi / trả rỗng KHÔNG bỏ: hãng tàu tính phí theo ngày lịch, cả ngày lễ. */
+const DEFAULT_HOLI=["2027-01-01","2027-02-04","2027-02-05","2027-02-06","2027-02-07","2027-02-08","2027-02-09","2027-02-10","2027-04-16","2027-04-30","2027-05-01","2027-05-03","2027-09-02","2027-09-03"];
+let HOLI=new Set(DEFAULT_HOLI);
+const holiSet=L=>{HOLI=new Set((L||[]).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)))};
+const isHoli=t=>HOLI.has(ymd(new Date(t)));
+const offDay=t=>new Date(t).getDay()===0||isHoli(t);
+/* hiện / đọc danh sách ngày nghỉ: mỗi dòng một ngày (dd/mm/yyyy) hoặc một khoảng "04/02/2027 - 10/02/2027" */
+const dmyF=s=>s.slice(8,10)+"/"+s.slice(5,7)+"/"+s.slice(0,4);
+function holiText(){const L=[...HOLI].sort(),out=[];let a=null,b=null;
+  const nx=s=>{const d=new Date(s+"T12:00:00");d.setDate(d.getDate()+1);return ymd(d)};
+  L.forEach(s=>{if(b&&nx(b)===s){b=s;return}if(a)out.push(a===b?dmyF(a):dmyF(a)+" - "+dmyF(b));a=b=s});if(a)out.push(a===b?dmyF(a):dmyF(a)+" - "+dmyF(b));return out.join("\n")}
+function holiParse(t){const R=[],bad=[],one=x=>{const m=String(x).trim().match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);if(!m)return null;const d=new Date(+m[3],+m[2]-1,+m[1],12);return d.getDate()===+m[1]?d:null};
+  String(t||"").split(/\n|;/).map(x=>x.replace(/\(.*?\)|#.*$/g,"").trim()).filter(Boolean).forEach(line=>{const P=line.split(/\s+-\s+|\s*–\s*|\s+đến\s+/i),a=one(P[0]),b=P[1]?one(P[1]):a;
+    if(!a||!b||b<a||(b-a)>40*864e5){bad.push(line);return}for(const d=new Date(a);d<=b;d.setDate(d.getDate()+1))R.push(ymd(d))});
+  return {L:[...new Set(R)].sort(),bad}}
+function workMs(a,b){let t=0,x=a;while(x<b){const d=new Date(x),e=Math.min(b,new Date(d.getFullYear(),d.getMonth(),d.getDate()+1).getTime());if(!offDay(x))t+=e-x;x=e}return t}
 /* Cảnh báo bật lúc 00:00: nửa đêm đầu tiên sau khi đủ mốc (không tính Chủ nhật), lặp lại mỗi 00:00 cho tới khi chuyển bước */
 const midnight=t=>{const d=new Date(t);return new Date(d.getFullYear(),d.getMonth(),d.getDate()+1).getTime()};
-const skipSun=t=>new Date(t).getDay()===0?midnight(t):t;
-function addWork(t,ms){let x=t;while(ms>0){const e=midnight(x);if(new Date(x).getDay()===0){x=e;continue}const k=Math.min(ms,e-x);x+=k;ms-=k}return x}
+const skipSun=t=>{let x=t,k=0;while(offDay(x)&&k++<60)x=midnight(x);return x};
+function addWork(t,ms){let x=t;while(ms>0){const e=midnight(x);if(offDay(x)){x=e;continue}const k=Math.min(ms,e-x);x+=k;ms-=k}return x}
 function warnStart(j){const n=num(S.stall[j.status]);if(!(n>0&&j.stageAt))return null;const x=addWork(j.stageAt,n*864e5),d=new Date(x);return skipSun(d.getHours()||d.getMinutes()||d.getSeconds()||d.getMilliseconds()?midnight(x):x)}
-function lateDays(j){const w=warnStart(j);let c=0;for(let x=w;x<=Date.now();x=midnight(x))if(new Date(x).getDay()!==0)c++;return c}
+function lateDays(j){const w=warnStart(j);let c=0;for(let x=w;x<=Date.now();x=midnight(x))if(!offDay(x))c++;return c}
 const nextAsk=t=>skipSun(midnight(t)); // lý do đã duyệt có hiệu lực tới 00:00 hôm sau
 const isStrictLate=j=>{if(!isOpen(j.status)||!STRICT.includes(j.status))return false;const w=warnStart(j);return w!==null&&Date.now()>=w};
 // "none": chưa có lý do (hoặc lý do đã hết hạn / bị trả về) · "pend": chờ chủ sổ duyệt · "ok": đã duyệt
@@ -176,7 +199,7 @@ function saveJob(path,id,getBody,delay=500){
   },delay);
 }
 function queueSave(j,chatOnly){if(!canEdit()&&!chatOnly){viewWarn();return}j.updatedAt=Date.now();saveJob("jobs/"+j.id,j.id,()=>body(j));if(!chatOnly&&S.view==="sum")sumLive()}
-function saveTpl(){saveDoc("meta/templates",()=>({byType:S.tpl,stall:S.stall,stallV2:true}),700)}
+function saveTpl(){saveDoc("meta/templates",()=>({byType:S.tpl,stall:S.stall,stallV2:true,holidays:[...HOLI].sort(),ktcnDays:S.ktcnDays}),700)}
 function partnerOf(name){const k=slug(name);
   if(mineOn())return S.pMine[k]||(S.pMine[k]=Object.assign({name,phone:"",email:"",note:""},JSON.parse(JSON.stringify(S.partners[k]||{}))));
   return S.partners[k]||(S.partners[k]={name,phone:"",email:"",note:""})}
@@ -285,10 +308,10 @@ async function moveJob(j,target){if(!canEdit()){viewWarn();return false}
   if(target===DONE&&needDeposit(j)&&!["Đã hoàn","Không có cược"].includes(j.deposit))need.push(["deposit","Hoàn cược cont","select",DEPOSIT.slice(2)]);
   const undone=(j.tasks||[]).filter(t=>!t.done).length,off=!r.includes(target),warnTasks=ti>=7&&undone>0;
   // job đang trễ bước mà chưa có lý do: hỏi luôn trong hộp chuyển (bấm 1 lý do gợi ý), bỏ trống vẫn chuyển nhưng lịch sử ghi rõ
-  const late=lateState(j)==="none",lateN=late?lateDays(j):0;
+  const late=lateState(j)==="none",lateN=late?lateDays(j):0,kt=target===DONE&&ktcnDue(j);
   let moveNote="";
-  if(need.length||off||warnTasks||late){
-    const msg=[off?`“${target}” không nằm trong quy trình ${svcOf(j)}.`:"",warnTasks?`Còn ${undone} việc chưa đánh dấu xong.`:"",need.length?"Điền các mục dưới đây để chuyển:":late?"Job đang trễ bước. Bấm một lý do để báo cáo trễ được đủ.":"Vẫn chuyển?"].filter(Boolean).join(" ");
+  if(need.length||off||warnTasks||late||kt){
+    const msg=[kt?`⚠ Hàng mới mang về bảo quản, chưa nộp kết quả kiểm tra chuyên ngành (hạn ${dmy(kt)}). Đóng lô thì app thôi nhắc hạn này.`:"",off?`“${target}” không nằm trong quy trình ${svcOf(j)}.`:"",warnTasks?`Còn ${undone} việc chưa đánh dấu xong.`:"",need.length?"Điền các mục dưới đây để chuyển:":late?"Job đang trễ bước. Bấm một lý do để báo cáo trễ được đủ.":"Vẫn chuyển?"].filter(Boolean).join(" ");
     const fields=need.map(([id,label,type,opts])=>({id,label,type:type||"text",options:opts,required:true,value:preVal(j,id)}));
     if(late)fields.push({id:"__late",label:`Trễ ${lateN} ngày ở “${SHORT[from]||from}”: vì sao? (có thể bỏ trống)`,chips:LATE_REASONS[from]||[]});
     const v=await ask({title:`Chuyển sang “${target}”`,text:msg,ok:"Chuyển",fields});

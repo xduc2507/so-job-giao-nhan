@@ -69,11 +69,12 @@ function lotView(j){const sv=svcOf(j),hq=sv!=="VC",vc=sv!=="HQ",truck=isTruck(j)
   if(j.coNeed==="Có")r("C/O",esc([j.coForm&&"Form "+j.coForm,j.coNo,j.coStatus].filter(Boolean).join(" · ")||"Cần xin"));
   if(vc){r("Lấy hàng",esc(j.pol||""));r("Giao hàng",esc(j.pod||""));r("Xe",esc([j.carrier,j.truck].filter(Boolean).join(" · ")),j.truck);r("Lấy hàng lúc",j.pickAt?esc(j.pickAt.slice(11,16)+" · "+dmy(j.pickAt.slice(0,10))):"");
     if(!truck){r("Bãi hạ cont",esc(j.yard||""));r("Hoàn cược",esc(j.deposit||""))}}
-  r("Hạn",dueAll(j).map(d=>`<span class="due-l ${d.cls}">${svi("alarm")}${esc(d.text)}</span>`).join(""));
+  r("Hạn",dueAll(j).map(d=>`<span class="due-l ${d.cls}">${svi("alarm")}${esc(d.k==="ktcn"?d.text.replace(/:.*$/,""):d.text)}${d.fee?` · <b>ước ${esc(fmt(d.fee,"VND"))} đ phí lưu</b>`:""}</span>`).join(""));
+  if(vc&&!truck&&!xk&&num(j.demRate))r("Phí lưu ước",esc(fmt(num(j.demRate),"VND"))+" đ / cont / ngày"+`<small>${contN(j)} cont · chỉ để ước khi quá hạn, không phải hoá đơn</small>`);
   if(j.emptyAt)r("Đã trả rỗng",esc(dmy(j.emptyAt)));
   return `<dl class="lv">${rows.join("")}</dl>`}
 /* các khối ô gom lại theo bước: Mới nhận / Báo giá: hiện hết; chứng từ → kiểm hoá: Hải quan; xe: Vận chuyển + hạn cont; bảng kê / Ksmart: thu chi */
-function stepFold(j){const i=stIdx(j.status),F=new Set();if(!isOpen(j.status)||i<=1||S.stpAll)return F;const dn=dueNext(j),soon=dn&&dn.days<=3;
+function stepFold(j){const i=stIdx(j.status),F=new Set();if(!isOpen(j.status)||i<=1||S.stpAll)return F;const dn=contDue(j),soon=dn&&dn.days<=3;
   if(i<=stIdx("Kiểm hóa")){F.add("vc");if(!soon)F.add("due")}
   else if(i<=stIdx("Đang vận chuyển")){if(!mvMissing(j))F.add("hq")}
   else{F.add("hq");F.add("vc");if(!soon)F.add("due")}
