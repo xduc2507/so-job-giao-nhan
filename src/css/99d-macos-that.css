@@ -1,0 +1,171 @@
+/* ===== macOS thật (11/12/2026): thanh công cụ liền một dải, nút chia đoạn, thanh phạm vi, bảng trắng kẻ mảnh, thẻ phẳng.
+   Chỉ áp cho màn từ 1024px (điện thoại / máy tính bảng giữ như cũ). Tiền tố body:not(#_a) để thắng các lớp cũ. ===== */
+@media (min-width:1024px){
+:root{--mw:#F6F6F6;--mbar:rgba(246,246,246,.86);--msep:rgba(0,0,0,.1);--msep2:rgba(0,0,0,.07);--mfill:rgba(0,0,0,.05);--mfill2:rgba(0,0,0,.075);--mink2:#6E6E73;--mink3:#A1A1A6;--mred:#E0352B}
+
+/* nền cửa sổ phẳng, không loang màu */
+html.ios.mac body:not(#_a){background:var(--mw)!important;background-image:none!important}
+
+/* ---------- thanh công cụ ---------- */
+html.ios.mac body:not(#_a) header.top:not(#_m){height:52px!important;min-height:52px!important;padding:0 14px!important;gap:8px!important;background:var(--mbar)!important;-webkit-backdrop-filter:blur(30px) saturate(1.8)!important;backdrop-filter:blur(30px) saturate(1.8)!important;box-shadow:none!important;border-bottom:1px solid var(--msep)!important}
+html.ios.mac body:not(#_a) header.top:not(#_m) .brand{order:0;margin-right:6px}
+html.ios.mac body:not(#_a) header.top:not(#_m) .blogo img{height:26px!important;width:auto!important}
+/* tab: nút chia đoạn kiểu Mac (rãnh xám, ô chọn trắng) */
+html.ios.mac body:not(#_a) header.top:not(#_m)>.tabs{order:1;margin:0 auto 0 0!important;padding:2px!important;gap:0!important;border-radius:8px!important;background:var(--mfill2)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.ios.mac body:not(#_a) header.top:not(#_m)>.tabs>button{height:28px!important;min-height:28px!important;padding:0 14px!important;border-radius:6px!important;font-size:14px!important;font-weight:500!important;color:#1D1D1F!important;background:transparent!important;box-shadow:none!important;gap:6px}
+html.ios.mac body:not(#_a) header.top:not(#_m)>.tabs>button:hover:not(.on){background:transparent!important;color:#000!important}
+html.ios.mac body:not(#_a) header.top:not(#_m)>.tabs>button.on{background:#fff!important;color:#1D1D1F!important;font-weight:600!important;box-shadow:0 1px 2px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.06)!important}
+html.ios.mac body:not(#_a) header.top:not(#_m)>.tabs>button .ic-fa{display:none!important}
+html.ios.mac body:not(#_a) header.top:not(#_m)>.tabs>button:not([hidden])~button:not(.on):not([hidden])::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:1px;background:rgba(0,0,0,.1)}
+html.ios.mac body:not(#_a) header.top:not(#_m)>.tabs>button.on+button::before,html.ios.mac body:not(#_a) header.top:not(#_m)>.tabs>button:first-child::before{display:none}
+html.ios.mac body:not(#_a) header.top:not(#_m)>.tabs .cbadge,html.ios.mac body:not(#_a) header.top:not(#_m)>.tabs .tbadge{min-width:16px!important;height:16px!important;line-height:16px!important;font-size:11px!important;padding:0 5px!important;border-radius:8px!important;background:var(--mred)!important;color:#fff!important}
+html.ios.mac body:not(#_a) header.top:not(#_m)>.tabs>button.on .cbadge,html.ios.mac body:not(#_a) header.top:not(#_m)>.tabs>button.on .tbadge{background:var(--mred)!important;color:#fff!important}
+/* Sổ chung / Việc riêng: cùng kiểu chia đoạn, chỉ biểu tượng */
+html.ios.mac body:not(#_a) header.top:not(#_m)>.space{order:2;padding:2px!important;border-radius:8px!important;background:var(--mfill2)!important;box-shadow:none!important}
+html.ios.mac body:not(#_a) header.top:not(#_m)>.space button{width:36px!important;height:26px!important;min-height:26px!important;padding:0!important;border-radius:6px!important;color:var(--mink2)!important;justify-content:center}
+html.ios.mac body:not(#_a) header.top:not(#_m)>.space button.on{background:#fff!important;color:#1D1D1F!important;box-shadow:0 1px 2px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.06)!important}
+/* ô tìm kiểu Mac: kính lúp bên trong */
+html.ios.mac body:not(#_a) header.top:not(#_m) #q{order:3;flex:0 1 240px!important;height:30px!important;border-radius:7px!important;padding:0 10px 0 30px!important;font-size:14px!important;background:var(--mfill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238E8E93' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='4.5'/%3E%3Cpath d='m10.5 10.5 3 3'/%3E%3C/svg%3E") 9px 50%/15px no-repeat!important;border:0!important;box-shadow:none!important}
+html.ios.mac body:not(#_a) header.top:not(#_m) #q:focus{background-color:#fff!important;box-shadow:0 0 0 3.5px rgba(0,102,214,.28),0 0 0 .5px rgba(0,0,0,.2)!important}
+html.ios.mac body:not(#_a) header.top:not(#_m) #q::placeholder{color:#8E8E93}
+/* nút biểu tượng trên thanh: xám, không viền */
+html.ios.mac body:not(#_a) header.top:not(#_m) #btnFind{order:4}
+html.ios.mac body:not(#_a) header.top:not(#_m) #nbell{order:5}
+html.ios.mac body:not(#_a) header.top:not(#_m) #btnSettings{order:6}
+html.ios.mac body:not(#_a) header.top:not(#_m) #btnFind,html.ios.mac body:not(#_a) header.top:not(#_m) #btnSettings,html.ios.mac body:not(#_a) header.top:not(#_m) #nbell{width:34px!important;min-width:34px!important;height:30px!important;min-height:30px!important;padding:0!important;border-radius:6px!important;background:transparent!important;border:0!important;box-shadow:none!important;color:#5E5E63!important;justify-content:center}
+html.ios.mac body:not(#_a) header.top:not(#_m) #btnFind:hover,html.ios.mac body:not(#_a) header.top:not(#_m) #btnSettings:hover,html.ios.mac body:not(#_a) header.top:not(#_m) #nbell:hover{background:var(--mfill)!important}
+html.ios.mac body:not(#_a) header.top:not(#_m) #nbell .nb{top:1px!important;right:1px!important;min-width:16px!important;height:16px!important;line-height:16px!important;font-size:10.5px!important;padding:0 4px!important;border:0!important;box-shadow:none!important;background:var(--mred)!important}
+html.ios.mac body:not(#_a) header.top:not(#_m) #nbell .nbdot{width:7px!important;height:7px!important;right:5px!important;bottom:3px!important;top:auto!important;border:0!important}
+/* + Lô mới: nút xanh nhỏ có chữ, nằm cuối thanh */
+html.ios.mac body:not(#_a) header.top:not(#_m) #btnManual{order:7;width:auto!important;min-width:0!important;height:30px!important;min-height:30px!important;padding:0 13px 0 10px!important;border-radius:7px!important;font-size:14px!important;font-weight:600!important;gap:6px!important;background:#0A64D6!important;color:#fff!important;border:0!important;box-shadow:0 1px 1px rgba(0,0,0,.14),inset 0 .5px 0 rgba(255,255,255,.25)!important;transform:none!important}
+html.ios.mac body:not(#_a) header.top:not(#_m) #btnManual:hover{background:#0858C0!important}
+html.ios.mac body:not(#_a) header.top:not(#_m) #btnManual .ic-fa{font-size:12px!important;width:auto!important;height:auto!important;margin:0!important;color:#fff!important}
+html.ios.mac body:not(#_a) header.top:not(#_m) #btnManual .bm-t{display:inline!important}
+
+/* ---------- Quy trình: bảng trắng tràn màn, cột kẻ mảnh ---------- */
+html.ios.mac body.view-board:not(#_a) .app{padding:0!important;gap:0!important;max-width:none!important}
+html.ios.mac body.view-board:not(#_a) #main{padding:0!important;margin:0!important}
+html.ios.mac body.view-board:not(#_a) #content{padding:0!important;margin:0!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;min-height:calc(100vh - 52px)}
+/* thanh phạm vi: dải Hôm nay + hàng Lọc, nền trắng, kẻ mảnh dưới */
+html.ios.mac body.view-board:not(#_a) #main .kb-head{margin:0!important;border:0!important;border-radius:0!important;background:#fff!important;border-bottom:1px solid var(--msep2)!important}
+html.ios.mac body.view-board:not(#_a) #main .kb-head>.tdb{padding:6px 12px 4px!important;gap:2px!important;background:transparent!important;border:0!important}
+html.ios.mac body.view-board:not(#_a) #main .kb-head>.kb-bar{padding:4px 12px 7px!important;border-top:0!important;gap:6px!important}
+html.ios.mac body.view-board:not(#_a) #main .tdb-l{font-size:13.5px!important;font-weight:600!important;color:var(--mink2)!important;margin-right:6px!important}
+html.ios.mac body.view-board:not(#_a) #main .tdb-l .svi{display:none}
+html.ios.mac body.view-board:not(#_a) #main .tdb-c,html.ios.mac body.view-board:not(#_a) #main .tdb-t{min-height:30px!important;height:30px;padding:0 10px!important;border:0!important;border-radius:7px!important;background:transparent!important;box-shadow:none!important;font-size:14px!important;font-weight:500!important;color:#1D1D1F!important;gap:6px!important}
+html.ios.mac body.view-board:not(#_a) #main .tdb-c .svi{display:none}
+html.ios.mac body.view-board:not(#_a) #main .tdb-t .svi{color:var(--mink2)!important}
+html.ios.mac body.view-board:not(#_a) #main .tdb-c:hover,html.ios.mac body.view-board:not(#_a) #main .tdb-t:hover{background:var(--mfill)!important}
+html.ios.mac body.view-board:not(#_a) #main .tdb-c b,html.ios.mac body.view-board:not(#_a) #main .tdb-t b{font:500 13px/1 -apple-system,"Inter",system-ui,sans-serif!important;padding:0!important;background:transparent!important;color:var(--mink2)!important}
+html.ios.mac body.view-board:not(#_a) #main .tdb-c.k-bad:not(.zero) b{color:var(--mred)!important;font-weight:650!important}
+html.ios.mac body.view-board:not(#_a) #main .tdb-c.zero{color:var(--mink3)!important}
+html.ios.mac body.view-board:not(#_a) #main .tdb-c.zero b{color:var(--mink3)!important}
+html.ios.mac body.view-board:not(#_a) #main .tdb-c.on{background:#0A64D6!important;color:#fff!important}
+html.ios.mac body.view-board:not(#_a) #main .tdb-c.on b{color:rgba(255,255,255,.85)!important}
+html.ios.mac body.view-board:not(#_a) #main .tdb-x{min-height:30px!important;width:30px!important;border:0!important;background:transparent!important}
+/* hàng Lọc: nút kiểu Mac (trắng, viền mảnh) */
+html.ios.mac body.view-board:not(#_a) #main .kb-bar .kb-fbtn,html.ios.mac body.view-board:not(#_a) #main .kb-bar .kst,html.ios.mac body.view-board:not(#_a) #main .kb-bar .kst-late,html.ios.mac body.view-board:not(#_a) #main .kb-bar .kb-who>*,html.ios.mac body.view-board:not(#_a) #main .kb-bar .kb-who select,html.ios.mac body.view-board:not(#_a) #main .kb-bar .kb-who button{height:28px!important;min-height:28px!important;border-radius:7px!important;font-size:13.5px!important;box-shadow:none!important}
+html.ios.mac body.view-board:not(#_a) #main .kb-bar .kb-fbtn{background:#fff!important;border:0!important;box-shadow:0 0 0 .5px rgba(0,0,0,.2),0 1px 1px rgba(0,0,0,.05)!important;color:#1D1D1F!important;padding:0 10px!important}
+html.ios.mac body.view-board:not(#_a) #main .kb-bar .kg-sw{padding:2px!important;border-radius:8px!important;background:var(--mfill2)!important;border:0!important;box-shadow:none!important;height:auto!important}
+html.ios.mac body.view-board:not(#_a) #main .kb-bar .kg-sw button{height:24px!important;min-height:24px!important;padding:0 12px!important;border-radius:6px!important;border:0!important;background:transparent!important;box-shadow:none!important;font-size:13.5px!important;color:#1D1D1F!important;font-weight:500!important}
+html.ios.mac body.view-board:not(#_a) #main .kb-bar .kg-sw button.on{background:#fff!important;font-weight:600!important;box-shadow:0 1px 2px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.06)!important}
+html.ios.mac body.view-board:not(#_a) #main .kb-bar .ksts{background:transparent!important;border:0!important;box-shadow:none!important;padding:0 4px!important;gap:10px!important}
+html.ios.mac body.view-board:not(#_a) #main .kb-bar .kst{background:transparent!important;border:0!important;padding:0 2px!important;color:var(--mink2)!important}
+html.ios.mac body.view-board:not(#_a) #main .kb-bar .kst b{color:#1D1D1F!important;font-weight:600!important}
+html.ios.mac body.view-board:not(#_a) #main .kb-bar .kst.bad,html.ios.mac body.view-board:not(#_a) #main .kb-bar .kst.bad b{color:var(--mred)!important}
+html.ios.mac body.view-board:not(#_a) #main .kb-bar .kst-late{background:transparent!important;border:0!important;color:var(--mred)!important;padding:0 6px!important;font-weight:500!important}
+html.ios.mac body.view-board:not(#_a) #main .kb-bar .kst-late:hover{background:rgba(224,53,43,.08)!important}
+
+/* cột: nền trắng, ngăn bằng đường kẻ, màu bước chỉ là chấm nhỏ */
+html.ios.mac body.view-board:not(#_a) .kb{gap:0!important;padding:0!important;background:#fff!important}
+html.ios.mac body.view-board:not(#_a) .kb>.col:not(#_c){background:transparent!important;border-radius:0!important;box-shadow:none!important;border:0!important;border-right:1px solid var(--msep2)!important;margin:0!important;padding:0!important}
+html.ios.mac body.view-board:not(#_a) .kb>.col::before,html.ios.mac body.view-board:not(#_a) .kb>.col::after{display:none!important}
+html.ios.mac body.view-board:not(#_a) .kb>.col .col-h{padding:12px 12px 6px!important;background:transparent!important;box-shadow:none!important;border:0!important;min-height:0!important}
+html.ios.mac body.view-board:not(#_a) .kb>.col .col-h .nm{font-size:14px!important;font-weight:650!important;color:#1D1D1F!important;gap:8px!important;align-items:center!important}
+html.ios.mac body.view-board:not(#_a) .kb>.col .col-h .nm::before{content:""!important;width:8px!important;height:8px!important;min-width:8px!important;border-radius:50%!important;background:var(--c)!important;box-shadow:none!important;font-size:0!important}
+html.ios.mac body.view-board:not(#_a) .kb>.col .col-h .n{background:transparent!important;color:var(--mink2)!important;font-weight:500!important;font-size:13px!important;padding:0 2px!important;min-width:0!important;box-shadow:none!important}
+html.ios.mac body.view-board:not(#_a) .kb>.col .col-h .add{width:24px!important;height:24px!important;min-height:24px!important;border-radius:6px!important;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--mink2)!important;font-size:17px!important;font-weight:400!important}
+html.ios.mac body.view-board:not(#_a) .kb>.col .col-h .add:hover{background:var(--mfill)!important;color:#1D1D1F!important}
+html.ios.mac body.view-board:not(#_a) .kb>.col .col-h .sub{padding-left:16px!important;font-size:12.5px!important}
+html.ios.mac body.view-board:not(#_a) .kb>.col .col-b{padding:4px 10px 12px!important;gap:8px!important;background:transparent!important}
+html.ios.mac body.view-board:not(#_a) .kb>.col .none{color:var(--mink3)!important;font-size:13px!important;border:0!important;background:transparent!important}
+html.ios.mac body.view-board:not(#_a) .kb>.col.cempty:not(.over):not(.open):hover{background:#FAFAFA!important}
+html.ios.mac body.view-board:not(#_a) .kb>.col.cempty:not(.over):not(.open) .col-h .nm::before{width:8px!important;height:8px!important}
+html.ios.mac body.view-board:not(#_a) .kb>.col.over{background:rgba(10,100,214,.06)!important}
+
+/* thẻ: trắng, bo 8px, viền mảnh, bóng rất nhẹ */
+html.ios.mac body:not(#_a) .kb .kc.kg:not(#_k){border:0!important;border-radius:8px!important;background:#fff!important;box-shadow:0 0 0 .5px rgba(0,0,0,.16),0 1px 2px rgba(0,0,0,.06)!important;padding:9px 10px 8px 11px!important}
+html.ios.mac body:not(#_a) .kb .kc.kg:not(#_k):hover{box-shadow:0 0 0 .5px rgba(0,0,0,.2),0 2px 6px rgba(0,0,0,.08)!important}
+html.ios.mac body:not(#_a) .kb .kc.kg.lt:not(#_k),html.ios.mac body:not(#_a) .kb .kc.kg.gp:not(#_k){border:0!important;box-shadow:inset 3px 0 0 var(--mred),0 0 0 .5px rgba(0,0,0,.16),0 1px 2px rgba(0,0,0,.06)!important}
+html.ios.mac body:not(#_a) .kb .kc.kg.on:not(#_k){box-shadow:0 0 0 2.5px #0A64D6!important}
+html.ios.mac body:not(#_a) .kb .kc.kg.lt.on:not(#_k),html.ios.mac body:not(#_a) .kb .kc.kg.gp.on:not(#_k){box-shadow:inset 3px 0 0 var(--mred),0 0 0 2.5px #0A64D6!important}
+html.ios.mac body:not(#_a) .kb .kc.kg .t{font-size:14px!important;font-weight:600!important;line-height:1.3!important;color:#1D1D1F!important}
+html.ios.mac body:not(#_a) .kb .kc.kg.gp .kg-u{background:transparent!important;color:var(--mred)!important;box-shadow:inset 0 0 0 1px var(--mred);font-size:10.5px!important;line-height:15px!important;padding:0 4px!important;border-radius:4px!important}
+html.ios.mac body:not(#_a) .kb .kc.kg .kg-2{font-size:12.5px!important;color:var(--mink2)!important}
+html.ios.mac body:not(#_a) .kb .kc.kg .kg-2 .sv{background:transparent!important;color:#1D1D1F!important;padding:0!important;font-weight:650!important;border:0!important;box-shadow:none!important}
+html.ios.mac body:not(#_a) .kb .kc.kg .kg-wr{font-size:12.5px!important;font-weight:500!important}
+html.ios.mac body:not(#_a) .kb .kc.kg .kg-wr .svi{display:none}
+html.ios.mac body:not(#_a) .kb .kc.kg .ft{border-top:0!important;padding-top:2px!important;margin-top:4px!important;font-size:12.5px!important}
+html.ios.mac body:not(#_a) .kb .kc.kg .ft .av{width:18px!important;height:18px!important;font-size:9.5px!important;line-height:18px!important}
+html.ios.mac body:not(#_a) .kb .kc.kg .ft .who{color:var(--mink2)!important;font-weight:500!important}
+html.ios.mac body:not(#_a) .kb .kc.kg .kg-3{font-size:12.5px!important;color:var(--mink2)!important}
+html.ios.mac body:not(#_a) .kb .kc.kg .mn{width:24px!important;height:22px!important;min-height:22px!important;border-radius:5px!important;background:transparent!important;box-shadow:none!important;border:0!important;color:var(--mink3)!important;opacity:0;transition:opacity .12s}
+html.ios.mac body:not(#_a) .kb .kc.kg:hover .mn,html.ios.mac body:not(#_a) .kb .kc.kg .mn:focus-visible,html.ios.mac body:not(#_a) .kb .kc.kg .mn[aria-expanded="true"]{opacity:1}
+html.ios.mac body:not(#_a) .kb .kc.kg .mn:hover{background:var(--mfill)!important;color:#1D1D1F!important}
+html.ios.mac body:not(#_a) .kb .kc span.cbadge{min-width:16px!important;height:16px!important;line-height:16px!important;font-size:10.5px!important;padding:0 4px!important;border:0!important;box-shadow:0 0 0 2px #fff!important;background:var(--mred)!important}
+
+/* ---------- nút, ô nhập chung (mọi màn trên máy tính) ---------- */
+html.ios.mac body:not(#_a) #main button.primary:not(.tdb-c):not(.kn),html.ios.mac body:not(#_a) #detail button.primary,html.ios.mac body:not(#_a) .modal button.primary{border-radius:7px!important;background:#0A64D6!important;background-image:none!important;border:0!important;box-shadow:0 1px 1px rgba(0,0,0,.14),inset 0 .5px 0 rgba(255,255,255,.25)!important;transform:none!important}
+html.ios.mac body:not(#_a) #main button.primary:hover,html.ios.mac body:not(#_a) #detail button.primary:hover,html.ios.mac body:not(#_a) .modal button.primary:hover{background:#0858C0!important}
+html.ios.mac body:not(#_a) #detail input:not([type=checkbox]):not([type=radio]):not([type=range]),html.ios.mac body:not(#_a) #detail select,html.ios.mac body:not(#_a) #detail textarea,html.ios.mac body:not(#_a) .modal .fld input,html.ios.mac body:not(#_a) .modal .fld select,html.ios.mac body:not(#_a) .modal textarea{border-radius:6px!important;background-color:#fff!important;border:0!important;box-shadow:0 0 0 .5px rgba(0,0,0,.22),inset 0 1px 1px rgba(0,0,0,.04)!important}
+html.ios.mac body:not(#_a) #detail input:not([type=checkbox]):not([type=radio]):focus,html.ios.mac body:not(#_a) #detail select:focus,html.ios.mac body:not(#_a) #detail textarea:focus,html.ios.mac body:not(#_a) .modal .fld input:focus,html.ios.mac body:not(#_a) .modal textarea:focus{box-shadow:0 0 0 3.5px rgba(10,100,214,.3),0 0 0 .5px rgba(10,100,214,.6)!important;outline:0!important}
+
+/* ---------- phiếu lô (bảng thông tin bên phải) ---------- */
+html.ios.mac body:not(#_a).has-detail #detail{background:var(--mw)!important;box-shadow:none!important;border-left:1px solid var(--msep)!important;top:52px!important}
+html.ios.mac body:not(#_a) #detail .dtabs,html.ios.mac body:not(#_a) #detail .stabs,html.ios.mac body:not(#_a) #detail [role=tablist]{background:var(--mfill2)!important;border-radius:8px!important;padding:2px!important;gap:0!important;box-shadow:none!important;border:0!important}
+html.ios.mac body:not(#_a) #detail [role=tablist]>button,html.ios.mac body:not(#_a) #detail [role=tablist]>a{height:26px!important;min-height:26px!important;padding:0 11px!important;border-radius:6px!important;background:transparent!important;border:0!important;box-shadow:none!important;color:#1D1D1F!important;font-weight:500!important;font-size:13.5px!important}
+html.ios.mac body:not(#_a) #detail [role=tablist]>button.on,html.ios.mac body:not(#_a) #detail [role=tablist]>button[aria-selected=true]{background:#fff!important;font-weight:600!important;box-shadow:0 1px 2px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.06)!important}
+
+/* ---------- các màn khác: thẻ trắng bo 10px, viền mảnh, không bóng nặng ---------- */
+html.ios.mac body:not(.view-board):not(#_a) #content.card{border-radius:10px!important;box-shadow:0 0 0 .5px rgba(0,0,0,.1)!important;background:#fff!important}
+
+/* bảng: nền trắng kín tới đáy, thẻ không dính mép */
+html.ios.mac body.view-board:not(#_a){background:#fff!important}
+html.ios.mac body.view-board:not(#_a) .kb>.col .col-b:not(#_c){margin:0!important;padding:4px 10px 12px!important;width:auto!important}
+html.ios.mac body.view-board:not(#_a) .kb>.col .col-h .nm{padding-left:0!important}
+
+/* phiếu lô: nền xám cửa sổ, ô nhập trắng, mục chọn kiểu chia đoạn */
+html.ios.mac body:not(#_a) #detail:not(#_d),html.ios.mac body:not(#_a) #detail .d,html.ios.mac body:not(#_a) #detail .d-head,html.ios.mac body:not(#_a) #detail .dnav,html.ios.mac body:not(#_a) #detail .sec{background:var(--mw)!important;background-image:none!important}
+html.ios.mac body:not(#_a) #detail .d-head{border-bottom:1px solid var(--msep2)!important;box-shadow:none!important}
+html.ios.mac body:not(#_a) #detail .sec{border-top:1px solid var(--msep2)!important;box-shadow:none!important}
+html.ios.mac body:not(#_a) #detail .back{height:28px!important;min-height:28px!important;padding:0 8px!important;border-radius:6px!important;background:transparent!important;border:0!important;box-shadow:none!important;color:#0A64D6!important;font-weight:500!important;font-size:14px!important}
+html.ios.mac body:not(#_a) #detail .back:hover{background:var(--mfill)!important}
+html.ios.mac body:not(#_a) #detail .l1 .acts button,html.ios.mac body:not(#_a) #detail .l1 .acts .primary{height:30px!important;min-height:30px!important;padding:0 14px!important;border-radius:7px!important;font-size:14px!important;font-weight:600!important;background:#0A64D6!important;color:#fff!important;border:0!important;box-shadow:0 1px 1px rgba(0,0,0,.14),inset 0 .5px 0 rgba(255,255,255,.25)!important}
+html.ios.mac body:not(#_a) #detail .stnow{border-radius:5px!important;padding:2px 8px!important;font-size:13px!important;background:rgba(10,100,214,.1)!important;color:#0A64D6!important;box-shadow:none!important;border:0!important}
+html.ios.mac body:not(#_a) #detail .l2 .ghost.sm{height:26px!important;min-height:26px!important;padding:0 9px!important;border-radius:6px!important;background:#fff!important;color:#1D1D1F!important;border:0!important;box-shadow:0 0 0 .5px rgba(0,0,0,.2),0 1px 1px rgba(0,0,0,.05)!important;font-weight:500!important}
+html.ios.mac body:not(#_a) #detail .l2 .ghost.sm .svi{color:var(--mink2)!important}
+html.ios.mac body:not(#_a) #detail .l2 .ghost.sm.urg.on,html.ios.mac body:not(#_a) #detail .l2 .ghost.sm.urg[aria-pressed=true]{color:var(--mred)!important}
+html.ios.mac body:not(#_a) #detail .title{font-size:17px!important;font-weight:650!important}
+html.ios.mac body:not(#_a) #detail .fld>span,html.ios.mac body:not(#_a) #detail .fld.blk>span{color:var(--mink2)!important;font-size:12.5px!important;font-weight:500!important}
+html.ios.mac body:not(#_a) #detail .dnav{display:flex!important;justify-content:center!important;padding:10px 14px!important;gap:0!important;border:0!important;box-shadow:none!important}
+html.ios.mac body:not(#_a) #detail .dnav>button{height:28px!important;min-height:28px!important;padding:0 12px!important;margin:0!important;border-radius:0!important;background:var(--mfill2)!important;border:0!important;box-shadow:none!important;color:#1D1D1F!important;font-weight:500!important;font-size:13.5px!important;position:relative}
+html.ios.mac body:not(#_a) #detail .dnav>button:first-child{border-radius:8px 0 0 8px!important;padding-left:14px!important}
+html.ios.mac body:not(#_a) #detail .dnav>button:last-child{border-radius:0 8px 8px 0!important;padding-right:14px!important}
+html.ios.mac body:not(#_a) #detail .dnav>button.on{background:var(--mfill2)!important;font-weight:600!important;z-index:1}
+html.ios.mac body:not(#_a) #detail .dnav>button.on::after{content:"";position:absolute;inset:2px;border-radius:6px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.06);z-index:-1}
+html.ios.mac body:not(#_a) #detail .odbox{margin:12px 14px!important;border-radius:9px!important;background:#fff!important;border:0!important;box-shadow:0 0 0 .5px rgba(0,0,0,.12)!important}
+html.ios.mac body:not(#_a) #detail .sec h3{font-size:14px!important;font-weight:650!important}
+html.ios.mac body:not(#_a) #detail button.ghost.sm:not(.back):not(.urg),html.ios.mac body:not(#_a) #detail .sec h3 button{border-radius:6px!important;box-shadow:0 0 0 .5px rgba(0,0,0,.2),0 1px 1px rgba(0,0,0,.05)!important;background:#fff!important;border:0!important}
+html.ios.mac body:not(#_a) #detail .dltag{border-radius:6px!important;box-shadow:none!important}
+
+/* bảng thông báo: nút nhỏ bo 6px, thẻ trắng viền mảnh thay nền hồng */
+html.ios.mac body:not(#_a) .npanel{border-radius:12px!important;box-shadow:0 0 0 .5px rgba(0,0,0,.14),0 12px 40px rgba(0,0,0,.18)!important}
+html.ios.mac body:not(#_a) .npanel .np-a button,html.ios.mac body:not(#_a) .npanel .np-a a{height:26px!important;min-height:26px!important;padding:0 10px!important;border-radius:6px!important;font-size:13px!important;font-weight:600!important;box-shadow:none!important}
+html.ios.mac body:not(#_a) .npanel .np-i{border-radius:9px!important;background:#fff!important;box-shadow:0 0 0 .5px rgba(0,0,0,.12)!important;border:0!important}
+html.ios.mac body:not(#_a) .npanel .np-i.bad{box-shadow:inset 3px 0 0 var(--mred),0 0 0 .5px rgba(0,0,0,.12)!important}
+html.ios.mac body:not(#_a) .npanel .np-seg{border-radius:8px!important;padding:2px!important;background:var(--mfill2)!important}
+html.ios.mac body:not(#_a) .npanel .np-seg button{border-radius:6px!important;height:26px!important;min-height:26px!important}
+/* hộp thoại: nút bo 7px, cao vừa */
+html.ios.mac body:not(#_a) .modal .sheet button:not(.x):not(.vv-dot):not([class*=svc]){border-radius:7px!important}
+html.ios.mac body:not(#_a) .modal .sheet{border-radius:12px!important}
+}
