@@ -26,6 +26,7 @@ function kcFlip(id,r0){if(!r0||hdRM()||S.view!=="board")return;const c=hdCard(id
 /* ---------- 2. chấm tiến độ ---------- */
 function jStepIdx(j){const r=route(j);let i=r.indexOf(j.status);if(i<0){const si=stIdx(j.status);i=r.filter(s=>stIdx(s)<=si).length-1}return [r,Math.max(0,i)]}
 function jStepper(j,big){const [r,i]=jStepIdx(j);
+  if(!big)return `<span class="kg-st kg-pb" role="img" aria-label="Bước ${i+1} trên ${r.length}: ${esc(j.status)}" title="Bước ${i+1}/${r.length}: ${esc(j.status)}"><i style="width:${Math.round((i+1)/r.length*100)}%"></i></span>`;
   return `<span class="kg-st${big?" big":""}" role="img" aria-label="Bước ${i+1} trên ${r.length}: ${esc(j.status)}" title="Bước ${i+1}/${r.length}: ${esc(j.status)}">${r.map((s,k)=>`<i class="${k<i?"d":k===i?"c":""}"${big?` title="${esc(SHORT[s]||s)}"`:""}></i>`).join("")}${big?`<em>${i+1}/${r.length}</em>`:""}</span>`}
 
 /* ---------- 3. Ctrl+K gõ lệnh ---------- */
@@ -113,10 +114,11 @@ function hdSpark(v,cls){const W=70,H=26,P=3,mx=Math.max(...v),mn=Math.min(...v),
   return `<svg class="rp-sv ${cls}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><polygon points="${P},${H-P} ${pts} ${x(L).toFixed(1)},${H-P}" class="a"/><polyline points="${pts}" class="l"/><circle cx="${x(L).toFixed(1)}" cy="${y(v[L]).toFixed(1)}" r="2.6" class="p"/></svg>`}
 function rpSpark(el){const box=el.querySelector(".rp-k");if(!box||!S.rpMonth)return;const ms=[...Array(6)].map((_,i)=>hdMAdd(S.rpMonth,i-5));let R;try{R=ms.map(rpCalc)}catch(e){return}
   const tiles=[...box.children],pm=ms[4],pl="T"+(+pm.slice(5));
+  tiles.forEach(t=>{const b=t.querySelector(":scope>b");t.classList.toggle("rp-z",!!b&&/^[0\s.,đ₫VND-]*$/.test(b.textContent.trim())&&/0/.test(b.textContent))});
   [[0,"n",false,"job"],[1,"dv",false,"phí"],[4,"late",true,"lô trễ"]].forEach(([ix,k,badUp,lbl])=>{const t=tiles[ix];if(!t)return;const v=R.map(r=>+r[k]||0),c=v[5],p=v[4];
-    if(v.every(a=>!a))return;let d="";
+    if(v.filter(a=>a).length<2)return;let d=""; // cần ít nhất 2 tháng có số mới vẽ xu hướng
     if(p){const pc=Math.round((c-p)/p*100),up=pc>0,good=pc===0?"":up!==badUp?"g":"b";d=`<em class="rp-d ${good}">${pc===0?"= 0%":(up?"▲ ":"▼ ")+Math.abs(pc)+"%"}<i>so với ${pl}</i></em>`}
-    else if(c)d=`<em class="rp-d">▲ mới<i>${pl} chưa có</i></em>`;
+    else if(c)d=`<em class="rp-d">Tháng trước<i>chưa có số</i></em>`;
     t.insertAdjacentHTML("beforeend",`<span class="rp-tr" title="${ms.map((m,i)=>"T"+(+m.slice(5))+": "+(k==="dv"?fmt(v[i],"VND"):v[i])).join(" · ")}">${hdSpark(v,badUp?"bad":"")}${d}</span>`)})}
 {const _rr=renderReport;renderReport=function(el){_rr(el);try{rpSpark(el)}catch(e){console.warn(e)}}}
 

@@ -161,20 +161,26 @@ function doneSumHtml(j){
 document.addEventListener("click",e=>{const b=e.target.closest("[data-dfull]");if(!b)return;S.detFull.add(b.dataset.dfull);renderDetail(true)});
 const KG_LS="sojob.kgon";
 S.kgon=(()=>{try{return localStorage.getItem(KG_LS)!=="0"}catch(e){return true}})(); // mặc định thẻ gọn
+/* tên khách trên thẻ gọn: bỏ "Công ty TNHH…", chữ in hoa đổi thành chữ thường viết hoa đầu từ; tiêu đề đã có tên khách thì không ghi lại */
+function cardCo(j){const c=String(j.company||"").trim();if(!c||c===groupKey(j))return "";
+  let s=c.replace(/^\s*(công ty|cty)\s+((tnhh|cổ phần|cp)\s+)?((mtv|một thành viên)\s+)?/i,"").replace(/\s+(co\.?,?\s*ltd\.?|jsc|corp\.?|company limited)$/i,"").trim()||c;
+  if(s===s.toUpperCase()&&/[A-ZĐ]/.test(s))s=s.toLowerCase().replace(/(^|[\s\-(\/])(\S)/g,(m,a,b)=>a+b.toUpperCase());
+  const n=x=>normName(x).replace(/[^a-z0-9]/g,"");if(n(s).length>=3&&n(j.title||"").includes(n(s)))return "";return s}
 function kanbanCardG(j){
   const svc=svcOf(j),ll=lateLine(j),dn=dueNext(j),late=isLate(j),nx=canEdit()?nextStage(j):null,who=groupKey(j);
   const ln=j.lane==="Xanh"?"g":j.lane==="Vàng"?"y":j.lane==="Đỏ"?"r":"0";
   const l2=[`<b class="sv sv-${svc==="HQ"?"hq":svc==="VC"?"vc":"both"}">${svcTag(j)}</b>`,j.tkNo?`<span class="mono" title="Số tờ khai">TK ${esc(j.tkNo)}</span>`:"",j.cont?`<span title="${isTruck(j)?"Xe / tải trọng":"Số cont"}">${esc(j.cont)}</span>`:"",
     j.lane?`<span class="kg-ln ln-${ln}" title="Luồng ${esc(j.lane)}">● ${esc(j.lane.toLowerCase())}</span>`:"",mvMissing(j)?'<span class="kg-w" title="Tờ khai đã thông quan, chưa lấy mã vạch">chưa MV</span>':""].filter(Boolean).join('<i class="kg-dot">·</i>');
   const warn=j.returnNote&&isOpen(j.status)?"↩ "+j.returnNote:j.blocker&&isOpen(j.status)?j.blocker:ll&&!ll.cls?"Trễ, chưa ghi lý do":"";
-  return `<div class="kc kg ln-${ln}${j.priority==="Gấp"?" late":late?" lt":""}${S.sel===j.id?" on":""}${S.bulkOn&&S.bulk.has(j.id)?" bsel":""}" draggable="true" data-drag="${j.id}" data-open="${j.id}" data-peek="${j.id}">${cbadge(j,"corner")}
+  const coS=cardCo(j),tt=timeTag(j).replace(/>Mới chuyển</,"><").replace(/ ngày ở bước này</," ngày<").replace(/<span class="tm"[^>]*><\/span>/,"");
+  return `<div class="kc kg ln-${ln}${j.priority==="Gấp"?" gp":""}${late?" lt":""}${S.sel===j.id?" on":""}${S.bulkOn&&S.bulk.has(j.id)?" bsel":""}" draggable="true" data-drag="${j.id}" data-open="${j.id}" data-peek="${j.id}">${cbadge(j,"corner")}
     <button class="mn" data-kmenu="${j.id}" aria-label="Thao tác với job ${esc(j.code)}">⋯</button>
     <span class="t" title="${esc(j.title||"")}">${j.priority==="Gấp"?'<em class="kg-u">GẤP</em> ':""}${esc(j.title||"(chưa có tiêu đề)")}</span>
     ${l2?`<span class="kg-2">${l2}</span>`:""}
     ${warn?`<span class="kg-wr" title="${esc(warn)}">${svi("warn")}${esc(warn)}</span>`:""}
     ${jStepper(j)}
-    <span class="ft"><span class="av" style="background:${avColor(who)}" aria-hidden="true">${esc(initials(who))}</span><span class="who" title="${esc([j.fwd,j.company].filter(Boolean).join(" · ")||who)}">${esc(who)}${j.company&&j.company!==who?`<i class="co"> · ${esc(j.company)}</i>`:""}</span></span>
-    <span class="kg-3">${asgChip(j,true)}${timeTag(j)}${dn?`<span class="due-l ${dn.cls}" title="Hạn cont gần nhất: ${esc(dn.text)}">${svi("alarm")}${esc(dn.short.replace(/^(Lưu bãi|Trả rỗng|Cut-off) /,(m,a)=>({"Lưu bãi":"LB ","Trả rỗng":"TR ","Cut-off":"CO "})[a]))}</span>`:""}${nx?`<button type="button" class="kn" data-knext="${esc(j.id)}" title="Chuyển sang ${esc(nx)}" aria-label="Chuyển ${esc(j.code)} sang bước ${esc(nx)}">Tiếp ${svi("right")}</button>`:""}</span>
+    <span class="ft"><span class="av" style="background:${avColor(who)}" aria-hidden="true">${esc(initials(who))}</span><span class="who" title="${esc([j.fwd,j.company].filter(Boolean).join(" · ")||who)}">${esc(who)}${coS?`<i class="co"> · ${esc(coS)}</i>`:""}</span></span>
+    <span class="kg-3">${asgChip(j,true)}${tt}${dn?`<span class="due-l ${dn.cls}" title="Hạn cont gần nhất: ${esc(dn.text)}">${svi("alarm")}${esc(dn.short.replace(/^(Lưu bãi|Trả rỗng|Cut-off) /,(m,a)=>({"Lưu bãi":"LB ","Trả rỗng":"TR ","Cut-off":"CO "})[a]))}</span>`:""}${nx?`<button type="button" class="kn" data-knext="${esc(j.id)}" title="Chuyển sang ${esc(nx)}" aria-label="Chuyển ${esc(j.code)} sang bước ${esc(nx)}">Tiếp ${svi("right")}</button>`:""}</span>
   </div>`}
 function kanbanCard(j){
   if(S.kgon&&j.status!==DONE)return kanbanCardG(j);
@@ -199,7 +205,7 @@ function kanbanCard(j){
     ${(dn=>dn?`<span class="due-l ${dn.cls}" title="Hạn cont gần nhất: ${esc(dn.text)}">${svi("alarm")}${esc(dn.short)}</span>`:"")(dueNext(j))}
     ${j.blocker&&isOpen(j.status)&&!(lateState(j)&&j.lateAck&&j.blocker===j.lateAck.reason)?`<span class="note-b" title="${esc(j.blocker)}">${svi("warn")}${esc(j.blocker)}</span>`:""}
     ${all&&!team()?`<span class="pg" title="Việc xong ${done}/${all}"><i style="width:${Math.round(done/all*100)}%"></i></span>`:""}
-    <span class="ft"><span class="av" style="background:${avColor(who)}" aria-hidden="true">${esc(initials(who))}</span><span class="who" title="${esc([j.fwd,j.company].filter(Boolean).join(" · ")||who)}">${esc(who)}${j.company&&j.company!==who?`<i class="co"> · ${esc(j.company)}</i>`:""}</span></span>
+    <span class="ft"><span class="av" style="background:${avColor(who)}" aria-hidden="true">${esc(initials(who))}</span><span class="who" title="${esc([j.fwd,j.company].filter(Boolean).join(" · ")||who)}">${esc(who)}${coS?`<i class="co"> · ${esc(coS)}</i>`:""}</span></span>
     <span class="asgl">${asgChip(j,true)}${timeTag(j)}${canEdit()&&nextStage(j)?`<button type="button" class="kn" data-knext="${esc(j.id)}" title="Chuyển sang ${esc(nextStage(j))}" aria-label="Chuyển ${esc(j.code)} sang bước ${esc(nextStage(j))}">Tiếp ${svi("right")}</button>`:""}</span>
   </div>`;
 }
@@ -240,22 +246,22 @@ function renderBoard(el){
     if(!isOpen(st))arr=arr.sort((a,b)=>(b.stageAt||0)-(a.stageAt||0)).slice(0,20);
     else arr.sort((a,b)=>(isLate(b)-isLate(a))||((b.priority==="Gấp")-(a.priority==="Gấp"))||(a.stageAt||0)-(b.stageAt||0));
     const lt=arr.filter(isLate).length,lim=num(S.stall[st]);
-    const sub=!isOpen(st)?(n>arr.length?`${arr.length} gần nhất / ${n}`:`${n} job`):`${n} job${lt?` · <span class="bad">${lt} trễ</span>`:""}${lim?` · ngưỡng ${lim} ngày`:""}`;
+    const sub=!isOpen(st)?(n>arr.length?`${arr.length} gần nhất / ${n}`:`${n} job`):(lt?`<span class="bad">${lt} trễ</span>`:"");
     const cwn=kbColWs()[st];
     const thin=!n&&isOpen(st)?(S.kbOpen&&S.kbOpen.has(st)?" cempty open":" cempty"):"";
-    return `<div class="col c${ci}${cwn?" cw-own":""}${thin}" data-col="${esc(st)}"${thin?` title="${esc(COLNAME[st]||st)}: chưa có job · bấm để mở"`:""}${cwn?` style="--cw:${cwn}px"`:""}><div class="col-h"><span class="nm">${esc(COLNAME[st]||st)}<span class="nr">${isOpen(st)?`<button class="add" data-addcol="${esc(st)}" title="Tạo job ở cột “${esc(st)}”" aria-label="Tạo job ở cột ${esc(st)}">+</button>`:""}<span class="n">${n}</span></span></span><span class="sub">${sub}</span>${st===DONE?archBtn():""}</div>
+    return `<div class="col c${ci}${cwn?" cw-own":""}${thin}" data-col="${esc(st)}"${thin?` title="${esc(COLNAME[st]||st)}: chưa có job · bấm để mở"`:""}${cwn?` style="--cw:${cwn}px"`:""}><div class="col-h"${lim&&isOpen(st)?` title="${n} job · quá ${lim} ngày ở bước này là trễ"`:""}><span class="nm">${esc(COLNAME[st]||st)}<span class="nm-s">${esc(SHORT[st]||st)}</span><span class="nr">${isOpen(st)?`<button class="add" data-addcol="${esc(st)}" title="Tạo job ở cột “${esc(st)}”" aria-label="Tạo job ở cột ${esc(st)}">+</button>`:""}<span class="n">${n}</span></span></span>${sub?`<span class="sub">${sub}</span>`:""}${st===DONE?archBtn():""}</div>
       <div class="col-b">${arr.map(kanbanCard).join("")||'<span class="none">Kéo thẻ vào đây</span>'}</div><span class="col-rz" title="Kéo để đổi độ rộng riêng cột này · bấm đúp: về độ rộng chung" aria-hidden="true"></span></div>`;
   }).join("");
   const nf=(S.group!=="__all"?1:0)+(S.svc?1:0);
   const lc=S.fLate?{none:0,pend:0}:lateCounts(),kst=(n,t,x)=>`<${x?"button type=\"button\"":"span"} class="kst${x&&x.c?" "+x.c:""}"${x&&x.a?" "+x.a:""}><b>${n}</b>${t}</${x?"button":"span"}>`;
   const kpi=`<span class="ksts" role="group" aria-label="Tóm tắt">${kst(open.length,"lô đang làm")}${late?kst(late,"trễ ▾",{c:"bad"+(S.latePrev!=null&&S.latePrevK===S.group+"|"+S.svc+"|"+SPACE&&late>S.latePrev?" sym-wiggle":""),a:'data-kbsum="late" aria-haspopup="true"'}):""}${blk?kst(blk,"có vướng mắc ▾",{a:'data-kbsum="blk" aria-haspopup="true"'}):""}</span>${lc.none||lc.pend?`<button type="button" class="kst-late" data-late="on" title="Xem các job trễ bước">${svi("warn")}${[lc.none?`${lc.none} trễ bước chưa ghi lý do`:"",lc.pend?(boss()?`${lc.pend} lý do chờ duyệt`:`${lc.pend} lý do chờ chủ sổ duyệt`):""].filter(Boolean).join(" · ")}</button>`:""}`;
   S.latePrev=late;S.latePrevK=S.group+"|"+S.svc+"|"+SPACE; // ô Job trễ lắc icon khi số trễ tăng (cùng bộ lọc)
-  const _ph=innerWidth<=780,_bh=`${_ph?"":tdBoardStrip()}<div class="kb-bar${_ph?" kb-bar-td":""}">${_ph?tdBoardStrip(true):""}<button type="button" class="sm kb-fbtn${nf?" on":""}" data-kbf aria-expanded="${!!S.kbF}"><i class="fa fa-filter" aria-hidden="true"></i> Lọc${nf?` (${nf})`:""} ${S.kbF?"▴":"▾"}</button><span class="chips2 kg-sw" role="group" aria-label="Kiểu thẻ"><button type="button" data-kgon="1" class="${S.kgon?"on":""}" aria-pressed="${S.kgon}" title="Thẻ gọn: thấy nhiều lô hơn">Gọn</button><button type="button" data-kgon="0" class="${S.kgon?"":"on"}" aria-pressed="${!S.kgon}" title="Thẻ đủ: hiện mọi nhãn">Đủ</button></span>
+  const _ph=innerWidth<=780,_bh=`${_ph?"":'<div class="kb-head">'+tdBoardStrip()}<div class="kb-bar${_ph?" kb-bar-td":""}">${_ph?tdBoardStrip(true):""}<button type="button" class="sm kb-fbtn${nf?" on":""}" data-kbf aria-expanded="${!!S.kbF}"><i class="fa fa-filter" aria-hidden="true"></i> Lọc${nf?` (${nf})`:""} ${S.kbF?"▴":"▾"}</button><span class="chips2 kg-sw" role="group" aria-label="Kiểu thẻ"><button type="button" data-kgon="1" class="${S.kgon?"on":""}" aria-pressed="${S.kgon}" title="Thẻ gọn: thấy nhiều lô hơn">Gọn</button><button type="button" data-kgon="0" class="${S.kgon?"":"on"}" aria-pressed="${!S.kgon}" title="Thẻ đủ: hiện mọi nhãn">Đủ</button></span>
     ${kpi}<span class="kb-who" data-keep></span>
     <div class="kb-f"${S.kbF?"":" hidden"}><select id="kbGroup" aria-label="Lọc theo FWD / công ty"><option value="__all">Tất cả FWD / cty (${S.jobs.length})</option>${groups.map(g=>`<option value="${esc(g)}" ${S.group===g?"selected":""}>${esc(g)}</option>`).join("")}</select>
     <select id="kbSvc" aria-label="Lọc theo loại dịch vụ"><option value="">Mọi dịch vụ</option>${SERVICES.map(s=>`<option value="${s}" ${S.svc===s?"selected":""}>${s} · ${SERVICE_NAME[s]}</option>`).join("")}</select>
     <button type="button" class="sm${S.bulkOn?" on":""}" data-bulk="toggle" title="Chọn nhiều thẻ để chuyển bước / giao việc cùng lúc">${svi("sqchk")}Chọn nhiều</button>
-    <span class="kbw" title="Độ rộng chung các cột (kéo thanh). Kéo mép phải một cột để đổi riêng cột đó, bấm đúp mép để trả về độ rộng chung"><button type="button" class="sm ghost" data-kbw="-" aria-label="Thu hẹp cột">−</button><input type="range" id="kbW" min="150" max="360" step="10" value="${kbColW()}" aria-label="Độ rộng cột"><button type="button" class="sm ghost" data-kbw="+" aria-label="Nới rộng cột">+</button><button type="button" class="sm" data-kbw="fit" title="Chia đều cho vừa màn hình">Vừa màn hình</button></span>${nf?`<button type="button" class="sm ghost" data-kbfx>✕ Bỏ lọc</button>`:""}</div></div>
+    <span class="kbw" title="Độ rộng chung các cột (kéo thanh). Kéo mép phải một cột để đổi riêng cột đó, bấm đúp mép để trả về độ rộng chung"><button type="button" class="sm ghost" data-kbw="-" aria-label="Thu hẹp cột">−</button><input type="range" id="kbW" min="150" max="360" step="10" value="${kbColW()}" aria-label="Độ rộng cột"><button type="button" class="sm ghost" data-kbw="+" aria-label="Nới rộng cột">+</button><button type="button" class="sm" data-kbw="fit" title="Chia đều cho vừa màn hình">Vừa màn hình</button></span>${nf?`<button type="button" class="sm ghost" data-kbfx>✕ Bỏ lọc</button>`:""}</div></div>${_ph?"":"</div>"}
     <div class="kb-pg" role="tablist" aria-label="Các bước quy trình">${shown.map((st,i)=>`<button type="button" role="tab" data-kbpg="${i}">${esc(COLNAME[st]||st)}<i>${all.filter(j=>j.status===st).length}</i></button>`).join("")}</div>
     <div class="kb" style="--colw:${kbColW()}px">${cols}</div>`;
   if(el.dataset.v==="board"&&el.querySelector(":scope>.kb"))morphHTML(el,_bh);else el.innerHTML=_bh;el.dataset.v="board";tdBoardApply(el);
