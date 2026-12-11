@@ -7,7 +7,7 @@ html.ios body{font-size:14px}
 .kc .kg-2,.kc .kg-3,.kc .kg-wr,.kc .kd-l,.kc .who,.kc .who .co,.kc .tm,.kc .due-l,.kc .kg-ln,.kc .kg-2 .mono,.col-h .sub,.kb-bar .sum{font-size:13px!important}
 .kc .sv,.kc .kg-u{font-size:11.5px!important}
 /* màn rộng (1920): to lên một chút thay vì để chữ bé giữa khoảng trống */
-@media (min-width:1800px){html.ios:not(.big) body{zoom:1.08}}
+/* (bỏ zoom 1.08 ở màn từ 1800px: làm bảng Quy trình tràn đáy vì chiều cao tính theo màn) */
 
 /* #5 Dải cảnh báo không chiếm chỗ ở màn Chat, Email, Báo cáo */
 html[data-view=team] #latebar,html[data-view=mail] #latebar,html[data-view=report] #latebar,html[data-view=sum] #latebar,

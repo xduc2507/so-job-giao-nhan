@@ -94,3 +94,21 @@ html.ios body:not(#_i) .kb .kc .kn,html.ios body:not(#_i) .kb .col-h .add{box-sh
 html.ios body:not(#_i) #content.card:not(#_c){background:transparent!important;box-shadow:none!important;border:0!important}
 html.ios body:not(#_i) #main .tdb.tdb-in{background:transparent!important;box-shadow:none!important;border:0!important}
 }
+
+/* ===== Sửa theo lần chấm 11/12 ===== */
+@media (max-width:780px){
+/* dải nút đáy phiếu lô: #detail không có lề trong, lề âm 16px làm dải lòi ra mép trái; giờ khít màn và là kính */
+html.ios body:not(#_i) #detail .det-bar{margin:12px 0 0!important;width:auto!important;background:rgba(255,255,255,.72)!important;-webkit-backdrop-filter:blur(24px) saturate(1.9);backdrop-filter:blur(24px) saturate(1.9);border-top:0!important;box-shadow:inset 0 .5px 0 rgba(0,0,0,.1),inset 0 1px 0 rgba(255,255,255,.9)!important}
+html.ios body:not(#_i) #detail .det-bar button.go{white-space:nowrap!important;flex:1.9 1 0!important;padding:4px 10px!important;border-radius:999px!important;box-shadow:inset 1px 1px 0 rgba(255,255,255,.45),0 4px 12px rgba(52,199,89,.3)!important}
+/* nút đổi sổ: vùng bấm rộng hơn (vẫn chỉ biểu tượng) */
+html.ios body:not(#_i) header.top:not(#_t)>.space button{width:38px!important;min-width:38px!important;height:34px!important;min-height:34px!important}
+/* nút "N trễ bước chưa ghi lý do": lên đầu dải (trước Gấp), không phải cuộn ngang hết dải mới thấy */
+html.ios body:not(#_i) #main .kb-bar.kb-bar-td .kst-late{order:-1!important;flex:none!important;min-height:34px!important;height:34px;margin:0 6px 0 0!important;padding:0 12px!important;border:0!important;border-radius:999px!important;background:rgba(255,236,234,.9)!important;color:#C4211A!important;font-size:14px!important;font-weight:600!important;white-space:nowrap;box-shadow:inset 1px 1px 0 #fff,0 0 0 .5px rgba(255,59,48,.22),0 2px 8px rgba(255,59,48,.12)!important;align-self:center}
+html.ios body:not(#_i) #main .kb-bar.kb-bar-td .kst-late .svi{color:#C4211A!important}
+}
+/* ===== Sửa theo lần chấm 11/12, mọi cỡ màn ===== */
+/* số tin nhắn ở góc thẻ: kéo vào trong góc, cột (cuộn dọc) không còn cắt mép */
+html.ios body:not(#_a):not(#_z) .kb .kc>.cbadge.corner{top:4px!important;right:4px!important}
+html.ios .kb .kc:has(>.cbadge.corner) .mn{margin-right:20px!important}
+/* nút số 0 ở dải Hôm nay: chữ xám đậm hơn, đạt 4,5:1 */
+html.ios body:not(#_a):not(#_z) #main .tdb-c.zero,html.ios body:not(#_a):not(#_z) #main .tdb-c.zero b{color:#6E6E73!important}
