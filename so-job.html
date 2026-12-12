@@ -2,6 +2,24 @@
 <title>Theo dõi làm hàng · FDI</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="manifest" href="manifest.webmanifest">
+<script>/* Sổ ghi lỗi (12/2026): bắt lỗi JS trên từng máy, kể cả lỗi lúc vừa mở app. Lỗi giữ trong hàng chờ trên máy,
+   app gửi lên meta/loi khi đã đăng nhập (72-so-ghi-loi.js). Chỉ ghi giờ, tab, dòng lỗi; không ghi nội dung lô hàng. */
+(function(){var Q="sojob.errq";
+window.sjErr=function(m,w,stk){try{m=String(m||"").replace(/\s+/g," ").trim().slice(0,300);if(!m||/ResizeObserver loop|^Script error\.?$/i.test(m))return;
+  var q=[];try{q=JSON.parse(localStorage.getItem(Q)||"[]")}catch(e){}w=String(w||"").slice(0,80);
+  window.sjErrN=(window.sjErrN||0)+1;if(q.some(function(x){return x.m===m&&x.w===w}))return;
+  var v="",so="";try{v=S.view||""}catch(e){}try{so=mineOn()?"riêng":"chung"}catch(e){}
+  q.push({t:Date.now(),m:m,w:w,s:String(stk||"").replace(/https?:\/\/[^\s()]*\/([^\/\s()?]*)(\?[^\s():]*)?/g,"$1").slice(0,600),view:v,so:so});if(q.length>10)q=q.slice(-10);
+  try{localStorage.setItem(Q,JSON.stringify(q))}catch(e){}if(window.sjErrFlush)setTimeout(window.sjErrFlush,2000)}catch(e){}};
+addEventListener("error",function(e){if(!e||(e.target&&e.target!==window))return; /* ảnh, script không tải được: không phải lỗi JS */
+  var f=String(e.filename||"");if(f&&f.indexOf(location.origin)!==0)return; /* lỗi của trang khác (Google, Firebase) */
+  sjErr(e.message,(f.split("/").pop().split("?")[0]||"trang")+":"+(e.lineno||0)+":"+(e.colno||0),e.error&&e.error.stack)},true);
+addEventListener("unhandledrejection",function(e){var r=e&&e.reason;sjErr("Promise: "+(r&&(r.message||r.code)||r),"promise",r&&r.stack)});
+/* App hỏng ngay lúc mở (màn trắng): sau 12 giây vẫn chưa hiện gì mà có lỗi thì hiện khung báo, bấm tải lại */
+setTimeout(function(){try{if(!window.sjErrN)return;var c=document.getElementById("content");if(document.getElementById("sj-login")||(c&&c.querySelector(":scope>:not(.skel)")))return;
+  var d=document.createElement("div");d.className="boot-fail";d.setAttribute("role","alert");
+  d.innerHTML='<b>App gặp lỗi khi mở</b><p>Lỗi đã được ghi lại để sửa.</p><button type="button" onclick="location.reload()">Tải lại</button>';document.body.appendChild(d)}catch(e){}},12000);
+})();</script>
 <script>document.documentElement.classList.add("ios");try{localStorage.removeItem("sojob.ios2");localStorage.removeItem("sojob.desk")}catch(e){} /* giao diện iOS là giao diện duy nhất (12/2026: bỏ ?ios=0 và kiểu app máy tính cũ) */
 try{localStorage.removeItem("sojob.may")}catch(e){} /* đã gỡ giao diện Mây (12/2026) */
 /* giao diện macOS (mặc định): ?mac=0 tắt, ?mac=1 bật lại (nhớ trên máy) */
@@ -3454,6 +3472,27 @@ html.ios body .due-fee2{font-weight:700}
 html.ios body .stall.holi textarea,#sj-holi textarea{width:100%;max-width:340px;font:inherit;font-size:14px;line-height:1.5;padding:8px 10px;border-radius:10px}
 #sj-holi .ktcn-d,html.ios body .stall.holi .ktcn-d{max-width:420px;margin-top:10px}
 #sj-holi .ktcn-d input,html.ios body .stall.holi .ktcn-d input{max-width:90px}
+/* Báo gõ sai số (tờ khai, MST): viền vàng + một dòng nhắc, không chặn */
+.fld.warn input{border-color:#D9A400!important;box-shadow:0 0 0 3px rgba(217,164,0,.18)!important}
+.fld .fld-msg{display:block;margin-top:4px;font-size:12.5px;line-height:1.35;color:#8A6100;font-weight:500;white-space:normal}
+/* Tab vẽ lỗi: khung báo thay cho màn trắng */
+.vfail{max-width:440px;margin:48px auto;padding:22px 22px 18px;border-radius:18px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border:1px solid rgba(0,0,0,.08);box-shadow:0 8px 30px rgba(0,0,0,.08);text-align:center}
+.vfail b{display:block;font-size:17px;margin-bottom:6px}.vfail p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.vfail .vf-act{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.vfail .vf-act button{min-width:130px}
+.boot-fail{position:fixed;left:50%;top:30%;transform:translateX(-50%);z-index:9999;width:min(340px,88vw);padding:20px;border-radius:18px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(0,0,0,.08);box-shadow:0 10px 40px rgba(0,0,0,.14);text-align:center;font:15px/1.45 -apple-system,system-ui,"Segoe UI",sans-serif;color:#1d1d1f}
+.boot-fail b{display:block;font-size:17px;margin-bottom:4px}.boot-fail p{margin:0 0 12px;color:#6e6e73}
+.boot-fail button{font:inherit;font-weight:600;padding:9px 22px;border-radius:999px;border:0;background:#0A66D9;color:#fff}
+/* Cài đặt → Lỗi trên máy mọi người */
+.er-box .er-sum{margin:0 0 6px}
+.er-row{border-bottom:1px solid var(--line)}.er-row:last-of-type{border-bottom:0}
+.er-row summary{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer;list-style:none}
+.er-row summary::-webkit-details-marker{display:none}
+.er-row .hl-dot{flex:0 0 auto;margin-top:6px;width:8px;height:8px;border-radius:50%;background:#B0B0B5}.er-row.new .hl-dot{background:#D93025}
+.er-row .er-h{min-width:0;flex:1}.er-row .er-h b{display:block;font-size:14px}
+.er-row .er-h span{display:block;font-size:13px;color:var(--muted)}
+.er-row .er-h .er-m{color:#B3261E;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;overflow-wrap:anywhere}
+.er-row pre{margin:0 0 10px 18px;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.04);font-size:11.5px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto}
+.er-box .er-act{display:flex;justify-content:flex-start;gap:8px;flex-wrap:wrap;margin-top:10px}
 /* ===== Kính mờ trên máy tính (11/12/2026, chủ sổ yêu cầu): nền loang màu nhạt; thanh công cụ, tab, ô tìm, nút, dải Hôm nay, cột Quy trình, phiếu lô, menu, thông báo là kính trong có viền sáng. Cột vẫn nhuộm màu theo bước, thẻ lô trắng đặc cho dễ đọc ===== */
 @media (min-width:1024px){
 html.ios.mac.lg{--g-hi:inset 1px 1px 0 rgba(255,255,255,.95),inset -1px -1px 0 rgba(255,255,255,.4),0 0 0 .5px rgba(0,0,0,.07);--g-bf:blur(26px) saturate(1.9);--g-sel:0 1px 3px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.05),inset 0 1px 0 #fff}
@@ -4375,7 +4414,8 @@ addEventListener("resize",()=>iosIndAll());
 function iosGo(fn,dir){if(!iosOn()||iosCalm()||!document.startViewTransition){fn();return}
   if(document.hidden){fn();return}document.documentElement.dataset.vt=dir||"";try{const t=document.startViewTransition(fn);t.ready.catch(()=>{});t.updateCallbackDone.catch(()=>{});t.finished.catch(()=>{}).finally(()=>{delete document.documentElement.dataset.vt})}catch(e){delete document.documentElement.dataset.vt;fn()}}
 function iosTabDir(v){const bs=[...document.querySelectorAll(".bar .tabs button[data-view]")].filter(b=>b.offsetWidth),i=bs.findIndex(b=>b.dataset.view===v),k=bs.findIndex(b=>b.dataset.view===S.view);return i>k?"r":"l"}
-function renderMain(){
+function renderMain(){try{renderMain0()}catch(e){viewFail(e)}} // tab vẽ lỗi: hiện khung báo lỗi, không để màn trắng (72-so-ghi-loi.js)
+function renderMain0(){
   document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.view===S.view));iosIndAll();
   document.body.classList.toggle("view-board",S.view==="board");document.documentElement.dataset.view=S.view;requestAnimationFrame(kbLock);document.body.classList.toggle("view-archive",S.view==="archive");document.body.classList.toggle("view-report",S.view==="report"||S.view==="sum"||S.view==="today"||S.view==="mail"||S.view==="vv");if(S.view!=="board")closeKmenu();
   $("#fStatus").hidden=S.view!=="list";
@@ -4700,7 +4740,9 @@ let ntfT=0;function notifySoon(){clearTimeout(ntfT);ntfT=setTimeout(()=>{try{lat
     if(t)r.setProperty("--topH",t.offsetHeight+"px");if(b&&b.offsetHeight)r.setProperty("--barH",b.offsetHeight+"px")};
   addEventListener("resize",set);addEventListener("load",()=>{set();try{iosIndAll()}catch(e){}});setTimeout(set,0);try{document.fonts&&document.fonts.ready.then(()=>{try{iosIndAll()}catch(e){}})}catch(e){}
   addEventListener("scroll",()=>{const b=document.querySelector(".bar");if(!b)return;const top=parseFloat(getComputedStyle(b).top)||0;b.classList.toggle("stuck",getComputedStyle(b).position==="sticky"&&b.getBoundingClientRect().top<=top+1&&scrollY>0)},{passive:true})})();
-function renderAll(forceDetail){document.body.classList.toggle("perm-view",!canEdit());renderLateBar();renderSide();renderMain();whoSeat();renderDetail(forceDetail);nbellPaint();try{todayBadge()}catch(e){}}
+function renderAll(forceDetail){document.body.classList.toggle("perm-view",!canEdit());
+  const T=(f,w)=>{try{f()}catch(e){try{sjErr(e&&e.message||e,w,e&&e.stack)}catch(x){}if(w==="phiếu lô")try{toast("Phiếu lô gặp lỗi khi hiện, đã ghi lại để sửa.")}catch(x){}}}; // một phần lỗi không kéo cả app trắng
+  T(renderLateBar,"dải trễ");T(renderSide,"cột bên");renderMain();T(whoSeat,"ghế");T(()=>renderDetail(forceDetail),"phiếu lô");T(nbellPaint,"chuông");try{todayBadge()}catch(e){}}
 
 /* ---------- text exports ---------- */
 function quoteText(j){
@@ -6397,6 +6439,10 @@ function healthRows(o){
     R.push({c,t,d})}
   // Sao lưu
   {const x=H.bk||{};R.push(!x.at?{c:"warn",t:"Sao lưu đêm",d:"Chưa ghi nhận lượt sao lưu nào (máy chủ bắt đầu ghi từ bản này)."}:{c:now-x.at>26*3600e3?"bad":"ok",t:"Sao lưu đêm",d:`Lần cuối ${hlAgo(x.at)} · ${(x.n||0).toLocaleString("vi-VN")} mục`})}
+  // Thử khôi phục: máy chủ mở lại file sao lưu vừa lưu, đọc như nút Khôi phục, đếm khớp từng loại, so 3 job với dữ liệu thật
+  {const x=H.bkt||{},k=H.bk||{};R.push(!x.at?{c:"warn",t:"Thử khôi phục sao lưu",d:"Chưa thử lần nào: máy chủ tự thử sau lượt sao lưu đêm tới."}
+    :!x.ok?{c:"bad",t:"Thử khôi phục sao lưu",d:`Lần thử ${hlAgo(x.at)} KHÔNG khôi phục được: ${x.msg||"lỗi không rõ"}. Báo Claude xem ngay.`}
+    :{c:now-x.at>50*3600e3||(k.at&&k.at-x.at>3600e3)?"warn":"ok",t:"Thử khôi phục sao lưu",d:`Khôi phục được · thử ${hlAgo(x.at)} · đọc lại đủ ${(x.n||0).toLocaleString("vi-VN")} mục${x.jobs!=null?`, ${x.jobs.toLocaleString("vi-VN")} lô`:""}, 3 lô thử khớp dữ liệu thật${x.kb?` · file ${x.kb>=1024?(x.kb/1024).toFixed(1)+" MB":x.kb+" KB"}`:""}`})}
   return R}
 function healthBad(o){return !!o&&o.ok&&healthRows(o).some(r=>r.c==="bad")}
 function healthDot(o){if(S.view==="today"&&S.loaded&&!document.querySelector("#content .hl-bar")!==!healthBad(o))try{renderMain()}catch(e){}const b=document.getElementById("btnSettings");if(b){const bad=healthBad(o);b.classList.toggle("hl-bad",bad);b.title=bad?"Cài đặt · máy chủ có việc tự động bị lỗi":"Cài đặt"}}
@@ -7756,7 +7802,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-12b";
+const APP_VER="2026-12-12c";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)
@@ -8951,6 +8997,80 @@ function debitPrint(j,d){
   w.document.open();w.document.write(html);w.document.close()}
 let tt;function toast(t,o){o=o||{};const el=$("#toast");const k=o.kind||(/^⚠/.test(String(t))?"warn":"");el.className=k?"t-"+k:"";if(o.act){el.innerHTML=`<span class="tt-m">${esc(t)}</span><button type="button" class="tt-a">${esc(o.act)}</button><i class="tt-bar" aria-hidden="true"></i>`;el.querySelector(".tt-a").onclick=e=>{e.stopPropagation();iosHide(el,200);try{o.fn&&o.fn()}catch(x){}}}else el.textContent=t;clearTimeout(el._iosH);el.classList.remove("ios-out");if(!el.hidden&&iosOn()){el.hidden=true;void el.offsetWidth}el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>iosHide(el,320),o.act?8000:Math.min(12000,Math.max(3500,String(t).length*55)))}
 
+
+/* ---------- Báo gõ sai số (12/2026): số tờ khai, MST. Chỉ nhắc (viền vàng + một dòng), không chặn lưu.
+   Số cont đã có kiểm tra số cuối riêng (cnOk). MST: số thứ 10 là số kiểm tra, trọng số 31 29 23 19 17 13 7 5 3. ---------- */
+const mstCk=m=>{const d=String(m||"").replace(/\D/g,"");if(d.length<10)return null;const w=[31,29,23,19,17,13,7,5,3];let s=0;for(let i=0;i<9;i++)s+=+d[i]*w[i];const c=10-s%11;return c>9?null:c===+d[9]};
+function fldMsg(f,v,j){v=String(v||"").trim();if(!v)return "";
+  if(f==="tkNo"){const d=v.replace(/\D/g,"");if(d.length!==12)return `Số tờ khai đủ 12 số (đang có ${d.length} số).`;
+    const xk=j&&j.type==="Khai HQ xuất",nk=j&&j.type==="Khai HQ nhập";
+    if(xk&&d[0]!=="3")return "Tờ khai xuất thường bắt đầu bằng 30…, kiểm tra lại.";if(nk&&d[0]!=="1")return "Tờ khai nhập thường bắt đầu bằng 10…, kiểm tra lại.";return ""}
+  if(f==="mst"){const m=v.replace(/[\s.]/g,"");if(/^9{10}/.test(m.replace(/\D/g,"")))return "";
+    if(!/^\d{10}(-?\d{3})?$/.test(m))return "MST gồm 10 số, chi nhánh thêm 3 số (VD: 0105107021-001).";
+    return mstCk(m)===false?"MST sai số kiểm tra (số cuối không khớp), xem có gõ nhầm số không.":""}
+  return ""}
+function fldWarn(inp,typing){const f=inp&&inp.dataset.f;if(f!=="tkNo"&&f!=="mst")return;const lb=inp.closest(".fld");if(!lb)return;
+  const msg=fldMsg(f,inp.value,cur());if(typing&&msg&&!lb.classList.contains("warn"))return; // đang gõ: chỉ xoá nhắc khi đã đúng, chưa nhắc vội
+  lb.classList.toggle("warn",!!msg);let s=lb.querySelector(".fld-msg");
+  if(!msg){if(s)s.remove();inp.removeAttribute("aria-invalid");return}
+  if(!s){s=document.createElement("small");s.className="fld-msg";s.setAttribute("role","status");lb.appendChild(s)}s.textContent=msg;inp.setAttribute("aria-invalid","true")}
+const fldWarnAll=()=>document.querySelectorAll('#detail input[data-f="tkNo"],#detail input[data-f="mst"]').forEach(x=>fldWarn(x));
+D.addEventListener("input",e=>fldWarn(e.target,true));D.addEventListener("change",e=>fldWarn(e.target));
+try{new MutationObserver(()=>requestAnimationFrame(fldWarnAll)).observe($("#detail"),{childList:true})}catch(e){}
+/* ---------- Sổ ghi lỗi (12/2026) ----------
+   Lỗi JS trên máy nào (bắt ở đầu trang, hàm sjErr) cũng được gửi vào meta/loi khi đã đăng nhập.
+   Chủ sổ xem ở Cài đặt → Lỗi trên máy mọi người. Chỉ ghi: giờ, người, loại máy, bản app, tab, sổ chung / riêng,
+   dòng lỗi. Không ghi nội dung lô hàng. Cùng một lỗi trên một máy chỉ gửi một lần trong 24 giờ.
+   Nhân viên Chỉ xem không có quyền ghi meta: lỗi của họ bỏ qua. */
+const ERR_DOC="meta/loi",ERR_MAX=30;
+function errDev(){const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);
+  let d=/iPhone/.test(u)?"iPhone":ios?"iPad":/Android/.test(u)?"Android":/Windows/.test(u)?"Windows":/Macintosh/.test(u)?"Mac":"Máy khác";
+  const os=u.match(/OS (\d+)[_.](\d+)/),an=u.match(/Android (\d+)/);if(ios&&os)d+=" iOS "+os[1]+"."+os[2];else if(an)d+=" "+an[1];
+  let st=false;try{st=!!navigator.standalone||matchMedia("(display-mode: standalone)").matches}catch(e){}
+  const br=/EdgA?\//.test(u)?"Edge":/CriOS|Chrome\//.test(u)?"Chrome":/FxiOS|Firefox/.test(u)?"Firefox":/Safari/.test(u)?"Safari":"";
+  return d+(st?" · app ở màn hình chính":br?" · "+br:"")}
+let errBusy=false;
+window.sjErrFlush=async()=>{
+  if(errBusy||!db||!me()||!team())return;
+  let q=[];try{q=JSON.parse(localStorage.getItem("sojob.errq")||"[]")}catch(e){}
+  if(!q.length)return;
+  errBusy=true;let sent={};try{sent=JSON.parse(localStorage.getItem("sojob.errsent")||"{}")}catch(e){}
+  const now=Date.now(),add={},dev=errDev();for(const k in sent)if(now-sent[k]>864e5)delete sent[k];
+  q.forEach(x=>{const h=String(x.m).slice(0,90)+"|"+x.w;if(sent[h])return;sent[h]=now;
+    add["e"+x.t+Math.random().toString(36).slice(2,6)]={t:x.t,m:x.m,w:x.w,s:x.s||"",view:x.view||"",so:x.so||"",ver:APP_VER,dev,who:window.SOJOB_USER||"",mail:me(),ua:navigator.userAgent.slice(0,220)}});
+  const done=()=>{try{localStorage.removeItem("sojob.errq");localStorage.setItem("sojob.errsent",JSON.stringify(sent))}catch(e){}};
+  try{if(Object.keys(add).length)await db.doc(ERR_DOC).set({e:add},{merge:true});done()}
+  catch(e){if(/permission/i.test(String(e&&(e.code||e.message))))done()} // Chỉ xem: không ghi được, bỏ
+  errBusy=false};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(()=>window.sjErrFlush(),3000)});
+
+function errTab(v){const b=v&&document.querySelector(`.tabs button[data-view="${v}"]`);return (b&&b.textContent.replace(/\s+/g," ").trim().replace(/\s*\d+\+?$/,""))||({board:"Quy trình",today:"Hôm nay",team:"Chat chung",archive:"Lưu trữ",vv:"Việc vặt",tpl:"Mẫu"})[v]||v||"lúc mở app"}
+const errWhen=t=>{const d=new Date(t),n=new Date();return d.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})+(d.toDateString()===n.toDateString()?" hôm nay":" "+d.toLocaleDateString("vi-VN",{day:"2-digit",month:"2-digit"}))};
+/* Cài đặt → Lỗi trên máy mọi người (chủ sổ) */
+window.sojobErrs=async el=>{
+  if(!db){el.textContent="Chưa xem được.";return}
+  el.innerHTML=`<span class="spin"></span> Đang tải…`;
+  let E={};try{const s=await db.doc(ERR_DOC).get();E=(s.exists&&(s.data()||{}).e)||{}}catch(e){el.textContent="Chưa đọc được sổ lỗi.";return}
+  const L=Object.entries(E).map(([k,v])=>Object.assign({k},v)).sort((a,b)=>(b.t||0)-(a.t||0)),R=L.slice(0,ERR_MAX);
+  if(L.length>ERR_MAX){const keep={};R.forEach(x=>{const {k,...v}=x;keep[k]=v});db.doc(ERR_DOC).set({e:keep}).catch(()=>{})} // giữ 30 lỗi mới nhất
+  if(!R.length){el.innerHTML=`<div class="hl-row ok"><i class="hl-dot"></i><div><b>Chưa có lỗi nào</b><span>Máy nào gặp lỗi, app tự ghi vào đây: giờ, người, loại máy, tab, dòng lỗi. Không ghi nội dung lô hàng.</span></div></div>`;return}
+  const wk=R.filter(x=>Date.now()-x.t<7*864e5).length;
+  el.innerHTML=`<p class="er-sum">${wk?`${wk} lỗi trong 7 ngày qua.`:"Không có lỗi mới trong 7 ngày qua."} Bấm một dòng để xem chi tiết.</p>`+
+    R.map(x=>`<details class="er-row${Date.now()-x.t<7*864e5?" new":""}"><summary><i class="hl-dot"></i><span class="er-h"><b>${esc(errWhen(x.t))} · ${esc(x.who||x.mail||"?")}</b><span>${esc(x.dev||"")} · tab ${esc(errTab(x.view))}${x.so==="riêng"?" · Việc riêng":""} · bản ${esc(x.ver||"?")}</span><span class="er-m">${esc(x.m||"")}</span></span></summary><pre>${esc([x.w,x.s,x.ua].filter(Boolean).join("\n"))}</pre></details>`).join("")+
+    `<div class="er-act"><button type="button" class="ghost sm" id="erCopy">Chép để gửi Claude</button><button type="button" class="ghost sm danger" id="erClr">Xoá hết</button></div>`;
+  el.querySelector("#erCopy").onclick=()=>copy(R.map(x=>[errWhen(x.t),x.who||x.mail,x.dev,"tab "+errTab(x.view)+(x.so==="riêng"?" (Việc riêng)":""),"bản "+x.ver,x.m,x.w,(x.s||"").split("\n").slice(0,4).join(" | "),x.ua].join(" · ")).join("\n\n"));
+  el.querySelector("#erClr").onclick=async()=>{if(!confirm("Xoá hết "+L.length+" lỗi đã ghi?"))return;try{await db.doc(ERR_DOC).set({e:{}});toast("Đã xoá sổ lỗi.");window.sojobErrs(el)}catch(e){toast("Chưa xoá được: "+(e.message||e))}}};
+
+/* ---------- Không bao giờ để màn trắng (12/2026) ----------
+   Tab nào vẽ lỗi thì hiện khung báo lỗi ngay trong tab, ghi vào sổ lỗi; các tab khác vẫn dùng được. */
+function viewFail(e,where){
+  try{sjErr(e&&e.message||e,where||"hiện tab "+(S.view||""),e&&e.stack)}catch(x){}
+  const el=$("#content");if(!el)return;el.dataset.v="fail";
+  el.innerHTML=`<div class="vfail" role="alert"><b>Tab ${esc(errTab(S.view))} gặp lỗi khi hiện</b><p>Lỗi đã được ghi lại để sửa. Các tab khác vẫn dùng được.</p><div class="vf-act"><button type="button" class="primary" data-vfail="reload">Tải lại app</button><button type="button" class="ghost" data-vfail="other">Sang tab khác</button></div></div>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-vfail]");if(!b)return;
+  if(b.dataset.vfail==="reload"){location.reload();return}
+  const t=[...document.querySelectorAll(".tabs button[data-view]")].find(x=>x.offsetWidth&&!x.hidden&&x.dataset.view!==S.view);
+  if(t)t.click();else location.reload()});
 /* ---------- boot ---------- */
 const OLDST={"Chờ thu tiền":"Nhập Ksmart","Mới":"Mới nhận","Huỷ":DONE,"Đã thu":DONE,"Chờ thông quan":"Đã truyền tờ khai","Chờ trả rỗng":"Bảng kê / debit",[FAIL]:DONE}; // 2026-11-25: đổi/bỏ bước
 function fixJob(j){
@@ -8989,7 +9109,7 @@ renderAll(true);
     local.forEach((j,id)=>{if(dirty.has("jobs/"+id)&&!AL.some(x=>x.id===id))AL.push(j)});
     S.all=AL.filter(j=>!isVV(j));S.vvAll=AL.filter(isVV); // việc vặt tách riêng: Quy trình, Báo cáo, Bản tin… chỉ thấy S.all
     applySpace();if(!fromCache){S.jobsServer=true;splitPartners()}
-    if(!fromCache){clearTimeout(timer);$("#banner").innerHTML=""}
+    if(!fromCache){clearTimeout(timer);$("#banner").innerHTML="";if(!S.errFl){S.errFl=1;setTimeout(()=>window.sjErrFlush(),4000)}} // gửi lỗi đang chờ trên máy (72-so-ghi-loi.js)
     S.loaded=true;if(S.sel&&!cur())S.sel=null;renderAll(false);notifySoon();vvBadge();if(S.vvOpen)vvSheet(S.vvOpen,true);
     if(boss())S.all.filter(j=>j._mig).forEach(j=>{delete j._mig;const up={status:j.status,stageAt:j.stageAt};if(j.failReason)up.failReason=j.failReason;db.doc("jobs/"+j.id).update(up).catch(()=>{})}); // lưu lại bước đã đổi tên / đã bỏ (chỉ ghi trường bước, không ghi đè cả job)
   };

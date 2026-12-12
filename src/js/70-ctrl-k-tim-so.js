@@ -317,3 +317,23 @@ function debitPrint(j,d){
   w.document.open();w.document.write(html);w.document.close()}
 let tt;function toast(t,o){o=o||{};const el=$("#toast");const k=o.kind||(/^⚠/.test(String(t))?"warn":"");el.className=k?"t-"+k:"";if(o.act){el.innerHTML=`<span class="tt-m">${esc(t)}</span><button type="button" class="tt-a">${esc(o.act)}</button><i class="tt-bar" aria-hidden="true"></i>`;el.querySelector(".tt-a").onclick=e=>{e.stopPropagation();iosHide(el,200);try{o.fn&&o.fn()}catch(x){}}}else el.textContent=t;clearTimeout(el._iosH);el.classList.remove("ios-out");if(!el.hidden&&iosOn()){el.hidden=true;void el.offsetWidth}el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>iosHide(el,320),o.act?8000:Math.min(12000,Math.max(3500,String(t).length*55)))}
 
+
+/* ---------- Báo gõ sai số (12/2026): số tờ khai, MST. Chỉ nhắc (viền vàng + một dòng), không chặn lưu.
+   Số cont đã có kiểm tra số cuối riêng (cnOk). MST: số thứ 10 là số kiểm tra, trọng số 31 29 23 19 17 13 7 5 3. ---------- */
+const mstCk=m=>{const d=String(m||"").replace(/\D/g,"");if(d.length<10)return null;const w=[31,29,23,19,17,13,7,5,3];let s=0;for(let i=0;i<9;i++)s+=+d[i]*w[i];const c=10-s%11;return c>9?null:c===+d[9]};
+function fldMsg(f,v,j){v=String(v||"").trim();if(!v)return "";
+  if(f==="tkNo"){const d=v.replace(/\D/g,"");if(d.length!==12)return `Số tờ khai đủ 12 số (đang có ${d.length} số).`;
+    const xk=j&&j.type==="Khai HQ xuất",nk=j&&j.type==="Khai HQ nhập";
+    if(xk&&d[0]!=="3")return "Tờ khai xuất thường bắt đầu bằng 30…, kiểm tra lại.";if(nk&&d[0]!=="1")return "Tờ khai nhập thường bắt đầu bằng 10…, kiểm tra lại.";return ""}
+  if(f==="mst"){const m=v.replace(/[\s.]/g,"");if(/^9{10}/.test(m.replace(/\D/g,"")))return "";
+    if(!/^\d{10}(-?\d{3})?$/.test(m))return "MST gồm 10 số, chi nhánh thêm 3 số (VD: 0105107021-001).";
+    return mstCk(m)===false?"MST sai số kiểm tra (số cuối không khớp), xem có gõ nhầm số không.":""}
+  return ""}
+function fldWarn(inp,typing){const f=inp&&inp.dataset.f;if(f!=="tkNo"&&f!=="mst")return;const lb=inp.closest(".fld");if(!lb)return;
+  const msg=fldMsg(f,inp.value,cur());if(typing&&msg&&!lb.classList.contains("warn"))return; // đang gõ: chỉ xoá nhắc khi đã đúng, chưa nhắc vội
+  lb.classList.toggle("warn",!!msg);let s=lb.querySelector(".fld-msg");
+  if(!msg){if(s)s.remove();inp.removeAttribute("aria-invalid");return}
+  if(!s){s=document.createElement("small");s.className="fld-msg";s.setAttribute("role","status");lb.appendChild(s)}s.textContent=msg;inp.setAttribute("aria-invalid","true")}
+const fldWarnAll=()=>document.querySelectorAll('#detail input[data-f="tkNo"],#detail input[data-f="mst"]').forEach(x=>fldWarn(x));
+D.addEventListener("input",e=>fldWarn(e.target,true));D.addEventListener("change",e=>fldWarn(e.target));
+try{new MutationObserver(()=>requestAnimationFrame(fldWarnAll)).observe($("#detail"),{childList:true})}catch(e){}

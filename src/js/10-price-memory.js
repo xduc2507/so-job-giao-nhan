@@ -419,7 +419,8 @@ addEventListener("resize",()=>iosIndAll());
 function iosGo(fn,dir){if(!iosOn()||iosCalm()||!document.startViewTransition){fn();return}
   if(document.hidden){fn();return}document.documentElement.dataset.vt=dir||"";try{const t=document.startViewTransition(fn);t.ready.catch(()=>{});t.updateCallbackDone.catch(()=>{});t.finished.catch(()=>{}).finally(()=>{delete document.documentElement.dataset.vt})}catch(e){delete document.documentElement.dataset.vt;fn()}}
 function iosTabDir(v){const bs=[...document.querySelectorAll(".bar .tabs button[data-view]")].filter(b=>b.offsetWidth),i=bs.findIndex(b=>b.dataset.view===v),k=bs.findIndex(b=>b.dataset.view===S.view);return i>k?"r":"l"}
-function renderMain(){
+function renderMain(){try{renderMain0()}catch(e){viewFail(e)}} // tab vẽ lỗi: hiện khung báo lỗi, không để màn trắng (72-so-ghi-loi.js)
+function renderMain0(){
   document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.view===S.view));iosIndAll();
   document.body.classList.toggle("view-board",S.view==="board");document.documentElement.dataset.view=S.view;requestAnimationFrame(kbLock);document.body.classList.toggle("view-archive",S.view==="archive");document.body.classList.toggle("view-report",S.view==="report"||S.view==="sum"||S.view==="today"||S.view==="mail"||S.view==="vv");if(S.view!=="board")closeKmenu();
   $("#fStatus").hidden=S.view!=="list";

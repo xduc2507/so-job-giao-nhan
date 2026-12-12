@@ -9,6 +9,8 @@
 Mỗi lần dựng (nếu đã cài Node và chạy  cd tools && npm install  một lần):
   - JS được thu nhỏ bằng terser (chưa cài thì dùng bộ thu nhỏ đơn giản trong file này)
   - tests/logic.html tự chạy trên bản vừa dựng bằng Edge chạy ẩn; hỏng thì dừng, đừng đẩy lên
+  - tools/kiem-tra-man.mjs mở app với dữ liệu mẫu (tests/mau-lo.js) ở cỡ máy tính và iPhone (Edge + Safari WebKit),
+    bấm qua mọi tab, mở phiếu lô; lỗi JS, tab trống hay hiện khung lỗi thì dừng
   - firestore.rules đổi thì tự chép một bản có ngày giờ vào docs-research/rules-history/
 
 Mã nguồn nằm trong src/:
@@ -207,6 +209,10 @@ def run_tests():
     r = subprocess.run([n, os.path.join(ROOT, "tools", "run-tests.mjs")])
     if r.returncode != 0:
         sys.exit("Dừng: test logic hỏng — đừng đẩy bản này lên.")
+    # Kiểm tra màn hình: mở bản vừa dựng ở cỡ máy tính và iPhone (Edge + nhân Safari), bấm qua mọi tab, mở phiếu lô
+    r = subprocess.run([n, os.path.join(ROOT, "tools", "kiem-tra-man.mjs")])
+    if r.returncode != 0:
+        sys.exit("Dừng: kiểm tra màn hình hỏng (tab lỗi / trống trên máy tính hoặc iPhone) — đừng đẩy bản này lên.")
 
 
 # ---------------------------------------------------------------- lịch sử firestore.rules (file không đưa lên git)

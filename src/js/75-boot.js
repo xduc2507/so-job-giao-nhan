@@ -36,7 +36,7 @@ renderAll(true);
     local.forEach((j,id)=>{if(dirty.has("jobs/"+id)&&!AL.some(x=>x.id===id))AL.push(j)});
     S.all=AL.filter(j=>!isVV(j));S.vvAll=AL.filter(isVV); // việc vặt tách riêng: Quy trình, Báo cáo, Bản tin… chỉ thấy S.all
     applySpace();if(!fromCache){S.jobsServer=true;splitPartners()}
-    if(!fromCache){clearTimeout(timer);$("#banner").innerHTML=""}
+    if(!fromCache){clearTimeout(timer);$("#banner").innerHTML="";if(!S.errFl){S.errFl=1;setTimeout(()=>window.sjErrFlush(),4000)}} // gửi lỗi đang chờ trên máy (72-so-ghi-loi.js)
     S.loaded=true;if(S.sel&&!cur())S.sel=null;renderAll(false);notifySoon();vvBadge();if(S.vvOpen)vvSheet(S.vvOpen,true);
     if(boss())S.all.filter(j=>j._mig).forEach(j=>{delete j._mig;const up={status:j.status,stageAt:j.stageAt};if(j.failReason)up.failReason=j.failReason;db.doc("jobs/"+j.id).update(up).catch(()=>{})}); // lưu lại bước đã đổi tên / đã bỏ (chỉ ghi trường bước, không ghi đè cả job)
   };

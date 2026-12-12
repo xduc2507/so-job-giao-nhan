@@ -265,5 +265,7 @@ let ntfT=0;function notifySoon(){clearTimeout(ntfT);ntfT=setTimeout(()=>{try{lat
     if(t)r.setProperty("--topH",t.offsetHeight+"px");if(b&&b.offsetHeight)r.setProperty("--barH",b.offsetHeight+"px")};
   addEventListener("resize",set);addEventListener("load",()=>{set();try{iosIndAll()}catch(e){}});setTimeout(set,0);try{document.fonts&&document.fonts.ready.then(()=>{try{iosIndAll()}catch(e){}})}catch(e){}
   addEventListener("scroll",()=>{const b=document.querySelector(".bar");if(!b)return;const top=parseFloat(getComputedStyle(b).top)||0;b.classList.toggle("stuck",getComputedStyle(b).position==="sticky"&&b.getBoundingClientRect().top<=top+1&&scrollY>0)},{passive:true})})();
-function renderAll(forceDetail){document.body.classList.toggle("perm-view",!canEdit());renderLateBar();renderSide();renderMain();whoSeat();renderDetail(forceDetail);nbellPaint();try{todayBadge()}catch(e){}}
+function renderAll(forceDetail){document.body.classList.toggle("perm-view",!canEdit());
+  const T=(f,w)=>{try{f()}catch(e){try{sjErr(e&&e.message||e,w,e&&e.stack)}catch(x){}if(w==="phiếu lô")try{toast("Phiếu lô gặp lỗi khi hiện, đã ghi lại để sửa.")}catch(x){}}}; // một phần lỗi không kéo cả app trắng
+  T(renderLateBar,"dải trễ");T(renderSide,"cột bên");renderMain();T(whoSeat,"ghế");T(()=>renderDetail(forceDetail),"phiếu lô");T(nbellPaint,"chuông");try{todayBadge()}catch(e){}}
 

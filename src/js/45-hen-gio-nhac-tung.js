@@ -174,6 +174,10 @@ function healthRows(o){
     R.push({c,t,d})}
   // Sao lưu
   {const x=H.bk||{};R.push(!x.at?{c:"warn",t:"Sao lưu đêm",d:"Chưa ghi nhận lượt sao lưu nào (máy chủ bắt đầu ghi từ bản này)."}:{c:now-x.at>26*3600e3?"bad":"ok",t:"Sao lưu đêm",d:`Lần cuối ${hlAgo(x.at)} · ${(x.n||0).toLocaleString("vi-VN")} mục`})}
+  // Thử khôi phục: máy chủ mở lại file sao lưu vừa lưu, đọc như nút Khôi phục, đếm khớp từng loại, so 3 job với dữ liệu thật
+  {const x=H.bkt||{},k=H.bk||{};R.push(!x.at?{c:"warn",t:"Thử khôi phục sao lưu",d:"Chưa thử lần nào: máy chủ tự thử sau lượt sao lưu đêm tới."}
+    :!x.ok?{c:"bad",t:"Thử khôi phục sao lưu",d:`Lần thử ${hlAgo(x.at)} KHÔNG khôi phục được: ${x.msg||"lỗi không rõ"}. Báo Claude xem ngay.`}
+    :{c:now-x.at>50*3600e3||(k.at&&k.at-x.at>3600e3)?"warn":"ok",t:"Thử khôi phục sao lưu",d:`Khôi phục được · thử ${hlAgo(x.at)} · đọc lại đủ ${(x.n||0).toLocaleString("vi-VN")} mục${x.jobs!=null?`, ${x.jobs.toLocaleString("vi-VN")} lô`:""}, 3 lô thử khớp dữ liệu thật${x.kb?` · file ${x.kb>=1024?(x.kb/1024).toFixed(1)+" MB":x.kb+" KB"}`:""}`})}
   return R}
 function healthBad(o){return !!o&&o.ok&&healthRows(o).some(r=>r.c==="bad")}
 function healthDot(o){if(S.view==="today"&&S.loaded&&!document.querySelector("#content .hl-bar")!==!healthBad(o))try{renderMain()}catch(e){}const b=document.getElementById("btnSettings");if(b){const bad=healthBad(o);b.classList.toggle("hl-bad",bad);b.title=bad?"Cài đặt · máy chủ có việc tự động bị lỗi":"Cài đặt"}}

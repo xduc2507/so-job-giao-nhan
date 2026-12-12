@@ -1,6 +1,24 @@
 <title>Theo dõi làm hàng · FDI</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="manifest" href="manifest.webmanifest">
+<script>/* Sổ ghi lỗi (12/2026): bắt lỗi JS trên từng máy, kể cả lỗi lúc vừa mở app. Lỗi giữ trong hàng chờ trên máy,
+   app gửi lên meta/loi khi đã đăng nhập (72-so-ghi-loi.js). Chỉ ghi giờ, tab, dòng lỗi; không ghi nội dung lô hàng. */
+(function(){var Q="sojob.errq";
+window.sjErr=function(m,w,stk){try{m=String(m||"").replace(/\s+/g," ").trim().slice(0,300);if(!m||/ResizeObserver loop|^Script error\.?$/i.test(m))return;
+  var q=[];try{q=JSON.parse(localStorage.getItem(Q)||"[]")}catch(e){}w=String(w||"").slice(0,80);
+  window.sjErrN=(window.sjErrN||0)+1;if(q.some(function(x){return x.m===m&&x.w===w}))return;
+  var v="",so="";try{v=S.view||""}catch(e){}try{so=mineOn()?"riêng":"chung"}catch(e){}
+  q.push({t:Date.now(),m:m,w:w,s:String(stk||"").replace(/https?:\/\/[^\s()]*\/([^\/\s()?]*)(\?[^\s():]*)?/g,"$1").slice(0,600),view:v,so:so});if(q.length>10)q=q.slice(-10);
+  try{localStorage.setItem(Q,JSON.stringify(q))}catch(e){}if(window.sjErrFlush)setTimeout(window.sjErrFlush,2000)}catch(e){}};
+addEventListener("error",function(e){if(!e||(e.target&&e.target!==window))return; /* ảnh, script không tải được: không phải lỗi JS */
+  var f=String(e.filename||"");if(f&&f.indexOf(location.origin)!==0)return; /* lỗi của trang khác (Google, Firebase) */
+  sjErr(e.message,(f.split("/").pop().split("?")[0]||"trang")+":"+(e.lineno||0)+":"+(e.colno||0),e.error&&e.error.stack)},true);
+addEventListener("unhandledrejection",function(e){var r=e&&e.reason;sjErr("Promise: "+(r&&(r.message||r.code)||r),"promise",r&&r.stack)});
+/* App hỏng ngay lúc mở (màn trắng): sau 12 giây vẫn chưa hiện gì mà có lỗi thì hiện khung báo, bấm tải lại */
+setTimeout(function(){try{if(!window.sjErrN)return;var c=document.getElementById("content");if(document.getElementById("sj-login")||(c&&c.querySelector(":scope>:not(.skel)")))return;
+  var d=document.createElement("div");d.className="boot-fail";d.setAttribute("role","alert");
+  d.innerHTML='<b>App gặp lỗi khi mở</b><p>Lỗi đã được ghi lại để sửa.</p><button type="button" onclick="location.reload()">Tải lại</button>';document.body.appendChild(d)}catch(e){}},12000);
+})();</script>
 <script>document.documentElement.classList.add("ios");try{localStorage.removeItem("sojob.ios2");localStorage.removeItem("sojob.desk")}catch(e){} /* giao diện iOS là giao diện duy nhất (12/2026: bỏ ?ios=0 và kiểu app máy tính cũ) */
 try{localStorage.removeItem("sojob.may")}catch(e){} /* đã gỡ giao diện Mây (12/2026) */
 /* giao diện macOS (mặc định): ?mac=0 tắt, ?mac=1 bật lại (nhớ trên máy) */
@@ -149,5 +167,6 @@ window.sojobBig();</script>
 //@include js/60-nguon-goc-them-anh.js
 //@include js/65-doc-chu-mien-phi.js
 //@include js/70-ctrl-k-tim-so.js
+//@include js/72-so-ghi-loi.js
 //@include js/75-boot.js
 </script>

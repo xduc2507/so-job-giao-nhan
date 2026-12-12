@@ -449,7 +449,34 @@ function saoLuuDem() {
   var files = [], fi = folder.getFiles(); while (fi.hasNext()) files.push(fi.next());
   files.sort(function (a, b) { return b.getDateCreated() - a.getDateCreated(); }).slice(30).forEach(function (f) { f.setTrashed(true); });
   suKhoe_("bk", { at: Date.now(), n: docs.length });
-  Logger.log("Đã sao lưu " + docs.length + " mục vào " + ten); return { ok: true, n: docs.length };
+  var kt = thuKhoiPhuc_(tep.getId(), docs);
+  Logger.log("Đã sao lưu " + docs.length + " mục vào " + ten + " · thử mở lại: " + (kt.ok ? "khôi phục được" : "LỖI " + kt.msg)); return { ok: true, n: docs.length, thu: kt };
+}
+/* Thử khôi phục: mở lại file vừa lưu trên Drive, đọc như nút "Khôi phục từ file" trong app (cùng bộ lọc),
+ * đếm từng bộ sưu tập so với dữ liệu vừa đọc, so 3 job ngẫu nhiên với Firestore hiện tại.
+ * Không ghi gì vào Firestore. Kết quả hiện ở Cài đặt → Tình trạng máy chủ → "Thử khôi phục sao lưu". */
+function thuKhoiPhuc_(fileId, docs) {
+  var kq = { at: Date.now(), ok: false, n: 0, msg: "" };
+  try {
+    var txt = DriveApp.getFileById(fileId).getBlob().getDataAsString("UTF-8"), j = JSON.parse(txt);
+    if (!j || j.app !== "so-job" || !Array.isArray(j.docs)) throw new Error("file không đúng định dạng sao lưu Sổ Job");
+    var good = j.docs.filter(function (x) { return x && typeof x.path === "string" && /^[a-z]+\/.+/.test(x.path) && x.data && typeof x.data === "object"; });
+    kq.n = good.length;
+    if (good.length !== docs.length) throw new Error("đọc lại được " + good.length + "/" + docs.length + " mục");
+    var dem = function (arr) { var o = {}; arr.forEach(function (x) { var c = x.path.split("/")[0] + (x.path.split("/").length > 2 ? "/chat" : ""); o[c] = (o[c] || 0) + 1; }); return o; };
+    var a = dem(docs), b = dem(good);
+    for (var c in a) if (a[c] !== b[c]) throw new Error("lệch số " + c + ": " + (b[c] || 0) + "/" + a[c]);
+    var jobs = good.filter(function (x) { return /^jobs\/[^/]+$/.test(x.path); }), lech = 0, so = 0;
+    for (var i = 0; i < 3 && jobs.length; i++) {
+      var x = jobs[Math.floor(Math.random() * jobs.length)], that = docFs(x.path); so++;
+      if (!that) continue; // vừa bị xoá sau lúc sao lưu
+      if (String(that.code || "") !== String(x.data.code || "") || String(that.createdAt || "") !== String(x.data.createdAt || "")) lech++;
+    }
+    if (lech) throw new Error(lech + "/" + so + " job thử không khớp Firestore");
+    kq.ok = true; kq.jobs = jobs.length; kq.kb = Math.round(txt.length / 1024);
+  } catch (e) { kq.msg = String(e && e.message || e).slice(0, 200); }
+  suKhoe_("bkt", kq);
+  return kq;
 }
 
 /* =====================================================================
