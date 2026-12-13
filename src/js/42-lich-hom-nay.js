@@ -60,6 +60,7 @@ function calItems(from,to){
     if(/^\d{4}-\d{2}-\d{2}/.test(j.pickAt||"")){const d=j.pickAt.slice(0,10),hm=j.pickAt.slice(11,16),si=stIdx(j.status),done=!isOpen(j.status)||si>vd,run=j.status==="Đang vận chuyển";
       put(d,{t:"xe",ord:1,tm:hm||"99",a:(hm||"Trong ngày")+(done?" · đã giao":run?" · đang chạy":""),b:nm,j,done})}
     dueAll(j).forEach(x=>put(x.d,{t:x.days<=0?"do":"cam",ord:0,tm:"",a:x.k==="lfd"?"Hết lưu bãi":x.k==="det"?"Trả rỗng":x.k==="ktcn"?"Nộp KTCN":"Cut-off",b:nm,j}));
+    treoAll(j).forEach(x=>put(x.d,{t:x.days<=0?"do":"cam",ord:0,tm:"",a:x.t.cal,b:nm,j}));
     if(j.deadline&&isOpen(j.status))put(j.deadline,{t:"job",ord:0,tm:"",a:"Hạn xử lý",b:nm,j});
     (j.reminders||[]).forEach(r=>{if(!r.at)return;const dt=new Date(r.at),hm=dt.toTimeString().slice(0,5);
       put(isoD(dt),{t:"hen",ord:1,tm:hm,a:hm+(r.note?" · "+String(r.note).slice(0,60):""),b:nm,j,done:!!r.sent&&r.at<Date.now()})})});
@@ -116,13 +117,14 @@ function calHot(){const D=todayData(),seen=new Set(),rows=[],g=k=>(D.G.find(x=>x
     kt:j=>({lv:"warn",why:`Tờ khai đứng yên ${Math.round((Date.now()-j.tkCheck.since)/3600e3)} giờ`,act:null}),
     mv:j=>({lv:"warn",why:"Thông quan, chưa lấy mã vạch",act:canEdit()?{k:"mv",lb:"Đã lấy mã vạch"}:null}),
     tq:j=>({lv:"ok",why:tqWhy(j),act:null,nx:canEdit()?tkNext(j):null}),
-    ktcn:j=>({lv:dayDiff(ktcnDue(j))<=3?"bad":"warn",why:ktcnWhy(j),act:canEdit()?{k:"ktcn",lb:"Đã nộp KTCN"}:null}),
+    ktcn:j=>({lv:dayDiff(ktcnDue(j))<=3?"bad":"warn",why:ktcnWhy2(j),act:canEdit()?(s=>({k:s.k,lb:s.lb.replace("✓ ","")}))(ktcnStep(j)):null}),
+    treo:j=>{const x=treoNear(j)[0];return {lv:x.days<=3?"bad":"warn",why:treoWhy(j),act:canEdit()?{k:"treo",lb:x.t.ok}:null}},
     st:j=>({lv:"warn",why:"Trễ bước "+(SHORT[j.status]||j.status),act:null}),
     due:j=>({lv:"warn",why:"Đến hạn xử lý hôm nay",act:null}),
     blk:j=>({lv:"warn",why:"Vướng: "+j.blocker,act:null}),
     ret:j=>({lv:"bad",why:"Bị trả về: "+j.returnNote,act:null}),
     urg:j=>({lv:"bad",why:"Lô đánh dấu gấp",act:null})};
-  [["dem0",g("dem").filter(j=>contDue(j).days<=0)],["ktcn",g("ktcn")],["ln",g("ln")],["od",g("od")],["kt",g("kt")],["mv",g("mv")],["tq",g("tq")],["dem",g("dem")],["st",g("st")],["due",g("due")],["blk",g("blk")],["ret",g("ret")],["urg",g("urg")]]
+  [["dem0",g("dem").filter(j=>contDue(j).days<=0)],["ktcn",g("ktcn")],["treo",g("treo")],["ln",g("ln")],["od",g("od")],["kt",g("kt")],["mv",g("mv")],["tq",g("tq")],["dem",g("dem")],["st",g("st")],["due",g("due")],["blk",g("blk")],["ret",g("ret")],["urg",g("urg")]]
     .forEach(([k,js])=>js.forEach(j=>{if(seen.has(j.id))return;seen.add(j.id);rows.push(Object.assign({j,k:k==="dem0"?"dem":k},R[k==="dem0"?"dem":k](j)))}));
   return {rows,tags:D.tags,pay:boss()?g("pay"):[]}}
 function calHotHtml(H,cls){const MAX=6,L=S.calHotAll?H.rows:H.rows.slice(0,MAX);
@@ -143,7 +145,8 @@ const tdFirst=n=>{const w=nmClean(n||"").trim().split(/\s+/);return w[w.length-1
 const tdAv=j=>{const m=whoOf(j);if(!m||!team())return "";const n=whoName(m);return `<span class="av" style="background:${avColor(m)}" title="${esc(n)}" aria-label="Người giữ: ${esc(n)}">${esc((tdFirst(n)[0]||"?").toUpperCase())}</span>`};
 /* câu việc cần làm (động từ trước), lý do để ở dòng dưới */
 function tdTask(r){const j=r.j;
-  if(r.k==="ktcn")return "Nộp kết quả kiểm tra chuyên ngành cho hải quan";
+  if(r.k==="ktcn")return j.bqDen?"Nộp kết quả kiểm tra chuyên ngành cho hải quan":"Báo hải quan hàng đã đến nơi bảo quản";
+  if(r.k==="treo"){const x=treoNear(j)[0];return x?x.t.task:"Xử lý hạn còn treo"}
   if(r.k==="dem"){const x=contDue(j)||{};return x.k==="det"?"Trả rỗng cont"+(j.cont?" "+String(j.cont).split(/[,;\n]/)[0].trim():""):x.k==="cutoff"?"Hạ hàng trước giờ cut-off":r.act&&r.act.k==="pick"?"Đặt xe kéo hàng ra khỏi bãi":"Kéo hàng ra trước khi hết lưu bãi"}
   if(r.k==="ln")return laneOfJ(j)==="Đỏ"?"Hẹn hải quan kiểm hoá tờ khai luồng đỏ":"Nộp chứng từ giấy tờ khai luồng vàng";
   if(r.k==="od"){const s=odState(j);return s==="pend"?(boss()?"Duyệt lý do lô quá hạn":"Chờ duyệt lý do lô quá hạn"):s==="none"?"Ghi lý do lô quá hạn xử lý":"Đẩy lô quá hạn xử lý"}

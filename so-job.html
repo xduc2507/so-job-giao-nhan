@@ -3493,6 +3493,30 @@ html.ios body .stall.holi textarea,#sj-holi textarea{width:100%;max-width:340px;
 .er-row .er-h .er-m{color:#B3261E;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;overflow-wrap:anywhere}
 .er-row pre{margin:0 0 10px 18px;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.04);font-size:11.5px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto}
 .er-box .er-act{display:flex;justify-content:flex-start;gap:8px;flex-wrap:wrap;margin-top:10px}
+/* Vòng 2 (13/12/2026): KTCN thêm nút, hạn còn treo sau thông quan, tin báo khách */
+html.ios body .tkc-kt{flex-wrap:wrap}
+html.ios body .tkc-kt .kt-note{display:block;margin-top:3px;font-size:12.5px;opacity:.85}
+html.ios body .tkc-kt .kt-acts{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%;padding-left:24px}
+html.ios body .tkc-kt .kt-acts button{white-space:nowrap}
+html.ios body .tkc-kt .kt-acts .on{background:#E6F4EA;color:#14632D;border-color:#BFE3C9}
+html.ios body .tkc-treo{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 2px;padding:8px 10px;border-radius:12px;background:rgba(118,118,128,.08);font-size:13px}
+html.ios body .tkc-treo .tr-l{font-weight:600;color:#3A3A3C;margin-right:4px}
+html.ios body .tr-c{display:inline-flex;align-items:center;gap:6px;padding:4px 4px 4px 10px;border-radius:10px;background:#fff;border:1px solid rgba(60,60,67,.14);line-height:1.35}
+html.ios body .tr-c>svg{flex:none;width:15px;height:15px}
+html.ios body .tr-c.warn{background:#FFF7E0;border-color:#F3D98B;color:#6B4700}
+html.ios body .tr-c.bad{background:#FFECEA;border-color:#F5B7B1;color:#A3150F}
+html.ios body .tr-c.done{color:#14632D;background:#EEF8F0;border-color:#CDE8D4;padding-right:10px}
+html.ios body .tr-c.done:has(button){padding-right:4px}
+html.ios body .dsum .tkc-treo{margin:12px 0 4px}
+.modal.bk .bk-ch{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.modal.bk .bk-ch .on{background:#0A84FF;color:#fff;border-color:#0A84FF}
+.modal.bk textarea{width:100%;font:inherit;font-size:15px;line-height:1.5;padding:10px 12px;border-radius:12px;resize:vertical}
+.modal.bk .bk-n{font-size:12.5px;margin:8px 0 12px}
+#sj-msgtpl .bk-t{display:block;margin-top:10px;max-width:560px}
+#sj-msgtpl .bk-t>span{display:flex;align-items:center;gap:8px}
+#sj-msgtpl textarea{width:100%;font:inherit;font-size:14px;line-height:1.5;padding:8px 10px;border-radius:10px}
+@media (max-width:600px){html.ios body .tkc-kt .kt-acts{padding-left:0}html.ios body .tr-c{flex-wrap:wrap}}
+html.ios body .tkc-treo .tr-add,html.ios body .tkc-kt .kt-acts .ghost{background:rgba(255,255,255,.85);border:1px solid rgba(60,60,67,.14);border-radius:10px;min-height:32px;padding:4px 12px}
 /* ===== Kính mờ trên máy tính (11/12/2026, chủ sổ yêu cầu): nền loang màu nhạt; thanh công cụ, tab, ô tìm, nút, dải Hôm nay, cột Quy trình, phiếu lô, menu, thông báo là kính trong có viền sáng. Cột vẫn nhuộm màu theo bước, thẻ lô trắng đặc cho dễ đọc ===== */
 @media (min-width:1024px){
 html.ios.mac.lg{--g-hi:inset 1px 1px 0 rgba(255,255,255,.95),inset -1px -1px 0 rgba(255,255,255,.4),0 0 0 .5px rgba(0,0,0,.07);--g-bf:blur(26px) saturate(1.9);--g-sel:0 1px 3px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.05),inset 0 1px 0 #fff}
@@ -3837,7 +3861,7 @@ function saveJob(path,id,getBody,delay=500){
   },delay);
 }
 function queueSave(j,chatOnly){if(!canEdit()&&!chatOnly){viewWarn();return}j.updatedAt=Date.now();saveJob("jobs/"+j.id,j.id,()=>body(j));if(!chatOnly&&S.view==="sum")sumLive()}
-function saveTpl(){saveDoc("meta/templates",()=>({byType:S.tpl,stall:S.stall,stallV2:true,holidays:[...HOLI].sort(),ktcnDays:S.ktcnDays}),700)}
+function saveTpl(){saveDoc("meta/templates",()=>({byType:S.tpl,stall:S.stall,stallV2:true,holidays:[...HOLI].sort(),ktcnDays:S.ktcnDays,custMsg:S.msgTpl||{}}),700)}
 function partnerOf(name){const k=slug(name);
   if(mineOn())return S.pMine[k]||(S.pMine[k]=Object.assign({name,phone:"",email:"",note:""},JSON.parse(JSON.stringify(S.partners[k]||{}))));
   return S.partners[k]||(S.partners[k]={name,phone:"",email:"",note:""})}
@@ -4149,9 +4173,9 @@ function doneSumHtml(j){
     <div class="ds-top"><span class="mono jcode">${esc(j.code||"")}</span><span class="pill ds-ok">${svi("okc")}Hoàn thành${doneAt?" "+doneAt:""}</span></div>
     <h2 class="ds-title">${esc(j.title||"(chưa có tiêu đề)")}</h2></div>
     <dl class="ds-grid">${R.map(([k,v])=>`<div><dt>${k}</dt><dd>${k==="Thu tiền"?v:esc(v)}</dd></div>`).join("")}</dl>
-    ${tkTimeline(j,true)}
+    ${treoRow(j)}${tkTimeline(j,true)}
     ${odOn()&&j.od&&j.od.id?`<a class="ds-od" href="${esc(j.od.url||"#")}" target="_blank" rel="noopener">${svi("folder")}<span>${esc(j.od.path||j.od.name||"Thư mục OneDrive")}</span></a>`:""}
-    <div class="ds-acts"><button class="ghost" data-dfull="${esc(j.id)}">Xem đầy đủ</button><button class="ghost" data-act="copyBrief">Copy tóm tắt</button></div>
+    <div class="ds-acts"><button class="ghost" data-dfull="${esc(j.id)}">Xem đầy đủ</button><button class="ghost" data-act="copyBrief">Copy tóm tắt</button><button class="ghost" data-act="custMsg">${svi("chat")}Báo khách</button></div>
     <p class="muted ds-note">Job đã xong nên chỉ hiện thông tin chính để tra lại. Bấm “Xem đầy đủ” để xem trao đổi, báo giá, lịch sử hoặc mở lại job.</p></div>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-dfull]");if(!b)return;S.detFull.add(b.dataset.dfull);renderDetail(true)});
 const KG_LS="sojob.kgon";
@@ -4581,7 +4605,7 @@ function renderDetail(force){
   el.innerHTML=`<div class="d">
   <div class="d-head">
     <div class="l1"><button class="back" data-act="close">← ${S.view==="team"?"Chat chung":S.view==="today"?"Hôm nay":S.view==="archive"?"Lưu trữ":"Quy trình"}</button>${isArch(j)?`<span class="pill archpill" title="Mở lại: chuyển lô về một bước đang làm">${svi("arch")}Đã lưu trữ</span>`:""}<span class="acts">${isOpen(j.status)?`<button class="primary go" data-act="stpop" aria-haspopup="true" aria-expanded="false" aria-controls="stpop">Chuyển tiếp ▾</button>`:`<button class="sm" data-st="${esc(STAGES[0])}">Mở lại</button>`}</span></div>
-    <div class="l2"><span class="mono jcode">${esc(j.code)}${j.example?' <span class="ex">VÍ DỤ</span>':""}</span><span class="stnow${j.status===FAIL?" bad":""}" title="Bước hiện tại">${esc(SHORT[j.status]||j.status)}</span>${asgSel(j)}<button class="ghost sm" data-act="remind" title="Hẹn giờ nhắc lô này lên điện thoại">${svi("alarm")}Nhắc tôi</button><button class="ghost sm urg${j.priority==="Gấp"?" on":""}" data-act="urgent" title="Bật / tắt job gấp">${svi("zap")}Gấp</button>${spaceOn()&&isMine(j)?`<button class="ghost sm shr" data-act="share" title="Đưa job này sang Sổ chung: nhân viên thấy và làm cùng">→ Chuyển sang Sổ chung</button>`:""}</div>
+    <div class="l2"><span class="mono jcode">${esc(j.code)}${j.example?' <span class="ex">VÍ DỤ</span>':""}</span><span class="stnow${j.status===FAIL?" bad":""}" title="Bước hiện tại">${esc(SHORT[j.status]||j.status)}</span>${asgSel(j)}<button class="ghost sm" data-act="remind" title="Hẹn giờ nhắc lô này lên điện thoại">${svi("alarm")}Nhắc tôi</button><button class="ghost sm" data-act="custMsg" title="Chép sẵn tin báo khách theo mốc (truyền tờ khai, thông quan, giao hàng) để dán Zalo">${svi("chat")}Báo khách</button><button class="ghost sm urg${j.priority==="Gấp"?" on":""}" data-act="urgent" title="Bật / tắt job gấp">${svi("zap")}Gấp</button>${spaceOn()&&isMine(j)?`<button class="ghost sm shr" data-act="share" title="Đưa job này sang Sổ chung: nhân viên thấy và làm cùng">→ Chuyển sang Sổ chung</button>`:""}</div>
     ${remList(j)}
     <div id="stpop" class="stpop" hidden role="dialog" aria-label="Chọn bước"><div class="stp-h">${nextStage(j)&&isOpen(j.status)?`<button class="primary go stp-next" data-st="${esc(nextStage(j))}">→ Sang bước tiếp: ${esc(nextStage(j))}</button>`:""}<span class="muted">hoặc chọn bước khác</span></div><div id="stagebar">${stagesHtml(j)}</div></div>
     ${lateBox(j)}${tkSugHtml(j)}
@@ -6129,7 +6153,7 @@ const RE_TQ=/thông quan|giải phóng|mang hàng về|bảo quản/i; // hàng 
    "gp" giải phóng hàng: chưa thông quan, chờ xác định thuế; "tq" thông quan thật. */
 const tqKind=s=>{s=String(s||"");return /bảo quản|mang hàng về/i.test(s)?"bq":/giải phóng/i.test(s)?"gp":/thông quan/i.test(s)?"tq":""};
 /* hạn nộp kết quả KTCN: tính theo ngày lịch từ lúc thấy "mang hàng về bảo quản" (số ngày chủ sổ đặt, mặc định 30) */
-const ktcnDue=j=>j&&j.bqAt&&!j.ktcnDone?ymd(new Date(j.bqAt+(S.ktcnDays||30)*864e5)):"";
+const ktcnDue=j=>j&&j.bqAt&&!j.ktcnDone?(/^\d{4}-\d{2}-\d{2}$/.test(j.ktcnExt||"")?j.ktcnExt:ymd(new Date(j.bqAt+(S.ktcnDays||30)*864e5))):""; // ktcnExt: hải quan cho gia hạn
 const contDue=j=>dueAll(j).find(x=>x.k!=="ktcn")||null;
 const tqWhy=j=>{const k=tqKind(j.tkCheck&&j.tkCheck.status);return k==="bq"?"Mang về bảo quản (chưa thông quan)"+(ktcnDue(j)?", nộp KTCN trước "+dmy(ktcnDue(j)):""):k==="gp"?"Giải phóng hàng (chưa thông quan)":"Đã thông quan, chờ chuyển bước"};
 const ktcnWhy=j=>{const d=ktcnDue(j),n=dayDiff(d);return `Nộp KTCN ${n<0?"quá hạn "+(-n)+" ngày":n===0?"hạn hôm nay":"còn "+n+" ngày"} (${dmy(d)})`};
@@ -6146,7 +6170,8 @@ function todayData(){
   const tqDone=j=>(HQWAIT.includes(j.status)||j.status==="Đang khai báo")&&j.tkCheck&&j.tkCheck.ok&&RE_TQ.test(j.tkCheck.status||"");
   const G=[
     {k:"tq",ic:svi("okc"),t:"Hàng đã được đi, chờ chuyển bước",d:"Thông quan, giải phóng hàng hoặc mang về bảo quản: lấy mã vạch, điều xe hoặc làm bảng kê",js:pool.filter(tqDone),cls:"ok",why:j=>tqWhy(j)},
-    {k:"ktcn",ic:svi("file"),t:"Hạn nộp kết quả kiểm tra chuyên ngành",d:"Hàng đã mang về bảo quản, chưa thông quan. Nộp kết quả KTCN cho hải quan trước hạn, trễ thì khách có thể bị cấm mang hàng về bảo quản",js:pool.filter(j=>{const d=ktcnDue(j);return d&&dayDiff(d)<=7}).sort((a,b)=>dayDiff(ktcnDue(a))-dayDiff(ktcnDue(b))),cls:"bad",why:j=>ktcnWhy(j),act:j=>canEdit()?{k:"ktcn",lb:"✓ Đã nộp KTCN"}:null},
+    {k:"ktcn",ic:svi("file"),t:"Hạn nộp kết quả kiểm tra chuyên ngành",d:"Hàng đã mang về bảo quản, chưa thông quan. Nộp kết quả KTCN cho hải quan trước hạn, trễ thì khách có thể bị cấm mang hàng về bảo quản",js:pool.filter(j=>{const d=ktcnDue(j);return d&&(dayDiff(d)<=7||!j.bqDen)}).sort((a,b)=>dayDiff(ktcnDue(a))-dayDiff(ktcnDue(b))),cls:"bad",why:j=>ktcnWhy2(j),act:j=>canEdit()?ktcnStep(j):null},
+    {k:"treo",ic:svi("file"),t:"Hạn còn treo sau thông quan",d:"Nợ C/O còn 30 ngày trở xuống, thuế bảo lãnh còn 7 ngày trở xuống. Tính cả lô đã xong",js:S.jobs.filter(j=>(all||!team()||whoOf(j)===me())&&treoNear(j).length).sort((a,b)=>treoNear(a)[0].days-treoNear(b)[0].days),cls:"warn",why:j=>treoWhy(j),act:j=>canEdit()?{k:"treo",lb:"✓ "+treoNear(j)[0].t.ok}:null},
     {k:"ln",ic:svi("stop"),t:"Luồng đỏ / vàng: chưa thông quan",d:"Đỏ: hẹn lịch kiểm hoá, báo khách chuẩn bị hàng. Vàng: nộp bộ chứng từ giấy cho hải quan",js:pool.filter(j=>laneOfJ(j)&&(HQWAIT.includes(j.status)||j.status==="Đang khai báo")&&!tqDone(j)&&!(j.tkCheck&&RE_TQ.test(j.tkCheck.status||""))).sort((a,b)=>(laneOfJ(a)==="Đỏ"?0:1)-(laneOfJ(b)==="Đỏ"?0:1)),cls:"bad",why:j=>"Luồng "+laneOfJ(j).toLowerCase(),act:j=>canEdit()&&remOn(j)?{k:"hen",lb:laneOfJ(j)==="Đỏ"?"⏰ Hẹn kiểm hoá":"⏰ Nhắc nộp chứng từ"}:null},
     {k:"kt",ic:svi("hour"),t:"Tờ khai đứng yên quá 24 giờ",d:"Cùng một trạng thái hải quan hơn 24 giờ: hỏi hải quan hoặc kho bãi xem vướng gì",js:pool.filter(j=>tkStuck(j)),cls:"warn",why:j=>`${j.tkCheck.status} · ${Math.round((Date.now()-j.tkCheck.since)/3600e3)} giờ`},
     {k:"mv",ic:svi("pkg"),t:"Thông quan, chưa lấy mã vạch",d:"Lấy mã vạch rồi bấm “Đã lấy mã vạch”",js:pool.filter(j=>mvMissing(j)&&!tqDone(j)),cls:"warn",act:j=>canEdit()?{k:"mv",lb:"✓ Đã lấy mã vạch"}:null},
@@ -6678,6 +6703,7 @@ function calItems(from,to){
     if(/^\d{4}-\d{2}-\d{2}/.test(j.pickAt||"")){const d=j.pickAt.slice(0,10),hm=j.pickAt.slice(11,16),si=stIdx(j.status),done=!isOpen(j.status)||si>vd,run=j.status==="Đang vận chuyển";
       put(d,{t:"xe",ord:1,tm:hm||"99",a:(hm||"Trong ngày")+(done?" · đã giao":run?" · đang chạy":""),b:nm,j,done})}
     dueAll(j).forEach(x=>put(x.d,{t:x.days<=0?"do":"cam",ord:0,tm:"",a:x.k==="lfd"?"Hết lưu bãi":x.k==="det"?"Trả rỗng":x.k==="ktcn"?"Nộp KTCN":"Cut-off",b:nm,j}));
+    treoAll(j).forEach(x=>put(x.d,{t:x.days<=0?"do":"cam",ord:0,tm:"",a:x.t.cal,b:nm,j}));
     if(j.deadline&&isOpen(j.status))put(j.deadline,{t:"job",ord:0,tm:"",a:"Hạn xử lý",b:nm,j});
     (j.reminders||[]).forEach(r=>{if(!r.at)return;const dt=new Date(r.at),hm=dt.toTimeString().slice(0,5);
       put(isoD(dt),{t:"hen",ord:1,tm:hm,a:hm+(r.note?" · "+String(r.note).slice(0,60):""),b:nm,j,done:!!r.sent&&r.at<Date.now()})})});
@@ -6734,13 +6760,14 @@ function calHot(){const D=todayData(),seen=new Set(),rows=[],g=k=>(D.G.find(x=>x
     kt:j=>({lv:"warn",why:`Tờ khai đứng yên ${Math.round((Date.now()-j.tkCheck.since)/3600e3)} giờ`,act:null}),
     mv:j=>({lv:"warn",why:"Thông quan, chưa lấy mã vạch",act:canEdit()?{k:"mv",lb:"Đã lấy mã vạch"}:null}),
     tq:j=>({lv:"ok",why:tqWhy(j),act:null,nx:canEdit()?tkNext(j):null}),
-    ktcn:j=>({lv:dayDiff(ktcnDue(j))<=3?"bad":"warn",why:ktcnWhy(j),act:canEdit()?{k:"ktcn",lb:"Đã nộp KTCN"}:null}),
+    ktcn:j=>({lv:dayDiff(ktcnDue(j))<=3?"bad":"warn",why:ktcnWhy2(j),act:canEdit()?(s=>({k:s.k,lb:s.lb.replace("✓ ","")}))(ktcnStep(j)):null}),
+    treo:j=>{const x=treoNear(j)[0];return {lv:x.days<=3?"bad":"warn",why:treoWhy(j),act:canEdit()?{k:"treo",lb:x.t.ok}:null}},
     st:j=>({lv:"warn",why:"Trễ bước "+(SHORT[j.status]||j.status),act:null}),
     due:j=>({lv:"warn",why:"Đến hạn xử lý hôm nay",act:null}),
     blk:j=>({lv:"warn",why:"Vướng: "+j.blocker,act:null}),
     ret:j=>({lv:"bad",why:"Bị trả về: "+j.returnNote,act:null}),
     urg:j=>({lv:"bad",why:"Lô đánh dấu gấp",act:null})};
-  [["dem0",g("dem").filter(j=>contDue(j).days<=0)],["ktcn",g("ktcn")],["ln",g("ln")],["od",g("od")],["kt",g("kt")],["mv",g("mv")],["tq",g("tq")],["dem",g("dem")],["st",g("st")],["due",g("due")],["blk",g("blk")],["ret",g("ret")],["urg",g("urg")]]
+  [["dem0",g("dem").filter(j=>contDue(j).days<=0)],["ktcn",g("ktcn")],["treo",g("treo")],["ln",g("ln")],["od",g("od")],["kt",g("kt")],["mv",g("mv")],["tq",g("tq")],["dem",g("dem")],["st",g("st")],["due",g("due")],["blk",g("blk")],["ret",g("ret")],["urg",g("urg")]]
     .forEach(([k,js])=>js.forEach(j=>{if(seen.has(j.id))return;seen.add(j.id);rows.push(Object.assign({j,k:k==="dem0"?"dem":k},R[k==="dem0"?"dem":k](j)))}));
   return {rows,tags:D.tags,pay:boss()?g("pay"):[]}}
 function calHotHtml(H,cls){const MAX=6,L=S.calHotAll?H.rows:H.rows.slice(0,MAX);
@@ -6761,7 +6788,8 @@ const tdFirst=n=>{const w=nmClean(n||"").trim().split(/\s+/);return w[w.length-1
 const tdAv=j=>{const m=whoOf(j);if(!m||!team())return "";const n=whoName(m);return `<span class="av" style="background:${avColor(m)}" title="${esc(n)}" aria-label="Người giữ: ${esc(n)}">${esc((tdFirst(n)[0]||"?").toUpperCase())}</span>`};
 /* câu việc cần làm (động từ trước), lý do để ở dòng dưới */
 function tdTask(r){const j=r.j;
-  if(r.k==="ktcn")return "Nộp kết quả kiểm tra chuyên ngành cho hải quan";
+  if(r.k==="ktcn")return j.bqDen?"Nộp kết quả kiểm tra chuyên ngành cho hải quan":"Báo hải quan hàng đã đến nơi bảo quản";
+  if(r.k==="treo"){const x=treoNear(j)[0];return x?x.t.task:"Xử lý hạn còn treo"}
   if(r.k==="dem"){const x=contDue(j)||{};return x.k==="det"?"Trả rỗng cont"+(j.cont?" "+String(j.cont).split(/[,;\n]/)[0].trim():""):x.k==="cutoff"?"Hạ hàng trước giờ cut-off":r.act&&r.act.k==="pick"?"Đặt xe kéo hàng ra khỏi bãi":"Kéo hàng ra trước khi hết lưu bãi"}
   if(r.k==="ln")return laneOfJ(j)==="Đỏ"?"Hẹn hải quan kiểm hoá tờ khai luồng đỏ":"Nộp chứng từ giấy tờ khai luồng vàng";
   if(r.k==="od"){const s=odState(j);return s==="pend"?(boss()?"Duyệt lý do lô quá hạn":"Chờ duyệt lý do lô quá hạn"):s==="none"?"Ghi lý do lô quá hạn xử lý":"Đẩy lô quá hạn xử lý"}
@@ -6912,21 +6940,21 @@ function bdDone(){const a=bdT0(),out=[];
 /* ===== Dải Hôm nay trên bảng Quy trình (12/2026, thay tab Hôm nay) =====
    Nút Gấp · Cần làm · Xe hôm nay · Chờ hải quan · Chờ khách · Xong hôm nay: bấm để làm mờ các thẻ khác trên bảng.
    Việc vặt mở tab Việc vặt; Lịch / Tờ khai mở lịch tuần–tháng và bảng tờ khai cũ (S.view="today", S.tdMode="lich"). */
-S.kbTd="";const TDB_SH={xe:"Xe",hq:"Chờ HQ",kh:"Chờ khách",done:"Xong",vv:"Việc vặt",bad:"Gấp",now:"Cần làm"};
+S.kbTd="";const TDB_SH={xe:"Xe",hq:"Chờ HQ",kh:"Chờ khách",done:"Xong",vv:"Việc vặt",bad:"Gấp",now:"Cần làm",treo:"Hạn treo"};
 function tdBoardSets(){const H=calHot(),T=TODAY(),ids=a=>new Set(a.map(j=>j.id));
   const W=tdWaitG(),hq=W.filter(g=>/hải quan/i.test(g.t)).flatMap(g=>g.rows.map(w=>w.j)),kh=W.filter(g=>/khách/i.test(g.t)).flatMap(g=>g.rows.map(w=>w.j));
   const xe=(calItems(T,T)[T]||[]).filter(x=>x.t==="xe"&&x.j).map(x=>x.j);
   const vv=bdVV().filter(v=>!v.done&&v.deadline&&v.deadline<=T).length;
   /* Gấp = việc đỏ hôm nay + lô đánh dấu Gấp; Cần làm = lô có việc phải làm hôm nay (bỏ lô chỉ trễ bước / vướng / tờ khai đứng yên) */
-  const urg=S.jobs.filter(j=>isOpen(j.status)&&j.priority==="Gấp"&&bdMine(j)),bad=H.rows.filter(r=>r.lv==="bad").map(r=>r.j).concat(urg);
-  const todo=H.rows.filter(r=>!["st","blk","kt"].includes(r.k)).map(r=>r.j).concat(urg,xe);
+  const urg=S.jobs.filter(j=>isOpen(j.status)&&j.priority==="Gấp"&&bdMine(j)),bad=H.rows.filter(r=>r.lv==="bad"&&r.k!=="treo").map(r=>r.j).concat(urg),treo=H.rows.filter(r=>r.k==="treo").length;
+  const todo=H.rows.filter(r=>!["st","blk","kt","treo"].includes(r.k)).map(r=>r.j).concat(urg,xe);
   return [["bad","Gấp",ids(bad),"zap","Lô đánh dấu Gấp, quá hạn hoặc hết lưu bãi hôm nay"],
     ["now","Cần làm",ids(todo),"sqchk","Lô có việc phải làm hôm nay: quá hạn, sắp hết lưu bãi, luồng đỏ/vàng, chờ chuyển bước, xe hôm nay"],
     ["xe","Xe hôm nay",ids(xe),"vc","Lô có xe lấy / giao hàng hôm nay"],
     ["hq","Chờ hải quan",ids(hq),"hq","Lô đang chờ hải quan"],
     ["kh","Chờ khách",ids(kh),"chat","Lô đang chờ khách trả lời"],
     ["done","Xong hôm nay",ids(bdDone().filter(x=>x.k==="job").map(x=>x.j)),"okc","Lô đã tiến bước trong hôm nay"],
-    ["vv","Việc vặt",vv,"vv","Việc vặt quá hạn hoặc đến hạn hôm nay (mở tab Việc vặt)"]]}
+    ["vv","Việc vặt",vv,"vv","Việc vặt quá hạn hoặc đến hạn hôm nay (mở tab Việc vặt)"]].concat(treo?[["treo","Hạn treo",treo,"file","Nợ C/O, thuế bảo lãnh sắp hết hạn, kể cả lô đã xong (mở Lịch)"]]:[])}
 function tdBoardStrip(inBar){if(!S.loaded)return "";const L=tdBoardSets(),nTk=calTkCols().reduce((a,c)=>a+c[3].length,0);
   if(S.kbTd&&!L.some(x=>x[0]===S.kbTd))S.kbTd="";
   return `<${inBar?"span":"div"} class="tdb${inBar?" tdb-in":""}" role="group" aria-label="Hôm nay"><span class="tdb-l">${svi("sun")}Hôm nay${team()&&!bdAll()?" <small>của tôi</small>":""}</span>${L.map(([k,t,s,ic,tt])=>{const n=typeof s==="number"?s:s.size;
@@ -6942,7 +6970,7 @@ function tdBoardApply(el){el.classList.toggle("tdb-on",!!S.kbTd);if(!S.kbTd)retu
 document.addEventListener("click",e=>{if(S.view!=="board")return;
   const g=e.target.closest("[data-tdgo]");if(g){e.stopImmediatePropagation();S.view="today";S.tdMode="lich";S.calV=g.dataset.tdgo==="tk"?"tk":S.calV==="tk"?"tuan":S.calV;renderMain();return}
   const b=e.target.closest("[data-kbtd]");if(!b)return;e.stopImmediatePropagation();
-  const k=b.dataset.kbtd;if(k==="vv"){const t=document.querySelector('.tabs button[data-view="vv"]');if(t)t.click();return}
+  const k=b.dataset.kbtd;if(k==="treo"){S.view="today";S.tdMode="lich";if(S.calV==="tk")S.calV="tuan";renderMain();return}if(k==="vv"){const t=document.querySelector('.tabs button[data-view="vv"]');if(t)t.click();return}
   S.kbTd=S.kbTd===k?"":k;S.kbTdJump=!!S.kbTd;renderMain()},true);
 /* ===== Tab "Việc vặt" (12/2026): việc lẻ của khách, không phải lô đang làm =====
    Mỗi việc là 1 dòng: FWD / khách · Việc cần làm · Trả lời, tiến độ · Xong.
@@ -7802,7 +7830,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-12c";
+const APP_VER="2026-12-13a";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)
@@ -8736,10 +8764,10 @@ function tkCard(j,body){const c=j.tkCheck,busy=TK_BUSY===j.id,truck=isTruck(j),x
   const st=c?c.ok?`<span class="tkc-st ${tk0==="tq"?"ok":tk0?"bq":""}"${tk0==="bq"||tk0==="gp"?` title="Chưa thông quan: hàng được mang đi nhưng còn thủ tục với hải quan"`:""}>${esc(c.status||"Có mã vạch")}</span>`:`<span class="tkc-st bad" title="${esc(c.msg||"")}">${esc(c.msg||"Chưa có kết quả")}</span>`:"";
   const when=c?`Tra lúc ${new Date(c.at).toLocaleString("vi-VN",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit"})}${c.tkNo&&c.tkNo!==j.tkNo?" · TK "+c.tkNo:""}`:"";
   const lane=`<label class="fld"><span>Luồng</span><select id="f-lane" data-f="lane" class="lanesel ln-${{Xanh:"g",Vàng:"y",Đỏ:"r"}[j.lane]||"0"}"><option value="">Chọn</option>${["Xanh","Vàng","Đỏ"].map(v=>`<option value="${v}"${j.lane===v?" selected":""}>Luồng ${v.toLowerCase()}</option>`).join("")}</select></label>`;
-  const ktRow=kd?`<div class="tkc-kt ${dayDiff(kd)<=3?"bad":""}">${svi("file")}<span>Chưa thông quan: nộp <b>kết quả kiểm tra chuyên ngành</b> cho hải quan trước <b>${esc(dmy(kd))}</b> (${esc(ktcnWhy(j).replace(/^Nộp KTCN /,"").replace(/ \(.*\)$/,""))}). Trễ thì khách có thể bị cấm mang hàng về bảo quản.</span>${canEdit()?`<button type="button" class="ghost sm" data-ktcndone="${esc(j.id)}">✓ Đã nộp</button>`:""}</div>`:tk0==="gp"?`<div class="tkc-kt">${svi("file")}<span>Giải phóng hàng: chưa thông quan, hải quan còn xác định thuế. Hàng được đi.</span></div>`:"";
+  const ktRow=kd?`<div class="tkc-kt ${dayDiff(kd)<=3?"bad":""}">${svi("file")}<span>Chưa thông quan: nộp <b>kết quả kiểm tra chuyên ngành</b> cho hải quan trước <b>${esc(dmy(kd))}</b> (${esc(ktcnWhy(j).replace(/^Nộp KTCN /,"").replace(/ \(.*\)$/,""))}). Trễ thì khách có thể bị cấm mang hàng về bảo quản.${ktcnNote(j)}</span>${ktcnBtns(j)}</div>`:tk0==="gp"?`<div class="tkc-kt">${svi("file")}<span>Giải phóng hàng: chưa thông quan, hải quan còn xác định thuế. Hàng được đi.</span></div>`:"";
   return `<div class="tk-card"><div class="tkc-h"><span class="tkc-l">Tờ khai</span>${st}${when?`<small class="tkc-when">${esc(when)}</small>`:""}
     <span class="tkc-tools"><button type="button" class="ghost sm" data-tkcheck="${esc(j.id)}"${busy?" disabled":""} title="Tra tờ khai trên hệ thống Hải quan, lấy trạng thái và bản kê mã vạch. Tờ khai đã sửa thì ghi số TK bản sửa mới nhất (số cuối 0, 1, 2…).">${busy?svi("load","spin")+"Đang tra…":ic("barcode")+"Lấy mã vạch"}</button>${c&&c.ok&&c.url?`<button type="button" class="primary sm" data-mvopen="${esc(j.id)}">${MV_OPEN===j.id?ic("close")+"Đóng bản kê":ic("barcode")+"Xem bản kê"}</button>`:""}<span class="tkc-sec">${canEdit()?`<button type="button" class="ghost sm" data-act="tkFile" title="Chọn (hoặc kéo thả vào thẻ này) tệp ToKhaiHQ7N / ToKhaiHQ7X của ECUS: tự điền số tờ khai, ngày, luồng, mã HQ, MST, B/L">${svi("file")}Nhập thông tin từ tờ khai</button>`:""}<button type="button" class="ghost sm" data-act="mstFind" title="Lấy tên, địa chỉ đầy đủ theo đăng ký thuế (dùng khi ra debit)">${svi("search")}Tra MST</button></span><button type="button" class="ghost sm tkc-more" data-tkmore aria-label="Thêm thao tác tờ khai: nhập thông tin từ tờ khai, tra MST" aria-expanded="false">⋯</button></span></div>
-    ${ktRow}${body??`<div class="lg cg">${LC("mst","MST",j.mst,"10 hoặc 13 số")}${LC("tkNo","Số tờ khai",j.tkNo,"12 số")}${LF("tkDate","Ngày tờ khai",j.tkDate,"","","date")}
+    ${ktRow}${treoRow(j)}${body??`<div class="lg cg">${LC("mst","MST",j.mst,"10 hoặc 13 số")}${LC("tkNo","Số tờ khai",j.tkNo,"12 số")}${LF("tkDate","Ngày tờ khai",j.tkDate,"","","date")}
       ${lane}${LF("hqCode","Mã HQ",j.hqCode,"VD: 02CI")}${LF("hqOfficer","Cán bộ HQ",j.hqOfficer,"Tên cán bộ")}
       ${xk?LC("bl","Số booking",j.bl,"VD: BKG2411087"):LC("bl","Số B/L",j.bl,"VD: HPH123456789")}${truck?LC("cont","Số xe / tải trọng",j.cont,"VD: 1 xe 8 tấn"):""}${LF("cargo","Hàng hoá",j.cargo,"VD: Máy móc, 25 kiện","w2m")}</div>${truck||svcOf(j)!=="HQ"?"":contEd(j)}`}
     ${MV_OPEN===j.id&&c&&c.url?`<div class="mvframe"><iframe src="${esc(c.url)}" title="Bản kê mã vạch"></iframe></div>`:""}${mvRow(j)}${tkTimeline(j)}</div>`}
@@ -9071,6 +9099,109 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-vfail]");i
   if(b.dataset.vfail==="reload"){location.reload();return}
   const t=[...document.querySelectorAll(".tabs button[data-view]")].find(x=>x.offsetWidth&&!x.hidden&&x.dataset.view!==S.view);
   if(t)t.click();else location.reload()});
+/* Vòng 2 (13/12/2026)
+   ★1 Mang hàng về bảo quản: "Đã báo hàng đến kho", "Kết quả qua Một cửa", "Gia hạn" hạn nộp KTCN
+   ★2 Hạn còn treo sau thông quan: nợ C/O (mặc định 1 năm từ ngày tờ khai), thuế bảo lãnh (mặc định 30 ngày); nhắc cả lô đã xong
+   ★3 Tin báo khách theo mốc: chép sẵn để dán Zalo / email, chủ sổ sửa mẫu trong Cài đặt */
+
+/* ---------- ★2 Hạn còn treo ---------- */
+const TREO=[
+  {k:"co",on:"noCO",han:"noCOHan",done:"noCODone",d:365,l:"Nợ C/O",cal:"Nộp C/O",task:"Nộp C/O bản gốc cho hải quan",ok:"Đã nộp C/O",nhap:1,
+    tip:"Tờ khai nợ C/O: nộp C/O bản gốc trong 1 năm kể từ ngày đăng ký tờ khai để được thuế ưu đãi đặc biệt"},
+  {k:"thue",on:"thueBL",han:"thueBLHan",done:"thueBLDone",d:30,l:"Thuế bảo lãnh",cal:"Nộp thuế",task:"Nộp thuế trước khi hết hạn bảo lãnh",ok:"Đã nộp thuế",
+    tip:"Thuế được ngân hàng bảo lãnh: nộp trước khi thư bảo lãnh hết hạn (tối đa 30 ngày), trễ thì bị tính tiền chậm nộp"}];
+const isYmd=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||"");
+function treoAdd(s,n){const[y,m,d]=s.split("-").map(Number);return ymd(new Date(y,m-1,d+n))}
+const treoHan=(j,t)=>isYmd(j[t.han])?j[t.han]:isYmd(j.tkDate)?treoAdd(j.tkDate,t.d):"";
+const treoLeft=n=>n<0?"quá "+(-n)+" ngày":n===0?"hết hôm nay":"còn "+n+" ngày";
+function treoAll(j){if(!j||j.kind==="vv"||j.status===FAIL)return [];
+  return TREO.filter(t=>j[t.on]&&!j[t.done]&&!(t.nhap&&j.type==="Khai HQ xuất")).map(t=>{const d=treoHan(j,t),days=dayDiff(d);if(days===null)return null;
+    return {t,k:t.k,d,days,cls:days<0?"bad":days<=7?"warn":"",short:t.l+" "+treoLeft(days)}}).filter(Boolean).sort((a,b)=>a.days-b.days)}
+/* hiện ở Hôm nay: nợ C/O khi còn 30 ngày trở xuống, thuế bảo lãnh khi còn 7 ngày trở xuống */
+const treoNear=j=>treoAll(j).filter(x=>x.days<=(x.k==="co"?30:7));
+const treoWhy=j=>treoNear(j).map(x=>`${x.short} (${dmy(x.d)})`).join(" · ");
+const isHQ=j=>/^Khai HQ/.test(j.type||"")||svcOf(j)!=="VC";
+function treoRow(j){if(!isHQ(j)||j.status===FAIL||!(j.tkNo||j.noCO||j.thueBL))return "";
+  const ed=canEdit(),id=esc(j.id);
+  const L=TREO.filter(t=>!t.nhap||j.type!=="Khai HQ xuất").map(t=>{
+    if(j[t.done])return `<span class="tr-c done">${svi("okc")}<span>${esc(t.ok)} ${esc(dmy(ymd(new Date(j[t.done]))))}</span>${ed?`<button type="button" class="ghost sm" data-treo="${t.k}" data-v="undo" data-id="${id}" title="Bỏ đánh dấu đã nộp">Bỏ</button>`:""}</span>`;
+    if(j[t.on]){const d=treoHan(j,t),n=dayDiff(d);
+      return `<span class="tr-c on ${n!==null&&n<0?"bad":n!==null&&n<=7?"warn":""}" title="${esc(t.tip)}">${svi("alarm")}<span><b>${esc(t.l)}</b> · ${d?"hạn "+esc(dmy(d))+" · "+treoLeft(n):"chưa có ngày tờ khai"}</span>${ed?`<button type="button" class="ghost sm" data-treo="${t.k}" data-v="edit" data-id="${id}" aria-label="Sửa hạn ${esc(t.l)}" title="Sửa hạn">${svi("pen")}</button><button type="button" class="primary sm" data-treo="${t.k}" data-v="done" data-id="${id}">✓ ${esc(t.ok)}</button>`:""}</span>`}
+    return ed?`<button type="button" class="ghost sm tr-add" data-treo="${t.k}" data-v="on" data-id="${id}" title="${esc(t.tip)}">+ ${esc(t.l)}</button>`:""}).filter(Boolean);
+  if(!L.length)return "";
+  return `<div class="tkc-treo"><span class="tr-l">Còn treo sau thông quan</span>${L.join("")}</div>`}
+async function treoSet(j,k,v){if(!canEdit()){viewWarn();return}const t=TREO.find(x=>x.k===k);if(!t)return;
+  if(v==="done"){const ok=await ask({title:t.ok+"?",text:`${j.code}: xác nhận ${t.ok.toLowerCase()} cho hải quan. App thôi nhắc hạn ${dmy(treoHan(j,t))}.`,ok:t.ok});if(!ok)return;
+    j[t.done]=Date.now();logH(j,{kind:"note",note:t.ok});toast(t.ok+" "+j.code,{kind:"ok"})}
+  else if(v==="undo"){j[t.done]=0;logH(j,{kind:"note",note:"Bỏ đánh dấu "+t.ok.toLowerCase()})}
+  else{const r=await ask({title:(v==="on"?"Theo dõi ":"Sửa hạn ")+t.l.toLowerCase(),text:t.tip+(v==="on"?(isYmd(j.tkDate)?". Hạn đã tính sẵn theo ngày tờ khai, sửa nếu khác.":". Lô chưa có ngày tờ khai: điền hạn."):". Xoá trống ngày để thôi theo dõi."),
+      fields:[{id:"d",label:"Hạn",type:"date",value:treoHan(j,t),required:v==="on"}],ok:"Lưu"});if(!r)return;
+    if(!r.d){j[t.on]=0;j[t.han]="";logH(j,{kind:"note",note:"Thôi theo dõi "+t.l.toLowerCase()})}
+    else{j[t.on]=1;j[t.han]=r.d;logH(j,{kind:"note",note:`${t.l}: hạn ${dmy(r.d)}`});toast(`${t.l}: app nhắc trước hạn ${dmy(r.d)}`,{kind:"ok"})}}
+  queueSave(j);renderAll(S.sel===j.id)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-treo]");if(!b)return;e.preventDefault();const j=S.all.find(x=>x.id===b.dataset.id);if(j)treoSet(j,b.dataset.treo,b.dataset.v)});
+
+/* ---------- ★1 Mang hàng về bảo quản ---------- */
+function ktcnBtns(j){if(!canEdit())return "";const id=esc(j.id);
+  return `<span class="kt-acts">${j.bqDen?"":`<button type="button" class="primary sm" data-bqx="den" data-id="${id}" title="Đã báo hải quan hàng đã về tới nơi bảo quản">✓ Đã báo hàng đến kho</button>`}<button type="button" class="ghost sm${j.ktcnNsw?" on":""}" data-bqx="nsw" data-id="${id}" aria-pressed="${!!j.ktcnNsw}" title="Kết quả kiểm tra chuyên ngành gửi qua Cổng một cửa quốc gia">${j.ktcnNsw?svi("ok"):""}Qua Một cửa</button><button type="button" class="ghost sm" data-bqx="ext" data-id="${id}" title="Được gia hạn nộp kết quả: đổi ngày hạn">Gia hạn</button><button type="button" class="ghost sm" data-ktcndone="${id}">✓ Đã nộp KTCN</button></span>`}
+function ktcnNote(j){const L=[];if(!j.bqDen)L.push("Việc trước: báo hải quan hàng đã đến nơi bảo quản.");else L.push("Đã báo hàng đến kho "+dmy(ymd(new Date(j.bqDen)))+".");
+  if(j.ktcnNsw)L.push("Kết quả gửi qua Một cửa: theo dõi có kết quả trước hạn.");if(isYmd(j.ktcnExt))L.push("Đã gia hạn đến "+dmy(j.ktcnExt)+".");
+  return `<small class="kt-note">${esc(L.join(" "))}</small>`}
+async function bqAct(j,k){if(!canEdit()){viewWarn();return}
+  if(k==="den"){j.bqDen=Date.now();logH(j,{kind:"note",note:"Đã báo hải quan hàng đã đến nơi bảo quản"});toast("Đã ghi báo hàng đến kho "+j.code,{kind:"ok"})}
+  else if(k==="nsw"){j.ktcnNsw=j.ktcnNsw?0:Date.now();logH(j,{kind:"note",note:j.ktcnNsw?"Kết quả KTCN gửi qua Cổng một cửa":"Bỏ ghi kết quả KTCN qua Cổng một cửa"})}
+  else if(k==="ext"){const r=await ask({title:"Gia hạn nộp kết quả KTCN",text:`${j.code}: hạn hiện tại ${dmy(ktcnDue(j))}. Điền ngày hạn mới hải quan cho. Xoá trống để về hạn mặc định.`,fields:[{id:"d",label:"Hạn mới",type:"date",value:isYmd(j.ktcnExt)?j.ktcnExt:""}],ok:"Lưu"});if(!r)return;
+    j.ktcnExt=isYmd(r.d)?r.d:"";logH(j,{kind:"note",note:j.ktcnExt?"Gia hạn nộp kết quả KTCN đến "+dmy(j.ktcnExt):"Bỏ gia hạn nộp KTCN"});toast("Hạn nộp KTCN: "+dmy(ktcnDue(j)),{kind:"ok"})}
+  queueSave(j);renderAll(S.sel===j.id)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-bqx]");if(!b)return;e.preventDefault();const j=S.all.find(x=>x.id===b.dataset.id);if(j)bqAct(j,b.dataset.bqx)});
+/* Hôm nay: một nút làm việc kế tiếp của lô đang mang về bảo quản */
+const ktcnStep=j=>!j.bqDen?{k:"bqden",lb:"✓ Đã báo hàng đến kho"}:{k:"ktcn",lb:"✓ Đã nộp KTCN"};
+const ktcnWhy2=j=>(j.bqDen?"":"Chưa báo hàng đến nơi bảo quản · ")+ktcnWhy(j);
+/* các nút ở Hôm nay / Cần xử lý ngay (bắt trước bộ bắt chung) */
+document.addEventListener("click",e=>{const ta=e.target.closest("[data-tdact]");if(!ta||!["treo","bqden"].includes(ta.dataset.tdact))return;
+  e.stopImmediatePropagation();e.preventDefault();const j=S.all.find(x=>x.id===ta.dataset.id);if(!j)return;
+  if(ta.dataset.tdact==="bqden")bqAct(j,"den");else{const x=treoNear(j)[0];if(x)treoSet(j,x.k,"done")}},true);
+
+/* ---------- ★3 Tin báo khách theo mốc ---------- */
+const BK_STEPS=[
+  ["tk","Đã truyền tờ khai","Dạ em báo {khach}: lô {bl} đã truyền tờ khai số {tk} ngày {ngaytk}{luong}. Em theo dõi và báo khi thông quan ạ."],
+  ["tq","Đã thông quan","Dạ em báo {khach}: tờ khai {tk} (lô {bl}) đã thông quan{luong}. Em sắp xếp lấy hàng và báo giờ giao ạ."],
+  ["bq","Mang hàng về bảo quản","Dạ em báo {khach}: tờ khai {tk} (lô {bl}) đã được mang hàng về bảo quản, chưa thông quan. Anh/chị chuẩn bị hồ sơ kiểm tra chuyên ngành, cần nộp kết quả {hanktcn} ạ."],
+  ["xe","Đang giao hàng","Dạ em báo {khach}: xe {xe} đã lấy hàng lô {bl} ({cont}), đang chạy về {giao} ạ."],
+  ["giao","Đã giao xong","Dạ em báo {khach}: lô {bl} đã giao xong{giaoxong}. Em gửi bảng kê sau ạ. Cảm ơn anh/chị."]];
+S.msgTpl={};
+const bkTpl=k=>String((S.msgTpl&&S.msgTpl[k])||(BK_STEPS.find(x=>x[0]===k)||[])[2]||"");
+function bkStep(j){const c=j.tkCheck,k=c&&c.ok?tqKind(c.status):"",si=stIdx(j.status),hq=k==="tq"||k==="gp"||si>stIdx("Kiểm hóa")||j.status===DONE;
+  if(j.bqAt&&!j.ktcnDone&&isOpen(j.status))return "bq";
+  if(svcOf(j)==="HQ")return hq?"tq":"tk"; // chỉ khai hải quan: không có mốc xe
+  if(j.status===DONE||si>=stIdx("Bảng kê / debit"))return "giao";
+  if(j.status==="Đang vận chuyển")return "xe";
+  return hq?"tq":"tk"}
+function bkFill(j,k){const ln=(j.tkCheck&&j.tkCheck.ok&&j.tkCheck.lane)||j.lane||"",d=String(j.tkDate||"");
+  const V={khach:custShort(j)?"anh/chị bên "+custShort(j):"anh/chị",ma:j.code||"",bl:j.bl||j.code||"",tk:j.tkNo||"",ngaytk:isYmd(d)?d.slice(8,10)+"/"+d.slice(5,7)+"/"+d.slice(0,4):d,
+    luong:ln?", luồng "+ln.toLowerCase():"",cont:String(j.cont||"").split(/\n/)[0].trim(),hang:j.cargo||"",xe:j.truck||"",giao:j.pod||"kho",giaoxong:j.pod?" tại "+j.pod:"",hanktcn:ktcnDue(j)?"trước "+dmy(ktcnDue(j)):"đúng hạn"};
+  return bkTpl(k).replace(/\{(\w+)\}/g,(m,a)=>a in V?V[a]:m).replace(/\(\s*\)/g,"").replace(/\s+([,.)])/g,"$1").replace(/[ \t]{2,}/g," ").trim()}
+function bkOpen(j){const d=document.createElement("div");d.className="modal ask bk";let k=bkStep(j);
+  const draw=()=>{d.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="Tin báo khách" style="max-width:520px;margin-top:10vh"><h2>Tin báo khách · ${esc(j.code)}</h2>
+    <div class="chips bk-ch" role="group" aria-label="Chọn mốc">${BK_STEPS.map(([s,l])=>`<button type="button" class="ghost sm${s===k?" on":""}" data-bks="${s}" aria-pressed="${s===k}">${esc(l)}</button>`).join("")}</div>
+    <label class="fld"><span>Sửa lại nếu cần rồi bấm Chép</span><textarea id="bkTx" rows="5">${esc(bkFill(j,k))}</textarea></label>
+    <p class="muted bk-n">App không tự gửi cho khách. Chép rồi dán vào Zalo hoặc email.${boss()?" Sửa mẫu ở Cài đặt → Mẫu tin báo khách.":""}</p>
+    <div class="mrow"><span style="flex:1"></span><button type="button" data-bkx>Đóng</button><button type="button" class="primary" data-bkcp>${svi("copy")}Chép</button></div></div>`};
+  draw();document.body.appendChild(d);
+  const esck=e=>{if(e.key==="Escape"){e.stopPropagation();close()}};const close=()=>{d.remove();document.removeEventListener("keydown",esck,true)};document.addEventListener("keydown",esck,true);
+  d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-bkx]"))return close();
+    const s=e.target.closest("[data-bks]");if(s){k=s.dataset.bks;draw();return}
+    if(e.target.closest("[data-bkcp]")){const t=d.querySelector("#bkTx").value;copy(t);logH(j,{kind:"note",note:"Chép tin báo khách: "+(BK_STEPS.find(x=>x[0]===k)||[])[1]});queueSave(j);close()}});
+  setTimeout(()=>d.querySelector("[data-bkcp]").focus(),20)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act=\"custMsg\"]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();const j=cur();if(j)bkOpen(j)},true);
+/* Cài đặt → Mẫu tin báo khách (chủ sổ) */
+window.sojobMsgTpl=el=>{if(!boss()||!S.loaded){el.textContent="Chỉ chủ sổ sửa được.";return}
+  el.innerHTML=`<p>Nhân viên bấm <b>Báo khách</b> trong phiếu lô, app điền sẵn theo mẫu, chép rồi dán Zalo. Chữ trong ngoặc nhọn được thay bằng thông tin lô:
+    <span class="mono">{khach} {bl} {tk} {ngaytk} {luong} {cont} {hang} {xe} {giao} {hanktcn}</span>.</p>`+
+    BK_STEPS.map(([s,l,def])=>`<label class="fld bk-t"><span>${esc(l)}${S.msgTpl[s]?` <button type="button" class="ghost sm" data-bkdef="${s}">Về mẫu gốc</button>`:""}</span><textarea data-bkt="${s}" rows="3">${esc(bkTpl(s))}</textarea></label>`).join("");
+  el.querySelectorAll("[data-bkt]").forEach(t=>t.addEventListener("change",()=>{const s=t.dataset.bkt,v=t.value.trim(),def=BK_STEPS.find(x=>x[0]===s)[2];
+    if(!v||v===def)delete S.msgTpl[s];else S.msgTpl[s]=v.slice(0,600);saveTpl();toast("Đã lưu mẫu tin báo khách",{kind:"ok"});window.sojobMsgTpl(el)}));
+  el.querySelectorAll("[data-bkdef]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();delete S.msgTpl[b.dataset.bkdef];saveTpl();window.sojobMsgTpl(el)}))};
 /* ---------- boot ---------- */
 const OLDST={"Chờ thu tiền":"Nhập Ksmart","Mới":"Mới nhận","Huỷ":DONE,"Đã thu":DONE,"Chờ thông quan":"Đã truyền tờ khai","Chờ trả rỗng":"Bảng kê / debit",[FAIL]:DONE}; // 2026-11-25: đổi/bỏ bước
 function fixJob(j){
@@ -9122,7 +9253,7 @@ renderAll(true);
     const by=d.exists?d.data().byType:null;
     S.tpl=Object.assign(JSON.parse(JSON.stringify(DEFAULT_TPL)),by?JSON.parse(JSON.stringify(by)):{});
     S.stall=Object.assign({...DEFAULT_STALL},d.exists&&d.data().stall?JSON.parse(JSON.stringify(d.data().stall)):{});
-    holiSet(d.exists&&Array.isArray(d.data().holidays)?d.data().holidays:DEFAULT_HOLI);S.ktcnDays=d.exists&&num(d.data().ktcnDays)>0?num(d.data().ktcnDays):30;
+    holiSet(d.exists&&Array.isArray(d.data().holidays)?d.data().holidays:DEFAULT_HOLI);S.ktcnDays=d.exists&&num(d.data().ktcnDays)>0?num(d.data().ktcnDays):30;S.msgTpl=d.exists&&d.data().custMsg&&typeof d.data().custMsg==="object"?{...d.data().custMsg}:{};
     if(!(d.exists&&d.data().stallV2)){STRICT.forEach(k=>S.stall[k]=DEFAULT_STALL[k]);if(boss()&&d.exists)saveTpl()}
     if(S.view==="board"||S.view==="plan")renderMain();
     if(S.view==="tpl")renderMain();renderDetail();

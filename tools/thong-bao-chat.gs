@@ -395,7 +395,14 @@ function nhacViecSang() {
   var owner = chuSo(), tv = thanhVien(), today = homNay(), CD = caiDat_();
   if (CD.nghi.indexOf(today) >= 0) { Logger.log("Ngày nghỉ lễ: không nhắc"); return { ok: true, msg: "Ngày nghỉ" }; } // 12/12/2026: nghỉ lễ, Tết thì không nhắc
   var ngay_ = function (s) { return Math.round((Date.parse(s + "T00:00:00Z") - Date.parse(today + "T00:00:00Z")) / 864e5); };
-  var hanKt_ = function (j) { return j.bqAt && !j.ktcnDone ? Utilities.formatDate(new Date(j.bqAt + CD.ktcn * 864e5), TZ, "yyyy-MM-dd") : ""; };
+  var hanKt_ = function (j) { return j.bqAt && !j.ktcnDone ? (/^\d{4}-\d{2}-\d{2}$/.test(j.ktcnExt || "") ? j.ktcnExt : Utilities.formatDate(new Date(j.bqAt + CD.ktcn * 864e5), TZ, "yyyy-MM-dd")) : ""; }; // ktcnExt: hải quan cho gia hạn
+  // 13/12/2026 hạn còn treo sau thông quan (kể cả lô đã xong): nợ C/O nhắc khi còn ≤ 30 ngày, thuế bảo lãnh ≤ 7 ngày. Việc riêng chỉ nhắc chủ sổ.
+  var cong_ = function (s, n) { var p = s.split("-"); return Utilities.formatDate(new Date(+p[0], +p[1] - 1, +p[2] + n, 12), TZ, "yyyy-MM-dd"); };
+  var TREO = [["noCO", "noCOHan", "noCODone", 365, 30, "nộp C/O"], ["thueBL", "thueBLHan", "thueBLDone", 30, 7, "nộp thuế bảo lãnh"]];
+  var treo_ = function (j) { var o = []; if (j.kind === "vv" || j.status === "Thất bại") return o;
+    TREO.forEach(function (t) { if (!j[t[0]] || j[t[2]]) return; var h = /^\d{4}-\d{2}-\d{2}$/.test(j[t[1]] || "") ? j[t[1]] : /^\d{4}-\d{2}-\d{2}$/.test(j.tkDate || "") ? cong_(j.tkDate, t[3]) : ""; if (!h) return; var n = ngay_(h); if (n <= t[4]) o.push({ n: n, h: h, l: t[5] }); });
+    return o; };
+  var treoAll_ = docHet("jobs").filter(function (j) { return treo_(j).length; });
   var mo = docHet("jobs").filter(function (j) { return j.status !== "Hoàn thành" && j.status !== "Thất bại" && j.status !== "Mới nhận" && !laViecRieng(j, owner); }); // Mới nhận: chưa nhắc đến hạn / quá hạn
   var nguoi = [owner].concat(tv).filter(function (x, i, s) { return x && s.indexOf(x) === i; }), kq = [];
   var han15 = Utilities.formatDate(new Date(Date.now() - 15 * 864e5), TZ, "yyyy-MM-dd");
@@ -405,6 +412,10 @@ function nhacViecSang() {
     var hn = cua.filter(function (j) { return j.deadline === today; });
     var qh = cua.filter(function (j) { return j.deadline && j.deadline < today && !(j.odAck && j.odAck.deadline === j.deadline && !j.odAck.rejected); });
     var no = mail === owner ? docNo : [];
+    var tr = [];
+    treoAll_.forEach(function (j) { var rieng = laViecRieng(j, owner); if (rieng ? mail !== owner : !(mail === owner || String(j.assignee || j.createdBy || "").toLowerCase() === mail)) return;
+      treo_(j).forEach(function (x) { tr.push({ n: x.n, t: j.code + " " + x.l + (x.n < 0 ? " (quá " + (-x.n) + " ngày)" : " (hạn " + dm(x.h) + ")") }); }); });
+    tr.sort(function (a, b) { return a.n - b.n; });
     // hạn nộp kết quả KTCN (mang hàng về bảo quản): còn 7 ngày trở xuống hoặc đã quá
     var kt = cua.filter(function (j) { var h = hanKt_(j); return h && ngay_(h) <= 7; });
     // cont quá hạn lưu bãi / trả rỗng (ngày lịch, kể cả ngày lễ), kèm phí lưu ước nếu lô có ghi giá
@@ -420,14 +431,15 @@ function nhacViecSang() {
         cq.push(j.code + " quá " + k[1] + " " + (-n) + " ngày" + (phi ? " ≈ " + tien_(phi * soCont_(j) * -n) : ""));
       });
     });
-    if (!hn.length && !qh.length && !no.length && !kt.length && !cq.length) return;
+    if (!hn.length && !qh.length && !no.length && !kt.length && !cq.length && !tr.length) return;
     var dong = [];
     if (kt.length) dong.push("Nộp kết quả KTCN: " + kt.slice(0, 5).map(function (j) { var n = ngay_(hanKt_(j)); return j.code + (n < 0 ? " (quá " + (-n) + " ngày)" : " (hạn " + dm(hanKt_(j)) + ")"); }).join(", ") + (kt.length > 5 ? "…" : ""));
+    if (tr.length) dong.push("Hạn còn treo: " + tr.slice(0, 5).map(function (x) { return x.t; }).join(", ") + (tr.length > 5 ? "…" : ""));
     if (cq.length) dong.push("Cont quá hạn: " + cq.slice(0, 5).join(", ") + (cq.length > 5 ? "…" : ""));
     if (no.length) dong.push("Công nợ quá 15 ngày: " + no.slice(0, 5).map(function (j) { return j.code + " (gửi " + dm(j.debitDate) + ")"; }).join(", ") + (no.length > 5 ? "…" : ""));
     if (hn.length) dong.push("Đến hạn hôm nay: " + hn.slice(0, 5).map(function (j) { return j.code; }).join(", ") + (hn.length > 5 ? "…" : ""));
     if (qh.length) dong.push("Quá hạn chưa ghi lý do: " + qh.slice(0, 5).map(function (j) { return j.code + " (hạn " + dm(j.deadline) + ")"; }).join(", ") + (qh.length > 5 ? "…" : ""));
-    var n = guiToi([mail], "☀ Nhắc việc: " + hn.length + " lô đến hạn, " + qh.length + " lô quá hạn" + (kt.length ? ", " + kt.length + " lô nộp KTCN" : "") + (cq.length ? ", " + cq.length + " cont quá hạn" : "") + (no.length ? ", " + no.length + " lô nợ lâu" : ""), dong.join("\n"), { view: "today" }, APP + "?view=today", "nhac-sang");
+    var n = guiToi([mail], "☀ Nhắc việc: " + hn.length + " lô đến hạn, " + qh.length + " lô quá hạn" + (kt.length ? ", " + kt.length + " lô nộp KTCN" : "") + (tr.length ? ", " + tr.length + " hạn còn treo" : "") + (cq.length ? ", " + cq.length + " cont quá hạn" : "") + (no.length ? ", " + no.length + " lô nợ lâu" : ""), dong.join("\n"), { view: "today" }, APP + "?view=today", "nhac-sang");
     kq.push(mail.slice(0, 3) + "…: " + n);
   });
   Logger.log(kq.join(" | ") || "Không có gì cần nhắc"); return { ok: true, kq: kq };

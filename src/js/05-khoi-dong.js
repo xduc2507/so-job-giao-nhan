@@ -199,7 +199,7 @@ function saveJob(path,id,getBody,delay=500){
   },delay);
 }
 function queueSave(j,chatOnly){if(!canEdit()&&!chatOnly){viewWarn();return}j.updatedAt=Date.now();saveJob("jobs/"+j.id,j.id,()=>body(j));if(!chatOnly&&S.view==="sum")sumLive()}
-function saveTpl(){saveDoc("meta/templates",()=>({byType:S.tpl,stall:S.stall,stallV2:true,holidays:[...HOLI].sort(),ktcnDays:S.ktcnDays}),700)}
+function saveTpl(){saveDoc("meta/templates",()=>({byType:S.tpl,stall:S.stall,stallV2:true,holidays:[...HOLI].sort(),ktcnDays:S.ktcnDays,custMsg:S.msgTpl||{}}),700)}
 function partnerOf(name){const k=slug(name);
   if(mineOn())return S.pMine[k]||(S.pMine[k]=Object.assign({name,phone:"",email:"",note:""},JSON.parse(JSON.stringify(S.partners[k]||{}))));
   return S.partners[k]||(S.partners[k]={name,phone:"",email:"",note:""})}

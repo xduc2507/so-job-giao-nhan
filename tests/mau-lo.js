@@ -13,6 +13,7 @@ const L=[];STAGES.forEach((s,i)=>{for(let k=0;k<(i%3===0?2:1);k++)L.push(Object.
   createdAt:now-(i+2)*864e5,stageAt:now-(i%4)*864e5,priority:k?"Gấp":"Thường",
   bqAt:i===5?now-3*864e5:undefined,tkCheck:i===5?{ok:true,status:"Mang hàng về bảo quản",at:now-3*864e5}:undefined,
   paidDate:s===DONE?D(-1):"",debitAmount:s===DONE?3500000:0}))});
+{const d=L.find(j=>j.status===DONE);if(d)Object.assign(d,{type:"Khai HQ nhập",tkDate:D(-340),noCO:1,thueBL:1,thueBLDone:now-20*864e5});const o=L.find(j=>j.tkNo&&isOpen(j.status)&&!j.bqAt);if(o)Object.assign(o,{thueBL:1,thueBLHan:D(2)})} // hạn còn treo
 L.push(Object.assign({},base,{id:"mr1",code:"FDI-M900",title:"Việc riêng mẫu",company:"CÔNG TY MẪU RIÊNG",type:"Khai HQ nhập",service:"HQ",status:STAGES[1],shared:false,createdAt:now-864e5,stageAt:now}));
 S.all=L.map(j=>JSON.parse(JSON.stringify(j)));S.vvAll=[];S.team=S.team||[];S.team.push({id:"t1",at:now-6e5,by:"nv@mau.vn",byName:"Nhân viên",text:"Tin nhắn mẫu",mn:[]});
 await setSpace("team");S.loaded=true;S.view="board";renderAll(true);window.__mau=1})();

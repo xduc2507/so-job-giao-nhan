@@ -128,7 +128,7 @@ const RE_TQ=/thông quan|giải phóng|mang hàng về|bảo quản/i; // hàng 
    "gp" giải phóng hàng: chưa thông quan, chờ xác định thuế; "tq" thông quan thật. */
 const tqKind=s=>{s=String(s||"");return /bảo quản|mang hàng về/i.test(s)?"bq":/giải phóng/i.test(s)?"gp":/thông quan/i.test(s)?"tq":""};
 /* hạn nộp kết quả KTCN: tính theo ngày lịch từ lúc thấy "mang hàng về bảo quản" (số ngày chủ sổ đặt, mặc định 30) */
-const ktcnDue=j=>j&&j.bqAt&&!j.ktcnDone?ymd(new Date(j.bqAt+(S.ktcnDays||30)*864e5)):"";
+const ktcnDue=j=>j&&j.bqAt&&!j.ktcnDone?(/^\d{4}-\d{2}-\d{2}$/.test(j.ktcnExt||"")?j.ktcnExt:ymd(new Date(j.bqAt+(S.ktcnDays||30)*864e5))):""; // ktcnExt: hải quan cho gia hạn
 const contDue=j=>dueAll(j).find(x=>x.k!=="ktcn")||null;
 const tqWhy=j=>{const k=tqKind(j.tkCheck&&j.tkCheck.status);return k==="bq"?"Mang về bảo quản (chưa thông quan)"+(ktcnDue(j)?", nộp KTCN trước "+dmy(ktcnDue(j)):""):k==="gp"?"Giải phóng hàng (chưa thông quan)":"Đã thông quan, chờ chuyển bước"};
 const ktcnWhy=j=>{const d=ktcnDue(j),n=dayDiff(d);return `Nộp KTCN ${n<0?"quá hạn "+(-n)+" ngày":n===0?"hạn hôm nay":"còn "+n+" ngày"} (${dmy(d)})`};
@@ -145,7 +145,8 @@ function todayData(){
   const tqDone=j=>(HQWAIT.includes(j.status)||j.status==="Đang khai báo")&&j.tkCheck&&j.tkCheck.ok&&RE_TQ.test(j.tkCheck.status||"");
   const G=[
     {k:"tq",ic:svi("okc"),t:"Hàng đã được đi, chờ chuyển bước",d:"Thông quan, giải phóng hàng hoặc mang về bảo quản: lấy mã vạch, điều xe hoặc làm bảng kê",js:pool.filter(tqDone),cls:"ok",why:j=>tqWhy(j)},
-    {k:"ktcn",ic:svi("file"),t:"Hạn nộp kết quả kiểm tra chuyên ngành",d:"Hàng đã mang về bảo quản, chưa thông quan. Nộp kết quả KTCN cho hải quan trước hạn, trễ thì khách có thể bị cấm mang hàng về bảo quản",js:pool.filter(j=>{const d=ktcnDue(j);return d&&dayDiff(d)<=7}).sort((a,b)=>dayDiff(ktcnDue(a))-dayDiff(ktcnDue(b))),cls:"bad",why:j=>ktcnWhy(j),act:j=>canEdit()?{k:"ktcn",lb:"✓ Đã nộp KTCN"}:null},
+    {k:"ktcn",ic:svi("file"),t:"Hạn nộp kết quả kiểm tra chuyên ngành",d:"Hàng đã mang về bảo quản, chưa thông quan. Nộp kết quả KTCN cho hải quan trước hạn, trễ thì khách có thể bị cấm mang hàng về bảo quản",js:pool.filter(j=>{const d=ktcnDue(j);return d&&(dayDiff(d)<=7||!j.bqDen)}).sort((a,b)=>dayDiff(ktcnDue(a))-dayDiff(ktcnDue(b))),cls:"bad",why:j=>ktcnWhy2(j),act:j=>canEdit()?ktcnStep(j):null},
+    {k:"treo",ic:svi("file"),t:"Hạn còn treo sau thông quan",d:"Nợ C/O còn 30 ngày trở xuống, thuế bảo lãnh còn 7 ngày trở xuống. Tính cả lô đã xong",js:S.jobs.filter(j=>(all||!team()||whoOf(j)===me())&&treoNear(j).length).sort((a,b)=>treoNear(a)[0].days-treoNear(b)[0].days),cls:"warn",why:j=>treoWhy(j),act:j=>canEdit()?{k:"treo",lb:"✓ "+treoNear(j)[0].t.ok}:null},
     {k:"ln",ic:svi("stop"),t:"Luồng đỏ / vàng: chưa thông quan",d:"Đỏ: hẹn lịch kiểm hoá, báo khách chuẩn bị hàng. Vàng: nộp bộ chứng từ giấy cho hải quan",js:pool.filter(j=>laneOfJ(j)&&(HQWAIT.includes(j.status)||j.status==="Đang khai báo")&&!tqDone(j)&&!(j.tkCheck&&RE_TQ.test(j.tkCheck.status||""))).sort((a,b)=>(laneOfJ(a)==="Đỏ"?0:1)-(laneOfJ(b)==="Đỏ"?0:1)),cls:"bad",why:j=>"Luồng "+laneOfJ(j).toLowerCase(),act:j=>canEdit()&&remOn(j)?{k:"hen",lb:laneOfJ(j)==="Đỏ"?"⏰ Hẹn kiểm hoá":"⏰ Nhắc nộp chứng từ"}:null},
     {k:"kt",ic:svi("hour"),t:"Tờ khai đứng yên quá 24 giờ",d:"Cùng một trạng thái hải quan hơn 24 giờ: hỏi hải quan hoặc kho bãi xem vướng gì",js:pool.filter(j=>tkStuck(j)),cls:"warn",why:j=>`${j.tkCheck.status} · ${Math.round((Date.now()-j.tkCheck.since)/3600e3)} giờ`},
     {k:"mv",ic:svi("pkg"),t:"Thông quan, chưa lấy mã vạch",d:"Lấy mã vạch rồi bấm “Đã lấy mã vạch”",js:pool.filter(j=>mvMissing(j)&&!tqDone(j)),cls:"warn",act:j=>canEdit()?{k:"mv",lb:"✓ Đã lấy mã vạch"}:null},
