@@ -7917,7 +7917,16 @@ async function pushSetup(){
   {await db.collection("push").doc(me()).set({tokens:firebase.firestore.FieldValue.arrayUnion(tok),at:Date.now()},{merge:true});
     if(oldTok&&oldTok!==tok)try{await db.collection("push").doc(me()).update({tokens:firebase.firestore.FieldValue.arrayRemove(oldTok)})}catch(e){}
     try{localStorage.setItem("sojob.pushTok",tok)}catch(e){}}
-  PUSH_ON=true;bellPaint();return true}
+  pushFg(reg);PUSH_ON=true;bellPaint();return true}
+/* 15/12/2026: app đang mở trên màn hình thì Firebase đưa thông báo vào trang chứ không tự hiện → trước đây bị nuốt mất
+   (thông quan, luồng, nhắc 8h… không bao giờ hiện khi để Sổ mở trên máy tính). Giờ tự hiện thông báo hệ thống + toast trong app. */
+let pushFgOn=false;
+function pushFg(reg){if(pushFgOn)return;pushFgOn=true;
+  try{firebase.messaging().onMessage(p=>{const n=p.notification||{},d=p.data||{},t=n.title||"Theo dõi làm hàng",b=n.body||"";
+    try{reg.showNotification(t,{body:b,icon:"icon-192.png",badge:"icon-192.png",tag:d.job?"job-"+d.job:"sojob-"+Date.now(),renotify:true,data:{FCM_MSG:{data:d}}})}catch(e){}
+    try{nBeep()}catch(e){}
+    try{toast(t+(b?" · "+b.split("\n").pop().slice(0,90):""),d.job?{act:"Mở",fn:()=>openJobAny(d.job)}:{})}catch(e){toast(t)}
+    try{nbellPaint()}catch(e){}})}catch(e){pushFgOn=false}}
 async function bellClick(){
   if(!window.Notification){toast(isIOS&&!isStandalone?"Trên iPhone: bấm nút Chia sẻ (ô vuông có mũi tên) → “Thêm vào MH chính”, rồi mở app Làm hàng FDI từ biểu tượng ngoài màn hình và bấm 🔕 lần nữa.":"Trình duyệt này không hỗ trợ thông báo.");return}
   if(Notification.permission==="denied"){toast("Thông báo đang bị chặn. Mở cài đặt trang web của trình duyệt, cho phép Thông báo rồi bấm lại.");return}
@@ -7937,7 +7946,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-15a";
+const APP_VER="2026-12-15b";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)
