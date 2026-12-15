@@ -279,9 +279,13 @@ const nAgo=t=>{if(!t)return "";const m=Math.round((Date.now()-t)/6e4);if(m<1)ret
 const nJt=j=>`${j.code}${j.title?" · "+j.title:""}`;
 function notifItems(){
   if(!team()||!S.loaded)return [];
-  const priv=mineOn(),pool=S.all.filter(j=>priv?isMine(j):!(boss()&&isMine(j))),out=[];
+  const priv=mineOn(),pool=S.jobs.slice(),out=[]; // S.jobs đã lọc theo sổ đang xem: Sổ chung không lẫn job riêng
   pool.filter(j=>odState(j)==="none").forEach(j=>out.push({g:"act",k:"o"+j.id,ic:svi("warn"),t:nJt(j),s:`Quá hạn ${odDays(j)} ngày (hạn ${dmy(j.deadline)}) · chưa ghi lý do`,tm:odDays(j)+" ngày",id:j.id,a:[["fix","Ghi lý do","nb-r"],["open","Mở job"]],fix:"od"}));
   pool.filter(j=>lateState(j)==="none").forEach(j=>out.push({g:"act",k:"l"+j.id,ic:svi("hour"),t:nJt(j),s:`Trễ ${lateDays(j)} ngày ở “${j.status}” · chưa ghi lý do`,tm:lateDays(j)+" ngày",id:j.id,a:[["fix","Ghi lý do","nb-r"],["open","Mở job"]],fix:"late"}));
+  /* cùng danh sách "Cần xử lý ngay" của tab Hôm nay: hạn cont, KTCN, hạn treo, luồng, mã vạch, vướng, trả về, gấp… */
+  try{const has=new Set(out.map(x=>x.id)),H=calHot();
+    H.rows.forEach(r=>{const j=r.j;if(!j||has.has(j.id)||(r.k==="od"&&odState(j)==="pend"))return;has.add(j.id);
+      out.push({g:"act",k:"h"+r.k+j.id,ic:svi(r.lv==="ok"?"okc":r.k==="dem"?"alarm":r.k==="od"?"warn":"flag"),t:nJt(j),s:r.why,id:j.id,warn:r.lv==="bad",a:[["open","Mở job"]]})})}catch(e){}
   if(!priv){
     if(boss()){
       pool.filter(j=>odState(j)==="pend").forEach(j=>out.push({g:"apv",k:"op"+j.id,ic:svi("okc"),t:nJt(j),s:`${nmClean(j.odAck.byName||"")}: “${j.odAck.reason}”${j.odAck.newDeadline?" · xin gia hạn tới "+dmy(j.odAck.newDeadline):""}`,tm:nAgo(j.odAck.at),at:j.odAck.at,id:j.id,a:[["ok","Duyệt","nb-g"],["no","Trả lại"],["open","Mở job"]],apv:"od"}));
@@ -297,7 +301,8 @@ function notifItems(){
   /* sắp tới: nhắc việc của mình trong 24 giờ tới, hạn cont / lưu bãi còn ≤ 2 ngày */
   const now=Date.now();
   pool.forEach(j=>(j.reminders||[]).forEach(r=>{if(!r.sent&&r.by===me()&&r.at>now&&r.at-now<864e5&&remOn(j))out.push({g:"soon",k:"r"+r.id,ic:svi("alarm"),t:`Nhắc việc · ${j.code}`,s:r.note||j.title||"",tm:new Date(r.at).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"}),at:r.at,id:j.id})}));
-  pool.forEach(j=>{const d=dueNext(j);if(d&&d.days<=2)out.push({g:"soon",k:"d"+j.id,ic:svi("alarm"),t:nJt(j),s:d.short,tm:dmy(d.d).slice(0,5),at:Date.parse(d.d),id:j.id,warn:d.days<0})});
+  const hotId=new Set(out.filter(x=>x.g==="act").map(x=>x.id));
+  pool.forEach(j=>{const d=dueNext(j);if(d&&d.days<=2&&!hotId.has(j.id))out.push({g:"soon",k:"d"+j.id,ic:svi("alarm"),t:nJt(j),s:d.short,tm:dmy(d.d).slice(0,5),at:Date.parse(d.d),id:j.id,warn:d.days<0})});
   const so=out.filter(x=>x.g==="soon").sort((a,b)=>a.at-b.at);
   return out.filter(x=>x.g!=="soon").concat(so)}
 let nOpen=false,nTab="all",nMore=new Set();
