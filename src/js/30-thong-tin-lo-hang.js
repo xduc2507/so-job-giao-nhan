@@ -60,7 +60,7 @@ function lotView(j){const sv=svcOf(j),hq=sv!=="VC",vc=sv!=="HQ",truck=isTruck(j)
   r("Dịch vụ",esc([{HQ:"Hải quan",VC:"Vận chuyển","HQ+VC":"Hải quan + Vận chuyển"}[sv],hq?(xk?"Xuất khẩu":j.type==="Khai HQ nhập"?"Nhập khẩu":""):""].filter(Boolean).join(" · ")));
   if(hq){const m=String(j.mst||"").trim();
     r("MST",m?esc(m)+(j.custName&&j.custMst===m.replace(/[^\d-]/g,"")?`<small>${esc(j.custName)}</small>`:""):"",m);
-    r("Tờ khai",j.tkNo?esc(j.tkNo)+`<small>${[j.tkDate?dmy(j.tkDate):"",j.hqCode,j.hqName].filter(Boolean).map(esc).join(" · ")}</small>`+tkXView(j):"",j.tkNo);
+    r("Tờ khai",j.tkNo?esc(j.tkNo)+`<small>${[j.tkDate?dmy(j.tkDate):"",j.hqCode,j.hqName].filter(Boolean).map(esc).join(" · ")}</small>`:"",j.tkNo);
     {const L=lnShow(j);r("Luồng",L?`<span class="lv-ln ln-${{Xanh:"g",Vàng:"y",Đỏ:"r"}[L]||"0"}">Luồng ${esc(String(L).toLowerCase())}</span>${tkX(j).length?`<small>${tkxSum(j).replace(/<[^>]+>/g,"")}</small>`:""}`:"")}
     r("Cán bộ HQ",esc(j.hqOfficer||""));r(xk?"Booking":"B/L",esc(j.bl||""),j.bl)}
   if(truck)r("Xe / tải trọng",esc(j.cont||""));
