@@ -130,7 +130,7 @@ const tqKind=s=>{s=String(s||"");return /bảo quản|mang hàng về/i.test(s)?
 /* hạn nộp kết quả KTCN: tính theo ngày lịch từ lúc thấy "mang hàng về bảo quản" (số ngày chủ sổ đặt, mặc định 30) */
 const ktcnDue=j=>j&&j.bqAt&&!j.ktcnDone?(/^\d{4}-\d{2}-\d{2}$/.test(j.ktcnExt||"")?j.ktcnExt:ymd(new Date(j.bqAt+(S.ktcnDays||30)*864e5))):""; // ktcnExt: hải quan cho gia hạn
 const contDue=j=>dueAll(j).find(x=>x.k!=="ktcn")||null;
-const tqWhy=j=>{const k=tqKind(j.tkCheck&&j.tkCheck.status);return k==="bq"?"Mang về bảo quản (chưa thông quan)"+(ktcnDue(j)?", nộp KTCN trước "+dmy(ktcnDue(j)):""):k==="gp"?"Giải phóng hàng (chưa thông quan)":"Đã thông quan, chờ chuyển bước"};
+const tqWhy=j=>{const k=tqKind(tkC(j)&&tkC(j).status);return k==="bq"?"Mang về bảo quản (chưa thông quan)"+(ktcnDue(j)?", nộp KTCN trước "+dmy(ktcnDue(j)):""):k==="gp"?"Giải phóng hàng (chưa thông quan)":"Đã thông quan, chờ chuyển bước"};
 const ktcnWhy=j=>{const d=ktcnDue(j),n=dayDiff(d);return `Nộp KTCN ${n<0?"quá hạn "+(-n)+" ngày":n===0?"hạn hôm nay":"còn "+n+" ngày"} (${dmy(d)})`};
 async function ktcnMark(j){if(!canEdit()){viewWarn();return}
   const ok=await ask({title:"Đã nộp kết quả kiểm tra chuyên ngành?",text:`${j.code}: xác nhận đã nộp kết quả KTCN cho hải quan. App thôi nhắc hạn ${dmy(ktcnDue(j))}.`,ok:"Đã nộp"});if(!ok)return;
@@ -142,13 +142,13 @@ function bqMark(j,status){const k=tqKind(status);
 function todayData(){
   const all=S.todayAll??boss(),T=TODAY();
   const pool=S.jobs.filter(j=>isOpen(j.status)&&(all||!team()||whoOf(j)===me()));
-  const tqDone=j=>(HQWAIT.includes(j.status)||j.status==="Đang khai báo")&&j.tkCheck&&j.tkCheck.ok&&RE_TQ.test(j.tkCheck.status||"");
+  const tqDone=j=>(HQWAIT.includes(j.status)||j.status==="Đang khai báo")&&tkC(j)&&tkC(j).ok&&RE_TQ.test(tkC(j).status||"");
   const G=[
     {k:"tq",ic:svi("okc"),t:"Hàng đã được đi, chờ chuyển bước",d:"Thông quan, giải phóng hàng hoặc mang về bảo quản: lấy mã vạch, điều xe hoặc làm bảng kê",js:pool.filter(tqDone),cls:"ok",why:j=>tqWhy(j)},
     {k:"ktcn",ic:svi("file"),t:"Hạn nộp kết quả kiểm tra chuyên ngành",d:"Hàng đã mang về bảo quản, chưa thông quan. Nộp kết quả KTCN cho hải quan trước hạn, trễ thì khách có thể bị cấm mang hàng về bảo quản",js:pool.filter(j=>{const d=ktcnDue(j);return d&&(dayDiff(d)<=7||!j.bqDen)}).sort((a,b)=>dayDiff(ktcnDue(a))-dayDiff(ktcnDue(b))),cls:"bad",why:j=>ktcnWhy2(j),act:j=>canEdit()?ktcnStep(j):null},
     {k:"treo",ic:svi("file"),t:"Hạn còn treo sau thông quan",d:"Nợ C/O còn 30 ngày trở xuống, thuế bảo lãnh còn 7 ngày trở xuống. Tính cả lô đã xong",js:S.jobs.filter(j=>(all||!team()||whoOf(j)===me())&&treoNear(j).length).sort((a,b)=>treoNear(a)[0].days-treoNear(b)[0].days),cls:"warn",why:j=>treoWhy(j),act:j=>canEdit()?{k:"treo",lb:"✓ "+treoNear(j)[0].t.ok}:null},
-    {k:"ln",ic:svi("stop"),t:"Luồng đỏ / vàng: chưa thông quan",d:"Đỏ: hẹn lịch kiểm hoá, báo khách chuẩn bị hàng. Vàng: nộp bộ chứng từ giấy cho hải quan",js:pool.filter(j=>laneOfJ(j)&&(HQWAIT.includes(j.status)||j.status==="Đang khai báo")&&!tqDone(j)&&!(j.tkCheck&&RE_TQ.test(j.tkCheck.status||""))).sort((a,b)=>(laneOfJ(a)==="Đỏ"?0:1)-(laneOfJ(b)==="Đỏ"?0:1)),cls:"bad",why:j=>"Luồng "+laneOfJ(j).toLowerCase(),act:j=>canEdit()&&remOn(j)?{k:"hen",lb:laneOfJ(j)==="Đỏ"?"⏰ Hẹn kiểm hoá":"⏰ Nhắc nộp chứng từ"}:null},
-    {k:"kt",ic:svi("hour"),t:"Tờ khai đứng yên quá 24 giờ",d:"Cùng một trạng thái hải quan hơn 24 giờ: hỏi hải quan hoặc kho bãi xem vướng gì",js:pool.filter(j=>tkStuck(j)),cls:"warn",why:j=>`${j.tkCheck.status} · ${Math.round((Date.now()-j.tkCheck.since)/3600e3)} giờ`},
+    {k:"ln",ic:svi("stop"),t:"Luồng đỏ / vàng: chưa thông quan",d:"Đỏ: hẹn lịch kiểm hoá, báo khách chuẩn bị hàng. Vàng: nộp bộ chứng từ giấy cho hải quan",js:pool.filter(j=>laneOfJ(j)&&(HQWAIT.includes(j.status)||j.status==="Đang khai báo")&&!tqDone(j)&&!(tkC(j)&&RE_TQ.test(tkC(j).status||""))).sort((a,b)=>(laneOfJ(a)==="Đỏ"?0:1)-(laneOfJ(b)==="Đỏ"?0:1)),cls:"bad",why:j=>"Luồng "+laneOfJ(j).toLowerCase(),act:j=>canEdit()&&remOn(j)?{k:"hen",lb:laneOfJ(j)==="Đỏ"?"⏰ Hẹn kiểm hoá":"⏰ Nhắc nộp chứng từ"}:null},
+    {k:"kt",ic:svi("hour"),t:"Tờ khai đứng yên quá 24 giờ",d:"Cùng một trạng thái hải quan hơn 24 giờ: hỏi hải quan hoặc kho bãi xem vướng gì",js:pool.filter(j=>tkStuck(j)),cls:"warn",why:j=>`${tkC(j).status} · ${Math.round((Date.now()-tkC(j).since)/3600e3)} giờ`},
     {k:"mv",ic:svi("pkg"),t:"Thông quan, chưa lấy mã vạch",d:"Lấy mã vạch rồi bấm “Đã lấy mã vạch”",js:pool.filter(j=>mvMissing(j)&&!tqDone(j)),cls:"warn",act:j=>canEdit()?{k:"mv",lb:"✓ Đã lấy mã vạch"}:null},
     {k:"dem",ic:svi("alarm"),t:"Sắp hết hạn lưu bãi / trả rỗng / cut-off",d:"Còn 2 ngày trở xuống hoặc đã quá: điều xe, trả rỗng hoặc báo khách",js:pool.filter(j=>{const d=contDue(j);return d&&d.days<=2}).sort((a,b)=>contDue(a).days-contDue(b).days),cls:"bad",why:j=>{const x=contDue(j);return x.text+(x.fee?" · ước "+feeShort(x.fee)+" phí lưu":"")}},
     {k:"od",ic:svi("warn"),t:"Trễ hạn xử lý",d:"Đã qua hạn xử lý: ghi lý do hoặc gia hạn",js:pool.filter(j=>isOverdue(j)),cls:"bad",why:j=>{const s=odState(j),a=j.odAck||{};return s==="pend"?"Lý do chờ duyệt: "+a.reason:s==="ok"?"Lý do đã duyệt: "+a.reason:""},act:j=>{const s=odState(j);return s==="pend"&&boss()?{k:"open",lb:"Duyệt lý do"}:s==="none"&&canEdit()?{k:"lydo",lb:"✎ Ghi lý do"}:null}},
@@ -163,8 +163,8 @@ function todayData(){
   if(boss())G.push({k:"pay",ic:svi("wallet"),t:"Chờ thu tiền",d:"Đã gửi debit, chưa thu",js:S.jobs.filter(j=>j.debitDate&&!j.paidDate).sort((a,b)=>String(a.debitDate).localeCompare(String(b.debitDate)))});
   const tags=typeof mnUnread==="function"?mnUnread():[];
   return {all,G,tags,n:G.filter(g=>!["pay","urg","dep","ks","kt"].includes(g.k)).reduce((a,g)=>a+g.js.length,0)+tags.length}}
-var laneOfJ=j=>{const c=j.tkCheck,l=(c&&c.ok&&c.lane)||j.lane||"";return l==="Đỏ"||l==="Vàng"?l:""};
-var tkStuck=j=>{const c=j.tkCheck;return !!(c&&c.ok&&c.since&&!RE_TQ.test(c.status||"")&&Date.now()-c.since>864e5&&(HQWAIT.includes(j.status)||j.status==="Đang khai báo"))};
+var laneOfJ=j=>{const c=tkC(j),l=(c&&c.ok&&c.lane)||j.lane||"";return l==="Đỏ"||l==="Vàng"?l:""};
+var tkStuck=j=>{const c=tkC(j);return !!(c&&c.ok&&c.since&&!RE_TQ.test(c.status||"")&&Date.now()-c.since>864e5&&(HQWAIT.includes(j.status)||j.status==="Đang khai báo"))};
 async function tdReason(j){ // Hôm nay → Ghi lý do quá hạn: dùng chung luồng lý do quá hạn của phiếu (chủ sổ duyệt)
   const v=await ask({title:"Lý do quá hạn – "+j.code,text:`Hạn ${dmy(j.deadline)}. Ghi vì sao lô chưa xong; ${boss()?"lưu là xong":"chủ sổ duyệt xong là hết cảnh báo"}.`,ok:"Gửi lý do",
     fields:[{id:"r",label:"Lý do",value:"",list:OD_REASONS},{id:"d",label:"Gia hạn đến (nếu cần)",type:"date",value:""}]});

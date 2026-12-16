@@ -93,15 +93,15 @@ function calMonth(ms){const T=TODAY(),gs=wkStart(ms),ge=addD(wkStart(mLast(ms)),
     <div class="m-only cm-day">${calAgenda([sel],M)}</div>`}
 
 /* ---------- Tờ khai: 3 chặng ---------- */
-const tqOk=j=>!!(j.tkCheck&&j.tkCheck.ok&&RE_TQ.test(j.tkCheck.status||""));
+const tqOk=j=>!!(tkC(j)&&tkC(j).ok&&RE_TQ.test(tkC(j).status||""));
 function calTkCols(){const pool=calPool().filter(j=>isOpen(j.status)&&svcOf(j)!=="VC"&&(j.status==="Đang khai báo"||HQWAIT.includes(j.status)));
-  const since=j=>(j.tkCheck&&j.tkCheck.since)||Date.parse(j.stageAt||"")||Date.now();
+  const since=j=>(tkC(j)&&tkC(j).since)||Date.parse(j.stageAt||"")||Date.now();
   return [["wait","Đang khai · chờ kết quả","Tờ khai đứng yên lâu nằm trên",pool.filter(j=>!tqOk(j)&&!laneOfJ(j)).sort((a,b)=>since(a)-since(b))],
     ["lane","Luồng đỏ / vàng · chưa thông quan","Đỏ: hẹn kiểm hoá · Vàng: nộp chứng từ giấy",pool.filter(j=>!tqOk(j)&&laneOfJ(j)).sort((a,b)=>(laneOfJ(a)==="Đỏ"?0:1)-(laneOfJ(b)==="Đỏ"?0:1)||since(a)-since(b))],
     ["ok","Đã thông quan · chờ chuyển bước","Lấy mã vạch, điều xe hoặc làm bảng kê",pool.filter(tqOk)]]}
-function calTk(){const C=calTkCols(),last=Math.max(0,...calPool().map(j=>(j.tkCheck&&(j.tkCheck.at||j.tkCheck.t))||0));
+function calTk(){const C=calTkCols(),last=Math.max(0,...calPool().map(j=>(tkC(j)&&(tkC(j).at||tkC(j).t))||0));
   const ago=ms=>{const h=Math.round((Date.now()-ms)/36e5);return h<1?"dưới 1 giờ":h<48?h+" giờ":Math.round(h/24)+" ngày"};
-  const row=(j,k)=>{const ln=laneOfJ(j)||(j.tkCheck&&j.tkCheck.ok&&j.tkCheck.lane)||j.lane||"",lc=ln==="Đỏ"?"r":ln==="Vàng"?"y":ln==="Xanh"?"g":"0",nx=canEdit()?tkNext(j):null,c=j.tkCheck||{};
+  const row=(j,k)=>{const ln=laneOfJ(j)||(tkC(j)&&tkC(j).ok&&tkC(j).lane)||j.lane||"",lc=ln==="Đỏ"?"r":ln==="Vàng"?"y":ln==="Xanh"?"g":"0",nx=canEdit()?tkNext(j):null,c=tkC(j)||{};
     const act=k==="ok"&&nx?`<button type="button" class="primary sm" data-tdnx="${esc(j.id)}" data-to="${esc(nx)}">→ ${esc(SHORT[nx]||nx)}</button>`:k==="lane"&&canEdit()&&remOn(j)?`<button type="button" class="primary sm" data-tdact="hen" data-id="${esc(j.id)}">${laneOfJ(j)==="Đỏ"?"Hẹn kiểm hoá":"Nhắc nộp CT"}</button>`:"";
     return `<div class="tk-r"><button type="button" class="ghost tk-i" data-tdopen="${esc(j.id)}"><span class="tk-1"><span class="ln ln-${lc}">${esc(ln||"Chờ")}</span><b>${esc(custShort(j))}</b><span class="mono">${esc(j.code)}</span></span>
       <span class="tk-2">${j.tkNo?`<span class="mono">TK ${esc(j.tkNo)}</span> · `:"Chưa có số TK · "}${esc(c.ok&&c.status?c.status:SHORT[j.status]||j.status)}${c.since&&!tqOk(j)?` · đứng ${ago(c.since)}`:""}</span></button>${act}</div>`};
@@ -114,7 +114,7 @@ function calHot(){const D=todayData(),seen=new Set(),rows=[],g=k=>(D.G.find(x=>x
     dem:j=>{const x=contDue(j),vc=svcOf(j)!=="HQ",noCar=vc&&!j.pickAt&&stIdx(j.status)<vd;return {lv:x.days<=0?"bad":"warn",why:x.short+(x.fee?" · ước "+feeShort(x.fee):"")+(noCar?", chưa có xe":""),act:canEdit()?(noCar?{k:"pick",lb:"Đặt giờ xe"}:x.k==="det"?{k:"empty",lb:"Đã trả rỗng"}:null):null}},
     ln:j=>({lv:laneOfJ(j)==="Đỏ"?"bad":"warn",why:"Luồng "+laneOfJ(j).toLowerCase()+", chưa thông quan",act:canEdit()&&remOn(j)?{k:"hen",lb:laneOfJ(j)==="Đỏ"?"Hẹn kiểm hoá":"Nhắc nộp CT"}:null}),
     od:j=>{const s=odState(j);return {lv:"bad",why:"Quá hạn xử lý"+(s==="none"?", chưa ghi lý do":s==="pend"?", lý do chờ duyệt":""),act:s==="pend"&&boss()?{k:"open",lb:"Duyệt lý do"}:s==="none"&&canEdit()?{k:"lydo",lb:"Ghi lý do"}:null}},
-    kt:j=>({lv:"warn",why:`Tờ khai đứng yên ${Math.round((Date.now()-j.tkCheck.since)/3600e3)} giờ`,act:null}),
+    kt:j=>({lv:"warn",why:`Tờ khai đứng yên ${Math.round((Date.now()-tkC(j).since)/3600e3)} giờ`,act:null}),
     mv:j=>({lv:"warn",why:"Thông quan, chưa lấy mã vạch",act:canEdit()?{k:"mv",lb:"Đã lấy mã vạch"}:null}),
     tq:j=>({lv:"ok",why:tqWhy(j),act:null,nx:canEdit()?tkNext(j):null}),
     ktcn:j=>({lv:dayDiff(ktcnDue(j))<=3?"bad":"warn",why:ktcnWhy2(j),act:canEdit()?(s=>({k:s.k,lb:s.lb.replace("✓ ","")}))(ktcnStep(j)):null}),
@@ -188,9 +188,9 @@ function tdAgenda(T){const L=(calItems(T,T)[T]||[]),now=new Date().toTimeString(
   if(nt.length)out+=`<li class="ag-st">Ghi chú</li>`+nt.map(x=>it(x,"")).join("");
   return {n:timed.length+r2.length,xe:L.filter(x=>x.t==="xe"&&!x.done).length,html:out?`<ol class="ags">${out}</ol>`:`<div class="tb-e">Hôm nay chưa có giờ xe, hẹn hay hạn nào.</div>`}}
 /* việc đang chờ người khác */
-function tdWaitG(){const G=[],since=j=>(j.tkCheck&&j.tkCheck.since)||Number(j.stageAt)||Date.parse(j.stageAt||"")||0;
+function tdWaitG(){const G=[],since=j=>(tkC(j)&&tkC(j).since)||Number(j.stageAt)||Date.parse(j.stageAt||"")||0;
   const C=calTkCols(),hq=[...C[0][3],...C[1][3]].sort((a,b)=>since(a)-since(b));
-  if(hq.length)G.push({ic:"hq",t:"Chờ hải quan",rows:hq.map(j=>{const s=since(j),c=j.tkCheck||{},ln=laneOfJ(j);
+  if(hq.length)G.push({ic:"hq",t:"Chờ hải quan",rows:hq.map(j=>{const s=since(j),c=tkC(j)||{},ln=laneOfJ(j);
     return {j,d:(ln?"Luồng "+ln.toLowerCase()+" · ":"")+(c.ok&&c.status?c.status:SHORT[j.status]||j.status),s:s?tdAgo(s):"",late:s&&Date.now()-s>864e5}})});
   const blkAt=j=>{const h=(j.history||[]).filter(h=>h.kind==="blocker").pop();return h?h.at:0};
   const ck=calPool().filter(j=>isOpen(j.status)&&(j.blocker||j.status==="Báo giá"));

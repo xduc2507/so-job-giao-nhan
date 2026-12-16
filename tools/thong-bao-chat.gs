@@ -221,6 +221,11 @@ function thanLo_(j, tk, them) { return [dongLo_(j, tk), j.title ? String(j.title
  * nên khi ai đó bấm "Kiểm tra trạng thái tờ khai" trong app và thấy thông quan trước máy chủ thì máy chủ coi như đã báo, không gửi.
  * Giờ ghi dấu riêng tkCheck.tqBao = số TK đã báo. Bản cũ chưa có dấu: lần tra do máy chủ ghi (auto) là đã báo;
  * lần tra bấm tay quá 24 giờ thì thôi, không báo dồn lô cũ. */
+/* lô nhiều tờ khai (16/12/2026): tờ thêm ở j.tks = [{no, d, hq, nh, lane, ck}] (d, hq trống = theo tờ chính) */
+function tkX_(j) { return (Array.isArray(j.tks) ? j.tks : []).filter(function (t) { return t && String(t.no || "").replace(/\D/g, "").length >= 11; }); }
+function conChuaTQ_(j) { return [j.tkCheck].concat(tkX_(j).map(function (t) { return t.ck; })).filter(function (c) { return !(c && c.ok && tqKind_(c.status) === "tq"); }).length; }
+function soTK_(j) { return [j.tkNo].concat(tkX_(j).map(function (t) { return t.no; })).map(function (x) { return String(x || "").replace(/\D/g, "").slice(0, 11); }).filter(function (x) { return x; }); }
+function cungLo_(x, tk) { var S = soTK_(x); return S.indexOf(tk.tkNo.slice(0, 11)) >= 0 || (!!tk.tkDau && S.indexOf(tk.tkDau.slice(0, 11)) >= 0); }
 function daBaoTQ_(cu, tk) {
   if (cu && cu.tqBao) return String(cu.tqBao).slice(0, 11) === String(tk).slice(0, 11);
   if (!cu || !cu.ok || tqKind_(cu.status) !== "tq") return false;
@@ -258,23 +263,27 @@ function theoDoiToKhai() {
    * - dò "có bản sửa tiếp không": 1 giờ một lần cho mỗi tờ khai (số đang ghi không tồn tại thì vẫn lùi về bản có thật ngay). */
   var P = [];
   docHet("jobs").filter(function (j) { return ["Đang khai báo", "Đã truyền tờ khai", "Trình tờ khai cho Hải quan", "Kiểm hóa"].indexOf(j.status) >= 0 || (j.bqAt && !j.ktcnDone && j.status !== "Hoàn thành" && j.status !== "Thất bại"); }).forEach(function (j) { // từ Đang khai báo (đã có số TK): truyền rồi mà quên chuyển bước vẫn được theo dõi
-    var tk = String(j.tkNo || "").replace(/\D/g, ""), mst = String(j.mst || "").replace(/[^\d-]/g, ""), hq = String(j.hqCode || "").toUpperCase().trim();
-    var d = String(j.tkDate || ""), m = d.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/); if (m) d = m[3] + "-" + ("0" + m[2]).slice(-2) + "-" + ("0" + m[1]).slice(-2);
-    if ((tk.length !== 12 && tk.length !== 11) || !mst || hq.length !== 4 || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
-    if (tk.length === 11) tk += "0"; // chưa ghi lần sửa: bản gốc
-    var cu = j.tkCheck || {};
-    if (cu.ok && RE_TQ.test(cu.status || "") && cu.q === tk && now - (cu.at || 0) < 3 * 3600e3 && (daBaoTQ_(cu, tk) || (tqKind_(cu.status) !== "tq" && String(cu.bqBao || "").slice(0, 11) === tk.slice(0, 11)))) { boQua++; return; } // đã thông quan, mới tra trong 3 giờ
-    P.push({ j: j, tk: tk, base: tk.slice(0, 11), s: Number(tk.slice(11)) || 0, mst: mst, hq: hq, d: d, probe: now - (cu.probeAt || 0) >= 3600e3, o: null, mode: "dau" });
+    var them = function (ix, so, ngay, maHQ, cu) {
+      var tk = String(so || "").replace(/\D/g, ""), mst = String(j.mst || "").replace(/[^\d-]/g, ""), hq = String(maHQ || "").toUpperCase().trim();
+      var d = String(ngay || ""), m = d.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/); if (m) d = m[3] + "-" + ("0" + m[2]).slice(-2) + "-" + ("0" + m[1]).slice(-2);
+      if ((tk.length !== 12 && tk.length !== 11) || !mst || hq.length !== 4 || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
+      if (tk.length === 11) tk += "0"; // chưa ghi lần sửa: bản gốc
+      cu = cu || {};
+      if (cu.ok && RE_TQ.test(cu.status || "") && cu.q === tk && now - (cu.at || 0) < 3 * 3600e3 && (daBaoTQ_(cu, tk) || (tqKind_(cu.status) !== "tq" && String(cu.bqBao || "").slice(0, 11) === tk.slice(0, 11)))) { boQua++; return; } // đã thông quan, mới tra trong 3 giờ
+      P.push({ j: j, ix: ix, k: ix < 0 ? j._id : j._id + ":" + ix, cu: cu, tk: tk, base: tk.slice(0, 11), s: Number(tk.slice(11)) || 0, mst: mst, hq: hq, d: d, probe: now - (cu.probeAt || 0) >= 3600e3, o: null, mode: "dau" });
+    };
+    them(-1, j.tkNo, j.tkDate, j.hqCode, j.tkCheck);
+    (Array.isArray(j.tks) ? j.tks : []).forEach(function (t, i) { if (t) them(i, t.no, t.d || j.tkDate, t.hq || j.hqCode, t.ck); }); // tờ khai nhánh / loại hình khác của lô
   });
   /* Sửa 2026-12-04 (lượt chạy hay quá 6 phút khi trang tra cứu chậm, mất hết kết quả):
    * - tờ khai lâu chưa tra (kể cả lần thử bị dừng giữa chừng) đi trước, mỗi lượt tối đa TK_LUOT tờ khai;
    * - ghi lần thử vào TK_TRY TRƯỚC khi tra, để lượt sau không kẹt mãi ở cùng một tờ khai;
    * - tra xong đợt nào ghi kết quả đợt đó ngay; quá TK_HAN ms thì không mở đợt tra mới. */
   var TP = PropertiesService.getScriptProperties(), tt = {}; try { tt = JSON.parse(TP.getProperty("TK_TRY") || "{}"); } catch (e) {}
-  var lan = function (x) { return Math.max((x.j.tkCheck || {}).at || 0, tt[x.j._id] || 0); };
+  var lan = function (x) { return Math.max((x.cu || {}).at || 0, tt[x.k] || 0); };
   P.sort(function (a, b) { return lan(a) - lan(b); });
   var con = P.length - TK_LUOT; P = P.slice(0, TK_LUOT);
-  var tt2 = {}; P.forEach(function (x) { tt2[x.j._id] = now; }); Object.keys(tt).forEach(function (k) { if (!(k in tt2) && now - tt[k] < 864e5) tt2[k] = tt[k]; });
+  var tt2 = {}; P.forEach(function (x) { tt2[x.k] = now; }); Object.keys(tt).forEach(function (k) { if (!(k in tt2) && now - tt[k] < 864e5) tt2[k] = tt[k]; });
   TP.setProperty("TK_TRY", JSON.stringify(tt2));
   var buoc = function (t) { console.log("[TK] " + Math.round((Date.now() - now) / 1000) + "s " + t); }; // nhật ký từng bước (hiện cả khi lượt bị Google dừng)
   buoc("bắt đầu: " + P.length + " tờ khai, còn " + Math.max(0, con) + " để lượt sau");
@@ -318,6 +327,7 @@ function theoDoiToKhai() {
   P.forEach(function (x) { if (!x.ghi && (x.mode === "xong" || x.mode === "len")) { x.ghi = true; ghiTK(x); } });
   function ghiTK(x) {
     if (!x.o) return;
+    if (x.ix >= 0) return ghiTKX(x);
     var j = x.j, tk = x.tk, base = x.base, s = x.s, o = x.o, probe = x.probe;
       var moiNhat = base + s;
       if (moiNhat !== String(j.tkNo || "") && !KHONG.test(o.msg || "")) { // tự sửa ô Số tờ khai theo bản mới nhất
@@ -341,7 +351,8 @@ function theoDoiToKhai() {
       if (ketLau) moi.ketBao = tk + "|" + moi.status;
       var up = { tkCheck: moi };
       if (loai === "bq" && !j.bqAt && !j.ktcnDone) up.bqAt = Date.now(); // app tính hạn nộp KTCN từ mốc này
-      if (loai === "tq" && j.bqAt && !j.ktcnDone) up.ktcnDone = Date.now(); // thông quan thật: xong phần KTCN, thôi nhắc
+      j.tkCheck = moi; // để đếm tờ khai còn chưa thông quan của lô nhiều tờ khai
+      if (loai === "tq" && j.bqAt && !j.ktcnDone && !conChuaTQ_(j)) up.ktcnDone = Date.now(); // thông quan thật (mọi tờ của lô): xong phần KTCN, thôi nhắc
       if (o.ok && ["Xanh", "Vàng", "Đỏ"].indexOf(o.lane) >= 0 && !j.lane) up.lane = o.lane;
       // dòng thời gian tờ khai: ghi mỗi lần trạng thái / luồng / lần sửa đổi khác lần trước
       var L = Array.isArray(j.tkLog) ? j.tkLog.slice(-29) : [], la = L[L.length - 1] || {};
@@ -368,10 +379,14 @@ function theoDoiToKhai() {
         kq.push(j.code + ": kẹt " + gio24 + " giờ, đã báo");
       }
       if (baoTQ) buoc("báo thông quan " + (j.code || j._id));
-      if (baoTQ) {
+      var nTK = tkX_(j).length + 1, conTQ = conChuaTQ_(j);
+      if (baoTQ && nTK > 1 && conTQ) { // lô nhiều tờ khai: tờ chính xong nhưng còn tờ chưa thông quan → chỉ ghi Trao đổi, báo khi đủ
+        ghiTraoDoi(j, "✅ Tờ khai 1/" + nTK + " (" + tk + ") đã " + String(o.status || "thông quan").toLowerCase() + ". Lô còn " + conTQ + " tờ khai chưa thông quan.");
+        kq.push(j.code + ": tờ 1/" + nTK + " thông quan, còn " + conTQ);
+      } else if (baoTQ) {
         var w = String(j.assignee || j.createdBy || "").toLowerCase();
         ghiTraoDoi(j, "✅ Tờ khai đã " + String(o.status || "thông quan").toLowerCase() + (o.lane ? " (luồng " + o.lane + ")" : "") + ": lấy mã vạch, điều xe hoặc làm bảng kê." + (w ? " @" + (j.assigneeName || j.createdByName || w.split("@")[0]) : ""), w);
-        var n = guiToi([owner, w].filter(function (x, i, s) { return x && s.indexOf(x) === i && (x === owner || nguoiThayJob(j, owner, tv).indexOf(x) >= 0); }), "✅ " + (j.code || "") + " đã " + String(o.status || "thông quan").toLowerCase(),
+        var n = guiToi([owner, w].filter(function (x, i, s) { return x && s.indexOf(x) === i && (x === owner || nguoiThayJob(j, owner, tv).indexOf(x) >= 0); }), "✅ " + (j.code || "") + " đã " + String(o.status || "thông quan").toLowerCase() + (nTK > 1 ? " đủ " + nTK + " tờ khai" : ""),
           thanLo_(j, tk, j.bqAt ? "Đã thông quan chính thức sau khi mang về bảo quản: thôi nhắc nộp KTCN." : (o.lane ? "Luồng " + o.lane + " · " : "") + "Bấm để lấy mã vạch và chuyển bước."),
           { job: j._id, go: "step" }, linkJob_(j._id, "step"), "tk-" + j._id);
         kq.push(j.code + ": báo " + n);
@@ -385,6 +400,50 @@ function theoDoiToKhai() {
           thanLo_(j, tk, viecB), { job: j._id, go: "step" }, linkJob_(j._id, "step"), "tk-" + j._id);
         kq.push(j.code + ": " + loai + " báo " + nb);
       } else kq.push(j.code + ": " + (o.ok ? o.status : o.msg));
+  }
+  /* tờ thêm của lô (nhánh / loại hình khác): ghi kết quả vào j.tks[ix].ck; báo luồng vàng / đỏ, mang về bảo quản theo từng tờ; thông quan báo khi đủ mọi tờ */
+  function ghiTKX(x) {
+    var j = x.j, t = (j.tks || [])[x.ix], o = x.o; if (!t) return;
+    var nTK = tkX_(j).length + 1, so = (x.ix + 2) + "/" + nTK, tk = x.tk, moiNhat = x.base + x.s;
+    if (moiNhat !== String(t.no || "") && !KHONG.test(o.msg || "")) { ghiTraoDoi(j, "🔁 Tờ khai " + so + " đã sửa: số tờ khai cập nhật " + (t.no || "") + " → " + moiNhat + " (lần sửa " + x.s + ")."); t.no = moiNhat; tk = moiNhat; }
+    var cu = t.ck || {}, di = o.ok && RE_TQ.test(o.status || ""), loai = o.ok ? tqKind_(o.status) : "";
+    var moi = o.ok ? { at: Date.now(), q: tk, ok: true, mv: !!o.mv, status: o.status || "", lane: o.lane || "", kind: o.kind || "", tkNo: o.tkNo || "", url: o.url || "", auto: true }
+                   : { at: Date.now(), q: tk, ok: false, msg: o.msg || "", auto: true };
+    moi.probeAt = x.probe ? Date.now() : (cu.probeAt || 0);
+    ["tqBao", "bqBao", "laneBao"].forEach(function (k) { if (cu[k]) moi[k] = cu[k]; });
+    if (o.ok) moi.since = cu.ok && cu.status === moi.status && cu.since ? cu.since : Date.now();
+    if (o.ok && ["Xanh", "Vàng", "Đỏ"].indexOf(o.lane) >= 0 && !t.lane) t.lane = o.lane;
+    var bao = o.ok && !di && (o.lane === "Vàng" || o.lane === "Đỏ") && cu.laneBao !== tk.slice(0, 11) + o.lane; if (bao) moi.laneBao = tk.slice(0, 11) + o.lane;
+    var baoTQ = di && loai === "tq" && String(cu.tqBao || "").slice(0, 11) !== tk.slice(0, 11); if (baoTQ) moi.tqBao = tk;
+    var baoBQ = di && loai !== "tq" && String(cu.bqBao || "").slice(0, 11) !== tk.slice(0, 11) && String(cu.tqBao || "").slice(0, 11) !== tk.slice(0, 11); if (baoBQ) moi.bqBao = tk;
+    t.ck = moi;
+    var up = { tks: j.tks };
+    if (loai === "bq" && !j.bqAt && !j.ktcnDone) up.bqAt = Date.now();
+    var conTQ = conChuaTQ_(j);
+    if (loai === "tq" && j.bqAt && !j.ktcnDone && !conTQ) up.ktcnDone = Date.now();
+    buoc("ghi " + (j.code || j._id) + " tờ " + so); vaFs("jobs/" + j._id, up);
+    var w = String(j.assignee || j.createdBy || "").toLowerCase(), ten = w ? " @" + (j.assigneeName || j.createdByName || w.split("@")[0]) : "";
+    var nhan = [owner, w].filter(function (q, i, s) { return q && s.indexOf(q) === i && (q === owner || nguoiThayJob(j, owner, tv).indexOf(q) >= 0); });
+    var ghiChu = t.nh ? " (" + t.nh + ")" : "";
+    if (bao) {
+      var viec = o.lane === "Đỏ" ? "hẹn lịch kiểm hoá với hải quan, báo khách chuẩn bị hàng" : "chuẩn bị bộ chứng từ giấy nộp hải quan kiểm tra";
+      ghiTraoDoi(j, (o.lane === "Đỏ" ? "🔴" : "🟡") + " Tờ khai " + so + ghiChu + " luồng " + o.lane.toLowerCase() + ": " + viec + "." + ten, w || null);
+      guiToi(nhan, (o.lane === "Đỏ" ? "🔴 " : "🟡 ") + (j.code || "") + " tờ khai " + so + " luồng " + o.lane.toLowerCase(), thanLo_(j, tk, "Cần " + viec + "."), { job: j._id, go: "step" }, linkJob_(j._id, "step"), "ln-" + j._id + "-" + x.ix);
+      kq.push(j.code + ": tờ " + so + " luồng " + o.lane);
+    }
+    if (baoTQ && conTQ) { ghiTraoDoi(j, "✅ Tờ khai " + so + ghiChu + " (" + tk + ") đã " + String(o.status || "thông quan").toLowerCase() + ". Lô còn " + conTQ + " tờ khai chưa thông quan."); kq.push(j.code + ": tờ " + so + " thông quan, còn " + conTQ); }
+    else if (baoTQ) {
+      ghiTraoDoi(j, "✅ Đủ " + nTK + " tờ khai đã thông quan: lấy mã vạch, điều xe hoặc làm bảng kê." + ten, w || null);
+      guiToi(nhan, "✅ " + (j.code || "") + " đã thông quan đủ " + nTK + " tờ khai", thanLo_(j, tk, "Bấm để lấy mã vạch và chuyển bước."), { job: j._id, go: "step" }, linkJob_(j._id, "step"), "tk-" + j._id);
+      kq.push(j.code + ": đủ " + nTK + " tờ thông quan");
+    } else if (baoBQ) {
+      var hanKt = loai === "bq" ? dm(Utilities.formatDate(new Date(Date.now() + CD.ktcn * 864e5), TZ, "yyyy-MM-dd")) : "";
+      var viecB = loai === "bq" ? "Hàng được mang về bảo quản, CHƯA thông quan: lấy mã vạch, điều xe; nộp kết quả kiểm tra chuyên ngành cho hải quan trước " + hanKt + "."
+                                : "Giải phóng hàng, CHƯA thông quan (hải quan còn xác định thuế): lấy mã vạch, điều xe.";
+      ghiTraoDoi(j, "📦 Tờ khai " + so + ghiChu + " " + String(o.status || "").toLowerCase() + ". " + viecB + ten, w || null);
+      guiToi(nhan, "📦 " + (j.code || "") + " tờ khai " + so + (loai === "bq" ? " mang hàng về bảo quản" : " giải phóng hàng"), thanLo_(j, tk, viecB), { job: j._id, go: "step" }, linkJob_(j._id, "step"), "tk-" + j._id + "-" + x.ix);
+      kq.push(j.code + ": tờ " + so + " " + loai);
+    } else kq.push(j.code + " tờ " + so + ": " + (o.ok ? o.status : o.msg));
   }
   suKhoe_("tk", { at: Date.now(), giay: Math.round((Date.now() - now) / 1000), n: P.length, con: Math.max(0, con), het: het, ket: ket });
   Logger.log((kq.join(" | ") || "Không có lô nào chờ thông quan đủ thông tin") + (boQua ? " · bỏ qua " + boQua + " tờ khai đã thông quan" : "") + (con > 0 ? " · còn " + con + " tờ khai để lượt sau" : "") + (het ? " · hết giờ, dừng giữa chừng" : "") + " · " + Math.round((Date.now() - now) / 1000) + " giây"); return { ok: true, kq: kq, boQua: boQua };
@@ -1238,6 +1297,9 @@ function tkpDoc(G) {
   var o = { kind: kind, tkNo: tk, tkDate: d[3] ? d[3] + "-" + ("0" + d[2]).slice(-2) + "-" + ("0" + d[1]).slice(-2) : "" };
   o.lane = { "1": "Xanh", "2": "Vàng", "3": "Đỏ" }[val("Mã phân loại kiểm tra").replace(/\.0+$/, "")] || "";
   o.loaiHinh = val("Mã loại hình").split(" ")[0] || "";
+  var dauP = find("Số tờ khai đầu tiên"); // tờ khai nhánh (lô trên 50 dòng hàng): số tờ khai đầu tiên + nhánh/tổng
+  if (dauP) { var rt = R[dauP[0]].slice(dauP[1] + 1).join(" "), md = rt.match(/\d{12}/), mn = rt.replace(/\d{12}/, " ").match(/(\d{1,2})\s*\/\s*(\d{1,2})/);
+    o.tkDau = md && md[0] !== tk ? md[0] : ""; o.nhanh = mn && +mn[2] > 1 ? mn[1] + "/" + mn[2] : ""; }
   o.hqName = val("Tên cơ quan Hải quan tiếp nhận tờ khai");
   o.kho = val("Địa điểm lưu kho").split(" ")[0] || "";
   var L = tkpHqList(o.hqName), kp = o.kho.slice(0, 4);
@@ -1365,7 +1427,7 @@ function zbXuLy(m, ev) {
     buf.push({ t: Number(m.date) || Date.now(), x: text.slice(0, 600), d: t.d, n: t.n, z: t.z });
     buf = zbBuf(uid, buf);
     var tkx = null; if (/\.xlsx?$/i.test(t.n)) { try { tkx = tkTim_([{ id: t.d, n: t.n }], null); } catch (e) { Logger.log("đọc ngay " + e); } }
-    if (tkx) { var cu = docHet("jobs").filter(function (x) { return String(x.tkNo || "").replace(/\D/g, "").slice(0, 11) === tkx.tkNo.slice(0, 11) && laViecRieng(x, chuSo()); })[0];
+    if (tkx) { var cu = docHet("jobs").filter(function (x) { return cungLo_(x, tkx) && laViecRieng(x, chuSo()); })[0]; // cùng số, tờ thêm hoặc tờ nhánh của lô
       return zbGui(chat, "📎 Đã nhận " + t.n + "\n" + tkTomTat_(tkx) + "\n🏢 " + tkx.company + (tkx.bl ? " · B/L " + tkx.bl : "") + "\n" + (cu ? "Tờ khai này đã có job " + cu.code + ": nhắn \"tạo job\" (hoặc \"gắn " + cu.code + "\") để cập nhật job đó." : "Nhắn \"tạo job\" để tạo job từ tờ khai này.") + (buf.length > 1 ? " (đang gom " + buf.length + " mục)" : "")); }
     return zbGui(chat, "📎 Đã nhận " + t.n + (/\.zip$/i.test(t.n) ? " (sẽ giải nén khi tạo job)" : "") + ". Đang gom " + buf.length + " mục. Gửi tiếp nếu còn, xong nhắn \"tạo job\" (hoặc \"gắn R…\" để lưu vào job có sẵn).");
   }
@@ -1379,7 +1441,7 @@ function zbXuLy(m, ev) {
     }
     if (tk2) {
       buf.push({ t: Number(m.date) || Date.now(), x: text.slice(0, 600), d: t2.d, n: t2.n, z: t2.z }); buf = zbBuf(uid, buf);
-      var cu2 = docHet("jobs").filter(function (x) { return String(x.tkNo || "").replace(/\D/g, "").slice(0, 11) === tk2.tkNo.slice(0, 11) && x.shared; })[0]; // chỉ tìm ở Sổ chung
+      var cu2 = docHet("jobs").filter(function (x) { return cungLo_(x, tk2) && x.shared; })[0]; // chỉ tìm ở Sổ chung
       return zbGui(chat, "📎 Đã nhận " + t2.n + "\n" + tkTomTat_(tk2) + "\n🏢 " + tk2.company + (tk2.bl ? " · B/L " + tk2.bl : "") + "\n" + (cu2 ? "Tờ khai này đã có job " + cu2.code + ": nhắn \"tạo job\" (hoặc \"gắn " + cu2.code + "\") để cập nhật job đó." : "Nhắn \"tạo job\" để tạo job từ tờ khai này (dịch vụ Hải quan).") + (buf.length > 1 ? " (đang gom " + buf.length + " mục)" : ""));
     }
     buf.push({ t: Number(m.date) || Date.now(), x: text.slice(0, 600), n: nm, f: 1 }); buf = zbBuf(uid, buf);
@@ -1406,7 +1468,15 @@ function zbGanTep_(u, uid, chat, buf, j, tep, tk) {
   var code = j.code, now = Date.now(), upd = {}, tin = "";
   if (!tk && tep.length) tk = tkTim_(tep, null);
   if (tk) {
-    var F = tkTruong_(tk), cung = !j.tkNo || String(j.tkNo).replace(/\D/g, "").slice(0, 11) === tk.tkNo.slice(0, 11), dien = [], khop = [];
+    var F = tkTruong_(tk), cung = !j.tkNo || String(j.tkNo).replace(/\D/g, "").slice(0, 11) === tk.tkNo.slice(0, 11), dien = [], khop = [], themTK = "";
+    if (!cung) { // tờ khai khác số tờ chính: thêm thành tờ khai của lô (nhánh / loại hình khác), có rồi thì cập nhật bản sửa
+      if (cung === false) F = {};
+      var X = Array.isArray(j.tks) ? j.tks.slice() : [], cuX = X.filter(function (t) { return t && String(t.no || "").replace(/\D/g, "").slice(0, 11) === tk.tkNo.slice(0, 11); })[0];
+      if (cuX) { if (tk.tkNo > String(cuX.no || "")) { cuX.no = tk.tkNo; delete cuX.ck; } if (["Xanh", "Vàng", "Đỏ"].indexOf(tk.lane) >= 0) cuX.lane = tk.lane; themTK = "\n✔ Tờ khai " + tk.tkNo + " đã có trong lô, đã cập nhật."; }
+      else { var nt = { no: tk.tkNo }; if (tk.nhanh) nt.nh = "Nhánh " + tk.nhanh; if (tk.tkDate && tk.tkDate !== j.tkDate) nt.d = tk.tkDate; if (tk.hqCode && tk.hqCode !== j.hqCode) nt.hq = tk.hqCode; if (["Xanh", "Vàng", "Đỏ"].indexOf(tk.lane) >= 0) nt.lane = tk.lane;
+        X.push(nt); themTK = "\n➕ Đã thêm tờ khai " + tk.tkNo + (tk.nhanh ? " (nhánh " + tk.nhanh + ")" : "") + " vào lô: lô có " + (tkX_({ tks: X }).length + 1) + " tờ khai, Sổ tự tra cả tờ này."; }
+      upd.tks = X;
+    }
     var TEN = { tkNo: "số TK", tkDate: "ngày TK", lane: "luồng", hqCode: "mã HQ", mst: "MST", company: "công ty", bl: "B/L", cont: "cont", cargo: "hàng hoá" };
     Object.keys(F).forEach(function (k) {
       if (!F[k]) return; var cu = String(j[k] || "").trim();
@@ -1416,6 +1486,7 @@ function zbGanTep_(u, uid, chat, buf, j, tep, tk) {
     });
     var his = (Array.isArray(j.history) ? j.history : []).slice();
     if (dien.length) his.push({ at: now, by: u.n, kind: "note", note: "Điền từ tờ khai " + tk.file + " (gửi qua Zalo): " + dien.join(", ") });
+    if (themTK) his.push({ at: now, by: u.n, kind: "note", note: themTK.replace(/^\n\S+ /, "") + " (tệp " + tk.file + " gửi qua Zalo)" });
     if (cung && ["Mới nhận", "Báo giá", "Nhận & kiểm tra chứng từ", "Đang khai báo"].indexOf(j.status) >= 0 && (upd.hqCode || j.hqCode) && (upd.tkDate || j.tkDate)) { // thiếu ngày TK thì máy chủ không tra được: chưa chuyển bước
       his.push({ at: now, by: u.n, kind: "move", from: j.status, to: "Đã truyền tờ khai", note: "Theo tờ khai gửi qua Zalo" }); upd.status = "Đã truyền tờ khai"; upd.stageAt = now;
     }
@@ -1423,7 +1494,7 @@ function zbGanTep_(u, uid, chat, buf, j, tep, tk) {
       if (!qq.some(function (q) { return q && q.name === "Phí khai báo hải quan"; })) qq.unshift(phiMoi_(docHet("jobs"), j, "Phí khai báo hải quan", "tờ khai")); upd.quote = qq; }
     if (his.length !== (j.history || []).length) upd.history = his;
     upd.tkFrom = tk.file;
-    tin = "\n" + tkTomTat_(tk) + (!cung ? "\n⚠ Số tờ khai trong tệp khác số đang ghi ở job (" + j.tkNo + "), em không đổi." : (dien.length ? "\n✏ Đã điền: " + dien.join(", ") : "") + (khop.length ? "\n✔ Đã khớp sẵn: " + khop.join(", ") : "") + (upd.status ? "\n➡ Chuyển bước Đã truyền tờ khai" : ""));
+    tin = "\n" + tkTomTat_(tk) + (!cung ? themTK : (dien.length ? "\n✏ Đã điền: " + dien.join(", ") : "") + (khop.length ? "\n✔ Đã khớp sẵn: " + khop.join(", ") : "") + (upd.status ? "\n➡ Chuyển bước Đã truyền tờ khai" : ""));
   }
   var luu = null;
   if (ZB === "S" && tep.length) { tep.forEach(function (t) { try { DriveApp.getFileById(t.id).setTrashed(true); } catch (e) {} }); tep = []; } // Sổ chung: đã đọc tờ khai xong, không lưu tệp
@@ -1455,7 +1526,7 @@ function zbTao(u, uid, chat, buf) {
   if (ZB === "R") ztDocAI(tep, files);
   var tk = tep.length ? tkTim_(tep, jobs) : null; // có bản in tờ khai ECUS (.xlsx / .xls): lấy số liệu thật thay vì để AI đoán
   if (tk) {
-    var trung = jobs.filter(function (x) { return String(x.tkNo || "").replace(/\D/g, "").slice(0, 11) === tk.tkNo.slice(0, 11) && (ZB === "R" ? laViecRieng(x, owner) : x.shared); })[0]; // chỉ tìm trong đúng sổ của bot
+    var trung = jobs.filter(function (x) { return cungLo_(x, tk) && (ZB === "R" ? laViecRieng(x, owner) : x.shared); })[0]; // chỉ tìm trong đúng sổ của bot
     if (trung) { zbGui(chat, "ℹ Tờ khai " + tk.tkNo + " đã có job " + trung.code + ", em ghi vào job đó thay vì tạo mới."); return zbGanTep_(u, uid, chat, buf, trung, tep, tk); }
   }
   var prompt = "Bạn là trợ lý bộ phận giao nhận (khai hải quan, vận chuyển container) của công ty FDI tại Việt Nam. Nhân viên đã gom các tin nhắn Zalo (và ảnh kèm theo) về MỘT lô hàng cần làm. Đọc hết và trả về DUY NHẤT một JSON mô tả lô đó.\n" +

@@ -68,7 +68,7 @@ function tkTimeline(j,brief){const L=Array.isArray(j.tkLog)?j.tkLog:[];if(!L.len
   return `<div class="tk-tl"><div class="tk-tl-h">${svi("hour")}<span>Dòng thời gian tờ khai${dur?` · <b>thông quan sau ${dur}</b>`:""}</span></div><ol>${ev.map(e=>`<li class="${e.tq?"ok":""}"><small>${tkT(e.at)}</small><span>${e.h}</span></li>`).join("")}</ol>
     <small class="muted">Giờ là lúc Sổ tra thấy (máy chủ tra 15 phút/lần, 7h–19h), có thể trễ hơn thực tế tới khoảng 15 phút.</small></div>`}
 /* tờ khai đã đi tới đâu mà job còn đứng bước trước: gợi ý bước cần chuyển */
-function tkNext(j){const c=j.tkCheck;if(!c||!c.ok||!isOpen(j.status))return null;const st=j.status;
+function tkNext(j){const c=tkC(j);if(!c||!c.ok||!isOpen(j.status))return null;const st=j.status;
   if(st!=="Đang khai báo"&&!HQWAIT.includes(st))return null;
   let t=null;
   if(RE_TQ.test(c.status||"")){const k=stIdx("Kiểm hóa"),route=(ROUTES[svcOf(j)]||STAGES.map((_,i)=>i)).map(i=>STAGES[i]);t=route.find(s=>stIdx(s)>k)||null}
@@ -76,17 +76,17 @@ function tkNext(j){const c=j.tkCheck;if(!c||!c.ok||!isOpen(j.status))return null
   else if(c.lane==="Vàng")t="Trình tờ khai cho Hải quan";
   else if(st==="Đang khai báo")t="Đã truyền tờ khai";
   return t&&stIdx(t)>stIdx(st)?t:null}
-function tkSugHtml(j){const t=tkNext(j);if(!t||!canEdit())return "";const c=j.tkCheck;
+function tkSugHtml(j){const t=tkNext(j);if(!t||!canEdit())return "";const c=tkC(j);
   const why=RE_TQ.test(c.status||"")?`Tờ khai đã ${esc(String(c.status).toLowerCase())}${c.lane?" (luồng "+esc(c.lane)+")":""}${tqKind(c.status)==="bq"?", chưa thông quan: còn nộp kết quả KTCN":tqKind(c.status)==="gp"?", chưa thông quan":""}`:c.lane?`Tờ khai đã phân luồng ${esc(c.lane.toLowerCase())}`:"Tờ khai đã có trên hệ thống hải quan";
   return `<div class="tk-sug">${svi("okc")}<span>${why}.</span><button type="button" class="primary sm" data-st="${esc(t)}">→ ${esc(t)}</button></div>`}
 /* ---------- mã vạch: tờ khai thông quan / có mã vạch mà chưa lấy thì nhắc; lấy xong thì đánh dấu ---------- */
-const mvTq=j=>{const c=j.tkCheck;return !!(c&&c.ok&&(c.mv||RE_TQ.test(c.status||"")))};
+const mvTq=j=>{const c=tkC(j);return !!(c&&c.ok&&(c.mv||RE_TQ.test(c.status||"")))};
 const mvMissing=j=>isOpen(j.status)&&svcOf(j)!=="VC"&&mvTq(j)&&!j.mvAt&&stIdx(j.status)<=stIdx("Chờ điều xe"); // xe đã chạy / đã sang bảng kê thì chắc chắn đã lấy mã vạch
 const MV_FILE=/m[aã]\s*v[aạ]ch|mavach|^mv[\s_.-]/i;
 function mvRow(j){if(svcOf(j)==="VC")return "";
   if(j.mvAt)return `<div class="mv-row ok">${svi("okc")}<span>Đã lấy mã vạch <small>${tkT(j.mvAt)}${j.mvBy?" · "+esc(j.mvBy):""}</small>${j.mvFile&&j.mvFile.url?` · <a href="${esc(j.mvFile.url)}" target="_blank" rel="noopener">${esc(j.mvFile.name||"Tệp mã vạch")}</a>`:""}</span>${canEdit()?`<button type="button" class="ghost sm" data-act="mvUndo">Bỏ đánh dấu</button>`:""}</div>`;
   if(!mvTq(j))return "";
-  return `<div class="mv-row need">${svi("pkg")}<span>Tờ khai đã ${RE_TQ.test(j.tkCheck.status||"")?esc(String(j.tkCheck.status).toLowerCase()):"có mã vạch"}, <b>chưa lấy mã vạch</b>.${isMine(j)&&j.od?" Lưu tệp tên có “MaVach” vào thư mục lô là Sổ tự đánh dấu.":""}</span>${canEdit()?`<button type="button" class="primary sm" data-act="mvDone">✓ Đã lấy mã vạch</button>`:""}</div>`}
+  return `<div class="mv-row need">${svi("pkg")}<span>Tờ khai đã ${RE_TQ.test(tkC(j).status||"")?esc(String(tkC(j).status).toLowerCase()):"có mã vạch"}, <b>chưa lấy mã vạch</b>.${isMine(j)&&j.od?" Lưu tệp tên có “MaVach” vào thư mục lô là Sổ tự đánh dấu.":""}</span>${canEdit()?`<button type="button" class="primary sm" data-act="mvDone">✓ Đã lấy mã vạch</button>`:""}</div>`}
 function mvMark(j,on,file){if(on){j.mvAt=Date.now();j.mvBy=window.SOJOB_USER||me();if(file)j.mvFile=file;logH(j,{kind:"note",note:"Đã lấy mã vạch"+(file?": "+file.name:"")})}
   else{delete j.mvAt;delete j.mvBy;delete j.mvFile;logH(j,{kind:"note",note:"Bỏ đánh dấu đã lấy mã vạch"})}queueSave(j)}
 /* ---------- đọc bản in tờ khai ECUS (ToKhaiHQ7N / ToKhaiHQ7X, .xlsx / .xls) ----------
@@ -114,6 +114,9 @@ function tkpDoc(G) {
   var o = { kind: kind, tkNo: tk, tkDate: d[3] ? d[3] + "-" + ("0" + d[2]).slice(-2) + "-" + ("0" + d[1]).slice(-2) : "" };
   o.lane = { "1": "Xanh", "2": "Vàng", "3": "Đỏ" }[val("Mã phân loại kiểm tra").replace(/\.0+$/, "")] || "";
   o.loaiHinh = val("Mã loại hình").split(" ")[0] || "";
+  var dauP = find("Số tờ khai đầu tiên"); // tờ khai nhánh (lô trên 50 dòng hàng): số tờ khai đầu tiên + nhánh/tổng
+  if (dauP) { var rt = R[dauP[0]].slice(dauP[1] + 1).join(" "), md = rt.match(/\d{12}/), mn = rt.replace(/\d{12}/, " ").match(/(\d{1,2})\s*\/\s*(\d{1,2})/);
+    o.tkDau = md && md[0] !== tk ? md[0] : ""; o.nhanh = mn && +mn[2] > 1 ? mn[1] + "/" + mn[2] : ""; }
   o.hqName = val("Tên cơ quan Hải quan tiếp nhận tờ khai");
   o.kho = val("Địa điểm lưu kho").split(" ")[0] || "";
   var L = tkpHqList(o.hqName), kp = o.kho.slice(0, 4);
@@ -160,6 +163,15 @@ const TK_LAB={tkNo:"Số tờ khai",tkDate:"Ngày tờ khai",lane:"Luồng",hqCo
 const TK_HARD=["tkNo","tkDate","lane","hqCode","mst","bl"]; // lấy theo tờ khai (số liệu đã truyền); các ô khác chỉ điền khi đang trống
 /* hỏi rồi điền vào job có sẵn */
 async function tkApply(j,o){if(!canEdit()){viewWarn();return}
+  if(tkDig(j.tkNo)&&tkBase(o.tkNo)!==tkBase(j.tkNo)){ // tệp là tờ khai khác của lô (nhánh, loại hình khác)
+    const ex=(j.tks||[]).find(t=>tkBase(t.no)===tkBase(o.tkNo)),nh=o.nhanh?"Nhánh "+o.nhanh:"";
+    if(ex){ex.no=o.tkNo;if(o.tkDate&&o.tkDate!==j.tkDate)ex.d=o.tkDate;if(LN_W[o.lane])ex.lane=o.lane;if(nh&&!ex.nh)ex.nh=nh;queueSave(j);renderAll(true);toast(`${j.code}: đã cập nhật tờ khai ${o.tkNo} của lô.`);return}
+    const br=o.tkDau&&tkBase(o.tkDau)===tkBase(j.tkNo);
+    const v=await ask({title:br?"Tờ khai nhánh của lô":"Tờ khai khác số tờ chính",text:br?`${o.tkNo} là tờ khai nhánh ${o.nhanh||""} của ${j.tkNo}. Thêm vào lô ${j.code} để Sổ tra và báo cả tờ này?`
+      :`${o.tkNo} khác số tờ chính ${j.tkNo}. Thêm thành tờ khai của lô ${j.code} (giữ tờ chính)? Bấm Huỷ bỏ nếu muốn điền đè lên tờ chính.`,ok:"Thêm vào lô"});
+    if(v){tkxAddNos(j,[o.tkNo],{t:Object.assign(nh?{nh}:{},o.tkDate&&o.tkDate!==j.tkDate?{d:o.tkDate}:{},LN_W[o.lane]?{lane:o.lane}:{},o.hqCode&&o.hqCode!==j.hqCode?{hq:o.hqCode}:{})});
+      logH(j,{kind:"note",note:`Thêm tờ khai ${o.tkNo}${nh?" ("+nh.toLowerCase()+")":""} vào lô từ tệp ${o.file||""}`});queueSave(j);renderAll(true);toast(`Đã thêm tờ khai ${o.tkNo} vào ${j.code}.`);return}
+    if(br)return}
   const F=tkFields(o),rows=[];
   Object.keys(TK_LAB).forEach(k=>{const nv=String(F[k]||"").trim(),cv=String(j[k]||"").trim();if(!nv||nv===cv)return;
     if(k==="tkDate"&&cv&&dmy(cv)===dmy(nv))return;
@@ -192,7 +204,11 @@ function ctyNgan(s){return String(s||"").replace(/^\s*(CÔNG TY|CTY|CT)\.?\s+(TN
 function tkTitle(o,cont){const d=String(o.desc||"").replace(/\s+/g," ").trim();let h=d.slice(0,32);if(d.length>32)h=h.replace(/[\s,;.-]+\S*$/,"");h=h.trim();
   return `Khai ${o.kind==="X"?"xuất":"nhập"}${cont?" "+cont:""}${h?" "+h:""} - ${ctyNgan(o.company)||o.mst}`}
 async function tkNewJob(o){
-  const same=x=>String(x.tkNo||"").replace(/\D/g,"").slice(0,11)===o.tkNo.slice(0,11),dup=S.all.find(x=>inSpace(x)&&same(x))||S.all.find(same);
+  const same=x=>tkAllNos(x).some(n=>tkBase(n)===o.tkNo.slice(0,11)),dup=S.all.find(x=>inSpace(x)&&same(x))||S.all.find(same);
+  const brOf=o.tkDau&&!dup&&(S.all.find(x=>inSpace(x)&&tkAllNos(x).some(n=>tkBase(n)===tkBase(o.tkDau)))||null);
+  if(brOf){const v=await ask({title:"Tờ khai nhánh của lô có sẵn",text:`${o.tkNo} là tờ khai nhánh ${o.nhanh||""} của ${o.tkDau}, đang ở ${brOf.code} (${brOf.title||""}). Thêm vào lô đó thay vì tạo lô mới?`,ok:"Thêm vào "+brOf.code});
+    if(v){await openJobAny(brOf.id);const j2=S.all.find(x=>x.id===brOf.id)||brOf;tkxAddNos(j2,[o.tkNo],{t:Object.assign(o.nhanh?{nh:"Nhánh "+o.nhanh}:{},o.tkDate&&o.tkDate!==j2.tkDate?{d:o.tkDate}:{},LN_W[o.lane]?{lane:o.lane}:{})});
+      logH(j2,{kind:"note",note:`Thêm tờ khai nhánh ${o.tkNo} từ tệp ${o.file||""}`});queueSave(j2);renderAll(true);toast(`Đã thêm tờ khai nhánh ${o.tkNo} vào ${j2.code}.`)}return}
   if(dup){const v=await ask({title:"Tờ khai này đã có job",text:`Tờ khai ${o.tkNo} đã nằm ở ${dup.code} (${dup.title||""}). Mở job đó để điền thông tin mới?`,ok:"Mở "+dup.code});
     if(v){await openJobAny(dup.id);if(S.sel===dup.id)setTimeout(()=>tkApply(dup,o),350)}return}
   const F=tkFields(o),step=F.hqCode&&F.tkDate?"Đã truyền tờ khai":"Đang khai báo"; // thiếu ngày TK thì máy chủ không tra được: chưa chuyển bước
@@ -218,10 +234,10 @@ async function tkScan(files){
   for(const f of fs){try{const o=await tkRead(f);if(o)R.push(o);else bad.push(f.name)}catch(e){bad.push(f.name)}}
   // cùng tờ khai (11 số đầu) nhiều bản sửa: giữ bản sửa mới nhất
   const by=new Map();R.forEach(o=>{const k=o.tkNo.slice(0,11),c=by.get(k);if(!c||o.tkNo>c.tkNo)by.set(k,o)});
-  const L=[...by.values()].sort((a,b)=>String(a.tkDate).localeCompare(String(b.tkDate)));
+  const L=[...by.values()].sort((a,b)=>String(a.tkDate).localeCompare(String(b.tkDate))||(a.tkDau?1:0)-(b.tkDau?1:0)); // tờ khai nhánh sau tờ đầu tiên: gắn vào lô của tờ đầu
   if(!L.length)return toast(`Không tệp nào là bản in tờ khai ECUS${bad.length?` (${bad.slice(0,3).join(", ")}${bad.length>3?"…":""})`:""}.`);
   const old=o=>{const d=dayDiff(o.tkDate);return d!=null&&d<-7};
-  const rows=L.map(o=>{const j=S.all.find(x=>String(x.tkNo||"").replace(/\D/g,"").slice(0,11)===o.tkNo.slice(0,11));return {o,j}});
+  const rows=L.map(o=>{const b=o.tkNo.slice(0,11),j=S.all.find(x=>tkBase(x.tkNo)===b)||null,jx=j?null:S.all.find(x=>tkX(x).some(t=>tkBase(t.no)===b))||null;return {o,j,jx}});
   const nNew=rows.filter(r=>!r.j).length,nOld=rows.filter(r=>!r.j&&old(r.o)).length;
   const sel=await new Promise(res=>{const d=document.createElement("div");d.className="modal ask";
     d.innerHTML=`<div class="sheet tkap" role="dialog" aria-modal="true"><h2>Quét ${L.length} tờ khai</h2>
@@ -236,7 +252,11 @@ async function tkScan(files){
   if(SPACE!=="mine")await setSpace("mine");
   if(SPACE!=="mine"||!mineOn())return toast("Chưa mở được Việc riêng nên chưa tạo job. Mở Việc riêng rồi quét lại."); // không để job riêng rơi sang Sổ chung
   let mk=0,fill=0;S.bulk=true;S.bulkP=[];S.bulkErr=0;
-  try{for(const {o,j} of sel.rows){const F=tkFields(o);
+  try{for(const {o,j,jx} of sel.rows){const F=tkFields(o);
+    if(jx){const t=jx.tks.find(t=>tkBase(t.no)===o.tkNo.slice(0,11));if(t&&o.tkNo>tkDig(t.no)){t.no=o.tkNo;delete t.ck;queueSave(jx);fill++}continue} // tờ thêm của lô có sẵn
+    const pj=!j&&o.tkDau&&S.all.find(x=>isMine(x)&&tkAllNos(x).some(n=>tkBase(n)===tkBase(o.tkDau)));
+    if(pj){tkxAddNos(pj,[o.tkNo],{t:Object.assign(o.nhanh?{nh:"Nhánh "+o.nhanh}:{},o.tkDate&&o.tkDate!==pj.tkDate?{d:o.tkDate}:{},LN_W[o.lane]?{lane:o.lane}:{})});
+      logH(pj,{kind:"note",note:`Quét tờ khai ${o.file}: thêm tờ khai nhánh ${o.tkNo}`});queueSave(pj);fill++;continue}
     if(j){const got=Object.keys(TK_LAB).filter(k=>F[k]&&!String(j[k]||"").trim());got.forEach(k=>j[k]=F[k]);
       const cur0=String(j.tkNo||"").replace(/\D/g,"");if(o.tkNo.length===12&&cur0.length===12&&o.tkNo>cur0){j.tkNo=o.tkNo;got.push("tkNo")}
       if(o.hqName&&!j.hqName)j.hqName=o.hqName;

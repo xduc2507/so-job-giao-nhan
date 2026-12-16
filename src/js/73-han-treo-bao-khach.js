@@ -70,13 +70,13 @@ const BK_STEPS=[
   ["giao","Đã giao xong","Dạ em báo {khach}: lô {bl} đã giao xong{giaoxong}. Em gửi bảng kê sau ạ. Cảm ơn anh/chị."]];
 S.msgTpl={};
 const bkTpl=k=>String((S.msgTpl&&S.msgTpl[k])||(BK_STEPS.find(x=>x[0]===k)||[])[2]||"");
-function bkStep(j){const c=j.tkCheck,k=c&&c.ok?tqKind(c.status):"",si=stIdx(j.status),hq=k==="tq"||k==="gp"||si>stIdx("Kiểm hóa")||j.status===DONE;
+function bkStep(j){const c=tkC(j),k=c&&c.ok?tqKind(c.status):"",si=stIdx(j.status),hq=k==="tq"||k==="gp"||si>stIdx("Kiểm hóa")||j.status===DONE;
   if(j.bqAt&&!j.ktcnDone&&isOpen(j.status))return "bq";
   if(svcOf(j)==="HQ")return hq?"tq":"tk"; // chỉ khai hải quan: không có mốc xe
   if(j.status===DONE||si>=stIdx("Bảng kê / debit"))return "giao";
   if(j.status==="Đang vận chuyển")return "xe";
   return hq?"tq":"tk"}
-function bkFill(j,k){const ln=(j.tkCheck&&j.tkCheck.ok&&j.tkCheck.lane)||j.lane||"",d=String(j.tkDate||"");
+function bkFill(j,k){const ln=(tkC(j)&&tkC(j).ok&&tkC(j).lane)||j.lane||"",d=String(j.tkDate||"");
   const V={khach:custShort(j)?"anh/chị bên "+custShort(j):"anh/chị",ma:j.code||"",bl:j.bl||j.code||"",tk:j.tkNo||"",ngaytk:isYmd(d)?d.slice(8,10)+"/"+d.slice(5,7)+"/"+d.slice(0,4):d,
     luong:ln?", luồng "+ln.toLowerCase():"",cont:String(j.cont||"").split(/\n/)[0].trim(),hang:j.cargo||"",xe:j.truck||"",giao:j.pod||"kho",giaoxong:j.pod?" tại "+j.pod:"",hanktcn:ktcnDue(j)?"trước "+dmy(ktcnDue(j)):"đúng hạn"};
   return bkTpl(k).replace(/\{(\w+)\}/g,(m,a)=>a in V?V[a]:m).replace(/\(\s*\)/g,"").replace(/\s+([,.)])/g,"$1").replace(/[ \t]{2,}/g," ").trim()}

@@ -60,8 +60,8 @@ function lotView(j){const sv=svcOf(j),hq=sv!=="VC",vc=sv!=="HQ",truck=isTruck(j)
   r("Dịch vụ",esc([{HQ:"Hải quan",VC:"Vận chuyển","HQ+VC":"Hải quan + Vận chuyển"}[sv],hq?(xk?"Xuất khẩu":j.type==="Khai HQ nhập"?"Nhập khẩu":""):""].filter(Boolean).join(" · ")));
   if(hq){const m=String(j.mst||"").trim();
     r("MST",m?esc(m)+(j.custName&&j.custMst===m.replace(/[^\d-]/g,"")?`<small>${esc(j.custName)}</small>`:""):"",m);
-    r("Tờ khai",j.tkNo?esc(j.tkNo)+`<small>${[j.tkDate?dmy(j.tkDate):"",j.hqCode,j.hqName].filter(Boolean).map(esc).join(" · ")}</small>`:"",j.tkNo);
-    r("Luồng",j.lane?`<span class="lv-ln ln-${{Xanh:"g",Vàng:"y",Đỏ:"r"}[j.lane]||"0"}">Luồng ${esc(String(j.lane).toLowerCase())}</span>`:"");
+    r("Tờ khai",j.tkNo?esc(j.tkNo)+`<small>${[j.tkDate?dmy(j.tkDate):"",j.hqCode,j.hqName].filter(Boolean).map(esc).join(" · ")}</small>`+tkXView(j):"",j.tkNo);
+    {const L=lnShow(j);r("Luồng",L?`<span class="lv-ln ln-${{Xanh:"g",Vàng:"y",Đỏ:"r"}[L]||"0"}">Luồng ${esc(String(L).toLowerCase())}</span>${tkX(j).length?`<small>${tkxSum(j).replace(/<[^>]+>/g,"")}</small>`:""}`:"")}
     r("Cán bộ HQ",esc(j.hqOfficer||""));r(xk?"Booking":"B/L",esc(j.bl||""),j.bl)}
   if(truck)r("Xe / tải trọng",esc(j.cont||""));
   else{const ns=P.nums.filter(Boolean);r("Cont",(P.size?`<span class="lv-sz">${esc(P.size)}</span>`:"")+ns.map(n=>{const ok=cnOk(n);return `<span class="cn-c${ok===false?" bad":""}"${ok===false?' title="Số cont sai số kiểm tra: bấm Sửa thông tin để xem lại"':""}>${ok===false?svi("warn"):""}${esc(n)}${R[n]?`<small>trả rỗng ${dmy(R[n])}</small>`:""}</span>`}).join(""),ns.join(", "))}
@@ -147,11 +147,11 @@ async function xlImport(){
       const show=ci=>{const {ws,hr,cols}=cands[ci];
       const rows=[];
       for(let r=hr+1;r<=ws.rowCount;r++){const row=ws.getRow(r),g=k=>cols[k]?cellVal(row.getCell(cols[k])):"";
-        const tk=String(g("tkNo")??"").replace(/\D/g,"");const company=String(g("company")||"").trim();if(!tk&&!company)continue;
+        const tkS=String(g("tkNo")??""),tk=(tkS.match(/\d{11,12}/)||[tkS.replace(/\D/g,"")])[0]; // ô có nhiều số (lô nhiều tờ khai): lấy tờ chínhconst company=String(g("company")||"").trim();if(!tk&&!company)continue;
         rows.push({r,tk,company,date:xlDate(g("date")),mst:(v=>typeof v==="number"?String(v).padStart(v>=1e9?10:10,"0"):String(v||"").trim())(g("mst")),note:String(g("note")||"").trim(),fwd:String(g("fwd")||"").trim(),kind:String(g("kind")||"").trim().toUpperCase(),
           qty:String(g("qty")??"").trim(),thu:xlNum(g("thu")),chi:xlNum(g("chi")),hqOfficer:String(g("hqOfficer")||"").trim(),state:noAcc(g("state")),stateRaw:String(g("state")||"").trim(),
           doer:String(g("doer")||"").trim(),monthly:String(g("monthly")||"").trim(),lane:cols.tkNo?laneOf(row.getCell(cols.tkNo)):""})}
-      const mine=S.all.filter(isMine),byTk=new Map(mine.filter(j=>j.tkNo).map(j=>[j.tkNo,j]));
+      const mine=S.all.filter(isMine),byTk=new Map(mine.flatMap(j=>tkAllNos(j).map(n=>[tkDig(n),j])));
       rows.forEach(x=>{x.old=x.tk&&byTk.get(x.tk)||null;x.skip=!x.tk});
       const nNew=rows.filter(x=>!x.skip&&!x.old).length,nUpd=rows.filter(x=>x.old).length,nSkip=rows.filter(x=>x.skip).length;
       const dot=l=>l?`<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#${LANE_RGB[l].slice(2)};border:1px solid #999"></span> ${l}`:"";
@@ -194,11 +194,11 @@ async function xlExport(){
     const hd=ws.getRow(1);hd.font={bold:true,color:{argb:"FFFFFFFF"}};hd.alignment={horizontal:"center",vertical:"middle"};hd.height=22;
     hd.eachCell(c=>{c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF1F6E43"}};c.border={bottom:{style:"thin"}}});
     list.forEach(j=>{const d=jobDate(j);const tq=!isOpen(j.status)||stIdx(j.status)>stIdx("Kiểm hóa");
-      const r=ws.addRow({date:new Date(d+"T00:00:00Z"),company:j.company||j.title,mst:j.mst||"",tkNo:j.tkNo||"",fwd:j.fwd||"",kind:j.kind||Object.keys(KIND2MODE).find(k=>KIND2MODE[k]===j.mode)||"",
+      const r=ws.addRow({date:new Date(d+"T00:00:00Z"),company:j.company||j.title,mst:j.mst||"",tkNo:tkAllNos(j).join(", ")+(tkX(j).length?` (${tkX(j).length+1} TK)`:""),fwd:j.fwd||"",kind:j.kind||Object.keys(KIND2MODE).find(k=>KIND2MODE[k]===j.mode)||"",
         qty:j.qty?(isNaN(+j.qty)?j.qty:+j.qty):"",thu:num(j.debitAmount)||0,chi:num(j.cost)||0,hqOfficer:j.hqOfficer||"",state:j.status===FAIL||j.failReason==="Huỷ tờ khai"?"HỦY":tq?"TQ":"Chưa TQ",doer:j.doer||"",monthly:j.monthly||"",note:j.summary||""});
       r.getCell("date").numFmt="dd/mm/yyyy";r.getCell("thu").numFmt="#,##0";r.getCell("chi").numFmt="#,##0";
       r.getCell("tkNo").alignment={horizontal:"center"};r.getCell("state").alignment={horizontal:"center"};r.getCell("doer").alignment={horizontal:"center"};
-      if(LANE_RGB[j.lane])r.getCell("tkNo").fill={type:"pattern",pattern:"solid",fgColor:{argb:LANE_RGB[j.lane]}}});
+      if(LANE_RGB[lnShow(j)])r.getCell("tkNo").fill={type:"pattern",pattern:"solid",fgColor:{argb:LANE_RGB[lnShow(j)]}}});
     const last=ws.rowCount;ws.autoFilter={from:"A1",to:{row:last,column:XCOLS.length}};
     const t=ws.addRow({company:`TỔNG (${list.length} tờ khai) · LÃI = THU − CHI`,thu:{formula:`SUM(H2:H${last})`},chi:{formula:`SUM(I2:I${last})`},hqOfficer:{formula:`H${last+1}-I${last+1}`}});
     t.font={bold:true};["thu","chi","hqOfficer"].forEach(k=>t.getCell(k).numFmt="#,##0");
