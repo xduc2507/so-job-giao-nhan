@@ -49,3 +49,8 @@ html.sjg body:not(#_a) [data-sjg-up]:not(#_b):not(#_c){display:none!important}
 .sjg-host:has(>[data-slot=segmented-control]){max-width:100%;overflow-x:auto;scrollbar-width:none}
 .sjg-host .sjg-up svg,.sjg-host [data-slot=segmented-control-item] svg{width:16px;height:16px;flex:0 0 auto}
 .sjg-host .sjg-up svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* Dải Hôm nay ở Quy trình: nút kính thay nút cũ */
+html.sjg .sjg-slot[data-sjg=tdb]{display:contents}
+html.sjg #main .tdb:has(>.sjg-slot[data-sjg=tdb]:not(:empty))>button,html.sjg #main .tdb:has(>.sjg-slot[data-sjg=tdb]:not(:empty))>.tdb-sp{display:none!important}
+.sjg-tdb svg{width:16px;height:16px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}

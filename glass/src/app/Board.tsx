@@ -4,7 +4,7 @@ import { GlassButton, GlassTabs } from '@/components/liquid-glass'
 import { GlassDropdownMenu, GlassDropdownMenuContent, GlassDropdownMenuItem, GlassDropdownMenuTrigger } from '@/components/liquid-glass/glass-dropdown-menu'
 import { Icon } from './icons'
 import { defineSlot } from './slots'
-import { useDom } from './legacy'
+import { useDom, useMedia } from './legacy'
 
 const q = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s)
 
@@ -102,6 +102,53 @@ function AddCol({ st }: { st: string }) {
   )
 }
 
+// Dải Hôm nay (Gấp · Cần làm · Xe · Chờ HQ · Chờ khách · Xong · Việc vặt · Hạn treo · Lịch · Tờ khai): mỗi mục một nút kính, bấm hộ nút cũ.
+function Tdb({ el }: { el: HTMLElement }) {
+  const ph = useMedia('(max-width: 780px)')
+  const s = useDom(() => {
+    const bar = el.parentElement
+    if (!bar) return { c: [] as { k: string; ic: string; t: string; t0: string; n: string; on: boolean; zero: boolean; title: string; kind: string }[] }
+    const c = [...bar.querySelectorAll<HTMLButtonElement>(':scope>button.tdb-c, :scope>button.tdb-x, :scope>button.tdb-t')].map((b) => ({
+      k: b.classList.contains('tdb-t') ? 'go:' + (b.dataset.tdgo ?? '') : 'td:' + (b.dataset.kbtd ?? ''),
+      kind: b.classList.contains('tdb-t') ? 't' : b.classList.contains('tdb-x') ? 'x' : 'c',
+      ic: b.querySelector('svg')?.outerHTML ?? '',
+      t: (b.querySelector('.tdb-t1')?.textContent ?? [...b.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('')).trim(),
+      t0: (b.querySelector('.tdb-t0')?.textContent ?? '').trim(),
+      n: (b.querySelector('b')?.textContent ?? '').trim(),
+      on: b.classList.contains('on'),
+      zero: b.classList.contains('zero'),
+      title: b.title || b.getAttribute('aria-label') || '',
+    }))
+    return { c }
+  })
+  const press = (k: string) => {
+    const bar = el.parentElement
+    const [a, v] = [k.slice(0, 2), k.slice(3)]
+    const b = bar?.querySelector<HTMLButtonElement>(a === 'go' ? `:scope>[data-tdgo="${v}"]` : `:scope>[data-kbtd="${v}"]`)
+    b?.click()
+  }
+  let sp = false
+  return (
+    <>
+      {s.c.map((c) => {
+        const red = c.k === 'td:bad' && !c.zero
+        const tone = c.on ? 'bg-[#0A6FE0] text-white' : c.zero ? 'bg-white/50 text-neutral-400' : red ? 'bg-[#E0242E]/10 text-[#C4141C]' : 'bg-white/80 text-neutral-800'
+        const lead = c.kind === 't' && !sp ? (sp = true, <span key="sp" className="flex-[1_0_4px]" />) : null
+        if (c.kind === 'x') return <GlassButton key={c.k} size="sm" material="tinted" className="sjg-tdb w-8 !px-0 bg-white/80 text-[#0A6FE0]" aria-label="Bỏ lọc" title="Bỏ lọc" onClick={() => press(c.k)}>✕</GlassButton>
+        return [lead,
+          <GlassButton key={c.k} size="sm" material="tinted" className={`sjg-tdb shrink-0 !px-2.5 !text-[13px] ${tone}`} title={c.title || undefined} aria-pressed={c.kind === 'c' ? c.on : undefined} onClick={() => press(c.k)}>
+            <span className="inline-flex items-center gap-1.5">
+              <span className={`inline-flex ${c.on ? '' : c.kind === 't' ? 'text-[#0A6FE0]' : red ? 'text-[#D92D20]' : c.k === 'td:done' && !c.zero ? 'text-[#16803C]' : 'opacity-60'}`} dangerouslySetInnerHTML={{ __html: c.ic }} />
+              <span>{ph || c.zero ? c.t0 || c.t : c.t}</span>
+              {c.n && <b className={`min-w-5 rounded-full px-1.5 text-center text-[12px] leading-5 tabular-nums ${c.on ? 'bg-white/25' : c.zero ? '' : red ? 'bg-[#E0242E] text-white' : c.kind === 't' ? 'bg-[#0A6FE0]/12 text-[#0A6FE0]' : 'bg-black/[0.07]'}`}>{c.n}</b>}
+            </span>
+          </GlassButton>]
+      })}
+    </>
+  )
+}
+
+defineSlot('tdb', (el) => <Tdb el={el} />)
 defineSlot('kbtools', () => <KbTools />)
 defineSlot('who', () => <Who />)
 defineSlot('addcol', (el) => <AddCol st={el.dataset.st ?? ''} />)
