@@ -157,7 +157,7 @@ function renderDetail(force){
     ${j.raw?`<textarea id="f-raw" data-f="raw" rows="3">${esc(j.raw)}</textarea>`:""}${sizeBar(j)}</div>
   <div class="sec"><div class="acts" style="justify-content:space-between"><span style="color:var(--muted);font-size:12px">Tạo ${new Date(j.createdAt||Date.now()).toLocaleString("vi-VN")}${j.createdByName?" · bởi "+esc(j.createdByName):""}</span>${boss()?`<button class="danger" data-act="del">${ic("del")}Xoá job</button>`:""}</div></div>
   </div>`;
-  renderTotals(j);secFold(el,j);lotMark(el,j);dnavBuild(el);viewLock(el);odFill(el,j);detBar(el);
+  renderTotals(j);secFold(el,j);lotMark(el,j);dnavBuild(el);viewLock(el);odFill(el,j);detBar(el,j);
 }
 /* Mục lục dính trong phiếu job: bấm để nhảy tới mục, mục đang xem được tô sáng */
 const DNAV=[[/^Trao đổi/,"Trao đổi"],[/^Thông tin lô hàng/,"Lô hàng"],[/^Báo giá/,"Báo giá"],[/^(Checklist|Việc cần làm|Các bước)/,"Việc cần làm"],[/^Lịch sử/,"Lịch sử"],[/^Nguồn gốc/,"Tài liệu"],[/^Thư mục OneDrive/,"OneDrive"]];

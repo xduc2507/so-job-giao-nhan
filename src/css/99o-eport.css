@@ -4,9 +4,9 @@
    Nhận diện ePort: thanh trên xanh đậm #015198 chữ trắng, nền #f3f7fa, khung trắng viền #e7eaec bo 3px, tiêu đề khung có vạch màu,
    nút phẳng (xanh #1c84c6, xanh lá #1ab394, đỏ #ed5565, cam #f8ac59), bước hình mũi tên xanh ngọc #059494, chữ Open Sans.
    Giữ luật của chủ sổ: cột Quy trình mỗi bước một màu; thẻ trễ / quá hạn đỏ cả thẻ; chữ to vừa cho người lớn tuổi. */
-html.th-eport{--bg:#f3f7fa;--surface:#fff;--surface-2:#f7f9fb;--ink:#333;--muted:#676a6c;--line:#e7eaec;--accent:#1c84c6;--accent-ink:#fff;--accent-soft:#e3f0fa;
-  --ok:#1ab394;--ok-soft:#e1f5f1;--warn:#f8ac59;--warn-soft:#fdf2e3;--bad:#ed5565;--bad-soft:#fde8ea;--info:#1c84c6;--info-soft:#e3f0fa;--violet:#059494;--violet-soft:#dff2f2;
-  --ep-nav:#015198;--ep-nav2:#01417a;--ep-blue:#1c84c6;--ep-teal:#059494;--ep-green:#1ab394;--ep-red:#ed5565;--ep-orange:#f8ac59;--ep-line:#e7eaec;--ep-h:#2f4050}
+html.th-eport{--bg:#f3f7fa;--surface:#fff;--surface-2:#f7f9fb;--ink:#333;--muted:#676a6c;--line:#e7eaec;--accent:#1872ad;--accent-ink:#fff;--accent-soft:#e3f0fa;
+  --ok:#117e67;--ok-soft:#e1f5f1;--warn:#f8ac59;--warn-soft:#fdf2e3;--bad:#cf3346;--bad-soft:#fde8ea;--info:#1872ad;--info-soft:#e3f0fa;--violet:#047a7a;--violet-soft:#dff2f2;
+  --ep-nav:#015198;--ep-nav2:#01417a;--ep-blue:#1872ad;--ep-teal:#047a7a;--ep-green:#117e67;--ep-red:#cf3346;--ep-orange:#f8ac59;--ep-line:#e7eaec;--ep-h:#2f4050}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d){background:#f3f7fa!important;color:#333!important;font-family:"Open Sans","Segoe UI",Arial,sans-serif!important}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) :is(button,input,select,textarea,.btn){font-family:inherit!important}
 
@@ -22,8 +22,8 @@ html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top .blogo{backgro
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top button:not(#btnManual):not(#btnNew){background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:3px!important;box-shadow:none!important}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top button:not(#btnManual):not(#btnNew):hover{background:rgba(255,255,255,.14)!important}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top button :is(.svi,.fa,span){color:#fff!important}
-html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top #btnManual,html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top #btnNew{background:var(--ep-green)!important;border:1px solid #18a689!important;color:#fff!important;border-radius:3px!important;box-shadow:none!important;font-weight:600!important}
-html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top #btnManual:hover,html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top #btnNew:hover{background:#18a689!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top #btnManual,html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top #btnNew{background:var(--ep-green)!important;border:1px solid #0d6b57!important;color:#fff!important;border-radius:3px!important;box-shadow:none!important;font-weight:600!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top #btnManual:hover,html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top #btnNew:hover{background:#0d6b57!important}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top #btnManual :is(.fa,.svi,span),html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top #btnNew :is(.fa,.svi,span){color:#fff!important}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top #q{background:#fff!important;border:0!important;border-radius:3px!important;color:#333!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.1)!important}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top #space{background:rgba(0,0,0,.18)!important;border:0!important;border-radius:3px!important;padding:2px!important;gap:2px!important}
@@ -50,17 +50,17 @@ html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .sec h3 :is(.fa,.svi,butt
 
 /* ---------- nút chung ---------- */
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) main button:not(.kc):not([class*="ms-"]),html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .modal button,html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #npanel button{border-radius:3px!important;box-shadow:none!important}
-html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) button.primary:not(#btnManual):not(#btnNew),html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) button.go:not(#btnManual){background:var(--ep-blue)!important;border:1px solid #1a7bb9!important;color:#fff!important}
-html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) button.primary:not(#btnManual):not(#btnNew):hover{background:#1a7bb9!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) button.primary:not(#btnManual):not(#btnNew),html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) button.go:not(#btnManual){background:var(--ep-blue)!important;border:1px solid #13608f!important;color:#fff!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) button.primary:not(#btnManual):not(#btnNew):hover{background:#13608f!important}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) button.primary:not(#btnManual):not(#btnNew) :is(.fa,.svi){color:#fff!important}
-html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) :is(main,.modal) button.danger{background:var(--ep-red)!important;border-color:#ec4758!important;color:#fff!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) :is(main,.modal) button.danger{background:var(--ep-red)!important;border-color:#b52a3c!important;color:#fff!important}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){border:1px solid #cfdadd!important;border-radius:3px!important;box-shadow:none!important;background-color:#fff!important}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) :is(input,select,textarea):focus{border-color:var(--ep-blue)!important;outline:0!important;box-shadow:0 0 0 2px rgba(28,132,198,.18)!important}
 
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) button.ghost:not(.tdb-c):not(.tdb-x):not(.tdb-t){background:#fff!important;border:1px solid #d6dde1!important;color:#333!important;box-shadow:none!important;border-radius:3px!important}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) button.ghost:not(.tdb-c):not(.tdb-x):not(.tdb-t):hover{background:#f3f6f8!important;border-color:#c2ccd2!important}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) button.ghost.urg:not(#_x){color:var(--ep-red)!important;border-color:#f3b6bd!important}
-html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) button.ghost.urg.on:not(#_x){background:var(--ep-red)!important;border-color:#ec4758!important;color:#fff!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) button.ghost.urg.on:not(#_x){background:var(--ep-red)!important;border-color:#b52a3c!important;color:#fff!important}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) button.ghost.urg.on:not(#_x) :is(.fa,.svi){color:#fff!important}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .sec h3 button:not(#_x):not(#_y){background:transparent!important;border:1px solid rgba(255,255,255,.5)!important;color:#fff!important}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .sec h3 button:not(#_x):not(#_y):hover{background:rgba(255,255,255,.15)!important}
@@ -70,7 +70,7 @@ html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top button.ghost:n
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #main .tdb{background:#fff!important;border:1px solid var(--ep-line)!important;border-radius:3px!important;box-shadow:none!important}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #main .tdb>button{background:#fff!important;border:1px solid #e7e6e6!important;border-radius:3px!important;box-shadow:none!important;color:#333!important;font-weight:600!important}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #main .tdb>button:hover{background:#f7f9fb!important;border-color:#d2d2d2!important}
-html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #main .tdb>button:is(.on,[aria-pressed=true]){background:var(--ep-blue)!important;border-color:#1a7bb9!important;color:#fff!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #main .tdb>button:is(.on,[aria-pressed=true]){background:var(--ep-blue)!important;border-color:#13608f!important;color:#fff!important}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #main .tdb>button:is(.on,[aria-pressed=true]) :is(.fa,.svi,b,i,span){color:#fff!important}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #main .tdb>button b{background:#d1dade!important;color:#5e5e5e!important;border-radius:3px!important;padding:0 6px!important;font-weight:700!important}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #main .tdb>button.zero{color:#9aa0a6!important}
@@ -101,7 +101,7 @@ html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc .kg-u,html.th-epo
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc .tg>span:not(.u){border-radius:3px!important;background:#f1f3f5!important;border:1px solid #e3e6e8!important;box-shadow:none!important}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc .due-l.bad{background:var(--ep-red)!important;color:#fff!important;border-radius:3px!important}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc .due-l:not(.bad){border-radius:3px!important}
-html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc .asgchip{border-radius:3px!important;background:var(--accent-soft)!important;color:#1a6aa0!important;border:0!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc .asgchip{border-radius:3px!important;background:var(--accent-soft)!important;color:#155f91!important;border:0!important}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc .kn{background:#fff!important;border:1px solid #d6dde1!important;border-radius:3px!important;color:var(--ep-blue)!important;box-shadow:none!important;font-weight:600!important}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc .kn:hover{background:var(--ep-blue)!important;color:#fff!important;border-color:var(--ep-blue)!important}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc .kn:hover :is(.fa,.svi){color:#fff!important}
@@ -139,6 +139,11 @@ html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .modal .sheet>h2:first-ch
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .modal h2{color:var(--ep-h)!important}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .modal .sheet>h2:first-child{color:#fff!important}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #toast{border-radius:3px!important}
+
+/* ---------- tương phản (đề xuất 5): số 0 trên dải Hôm nay, mục thư đang mở ---------- */
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #main .tdb>button.zero:not(#_x){color:#6b7075!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .mb-f.on:not(#_x){color:#155f91!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb-pg button.on:not(#_x){background:var(--ep-blue)!important;border-color:var(--ep-blue)!important;color:#fff!important}
 
 /* ---------- điện thoại ---------- */
 @media (max-width:780px){

@@ -202,7 +202,7 @@ function vvSheet(id,refresh){const j=S.vvAll.find(x=>x.id===id);let d=document.g
     <div class="vv-grid">
       <div class="vv-cl"><span>Màu giấy</span>${vvDots("vvc",vvCol(j),' data-vf="vvColor"')}</div>
       <label><span>Loại việc</span><select data-vf="vvType">${Object.entries(VVT).map(([k,v])=>`<option value="${k}" ${k===(j.vvType||"kh")?"selected":""}>${v}</option>`).join("")}</select></label>
-      <label><span>Hạn</span><span class="vv-dt"><input type="date" data-vf="deadline" value="${esc(j.deadline||"")}"><input type="time" data-vf="dueTime" value="${esc(j.dueTime||"")}"></span></label>
+      <label><span>Hạn</span><span class="vv-dt"><input type="date" data-vf="deadline" value="${esc(j.deadline||"")}"><input type="time" data-vf="dueTime" value="${esc(j.dueTime||"")}"></span>${j.done?"":qdHtml('#vvSheet input[data-vf="deadline"]')}</label>
       <label><span>FWD</span><input data-vf="fwd" list="vvWhoL2" value="${esc(j.fwd||"")}" autocomplete="off"></label>
       <label><span>Khách hàng</span><input data-vf="company" list="vvWhoL2" value="${esc(j.company||"")}" autocomplete="off"></label>
       ${team()?`<label><span>Người giữ</span><select data-vf="assignee"><option value="">Chưa ai nhận</option>${P.map(([m,n])=>`<option value="${esc(m)}" ${m===j.assignee?"selected":""}>${esc(n)}</option>`).join("")}</select></label>`:""}

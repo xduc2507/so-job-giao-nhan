@@ -1,0 +1,22 @@
+/* ===== Rà chữ xám nhỏ cho đủ tương phản (17/12/2026, báo cáo xu hướng giao diện, đề xuất 5) =====
+   Đo bằng máy trên nền thật (cả 12 màu cột, phiếu lô, Chat, Việc vặt, Email, Báo cáo; Liquid Glass và ePort; máy tính 1366 và điện thoại 390):
+   mọi chữ cần đọc đạt tối thiểu 4,5:1 (WCAG AA). Chỉ đậm màu chữ lên một nấc, không đổi bố cục, cỡ chữ hay màu nền. */
+/* chữ phụ trên thẻ lô: số cont, số tờ khai, tên khách (4,2:1 → 7,5:1) */
+html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_s) .kb .kc:not(#_k):not(#_r):not(#_z):not(#_y):not(#_x) .kg-2 span,html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_s) .kb .kc:not(#_k):not(#_r):not(#_z):not(#_y):not(#_x) .kg-2 .mono,html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_s) .kb .kc:not(#_k):not(#_r):not(#_z):not(#_y):not(#_x) .who{color:#545458!important}
+/* mốc chưa xong trong phiếu lô (Tờ khai, Thông quan…): chữ xám 2:1 → 5:1; icon giữ nhạt */
+html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_s) .ms.ms-big .ms-i:not(.ok):not(.bad):not(.wa){color:#62666E!important}
+/* số bước chưa tới trên thanh bước (2:1 → 5:1) */
+html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_s) .dsteps .dst:not(.cur):not(.past) b{color:#5F646C!important}
+/* dòng báo trên đầu trang, nút "trễ ▾", nút "5 trễ bước chưa ghi lý do" */
+html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_s) #banner .banner{--warn:#9A4100}
+html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_s) .ksts .kst.bad{color:#C4141C!important}
+html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_s) .kst-late:not(#_k):not(#_r):not(#_z){color:#A8111A!important}
+/* chữ xanh trên nền xanh nhạt (mục thư đang mở, tên người trong Báo cáo) */
+html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_s) .mb-f.on{color:#0057B8!important}
+html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_s) button.sumlink{color:#0057B8!important}
+/* lời nhắc khi bảng Việc vặt trống */
+html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_s) .vv-empty{color:#45454A!important}
+/* nút hạn nhanh: chữ xanh đậm hơn khi rê chuột */
+html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_s) .qd .qd-b:not(.on):hover{color:#0057B8!important}
+html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_s) .qd .qd-b:not(.on){color:#1D1D1F!important}
+html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_s) .qd .qd-b:not(.on) em{color:#55555B!important}

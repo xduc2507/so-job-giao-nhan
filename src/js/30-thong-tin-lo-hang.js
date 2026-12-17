@@ -222,7 +222,7 @@ function chatMsgs(id){
 }
 function dlRow(j){const k=dayDiff(j.deadline),open=isOpen(j.status);
   const tag=!j.deadline?`<span class="dltag none">Chưa đặt hạn</span>`:!open?"":k<0?`<span class="dltag late">${svi("warn")}Quá hạn ${-k} ngày</span>`:k===0?`<span class="dltag today">Hôm nay</span>`:`<span class="dltag ${k<=2?"soon":""}">Còn ${k} ngày</span>`;
-  return `<div class="sec dlrow"><label for="f-deadline">${svi("alarm")}Thời hạn xử lý</label><input id="f-deadline" data-f="deadline" type="date" value="${esc(j.deadline||"")}">${tag}</div>`}
+  return `<div class="sec dlrow"><label for="f-deadline">${svi("alarm")}Thời hạn xử lý</label><input id="f-deadline" data-f="deadline" type="date" value="${esc(j.deadline||"")}">${tag}${canEdit()?qdHtml("#f-deadline"):""}</div>`}
 function chatSec(j){
   chatWatch(j);
   return `<div class="sec"><h3><span>Trao đổi <span class="mono">${(S.chat[j.id]||[]).length||""}</span></span>${mailOn()&&!(boss()&&isMine(j))?`<button class="ghost sm" data-act="mailJob" title="Email của job này (tìm theo mã job) và soạn thư mới có mã job trong tiêu đề">${svi("mail")}Email</button>`:""}${(S.chat[j.id]||[]).length>=3?`<button class="ghost sm ai" data-act="aiChatSum" title="AI tóm tắt khung trao đổi: lô đang vướng gì, ai đang làm, việc tiếp theo">${svi("spark")}Tóm tắt</button>`:""}</h3>

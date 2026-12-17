@@ -237,7 +237,7 @@ function odBox(j){const st=odState(j);if(!st)return "";const a=j.odAck||{};
     ${a.rejected&&a.deadline===j.deadline?`<div>Lý do “${esc(a.reason)}” bị trả về${a.rejectNote?": <b>"+esc(a.rejectNote)+"</b>":""}.</div>`:""}
     <div class="chips odchips">${OD_REASONS.map(r=>`<button type="button" class="sm" data-act="odChip" data-r="${esc(r)}">${esc(r)}</button>`).join("")}</div>
     <div class="odrow"><input id="odTxt" placeholder="Lý do quá hạn (bắt buộc)" aria-label="Lý do quá hạn">
-      <label class="oddate"><span>Gia hạn đến</span><input id="odDate" type="date" min="${TODAY()}"></label>
+      <label class="oddate"><span>Gia hạn đến</span><input id="odDate" type="date" min="${TODAY()}">${qdHtml("#odDate")}</label>
       <button class="primary" data-act="odSend">Gửi lý do</button></div>
     <small class="muted">Chưa ghi lý do thì không chuyển tiếp được. Lý do được ghi vào lịch sử và khung Trao đổi.</small></div>`}
 async function postJobMsg(j,text,extra){ // đăng 1 tin vào Trao đổi của job (lý do quá hạn, giao việc…)

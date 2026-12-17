@@ -1,0 +1,19 @@
+/* ===== Hạn nhanh (17/12/2026, đề xuất 4): hàng nút Hôm nay · Mai · Thứ 6 · Thứ 2 tuần sau dưới ô hạn; dòng xem trước hạn khi gõ việc vặt ===== */
+html body:not(#_a):not(#_g):not(#_t) .qd{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 0;flex-basis:100%;width:100%}
+html body:not(#_a):not(#_g):not(#_t) .qd .qd-b{display:inline-flex;align-items:baseline;gap:5px;min-height:34px;padding:5px 11px;border-radius:999px;border:1px solid rgba(0,0,0,.1);background:#fff;color:#1D1D1F;font:inherit;font-size:13.5px;font-weight:600;line-height:1.2;box-shadow:0 1px 2px rgba(0,0,0,.05);cursor:pointer;width:auto;flex:none}
+html body:not(#_a):not(#_g):not(#_t) .qd .qd-b em{font-style:normal;font-weight:500;color:#55555B;font-size:12.5px}
+html body:not(#_a):not(#_g):not(#_t) .qd .qd-b:hover{border-color:#0A6FE0;color:#0A6FE0}
+html body:not(#_a):not(#_g):not(#_t) .qd .qd-b.on{background:#0A6FE0;border-color:#0A6FE0;color:#fff}
+html body:not(#_a):not(#_g):not(#_t) .qd .qd-b.on em{color:rgba(255,255,255,.85)}
+html.th-eport body:not(#_a):not(#_g):not(#_t) .qd .qd-b{border-radius:3px;border-color:#d6dde1;box-shadow:none}
+html.th-eport body:not(#_a):not(#_g):not(#_t) .qd .qd-b.on{background:#1872ad;border-color:#1872ad}
+html body:not(#_a):not(#_g):not(#_t) .dlrow{flex-wrap:wrap}
+html body:not(#_a):not(#_g):not(#_t) .vv-duehint{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 2px;padding:7px 12px;border-radius:12px;background:#EAF3FF;color:#0A4FA8;font-size:14px}
+html body:not(#_a):not(#_g):not(#_t) .vv-duehint[hidden]{display:none}
+html body:not(#_a):not(#_g):not(#_t) .vv-duehint .svi{width:16px;height:16px}
+html body:not(#_a):not(#_g):not(#_t) .vv-duehint button{margin-left:auto}
+html.th-eport body:not(#_a):not(#_g):not(#_t) .vv-duehint{border-radius:3px;background:#e3f0fa;color:#155f91}
+/* nút đang chọn: nền xanh chữ trắng — thắng luật nút kính / ePort */
+html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_s):not(#_u) .qd .qd-b.on{background:#0A6FE0!important;border-color:#0A6FE0!important;color:#fff!important;box-shadow:0 2px 8px rgba(10,111,224,.3)!important}
+html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_s):not(#_u) .qd .qd-b.on em{color:rgba(255,255,255,.9)!important}
+html.th-eport body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_s):not(#_u) .qd .qd-b.on{background:#1872ad!important;border-color:#1872ad!important;box-shadow:none!important}
