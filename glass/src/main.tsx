@@ -6,6 +6,8 @@ import { HeadActions, HeadTabs } from './app/Header'
 import { PhoneActions, PhoneBar } from './app/Phone'
 import { legacyToast, Toasts } from './app/Toasts'
 import { useMedia } from './app/legacy'
+import { startSlots } from './app/slots'
+import './app/Board'
 
 declare global { interface Window { toast?: unknown; SJGlass?: unknown } }
 
@@ -37,6 +39,7 @@ function boot() {
   const t = slot('sjg-toasts', (el) => document.body.append(el))
   createRoot(t).render(<Toasts />)
   window.toast = legacyToast
+  startSlots()
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot)

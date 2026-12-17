@@ -29,3 +29,9 @@
 html.sjg #toast{display:none!important}
 .sjg-dot{position:absolute;top:-7px;right:-10px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#FF3B30;color:#fff;font:700 10px/16px system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;box-shadow:0 0 0 2px #fff;pointer-events:none}
 .sjg-root{color:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+
+/* ===== Quy trình (đợt 2): nút cũ ẩn đi, nút kính bấm hộ ===== */
+html.sjg body:not(#_a):not(#_b) #content .kb-fbtn,html.sjg body:not(#_a):not(#_b) #content .kg-sw,html.sjg body:not(#_a):not(#_b) #content .kb-who,html.sjg body:not(#_a):not(#_b) #content .col-h .add{display:none!important}
+.sjg-slot{display:inline-flex;align-items:center;vertical-align:middle}
+.sjg-slot:empty{display:none}
+.sjg-slot[data-sjg=who]{margin-left:auto}

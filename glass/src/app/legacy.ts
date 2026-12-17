@@ -49,7 +49,8 @@ let raf = 0
 function refresh() {
   raf = 0
   const s = read(); const k = JSON.stringify(s)
-  if (k !== cache) { cache = k; snap = s; subs.forEach((f) => f()) }
+  if (k !== cache) { cache = k; snap = s }
+  subs.forEach((f) => f())
 }
 function watch() {
   if (mo) return
@@ -67,4 +68,19 @@ export const pressSpace = (v: string) => press(`#space [data-space="${v}"]`)
 
 export function useMedia(q: string) {
   return useSyncExternalStore((f) => { const m = matchMedia(q); m.addEventListener('change', f); return () => m.removeEventListener('change', f) }, () => matchMedia(q).matches)
+}
+
+/** đọc một mẩu trạng thái từ DOM cũ, cập nhật mỗi khi trang đổi (so sánh JSON để khỏi vẽ lại thừa) */
+import { useEffect, useRef, useState } from 'react'
+export function useDom<T>(read: () => T): T {
+  const [v, setV] = useState<T>(read)
+  const r = useRef(read); r.current = read
+  const last = useRef(JSON.stringify(v))
+  useEffect(() => {
+    watch()
+    const f = () => { const n = r.current(); const k = JSON.stringify(n); if (k !== last.current) { last.current = k; setV(n) } }
+    subs.add(f); f()
+    return () => { subs.delete(f) }
+  }, [])
+  return v
 }
