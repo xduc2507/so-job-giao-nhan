@@ -233,6 +233,7 @@
         : `<p>Bản dùng thử trên GitHub Pages. Dữ liệu chỉ nằm <b>trong trình duyệt này</b>: máy khác, trình duyệt khác sẽ thấy sổ trống. Nhớ sao lưu thường xuyên.</p>`}
       
       <h2 style="margin-top:14px">Giao diện</h2><div class="chips2 sj-ui" role="group" aria-label="Chọn giao diện">${[["glass","Liquid Glass"],["eport","ePort Cảng Đà Nẵng"]].map(([v, l]) => `<button type="button" data-ui-set="${v}" class="${(window.SJ_UI || "glass") === v ? "on" : ""}" aria-pressed="${(window.SJ_UI || "glass") === v}">${l}</button>`).join("")}</div><p class="note" style="margin-top:4px">Chỉ đổi trên máy này. Bấm chọn là app tải lại ngay.</p>
+      ${(window.SJ_UI || "glass") === "glass" ? `<h2 style="margin-top:14px">Kính</h2><div class="chips2 sj-kinh" role="group" aria-label="Độ trong của kính">${[["trong","Trong"],["duc","Đục (dễ đọc hơn)"]].map(([v, l]) => `<button type="button" data-kinh-set="${v}" class="${(window.SJ_KINH || "trong") === v ? "on" : ""}" aria-pressed="${(window.SJ_KINH || "trong") === v}">${l}</button>`).join("")}</div><p class="note" style="margin-top:4px">Đục: nền phẳng, các tấm thành trắng đặc, chữ rõ hơn khi màn hình chói. Chỉ đổi trên máy này.</p>` : ""}
       ${FB && ROLE === "owner" ? `<h2 style="margin-top:14px">Tình trạng máy chủ</h2><div id="sj-health" class="note">Đang hỏi máy chủ…</div>` : ""}
       ${FB && ROLE === "owner" ? `<h2 style="margin-top:14px">Lỗi trên máy mọi người</h2><div id="sj-errs" class="note er-box">Đang tải…</div>` : ""}
       ${FB && ROLE === "owner" ? `<h2 style="margin-top:14px">Ngày nghỉ lễ, Tết của hải quan</h2><div id="sj-holi" class="note stall holi"></div>` : ""}
@@ -258,6 +259,7 @@
     const msg = (t, err) => { const n = $("#sj-msg", d); n.textContent = t; n.className = "note" + (err ? " err" : ""); };
     const close = () => { d.remove(); settingsOpen = false; };
     $("#sj-close", d).onclick = close;
+    d.querySelectorAll("[data-kinh-set]").forEach(b => b.onclick = () => { const v = b.dataset.kinhSet; try { localStorage.setItem("sojob.kinh", v); } catch (e) { } window.SJ_KINH = v; document.documentElement.classList.toggle("kinh-duc", v === "duc"); d.querySelectorAll("[data-kinh-set]").forEach(x => { const on = x.dataset.kinhSet === v; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); });
     d.querySelectorAll("[data-ui-set]").forEach(b => b.onclick = () => { const v = b.dataset.uiSet; if (v === (window.SJ_UI || "glass")) return; try { localStorage.setItem("sojob.giaodien", v); } catch (e) { } const u = new URL(location.href); u.searchParams.delete("ui"); location.replace(u.href); });
     d.querySelectorAll("[data-big-set]").forEach(b => b.onclick = () => { const v = window.sojobBig ? window.sojobBig(b.dataset.bigSet === "1") : false; d.querySelectorAll("[data-big-set]").forEach(x => { const on = (x.dataset.bigSet === "1") === v; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); });
     { const mt = $("#sj-msgtpl", d); if (mt) { if (window.sojobMsgTpl) window.sojobMsgTpl(mt); else mt.textContent = "Mở sổ xong mới sửa được."; } }

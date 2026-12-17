@@ -1,0 +1,12 @@
+/* ===== Kính: Trong / Đục (17/12/2026, báo cáo xu hướng giao diện, đề xuất 3). Cài đặt → Kính, nhớ trên từng máy.
+   Đục = giữ nguyên bố cục, màu bước, bo góc, ống kính; chỉ bỏ nền loang và cho mọi tấm có chữ thành trắng đặc, không làm mờ phía sau,
+   để ngồi gần cửa sổ / màn hình chói vẫn đọc rõ. Máy bật Giảm độ trong suốt / Tăng tương phản mà chưa chọn thì tự Đục. Chỉ áp cho Liquid Glass. ===== */
+html.sjg.kinh-duc body:not(#_a):not(#_g):not(#_l):not(#_q):not(#_d){background:#F1F3F7!important}
+html.sjg.kinh-duc body.space-mine:not(#_a):not(#_g):not(#_l):not(#_q):not(#_d){background:#F4F1F9!important}
+html.sjg.kinh-duc body:not(#_a):not(#_g):not(#_l):not(#_q):not(#_d) header.top:not(#_m){background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 1px 0 rgba(0,0,0,.1)!important}
+html.sjg.kinh-duc body.space-mine:not(#_a):not(#_g):not(#_l):not(#_q):not(#_d) header.top:not(#_m){background:#FBF8FF!important}
+html.sjg.kinh-duc body:not(#_a):not(#_g):not(#_l):not(#_q):not(#_d) #main .kb-head{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.sjg.kinh-duc body:not(#_a):not(#_g):not(#_l):not(#_q):not(#_d) .modal:not([hidden]),html.sjg.kinh-duc body:not(#_a):not(#_g):not(#_l):not(#_q):not(#_d) #toast{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.sjg.kinh-duc body:not(#_a):not(#_g):not(#_l):not(#_q):not(#_d) .modal .sheet,html.sjg.kinh-duc body:not(#_a):not(#_g):not(#_l):not(#_q):not(#_d) #npanel,html.sjg.kinh-duc body:not(#_a):not(#_g):not(#_l):not(#_q):not(#_d) #toast,html.sjg.kinh-duc body:not(#_a):not(#_g):not(#_l):not(#_q):not(#_d) .tmenu,html.sjg.kinh-duc body:not(#_a):not(#_g):not(#_l):not(#_q):not(#_d) .kmenu{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.sjg.kinh-duc body:not(#_a):not(#_g):not(#_l):not(#_q):not(#_d) .kb .kc:not(#_k):not(#_r):not(#_z) .kn{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.sjg.kinh-duc body:not(#_a):not(#_g):not(#_l):not(#_q):not(#_d) .kb>.col:not(#_c):not(#_d){background:color-mix(in srgb,var(--c) 9%,#fff)!important}

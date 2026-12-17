@@ -307,10 +307,17 @@ function notifItems(){
   return out.filter(x=>x.g!=="soon").concat(so)}
 let nOpen=false,nTab="all",nMore=new Set();
 const nRed=items=>items.filter(x=>x.g==="act"||x.g==="apv"||x.g==="tag").length;
+/* Số trên icon app (17/12/2026, báo cáo xu hướng giao diện: "liếc là biết", giống Zalo): số lô Gấp hôm nay (như dải Hôm nay) + tin @ nhắc mình chưa xem.
+   Chỉ tính Sổ chung (đang ở Việc riêng thì giữ số cũ). iPhone: chỉ hiện khi app đã thêm vào màn hình chính và bật thông báo; máy không hỗ trợ thì bỏ qua. */
+let sjBadgeN=-1;
+function sjBadge(){try{if(!("setAppBadge" in navigator)||!S.loaded||!team()||mineOn())return;
+  const g=((tdBoardSets().find(x=>x[0]==="bad")||[])[2]||new Set()).size,t=typeof mnUnread==="function"?mnUnread().length:0,n=g+t;
+  if(n===sjBadgeN)return;sjBadgeN=n;(n?navigator.setAppBadge(n):navigator.clearAppBadge()).catch(()=>{})}catch(e){}}
 let nbPrev=null;
 function nbellPaint(){
   const b=$("#nbell");if(!b)return;b.hidden=!team();const items=notifItems(),n=nRed(items),m=items.some(x=>x.g==="msg"),c=$("#nbN");
   if(c){c.hidden=!n;c.textContent=n>99?"99+":n}
+  sjBadge();
   if(nbPrev!=null&&n>nbPrev)symFx(b.querySelector("svg,i"),"sym-bounce");nbPrev=n; // chuông nảy một lần khi có thêm việc / tin
   let d=b.querySelector(".nbdot");if(!d){d=document.createElement("span");d.className="nbdot";b.appendChild(d)}d.hidden=!m;
   b.setAttribute("aria-label",n?`Thông báo: ${n} việc cần xử lý${m?", có tin nhắn mới":""}`:m?"Thông báo: có tin nhắn mới":"Thông báo: không có gì mới");

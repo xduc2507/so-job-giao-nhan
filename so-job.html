@@ -24,7 +24,9 @@ setTimeout(function(){try{if(!window.sjErrN)return;var c=document.getElementById
    ePort: không gắn nhãn ios / mac / lg / sjg nên toàn bộ lớp iOS, macOS, kính tắt tận gốc; chạy trên lớp gốc ePort + 99o-eport.css + icon Font Awesome 4.7 */
 window.SJ_UI=(function(){var v="glass";try{var q=location.search.match(/[?&]ui=(glass|eport)/);if(q)localStorage.setItem("sojob.giaodien",q[1]);v=localStorage.getItem("sojob.giaodien")==="eport"?"eport":"glass"}catch(e){}return v})();
 if(window.SJ_UI==="eport"){document.documentElement.classList.add("th-eport");["https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css","https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap"].forEach(function(u){var l=document.createElement("link");l.rel="stylesheet";l.href=u;document.head.appendChild(l)})}
-if(window.SJ_UI!=="eport")document.documentElement.classList.add("ios");try{localStorage.removeItem("sojob.ios2");localStorage.removeItem("sojob.desk")}catch(e){} /* giao diện iOS là giao diện duy nhất (12/2026: bỏ ?ios=0 và kiểu app máy tính cũ) */
+if(window.SJ_UI!=="eport")document.documentElement.classList.add("ios");
+/* Kính Trong / Đục (Cài đặt → Kính, nhớ trên từng máy). Chưa chọn: máy bật Giảm độ trong suốt / Tăng tương phản thì Đục */
+(function(){var k="";try{k=localStorage.getItem("sojob.kinh")||""}catch(e){}if(!k)try{k=matchMedia("(prefers-reduced-transparency: reduce),(prefers-contrast: more)").matches?"duc":"trong"}catch(e){k="trong"}window.SJ_KINH=k;if(k==="duc")document.documentElement.classList.add("kinh-duc")})();try{localStorage.removeItem("sojob.ios2");localStorage.removeItem("sojob.desk")}catch(e){} /* giao diện iOS là giao diện duy nhất (12/2026: bỏ ?ios=0 và kiểu app máy tính cũ) */
 try{localStorage.removeItem("sojob.may")}catch(e){} /* đã gỡ giao diện Mây (12/2026) */
 /* giao diện macOS (mặc định): ?mac=0 tắt, ?mac=1 bật lại (nhớ trên máy) */
 (function(){var h=document.documentElement,on=true;try{localStorage.removeItem("sojob.gon");var q=location.search.match(/[?&]mac=([01])/);if(q)localStorage.setItem("sojob.mac",q[1]);on=localStorage.getItem("sojob.mac")!=="0"}catch(e){}if(on&&h.classList.contains("ios"))h.classList.add("mac");var lg=true;try{var r=location.search.match(/[?&]lg=([01])/);if(r)localStorage.setItem("sojob.lg",r[1]);lg=localStorage.getItem("sojob.lg")!=="0"}catch(e){}if(lg&&h.classList.contains("mac"))h.classList.add("lg");try{localStorage.removeItem("sojob.th")}catch(e){}})();</script>
@@ -4043,6 +4045,27 @@ html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #toast{border-radius:3px!
   html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .tabs button{padding:8px 12px 6px!important;font-size:14px!important;min-height:52px}
   html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc{border-left-width:5px!important}
 }
+/* ===== Nút "Sang <bước kế> →" trên thẻ lô (17/12/2026, báo cáo xu hướng giao diện, đề xuất 1): ghi rõ lô sẽ sang bước nào,
+   chấm màu của bước đích (cùng màu cột bước đó). Thẻ hẹp thì nút xuống dòng riêng, không cắt chữ. ===== */
+.kc .kn{white-space:nowrap}
+.kc .asgl{flex-wrap:wrap;row-gap:6px}
+.kn .kn-d{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;flex:none;background:#8E8E93;box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}
+.kn .kd0{background:#0066D6}.kn .kd1{background:#FF9500}.kn .kd2{background:#32ADE6}.kn .kd3{background:#AF52DE}.kn .kd4{background:#5856D6}.kn .kd5{background:#FF2D55}
+.kn .kd6{background:#FF6B22}.kn .kd7{background:#E6B800}.kn .kd8{background:#00C7BE}.kn .kd9{background:#A2845E}.kn .kd10{background:#8E8E93}.kn .kd11{background:#34C759}
+html.th-eport .kn .kd0{background:#1c84c6}html.th-eport .kn .kd1{background:#f8ac59}html.th-eport .kn .kd2{background:#23c6c8}html.th-eport .kn .kd3{background:#9b59b6}html.th-eport .kn .kd4{background:#3f51b5}html.th-eport .kn .kd5{background:#ed5565}
+html.th-eport .kn .kd6{background:#f0732d}html.th-eport .kn .kd7{background:#d4a20b}html.th-eport .kn .kd8{background:#059494}html.th-eport .kn .kd9{background:#8d6e63}html.th-eport .kn .kd10{background:#888c90}html.th-eport .kn .kd11{background:#1ab394}
+/* ===== Kính: Trong / Đục (17/12/2026, báo cáo xu hướng giao diện, đề xuất 3). Cài đặt → Kính, nhớ trên từng máy.
+   Đục = giữ nguyên bố cục, màu bước, bo góc, ống kính; chỉ bỏ nền loang và cho mọi tấm có chữ thành trắng đặc, không làm mờ phía sau,
+   để ngồi gần cửa sổ / màn hình chói vẫn đọc rõ. Máy bật Giảm độ trong suốt / Tăng tương phản mà chưa chọn thì tự Đục. Chỉ áp cho Liquid Glass. ===== */
+html.sjg.kinh-duc body:not(#_a):not(#_g):not(#_l):not(#_q):not(#_d){background:#F1F3F7!important}
+html.sjg.kinh-duc body.space-mine:not(#_a):not(#_g):not(#_l):not(#_q):not(#_d){background:#F4F1F9!important}
+html.sjg.kinh-duc body:not(#_a):not(#_g):not(#_l):not(#_q):not(#_d) header.top:not(#_m){background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 1px 0 rgba(0,0,0,.1)!important}
+html.sjg.kinh-duc body.space-mine:not(#_a):not(#_g):not(#_l):not(#_q):not(#_d) header.top:not(#_m){background:#FBF8FF!important}
+html.sjg.kinh-duc body:not(#_a):not(#_g):not(#_l):not(#_q):not(#_d) #main .kb-head{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.sjg.kinh-duc body:not(#_a):not(#_g):not(#_l):not(#_q):not(#_d) .modal:not([hidden]),html.sjg.kinh-duc body:not(#_a):not(#_g):not(#_l):not(#_q):not(#_d) #toast{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.sjg.kinh-duc body:not(#_a):not(#_g):not(#_l):not(#_q):not(#_d) .modal .sheet,html.sjg.kinh-duc body:not(#_a):not(#_g):not(#_l):not(#_q):not(#_d) #npanel,html.sjg.kinh-duc body:not(#_a):not(#_g):not(#_l):not(#_q):not(#_d) #toast,html.sjg.kinh-duc body:not(#_a):not(#_g):not(#_l):not(#_q):not(#_d) .tmenu,html.sjg.kinh-duc body:not(#_a):not(#_g):not(#_l):not(#_q):not(#_d) .kmenu{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.sjg.kinh-duc body:not(#_a):not(#_g):not(#_l):not(#_q):not(#_d) .kb .kc:not(#_k):not(#_r):not(#_z) .kn{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.sjg.kinh-duc body:not(#_a):not(#_g):not(#_l):not(#_q):not(#_d) .kb>.col:not(#_c):not(#_d){background:color-mix(in srgb,var(--c) 9%,#fff)!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgf" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="b"/><feDisplacementMap in="SourceGraphic" in2="b" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -4648,7 +4671,7 @@ function kanbanCardG(j){
     ${warn?`<span class="kg-wr" title="${esc(warn)}">${svi("warn")}${esc(warn)}</span>`:""}
     <span class="kg-ms">${msRow(j)}${jStepper(j)}</span>
     <span class="ft"><span class="av" style="background:${avColor(who)}" aria-hidden="true">${esc(initials(who))}</span><span class="who" title="${esc([j.fwd,j.company].filter(Boolean).join(" · ")||who)}">${esc(who)}${coS?`<i class="co"> · ${esc(coS)}</i>`:""}</span></span>
-    <span class="kg-3">${asgChip(j,true)}${tt}${dn?`<span class="due-l ${dn.cls}" title="${dn.k==="ktcn"?"":"Hạn cont gần nhất: "}${esc(dn.text)}${dn.fee?" · ước "+feeShort(dn.fee)+" phí lưu ("+contN(j)+" cont × "+fmt(num(j.demRate),"VND")+" đ/ngày)":""}">${svi("alarm")}${esc(dn.short.replace(/^(Lưu bãi|Trả rỗng|Cut-off) /,(m,a)=>({"Lưu bãi":"LB ","Trả rỗng":"TR ","Cut-off":"CO "})[a]))}${dn.fee?` <b class="due-fee">≈${esc(feeShort(dn.fee).replace(" triệu","tr").replace(" nghìn","k"))}</b>`:""}</span>`:""}${nx?`<button type="button" class="kn" data-knext="${esc(j.id)}" title="Chuyển sang ${esc(nx)}" aria-label="Chuyển ${esc(j.code)} sang bước ${esc(nx)}">Tiếp ${svi("right")}</button>`:""}</span>
+    <span class="kg-3">${asgChip(j,true)}${tt}${dn?`<span class="due-l ${dn.cls}" title="${dn.k==="ktcn"?"":"Hạn cont gần nhất: "}${esc(dn.text)}${dn.fee?" · ước "+feeShort(dn.fee)+" phí lưu ("+contN(j)+" cont × "+fmt(num(j.demRate),"VND")+" đ/ngày)":""}">${svi("alarm")}${esc(dn.short.replace(/^(Lưu bãi|Trả rỗng|Cut-off) /,(m,a)=>({"Lưu bãi":"LB ","Trả rỗng":"TR ","Cut-off":"CO "})[a]))}${dn.fee?` <b class="due-fee">≈${esc(feeShort(dn.fee).replace(" triệu","tr").replace(" nghìn","k"))}</b>`:""}</span>`:""}${nx?`<button type="button" class="kn" data-knext="${esc(j.id)}" title="Chuyển sang ${esc(nx)}" aria-label="Chuyển ${esc(j.code)} sang bước ${esc(nx)}"><i class="kn-d kd${stIdx(nx)}" aria-hidden="true"></i>Sang ${esc(SHORT[nx]||nx)} ${svi("right")}</button>`:""}</span>
   </div>`}
 function kanbanCard(j){
   if(S.kgon&&j.status!==DONE)return kanbanCardG(j);
@@ -4674,7 +4697,7 @@ function kanbanCard(j){
     ${j.blocker&&isOpen(j.status)&&!(lateState(j)&&j.lateAck&&j.blocker===j.lateAck.reason)?`<span class="note-b" title="${esc(j.blocker)}">${svi("warn")}${esc(j.blocker)}</span>`:""}
     ${all&&!team()?`<span class="pg" title="Việc xong ${done}/${all}"><i style="width:${Math.round(done/all*100)}%"></i></span>`:""}
     <span class="ft"><span class="av" style="background:${avColor(who)}" aria-hidden="true">${esc(initials(who))}</span><span class="who" title="${esc([j.fwd,j.company].filter(Boolean).join(" · ")||who)}">${esc(who)}${coS?`<i class="co"> · ${esc(coS)}</i>`:""}</span></span>
-    <span class="asgl">${asgChip(j,true)}${timeTag(j)}${canEdit()&&nextStage(j)?`<button type="button" class="kn" data-knext="${esc(j.id)}" title="Chuyển sang ${esc(nextStage(j))}" aria-label="Chuyển ${esc(j.code)} sang bước ${esc(nextStage(j))}">Tiếp ${svi("right")}</button>`:""}</span>
+    <span class="asgl">${asgChip(j,true)}${timeTag(j)}${canEdit()&&nextStage(j)?`<button type="button" class="kn" data-knext="${esc(j.id)}" title="Chuyển sang ${esc(nextStage(j))}" aria-label="Chuyển ${esc(j.code)} sang bước ${esc(nextStage(j))}"><i class="kn-d kd${stIdx(nextStage(j))}" aria-hidden="true"></i>Sang ${esc(SHORT[nextStage(j)]||nextStage(j))} ${svi("right")}</button>`:""}</span>
   </div>`;
 }
 const COLNAME={[DONE]:"Hoàn thành (Done)"};
@@ -8359,10 +8382,17 @@ function notifItems(){
   return out.filter(x=>x.g!=="soon").concat(so)}
 let nOpen=false,nTab="all",nMore=new Set();
 const nRed=items=>items.filter(x=>x.g==="act"||x.g==="apv"||x.g==="tag").length;
+/* Số trên icon app (17/12/2026, báo cáo xu hướng giao diện: "liếc là biết", giống Zalo): số lô Gấp hôm nay (như dải Hôm nay) + tin @ nhắc mình chưa xem.
+   Chỉ tính Sổ chung (đang ở Việc riêng thì giữ số cũ). iPhone: chỉ hiện khi app đã thêm vào màn hình chính và bật thông báo; máy không hỗ trợ thì bỏ qua. */
+let sjBadgeN=-1;
+function sjBadge(){try{if(!("setAppBadge" in navigator)||!S.loaded||!team()||mineOn())return;
+  const g=((tdBoardSets().find(x=>x[0]==="bad")||[])[2]||new Set()).size,t=typeof mnUnread==="function"?mnUnread().length:0,n=g+t;
+  if(n===sjBadgeN)return;sjBadgeN=n;(n?navigator.setAppBadge(n):navigator.clearAppBadge()).catch(()=>{})}catch(e){}}
 let nbPrev=null;
 function nbellPaint(){
   const b=$("#nbell");if(!b)return;b.hidden=!team();const items=notifItems(),n=nRed(items),m=items.some(x=>x.g==="msg"),c=$("#nbN");
   if(c){c.hidden=!n;c.textContent=n>99?"99+":n}
+  sjBadge();
   if(nbPrev!=null&&n>nbPrev)symFx(b.querySelector("svg,i"),"sym-bounce");nbPrev=n; // chuông nảy một lần khi có thêm việc / tin
   let d=b.querySelector(".nbdot");if(!d){d=document.createElement("span");d.className="nbdot";b.appendChild(d)}d.hidden=!m;
   b.setAttribute("aria-label",n?`Thông báo: ${n} việc cần xử lý${m?", có tin nhắn mới":""}`:m?"Thông báo: có tin nhắn mới":"Thông báo: không có gì mới");
@@ -8462,7 +8492,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-17t";
+const APP_VER="2026-12-17u";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)

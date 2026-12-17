@@ -54,3 +54,7 @@ html.sjg body:not(#_a) [data-sjg-up]:not(#_b):not(#_c){display:none!important}
 html.sjg .sjg-slot[data-sjg=tdb]{display:contents}
 html.sjg #main .tdb:has(>.sjg-slot[data-sjg=tdb]:not(:empty))>button,html.sjg #main .tdb:has(>.sjg-slot[data-sjg=tdb]:not(:empty))>.tdb-sp{display:none!important}
 .sjg-tdb svg{width:16px;height:16px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* Kính Đục (Cài đặt → Kính): tấm kính trắng trong mờ thành trắng đặc (chỉ lớp bg-white/… thật, không đụng dark:bg-white/… của rãnh tab), thanh tab dưới điện thoại không làm mờ phía sau (99q-kinh-duc.css lo phần còn lại) */
+html.kinh-duc .sjg-root :is([class^="bg-white/"],[class*=" bg-white/"]){background-color:#fff!important}
+html.kinh-duc #sjg-bar,html.kinh-duc #sjg-bar *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}

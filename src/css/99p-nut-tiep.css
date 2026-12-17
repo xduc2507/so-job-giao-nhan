@@ -1,0 +1,9 @@
+/* ===== Nút "Sang <bước kế> →" trên thẻ lô (17/12/2026, báo cáo xu hướng giao diện, đề xuất 1): ghi rõ lô sẽ sang bước nào,
+   chấm màu của bước đích (cùng màu cột bước đó). Thẻ hẹp thì nút xuống dòng riêng, không cắt chữ. ===== */
+.kc .kn{white-space:nowrap}
+.kc .asgl{flex-wrap:wrap;row-gap:6px}
+.kn .kn-d{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;flex:none;background:#8E8E93;box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}
+.kn .kd0{background:#0066D6}.kn .kd1{background:#FF9500}.kn .kd2{background:#32ADE6}.kn .kd3{background:#AF52DE}.kn .kd4{background:#5856D6}.kn .kd5{background:#FF2D55}
+.kn .kd6{background:#FF6B22}.kn .kd7{background:#E6B800}.kn .kd8{background:#00C7BE}.kn .kd9{background:#A2845E}.kn .kd10{background:#8E8E93}.kn .kd11{background:#34C759}
+html.th-eport .kn .kd0{background:#1c84c6}html.th-eport .kn .kd1{background:#f8ac59}html.th-eport .kn .kd2{background:#23c6c8}html.th-eport .kn .kd3{background:#9b59b6}html.th-eport .kn .kd4{background:#3f51b5}html.th-eport .kn .kd5{background:#ed5565}
+html.th-eport .kn .kd6{background:#f0732d}html.th-eport .kn .kd7{background:#d4a20b}html.th-eport .kn .kd8{background:#059494}html.th-eport .kn .kd9{background:#8d6e63}html.th-eport .kn .kd10{background:#888c90}html.th-eport .kn .kd11{background:#1ab394}
