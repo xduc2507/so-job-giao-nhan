@@ -46,5 +46,6 @@ html.sjg body:not(#_a):not(#_b) #detail nav.dnav:has(>.sjg-slot>*)::after{displa
 /* ===== Các màn còn lại (đợt 4): nút cũ đã có bản kính thì ẩn ===== */
 html.sjg body:not(#_a) [data-sjg-up]:not(#_b):not(#_c){display:none!important}
 .sjg-host{display:inline-flex;align-items:center;vertical-align:middle}
+.sjg-host:has(>[data-slot=segmented-control]){max-width:100%;overflow-x:auto;scrollbar-width:none}
 .sjg-host .sjg-up svg,.sjg-host [data-slot=segmented-control-item] svg{width:16px;height:16px;flex:0 0 auto}
 .sjg-host .sjg-up svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}

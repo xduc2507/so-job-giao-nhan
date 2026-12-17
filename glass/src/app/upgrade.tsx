@@ -8,6 +8,9 @@ import { useDom } from './legacy'
 type Kind = 'primary' | 'plain' | 'seg'
 const RULES: [string, Kind][] = [
   ['.vv-seg', 'seg'],
+  ['.sm-mode', 'seg'],
+  ['.np-seg', 'seg'],
+  ['.sm-fw:not(:has(>button:nth-child(6)))', 'seg'],
   ['#content button.primary:not(.kc *):not(.sjg-root *)', 'primary'],
   ['.overlay button.primary:not(.sjg-root *)', 'primary'],
   ['.modal .mrow>button.primary', 'primary'],
@@ -38,7 +41,7 @@ function UpSeg({ el }: { el: HTMLElement }) {
       size="sm"
       value={s.on}
       onValueChange={(v) => el.querySelectorAll<HTMLButtonElement>(':scope>button')[+v]?.click()}
-      options={s.o.map((o) => ({ value: o.value, 'aria-label': o.label, label: <span className="inline-flex items-center gap-1.5 [&_em]:not-italic [&_em]:opacity-60" dangerouslySetInnerHTML={{ __html: o.h }} /> }))}
+      options={s.o.map((o) => ({ value: o.value, 'aria-label': o.label, label: <span className="inline-flex items-center gap-1.5 [&_em]:not-italic [&_em]:opacity-60 [&_b]:ml-0.5 [&_b]:opacity-60 [&_i]:not-italic [&_i]:min-w-[18px] [&_i]:h-[18px] [&_i]:px-1 [&_i]:rounded-full [&_i]:bg-[#E0242E] [&_i]:text-white [&_i]:text-[11px] [&_i]:leading-[18px] [&_i]:text-center [&_i]:font-bold" dangerouslySetInnerHTML={{ __html: o.h }} /> }))}
     />
   )
 }
