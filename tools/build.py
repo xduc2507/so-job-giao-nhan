@@ -296,7 +296,7 @@ def _scope_sel(sel):
     res = []
     for one in out:
         t = one.strip()
-        if not t or t in ("from", "to") or re.fullmatch(r"[\d.]+%", t):
+        if not t or t in ("from", "to") or re.fullmatch(r"[\d.]+%", t) or re.search(r"\.fa(-[\w-]+)?\b", t):  # icon chữ (Font Awesome) dùng được cả trong nút kính
             res.append(one); continue
         m = re.search(r"::?(before|after|placeholder|selection|marker|backdrop|-webkit-[\w-]+|-moz-[\w-]+|first-line|first-letter|file-selector-button)(\([^)]*\))?\s*$", t)
         if m and (m.group(0).startswith("::") or m.group(1) in ("before", "after", "first-line", "first-letter")):

@@ -42,3 +42,9 @@ html.sjg body:not(#_a):not(#_b) #detail nav.dnav:has(>.sjg-slot>*){display:flex;
 html.sjg body:not(#_a):not(#_b) #detail nav.dnav:has(>.sjg-slot>*)::after{display:none!important}
 #detail nav.dnav>.sjg-slot{flex:0 0 auto;padding:2px 0}
 @media (max-width:600px){#detail nav.dnav>.sjg-slot [data-slot=segmented-control-item]{padding-inline:10px}}
+
+/* ===== Các màn còn lại (đợt 4): nút cũ đã có bản kính thì ẩn ===== */
+html.sjg body:not(#_a) [data-sjg-up]:not(#_b):not(#_c){display:none!important}
+.sjg-host{display:inline-flex;align-items:center;vertical-align:middle}
+.sjg-host .sjg-up svg,.sjg-host [data-slot=segmented-control-item] svg{width:16px;height:16px;flex:0 0 auto}
+.sjg-host .sjg-up svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}

@@ -7,6 +7,7 @@ import { PhoneActions, PhoneBar } from './app/Phone'
 import { legacyToast, Toasts } from './app/Toasts'
 import { useMedia } from './app/legacy'
 import { startSlots } from './app/slots'
+import { startUpgrade } from './app/upgrade'
 import './app/Board'
 import './app/Detail'
 
@@ -41,6 +42,7 @@ function boot() {
   createRoot(t).render(<Toasts />)
   window.toast = legacyToast
   startSlots()
+  startUpgrade()
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot)
