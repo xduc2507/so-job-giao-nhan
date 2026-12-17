@@ -35,3 +35,10 @@ html.sjg body:not(#_a):not(#_b) #content .kb-fbtn,html.sjg body:not(#_a):not(#_b
 .sjg-slot{display:inline-flex;align-items:center;vertical-align:middle}
 .sjg-slot:empty{display:none}
 .sjg-slot[data-sjg=who]{margin-left:auto}
+
+/* ===== Phiếu lô (đợt 3) ===== */
+html.sjg body:not(#_a):not(#_b) #detail nav.dnav:has(>.sjg-slot>*)>button,html.sjg body:not(#_a):not(#_b) #detail .d-head .l2:has(>.sjg-slot>*)>button[data-act],html.sjg body:not(#_a):not(#_b) #detail .d-head .acts:has(>.sjg-slot>*)>button[data-act=stpop]{display:none!important}
+html.sjg body:not(#_a):not(#_b) #detail nav.dnav:has(>.sjg-slot>*){display:flex;justify-content:safe center;padding-inline:8px!important;background:transparent!important;box-shadow:none!important;border:0!important;overflow-x:auto;scrollbar-width:none}
+html.sjg body:not(#_a):not(#_b) #detail nav.dnav:has(>.sjg-slot>*)::after{display:none!important}
+#detail nav.dnav>.sjg-slot{flex:0 0 auto;padding:2px 0}
+@media (max-width:600px){#detail nav.dnav>.sjg-slot [data-slot=segmented-control-item]{padding-inline:10px}}

@@ -8,6 +8,7 @@ import { legacyToast, Toasts } from './app/Toasts'
 import { useMedia } from './app/legacy'
 import { startSlots } from './app/slots'
 import './app/Board'
+import './app/Detail'
 
 declare global { interface Window { toast?: unknown; SJGlass?: unknown } }
 
