@@ -365,3 +365,15 @@ Chỉ nhắc khi chủ sổ hỏi "làm gì tiếp".
    2. Chụp ảnh gửi chủ sổ và **chờ "Đẩy lên"**.
    3. Dựng đầy đủ, đẩy lên, kiểm tra `APP_VER` trên opsdad.net.
    4. Báo chủ sổ bằng tiếng Việt: đã làm gì, cách dùng, cái gì chưa kiểm chứng.
+
+## 10. Spec Kit (cài ngày 17/12)
+
+- Dự án dùng [github/spec-kit](https://github.com/github/spec-kit) v1.5.1. **Bộ nguyên tắc dự án** ở `.specify/memory/constitution.md` đứng trên mọi hướng dẫn khác, kể cả file này.
+- Các lệnh `/speckit-…` cho Claude nằm trong `.claude/skills/`, thư mục này **không lên GitHub**. Máy mới phải cài lại:
+  ```sh
+  pip install --user uv
+  uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v1.5.1
+  specify init --here --force --non-interactive --integration claude --script sh
+  ```
+  Lệnh `init` không xoá bộ nguyên tắc đã có. Xem lại `git diff` sau khi chạy.
+- Tính năng lớn: `/speckit-specify` → `/speckit-plan` → `/speckit-tasks` → `/speckit-implement`, và vẫn chờ chủ sổ duyệt kế hoạch và duyệt trước khi đẩy.
