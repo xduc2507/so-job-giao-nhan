@@ -1,0 +1,262 @@
+/* ===== Giao diện ePort Cảng Đà Nẵng — bản tinh chỉnh (17/12/2026, chủ sổ: "chỉnh lại giao diện ePort, thô quá") =====
+   Chọn ở Cài đặt → Giao diện. Khi chọn, trang KHÔNG gắn nhãn ios / mac / lg / sjg nên lớp iOS, macOS, kính tắt hết; còn lại lớp gốc + file này.
+   Icon: Font Awesome 4.7 (svi() trả về <i class="fa">).
+   Nhận diện lấy từ trang ePort thật (eport.danangport.com): chữ Montserrat; chỉ HAI màu thương hiệu — xanh navy #015198 và vàng kim #E9B356
+   (mục đang chọn gạch chân vàng, tiêu đề navy có gạch vàng ngắn, nút chính navy bo 4px, ô nhập viền #ced4da kiểu Bootstrap 4).
+   Bản trước thô vì: trộn 4–5 màu nút (xanh nhạt, xanh lá, xanh ngọc, cam), khối tô đặc nặng (thanh tiêu đề mục, số đếm hộp xám),
+   viền dày ở mọi nút, chữ to nhỏ lộn xộn. Bản này: nền sáng, viền mảnh, tô đặc chỉ dành cho nút chính và mục đang chọn.
+   Giữ luật của chủ sổ: cột Quy trình mỗi bước một màu; thẻ trễ / quá hạn đỏ cả thẻ; chữ to vừa cho người lớn tuổi. */
+html.th-eport{--bg:#f4f6f9;--surface:#fff;--surface-2:#f8f9fb;--ink:#212529;--muted:#5f6670;--line:#dee2e6;--accent:#015198;--accent-ink:#fff;--accent-soft:#e8f0f8;
+  --ok:#1e7e34;--ok-soft:#e6f4ea;--warn:#b26a00;--warn-soft:#fdf3e1;--bad:#c62828;--bad-soft:#fdecec;--info:#015198;--info-soft:#e8f0f8;--violet:#015198;--violet-soft:#e8f0f8;
+  --ep-nav:#015198;--ep-nav2:#013d73;--ep-navs:#e8f0f8;--ep-gold:#E9B356;--ep-gold2:#d49a35;--ep-golds:#fdf5e6;--ep-blue:#015198;--ep-red:#c62828;--ep-green:#1e7e34;
+  --ep-line:#dee2e6;--ep-line2:#ced4da;--ep-h:#1f2d3d;--ep-sh:0 1px 2px rgba(16,40,72,.06),0 1px 1px rgba(16,40,72,.04)}
+P{background:var(--bg)!important;color:var(--ink)!important;font-family:Montserrat,"Segoe UI",Arial,sans-serif!important;-webkit-font-smoothing:antialiased}
+P :is(button,input,select,textarea,.btn){font-family:inherit!important}
+P :is(b,strong,h1,h2,h3,h4){font-weight:600}
+/* Montserrat rộng hơn chữ cũ: khít lại một chút để tên cột, tên lô không xuống dòng thừa */
+P{letter-spacing:-.012em}
+P .kb>.col .col-h .nm{font-size:13.5px!important;letter-spacing:-.02em}
+/* icon đứng liền chữ trong nút (Nhắc tôi, Báo khách, Gấp…) thì chừa khoảng */
+P :is(button,a,label,span,b,h3,h2,em)>i.sfa:not(:only-child):not(:last-child){margin-right:.42em!important}
+P :is(button,a)>i.sfa:last-child:not(:only-child){margin-left:.35em!important}
+/* icon Việc vặt (fa-note không có trong Font Awesome 4.7) */
+P .fa-note::before{content:"\f24a"}
+/* nút "← Quy trình" trong phiếu: nhẹ như liên kết */
+P #detail button.back{background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;color:var(--ep-nav)!important;font-weight:600!important;padding-left:6px!important;padding-right:10px!important}
+P #detail button.back:hover{background:var(--ep-navs)!important}
+
+/* ---------- icon Font Awesome ---------- */
+P i.sfa{display:inline-block;width:auto!important;height:auto!important;font-size:1.05em;line-height:1;vertical-align:-.05em;margin:0;stroke:none!important;fill:currentColor!important;flex:none;text-align:center;min-width:1em}
+P .fa{font-family:FontAwesome!important;font-style:normal!important}
+P .fa::before{-webkit-mask:none!important;mask:none!important;background:none!important;width:auto!important;height:auto!important;vertical-align:baseline!important}
+
+/* ---------- thanh trên: navy, vạch vàng mảnh dưới đáy ---------- */
+P header.top{background:var(--ep-nav)!important;border:0!important;border-radius:0!important;box-shadow:inset 0 -3px 0 var(--ep-gold),0 2px 6px rgba(1,40,80,.18)!important;color:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding-bottom:3px!important}
+P header.top .brand b{color:#fff!important;font-weight:700!important;letter-spacing:.06em;text-transform:uppercase;font-size:15px!important}
+P header.top .blogo{background:#fff!important;border-radius:4px!important;padding:2px 5px!important;display:inline-flex;align-items:center}
+P header.top button:not(#btnManual):not(#btnNew){background:transparent!important;color:#fff!important;border:0!important;border-radius:4px!important;box-shadow:none!important;font-weight:500!important}
+P header.top button:not(#btnManual):not(#btnNew):hover{background:rgba(255,255,255,.12)!important}
+P header.top button :is(.svi,.fa,span){color:#fff!important}
+P header.top #btnManual,P header.top #btnNew{background:var(--ep-gold)!important;border:0!important;color:var(--ep-nav2)!important;border-radius:4px!important;box-shadow:0 1px 2px rgba(0,0,0,.15)!important;font-weight:700!important}
+P header.top #btnNew{padding:7px 14px!important}
+P header.top #btnManual:hover,P header.top #btnNew:hover{background:#f0c374!important}
+P header.top #btnManual :is(.fa,.svi,span),P header.top #btnNew :is(.fa,.svi,span){color:var(--ep-nav2)!important}
+P header.top #q{background:#fff!important;border:0!important;border-radius:4px!important;color:var(--ink)!important;box-shadow:none!important}
+P header.top #q:focus{box-shadow:0 0 0 3px rgba(233,179,86,.55)!important}
+P header.top #space{background:rgba(0,0,0,.16)!important;border:0!important;border-radius:4px!important;padding:2px!important;gap:2px!important}
+P header.top #space button{border:0!important;border-radius:3px!important;background:transparent!important;color:rgba(255,255,255,.75)!important}
+P header.top #space button.on:not(#_x):not(#_y):not(#_z){background:#fff!important;color:var(--ep-nav)!important}
+P header.top #space button.on:not(#_x):not(#_y):not(#_z) :is(.fa,.svi){color:var(--ep-nav)!important}
+P header.top .nbell .nb,P .tbadge,P .cbadge{background:var(--ep-red)!important;color:#fff!important;border:0!important;box-shadow:0 0 0 2px var(--ep-nav)!important;border-radius:10px!important;font-weight:700!important}
+P .tabs :is(.tbadge,.cbadge){box-shadow:none!important}
+P.space-mine header.top{background:#3f2a6b!important}
+
+/* ---------- thanh tab: chữ navy, mục đang chọn gạch chân vàng (như menu ePort) ---------- */
+P .tabs{background:#fff!important;border:0!important;border-bottom:1px solid var(--ep-line)!important;border-radius:0!important;box-shadow:none!important;padding:0 8px!important;gap:2px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;width:100%;box-sizing:border-box}
+P .tabs button{background:transparent!important;border:0!important;border-bottom:3px solid transparent!important;border-radius:0!important;box-shadow:none!important;color:#4a5562!important;font-weight:600!important;padding:12px 16px 9px!important;margin:0!important;min-height:46px}
+P .tabs button:hover{color:var(--ep-nav)!important;background:transparent!important;border-bottom-color:#e9ecef!important}
+P .tabs button.on{color:var(--ep-nav)!important;border-bottom-color:var(--ep-gold)!important;background:transparent!important}
+P .tabs button :is(.fa,.svi){color:inherit!important;margin-right:7px;opacity:.85}
+P .tabs button :is(.tbadge,.cbadge){position:static!important;display:inline-block;margin:0 0 0 6px!important;transform:none!important;min-width:18px;height:18px;line-height:18px!important;padding:0 5px!important;font-size:11px!important;vertical-align:1px}
+
+/* ---------- khung ---------- */
+P :is(#content.card,#prof.card,.card){border-radius:4px!important}
+P #banner>*{border-radius:4px!important}
+/* tiêu đề mục: không còn thanh xanh đặc — chữ navy in hoa, gạch vàng ngắn dưới (như tiêu đề trang ePort) */
+P .sec h3{background:linear-gradient(var(--ep-gold),var(--ep-gold)) 12px 100%/36px 2px no-repeat,#fff!important;color:var(--ep-nav)!important;border:0!important;border-bottom:1px solid var(--ep-line)!important;border-radius:4px 4px 0 0!important;padding:10px 12px 9px!important;font-size:13.5px!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.04em}
+P .sec h3 :is(.fa,.svi){color:var(--ep-nav)!important}
+P .sec h3 button:not(#_x):not(#_y){background:#fff!important;border:1px solid var(--ep-line2)!important;color:var(--ep-nav)!important;text-transform:none;letter-spacing:0;font-weight:600!important}
+P .sec h3 button:not(#_x):not(#_y) :is(.fa,.svi){color:var(--ep-nav)!important}
+P .sec h3 button:not(#_x):not(#_y):hover{background:var(--ep-navs)!important}
+
+/* ---------- nút chung: chỉ nút chính tô đặc navy; còn lại viền mảnh ---------- */
+P main button:not(.kc):not([class*="ms-"]),P .modal button,P #npanel button{border-radius:4px!important;box-shadow:none!important}
+P button.primary:not(#btnManual):not(#btnNew),P button.go:not(#btnManual){background:var(--ep-nav)!important;border:1px solid var(--ep-nav)!important;color:#fff!important;font-weight:600!important}
+P button.primary:not(#btnManual):not(#btnNew):hover,P button.go:not(#btnManual):hover{background:var(--ep-nav2)!important;border-color:var(--ep-nav2)!important}
+P button.primary:not(#btnManual):not(#btnNew) :is(.fa,.svi),P button.go:not(#btnManual) :is(.fa,.svi){color:#fff!important}
+P :is(main,.modal) button.danger{background:var(--ep-red)!important;border-color:var(--ep-red)!important;color:#fff!important}
+P :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){border:1px solid var(--ep-line2)!important;border-radius:4px!important;box-shadow:none!important;background-color:#fff!important;color:var(--ink)!important}
+P :is(input,select,textarea):focus{border-color:#5b8fc7!important;outline:0!important;box-shadow:0 0 0 3px rgba(1,81,152,.15)!important}
+P ::placeholder{color:#8a929b!important}
+
+P button.ghost:not(.tdb-c):not(.tdb-x):not(.tdb-t){background:#fff!important;border:1px solid var(--ep-line2)!important;color:#343a40!important;box-shadow:none!important;border-radius:4px!important;font-weight:500!important}
+P button.ghost:not(.tdb-c):not(.tdb-x):not(.tdb-t):hover{background:var(--ep-navs)!important;border-color:#a9c1db!important;color:var(--ep-nav)!important}
+P button.ghost.urg:not(#_x){color:var(--ep-red)!important;border-color:#eab3b3!important}
+P button.ghost.urg.on:not(#_x){background:var(--ep-red)!important;border-color:var(--ep-red)!important;color:#fff!important}
+P button.ghost.urg.on:not(#_x) :is(.fa,.svi){color:#fff!important}
+P header.top button.ghost:not(#_x){background:transparent!important;border:0!important;color:#fff!important}
+P header.top button.ghost:not(#_x):hover{background:rgba(255,255,255,.12)!important}
+
+/* ---------- dải Hôm nay + thanh lọc Quy trình ---------- */
+P #main .tdb{background:#fff!important;border:1px solid var(--ep-line)!important;border-radius:4px!important;box-shadow:var(--ep-sh)!important}
+P #main .tdb>button{background:#fff!important;border:1px solid var(--ep-line)!important;border-radius:4px!important;box-shadow:none!important;color:#343a40!important;font-weight:600!important}
+P #main .tdb>button:hover{background:var(--ep-navs)!important;border-color:#b9cde2!important}
+P #main .tdb>button :is(.fa,.svi){color:var(--ep-nav)!important;opacity:.85}
+P #main .tdb>button:is(.on,[aria-pressed=true]){background:var(--ep-nav)!important;border-color:var(--ep-nav)!important;color:#fff!important}
+P #main .tdb>button:is(.on,[aria-pressed=true]) :is(.fa,.svi,i,span){color:#fff!important;opacity:1}
+P #main .tdb>button b{background:var(--ep-navs)!important;color:var(--ep-nav)!important;border-radius:10px!important;padding:0 7px!important;font-weight:700!important;min-width:20px;text-align:center}
+P #main .tdb>button:is(.on,[aria-pressed=true]) b{background:rgba(255,255,255,.22)!important;color:#fff!important}
+P #main .tdb>button.zero{color:#6b7075!important;background:#fafbfc!important}
+P #main .tdb>button.zero :is(.fa,.svi){color:#8a929b!important;opacity:.7}
+P #main .tdb>button.zero b{background:#eef0f2!important;color:#6b7075!important}
+P #main .tdb>button.k-bad:not(.zero){color:var(--ep-red)!important;border-color:#eab3b3!important}
+P #main .tdb>button.k-bad:not(.zero) :is(.fa,.svi){color:var(--ep-red)!important}
+P #main .tdb>button.k-bad:not(.zero) b{background:var(--ep-red)!important;color:#fff!important}
+P .kb-head{background:#fff!important;border:1px solid var(--ep-line)!important;border-radius:4px!important;box-shadow:var(--ep-sh)!important}
+
+/* ---------- cột Quy trình: trắng, vạch màu bước trên đầu; 12 màu dịu cùng tông navy / vàng ---------- */
+P .kb .col.c0{--c:#015198}P .kb .col.c1{--c:#d4891a}P .kb .col.c2{--c:#1b8fb5}P .kb .col.c3{--c:#7a4fb0}P .kb .col.c4{--c:#3a4fb0}P .kb .col.c5{--c:#c2416b}
+P .kb .col.c6{--c:#d0602a}P .kb .col.c7{--c:#b38a12}P .kb .col.c8{--c:#16897f}P .kb .col.c9{--c:#86624f}P .kb .col.c10{--c:#6c757d}P .kb .col.c11{--c:#1e7e34}
+P .kb>.col{background:#fff!important;border:1px solid var(--ep-line)!important;border-top:3px solid var(--c)!important;border-radius:4px!important;box-shadow:var(--ep-sh)!important}
+P .kb>.col .col-h{background:#fff!important;border-bottom:1px solid var(--ep-line)!important;border-radius:0!important}
+P .kb>.col .col-h .nm::before{background:var(--c)!important;color:#fff!important;border-radius:4px!important;box-shadow:none!important}
+P .kb>.col .col-h .nm{color:var(--ep-h)!important;font-weight:700!important}
+P .kb>.col .col-h .n{background:color-mix(in srgb,var(--c) 12%,#fff)!important;color:color-mix(in srgb,var(--c) 85%,#000)!important;border-radius:10px!important;border:0!important;font-weight:700!important;padding:0 8px!important}
+P .kb>.col .col-h button{background:transparent!important;border:1px solid transparent!important;border-radius:4px!important;box-shadow:none!important;color:#6c757d!important}
+P .kb>.col .col-h button:hover{background:#f1f3f5!important;border-color:var(--ep-line)!important;color:var(--c)!important}
+P .kb>.col.over{background:color-mix(in srgb,var(--c) 8%,#fff)!important}
+
+/* ---------- thẻ lô: trắng, viền mảnh, vạch trái màu bước ---------- */
+P .kb .kc{background:#fff!important;border:1px solid #e3e7ec!important;border-left:3px solid var(--c,var(--ep-nav))!important;border-radius:4px!important;box-shadow:var(--ep-sh)!important;transform:none!important}
+P .kb .kc:hover{border-color:#cfd6de!important;border-left-color:var(--c,var(--ep-nav))!important;box-shadow:0 3px 10px rgba(16,40,72,.10)!important}
+P .kb .kc.on{box-shadow:0 0 0 2px var(--ep-gold),0 3px 10px rgba(16,40,72,.1)!important}
+P .kb .kc :is(.t,.kg-1 .t){color:var(--ep-h)!important;font-weight:700!important}
+P .kb .kc.rd,P .kb .kc.over{background:#fdf0f0!important;border-color:#f1c4c4!important;border-left-color:var(--ep-red)!important}
+P .kb .kc.rd::before,P .kb .kc.over::before{display:none!important}
+P .kb .kc:is(.rd,.over) .t{color:#a01818!important}
+P .kb .kc .kg-u,P .kb .kc .tg .u{background:var(--ep-red)!important;color:#fff!important;border-radius:3px!important;box-shadow:none!important;letter-spacing:.03em}
+P .kb .kc .tg>span:not(.u){border-radius:3px!important;background:var(--ep-navs)!important;border:0!important;color:var(--ep-nav)!important;box-shadow:none!important;font-weight:600!important}
+P .kb .kc .due-l.bad{background:var(--ep-red)!important;color:#fff!important;border-radius:10px!important}
+P .kb .kc .due-l:not(.bad){border-radius:10px!important}
+P .kb .kc .asgchip{border-radius:10px!important;background:#f1f3f5!important;color:#343a40!important;border:0!important}
+P .kb .kc .kn{background:#fff!important;border:1px solid var(--ep-line2)!important;border-radius:4px!important;color:var(--ep-nav)!important;box-shadow:none!important;font-weight:600!important}
+P .kb .kc .kn:hover{background:var(--ep-nav)!important;color:#fff!important;border-color:var(--ep-nav)!important}
+P .kb .kc .kn:hover :is(.fa,.svi){color:#fff!important}
+P .kb .kc .mn{border-radius:4px!important;border:1px solid transparent!important;background:transparent!important;box-shadow:none!important;color:#6c757d!important}
+P .kb .kc .mn:hover{border-color:var(--ep-line)!important;background:#f8f9fa!important}
+P .kb .kc .ms-i{border-radius:4px!important;background:#f1f3f5!important;color:#8a929b!important}
+P .kb .kc .ms-i.ok{background:#e6f4ea!important;color:var(--ep-green)!important}
+P .kb .kc .ms-i.bad{background:#fdecec!important;color:var(--ep-red)!important}
+P .kb .kc .ms-i.wa{background:var(--ep-golds)!important;color:#b26a00!important}
+P .kb .kc .kg-st.kg-pb>i,P .kb .kc .kg-pb>i{background:var(--ep-nav)!important}
+P .kb .kc .kg-st,P .kb .kc .kg-pb{background:#e9ecef!important}
+
+/* số tin chưa đọc trên thẻ: trước nằm lòi ra góc thẻ, bị mép cột cắt và đè nút ⋯ — nay nằm gọn trong thẻ, ngay bên trái nút ⋯; tên lô chừa chỗ */
+P .kb .kc .mn{width:26px!important;height:24px!important;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center}
+P .kb .kc .cbadge.corner{top:7px!important;right:40px!important;box-shadow:0 0 0 2px #fff!important;min-width:19px;height:19px;line-height:19px!important;font-size:11px!important;padding:0 5px!important}
+P .kb .kc:has(>.cbadge.corner) :is(.t,.kg-1){padding-right:52px!important}
+P .kb .kc:is(.rd,.over) .cbadge.corner{box-shadow:0 0 0 2px #fdf0f0!important}
+
+/* ---------- phiếu lô ---------- */
+P .dsteps .dst{background:#e9ecef!important;color:#6c757d!important}
+P .dsteps .dst.past{background:var(--ep-navs)!important;color:var(--ep-nav)!important}
+P .dsteps .dst.cur{background:var(--ep-nav)!important;color:#fff!important}
+P .dsteps.bad .dst.cur{background:var(--ep-red)!important}
+P #prof{border-left:1px solid var(--ep-line)!important;box-shadow:-4px 0 16px rgba(16,40,72,.08)!important}
+/* mục trong phiếu (Tổng quan, Trao đổi…): gạch chân vàng như thanh tab, không còn ô tô đặc */
+P #detail nav.dnav{border-bottom:1px solid var(--ep-line)!important;gap:2px!important;background:#fff!important;box-shadow:none!important}
+P #detail nav.dnav>button{background:transparent!important;border:0!important;border-bottom:3px solid transparent!important;border-radius:0!important;color:#4a5562!important;font-weight:600!important;padding:9px 12px 7px!important;box-shadow:none!important}
+P #detail nav.dnav>button:hover{color:var(--ep-nav)!important;border-bottom-color:#e9ecef!important}
+P #detail nav.dnav>button:is(.on,[aria-current],[aria-selected=true]){color:var(--ep-nav)!important;border-bottom-color:var(--ep-gold)!important;background:transparent!important}
+P :is(.dtabs,.dt-tabs,.jtabs) button.on{background:var(--ep-nav)!important;color:#fff!important;border-color:var(--ep-nav)!important}
+P #detail .ms.ms-big .ms-i{border:1px solid var(--ep-line)!important;background:#fff!important;color:#5f6670!important}
+P #detail .ms.ms-big .ms-i.ok{background:#e6f4ea!important;border-color:#bfe0c8!important;color:var(--ep-green)!important}
+P #detail .ms.ms-big .ms-i.bad{background:#fdecec!important;border-color:#f1c4c4!important;color:var(--ep-red)!important}
+P #detail .ms.ms-big .ms-i.wa{background:var(--ep-golds)!important;border-color:#f0d9a8!important;color:#b26a00!important}
+
+/* ---------- chọn kiểu chips (Gọn / Đủ, lọc…) ---------- */
+P .chips2{gap:0!important}
+P .chips2 button{border-radius:0!important;border:1px solid var(--ep-line2)!important;background:#fff!important;color:#343a40!important;box-shadow:none!important;margin-left:-1px!important;font-weight:500!important}
+P .chips2 button:first-child{border-radius:4px 0 0 4px!important;margin-left:0!important}
+P .chips2 button:last-child{border-radius:0 4px 4px 0!important}
+P .chips2 button.on{background:var(--ep-nav)!important;border-color:var(--ep-nav)!important;color:#fff!important;position:relative;z-index:1;font-weight:600!important}
+P .chips2 button.on :is(.fa,.svi){color:#fff!important}
+
+/* ---------- bảng (Báo cáo, Tổng hợp) ---------- */
+P table th{background:#f8f9fa!important;color:var(--ep-h)!important;border-color:var(--ep-line)!important;font-weight:700!important;border-bottom:2px solid var(--ep-line)!important}
+P table td{border-color:var(--ep-line)!important}
+P table tbody tr:hover td{background:#f5f8fc!important}
+P table tr.sel td,P table tr.on td{background:var(--ep-golds)!important}
+
+/* ---------- hộp thoại, bảng thông báo ---------- */
+P .modal>.box,P .modal .mbox,P #npanel{border-radius:6px!important;box-shadow:0 10px 30px rgba(1,30,60,.22)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#fff!important}
+P .modal .sheet{background:#fff!important;border:0!important;border-radius:6px!important;box-shadow:0 10px 34px rgba(1,30,60,.28)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:var(--ink)!important;overflow:hidden}
+P .modal .sheet>h2:first-child{margin:-20px -20px 6px!important;padding:13px 20px 12px!important;background:var(--ep-nav)!important;color:#fff!important;border-radius:0!important;font-size:16px!important;font-weight:700!important;box-shadow:inset 0 -3px 0 var(--ep-gold)}
+P .modal h2{color:var(--ep-h)!important}
+P .modal .sheet>h2:first-child{color:#fff!important}
+P .modal .fld>span,P .modal label>span{color:#343a40!important;font-weight:600!important}
+P #toast{border-radius:4px!important}
+
+/* ---------- tương phản: số 0 trên dải Hôm nay, mục thư đang mở ---------- */
+P .mb-f.on:not(#_x){color:var(--ep-nav)!important;background:var(--ep-navs)!important}
+P .kb-pg button.on:not(#_x){background:var(--ep-nav)!important;border-color:var(--ep-nav)!important;color:#fff!important}
+
+
+/* ---------- chấm "có tin mới" dưới chuông: trước là chấm xanh viền trắng lạc tông trên nền navy → chấm vàng kim ---------- */
+P #nbell .nbdot{background:var(--ep-gold)!important;box-shadow:0 0 0 2px var(--ep-nav)!important;width:9px!important;height:9px!important;bottom:2px!important;right:2px!important}
+P.space-mine #nbell .nbdot{box-shadow:0 0 0 2px #3f2a6b!important}
+
+/* ---------- nút đổi sổ trên thanh trên: số đỏ không chen giữa hai nút, nằm ở góc nút ---------- */
+P header.top #space button{position:relative!important;min-width:34px}
+P header.top #space button .n{position:absolute!important;top:-7px!important;right:-7px!important;margin:0!important;min-width:17px;height:17px;line-height:17px!important;padding:0 4px!important;font-size:10.5px!important;border-radius:9px!important;box-shadow:0 0 0 2px var(--ep-nav)!important;background:var(--ep-red)!important;color:#fff!important;z-index:2}
+P.space-mine header.top #space button .n{box-shadow:0 0 0 2px #3f2a6b!important}
+P header.top #space{gap:4px!important;padding:3px!important}
+P header.top #sj-user{border:1px solid rgba(255,255,255,.35)!important;padding:5px 12px!important;font-size:13px!important}
+P header.top #sj-user::before{content:"\f08b";font-family:FontAwesome;margin-right:6px;font-weight:400}
+
+/* ---------- bảng thông báo: bỏ kiểu iOS (viên thuốc, nền hồng loang) cho hợp ePort ---------- */
+P .npanel{border-radius:6px!important;border:1px solid var(--ep-line)!important;box-shadow:0 10px 30px rgba(1,30,60,.22)!important;background:#fff!important}
+P .npanel .np-h{background:var(--ep-nav)!important;color:#fff!important;padding:12px 16px!important;box-shadow:inset 0 -3px 0 var(--ep-gold)!important;margin-bottom:10px!important}
+P .npanel .np-h b{color:#fff!important;font-size:16px!important}
+P .npanel .np-x{background:rgba(255,255,255,.15)!important;color:#fff!important;border-radius:4px!important}
+P .npanel .np-seg{border-radius:4px!important;background:transparent!important;padding:0!important;gap:0;border:1px solid var(--ep-line2)}
+P .npanel .np-seg button{border-radius:0!important;color:#343a40!important;border-right:1px solid var(--ep-line2)!important;height:34px!important}
+P .npanel .np-seg button:last-child{border-right:0!important}
+P .npanel .np-seg button.on{background:var(--ep-nav)!important;color:#fff!important;box-shadow:none!important}
+P .npanel .np-seg i{background:var(--ep-red)!important}P .npanel .np-seg i.b{background:var(--ep-nav)!important}
+P .npanel .np-seg button.on i{box-shadow:0 0 0 1px rgba(255,255,255,.6)}
+P .npanel .np-g{color:var(--ep-nav)!important}
+P .npanel .np-i{border-radius:4px!important;border:1px solid var(--ep-line)!important;box-shadow:none!important;background:#fff!important}
+P .npanel .np-i:hover{border-color:#b9cde2!important;background:#fafcfe!important;box-shadow:none!important}
+P .npanel .np-i.g-act{background:#fdf6f6!important;border-color:#f1c4c4!important;box-shadow:inset 3px 0 0 var(--ep-red)!important}
+P .npanel .np-ic{border-radius:4px!important;width:34px!important;height:34px!important}
+P .npanel .g-act .np-ic{background:var(--ep-red)!important}P .npanel .g-apv .np-ic{background:#d4891a!important}P .npanel .g-tag .np-ic{background:#7a4fb0!important}
+P .npanel .g-msg .np-ic{background:var(--ep-nav)!important}P .npanel .g-soon .np-ic{background:#1b8fb5!important}
+P .npanel .unread .np-r b::before{background:var(--ep-gold)!important}
+P .npanel .np-b{border-radius:4px!important;background:#fff!important;border:1px solid var(--ep-line2)!important;color:#343a40!important;height:32px!important}
+P .npanel .np-b.nb-r{background:var(--ep-red)!important;border-color:var(--ep-red)!important;color:#fff!important}
+P .npanel .np-b.nb-p{background:var(--ep-nav)!important;border-color:var(--ep-nav)!important;color:#fff!important}
+P .npanel .np-b.nb-g{background:var(--ep-green)!important;border-color:var(--ep-green)!important;color:#fff!important}
+P .npanel :is(.np-lnk,.np-more){color:var(--ep-nav)!important}
+P .npanel .np-f{background:#f8f9fa!important;border-top:1px solid var(--ep-line)!important}
+P .npanel .np-sw input:checked+i{background:var(--ep-nav)!important}
+
+/* ---------- Việc vặt: bảng thành khung trắng phẳng (bỏ khay viền kính), nút trạng thái kiểu ePort ---------- */
+P .vv-board{border:1px solid var(--ep-line)!important;border-radius:4px!important;box-shadow:var(--ep-sh)!important;background:radial-gradient(rgba(1,81,152,.10) 1px,transparent 1.3px) 0 0/22px 22px,#fff!important}
+P .vv-board::before,P .vv-board::after{display:none!important}
+P .vv-lane h3{border-radius:4px!important;color:var(--ep-nav)!important;box-shadow:none!important;border:1px solid var(--ep-line)!important}
+P .vv-modal .sheet{border-radius:6px!important}
+P .vv-modal .vv-steps button,P .vv-steps button{border-radius:4px!important;background:#fff!important;border:1px solid var(--ep-line2)!important;color:#343a40!important}
+P .vv-modal .vv-steps button.on,P .vv-steps button.on{background:var(--ep-nav)!important;border-color:var(--ep-nav)!important;color:#fff!important}
+P .vv-modal .vv-ty{border-radius:4px!important}
+P .vv-pinbox{min-height:58px!important}
+P .vv-seg{background:transparent!important;border:1px solid var(--ep-line2)!important;border-radius:4px!important;padding:0!important;gap:0!important;box-shadow:none!important}
+P .vv-seg button{border-radius:0!important;background:#fff!important;color:#343a40!important;box-shadow:none!important;border:0!important;border-right:1px solid var(--ep-line2)!important}
+P .vv-seg button:last-child{border-right:0!important}
+P .vv-seg button.on{background:var(--ep-nav)!important;color:#fff!important}
+P .vv-seg button.on :is(em,i,b,span){color:#fff!important}
+
+/* ---------- Cài đặt: nút "Lưu tên" thành nút bình thường, không phải thanh dẹt ---------- */
+P #sj-mysave{width:auto!important;min-height:36px!important;padding:6px 18px!important;margin-top:8px!important}
+
+/* ---------- điện thoại ---------- */
+@media (max-width:780px){
+  P header.top{padding-top:calc(6px + env(safe-area-inset-top,0px))!important}
+  P .tabs{position:sticky;top:0;z-index:20;overflow-x:auto;scrollbar-width:none}
+  P .tabs{padding:0 2px!important;gap:0!important}
+  P .tabs button[hidden]{display:none!important}
+  P .tabs button{position:relative;padding:8px 2px 5px!important;font-size:12px!important;letter-spacing:-.025em!important;min-height:56px;white-space:nowrap!important;line-height:1.2!important;flex:1 1 0!important;min-width:0!important}
+  P .tabs button :is(.fa,.svi){margin:0 0 4px!important;display:block!important;font-size:17px;height:18px;line-height:18px}
+  P .tabs button :is(.tbadge,.cbadge){position:absolute!important;top:3px!important;left:calc(50% + 6px)!important;margin:0!important;min-width:17px;height:17px;line-height:17px!important;font-size:10.5px!important;padding:0 4px!important}
+  P .kb .kc{border-left-width:4px!important}
+}

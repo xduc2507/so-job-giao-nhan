@@ -1,8 +1,8 @@
 # Bàn giao dự án Sổ Job Giao Nhận
 
-Bản viết ngày 14/12/2026, dành cho trợ lý AI nhận làm tiếp.
+Bản viết ngày 17/12/2026, thay bản 14/12, dành cho trợ lý AI nhận làm tiếp. Bản đang chạy trên opsdad.net là **`APP_VER="2026-12-17x"`**.
 
-Đọc hết tài liệu này trước khi sửa bất cứ thứ gì. Phần 3 (luật làm việc với chủ sổ) và phần 4 (bảo mật Việc riêng) quan trọng nhất.
+Đọc hết tài liệu này trước khi sửa bất cứ thứ gì. Quan trọng nhất là phần 3 (luật làm việc với chủ sổ), phần 4 (bảo mật Việc riêng) và phần 5 (giao diện).
 
 ---
 
@@ -10,19 +10,21 @@ Bản viết ngày 14/12/2026, dành cho trợ lý AI nhận làm tiếp.
 
 **Sổ Job** là app web theo dõi lô hàng cho một phòng xuất nhập khẩu nhỏ, 3–4 người. Phòng làm khai báo hải quan và trucking (điều xe). Chủ sổ là người sở hữu app và là người duy nhất ra yêu cầu. Nhân viên phần lớn lớn tuổi, nên giao diện phải đơn giản, chữ to, ít bước.
 
-- **Link chính:** https://opsdad.net. Đây là GitHub Pages của repo `xduc2507/so-job-giao-nhan`, thư mục `docs/`.
-- **Link phụ:** https://xduc2507.github.io/sojob/ (repo `xduc2507/sojob`). Tường lửa FortiGate ở công ty chặn opsdad.net, nên nhân viên mở link này khi ở công ty. **Không bao giờ thêm file CNAME vào repo phụ.**
-- **Dữ liệu:** Firebase (Firestore + Auth Google), project `so-job-giao-nhan`.
-- **Máy chủ thông báo:** Google Apps Script tên "So Job - Thong bao". Code ở `tools/thong-bao-chat.gs`. Máy chủ lo các việc sau:
+- **Link chính:** https://opsdad.net. Đây là GitHub Pages của repo `xduc2507/so-job-giao-nhan` (công khai), thư mục `docs/`.
+- **Link phụ:** https://xduc2507.github.io/sojob/ (repo `xduc2507/sojob`). Tường lửa ở công ty chặn opsdad.net, nên nhân viên mở link này khi ở công ty.
+  - **Từ 17/12, link phụ giữ nguyên ở bản 2026-12-17i và chạy riêng.** Chủ sổ dặn: "chỉ sửa trên trang opsdad.net; còn link phụ vẫn hoạt động riêng". **Không chạy `tools/mirror.sh`** trừ khi chủ sổ bảo.
+  - Không bao giờ thêm file CNAME vào repo phụ.
+- **Dữ liệu:** Firebase (Firestore + đăng nhập Google), project `so-job-giao-nhan`.
+- **Máy chủ thông báo:** Google Apps Script "So Job - Thong bao", code ở `tools/thong-bao-chat.gs`. Máy chủ lo các việc sau:
   - đẩy thông báo;
   - nhắc việc 8 giờ sáng;
   - theo dõi tờ khai 15 phút một lần;
-  - sao lưu đêm, rồi thử khôi phục bản vừa sao lưu;
+  - sao lưu đêm, kèm thử khôi phục;
   - gửi mail;
   - gọi AI.
 - **Trên điện thoại:** app được thêm vào màn hình chính iPhone (PWA). Mỗi khi `APP_VER` đổi, máy tự tải bản mới.
 
-Thư mục còn sót bản PHP cũ (`index.php`, `api/`, `install.php`, `vendor/`) và bản artifact claude.ai. Bản đang dùng thật là **GitHub Pages + Firebase + Apps Script**.
+Thư mục còn sót bản PHP cũ (`index.php`, `api/`, `install.php`, `vendor/`, `build-pages.php`). Bản đang dùng thật là **GitHub Pages + Firebase + Apps Script**.
 
 ### Các tab chính
 
@@ -30,11 +32,20 @@ Thư mục còn sót bản PHP cũ (`index.php`, `api/`, `install.php`, `vendor/
 |---|---|
 | Chat chung | Kênh chat của cả phòng |
 | Quy trình | Bảng 12 bước, mỗi bước một màu. Trên bảng có dải **Hôm nay**: Gấp, Cần làm, Xe, Chờ hải quan, Chờ khách, Xong, Việc vặt, Hạn treo, cùng nút Lịch và Tờ khai |
-| Việc vặt | Việc lặt vặt ngoài lô: check chứng từ, hỏi thủ tục, sửa tờ khai…; có việc lặp lại |
+| Việc vặt | Việc lặt vặt ngoài lô, dạng giấy note dán trên bảng; có hạn, người giữ, lặp lại |
 | Email | Mail lô hàng |
 | Báo cáo | Thống kê |
+| Tổng hợp | Chỉ hiện trong Việc riêng, gộp cả hai sổ |
 
-Bấm một thẻ lô sẽ mở **phiếu lô** ở bên phải. Phiếu có các mục Tổng quan, Trao đổi (chat theo lô), Lô hàng (thẻ Tờ khai), Báo giá, Lịch sử, Tài liệu.
+Bấm thẻ lô sẽ mở **phiếu lô**: bên phải trên máy tính, toàn màn hình trên điện thoại. Phiếu có các mục:
+- Tổng quan;
+- Trao đổi (chat theo lô);
+- Lô hàng (thẻ Tờ khai; một lô có thể có nhiều tờ khai);
+- Báo giá;
+- Lịch sử;
+- Tài liệu.
+
+Chuông trên thanh trên mở **bảng Thông báo**, gồm Cần xử lý ngay và Tin nhắn mới.
 
 ---
 
@@ -42,179 +53,315 @@ Bấm một thẻ lô sẽ mở **phiếu lô** ở bên phải. Phiếu có cá
 
 ### Cấu trúc
 
-- `src/so-job.html` là khung trang. Các dòng `/*@include css/xx.css*/` và `//@include js/xx.js` được thay bằng nội dung file tương ứng.
-- `src/css/*.css`: CSS chồng theo lớp, số càng lớn càng nạp sau.
-  - Giao diện macOS thật trên máy tính: `99d-macos-that.css`.
-  - Kính mờ trên máy tính: `99f-kinh-may-tinh.css`.
-  - iOS trên điện thoại: `99e-ios-dien-thoai.css`.
-  - Giao diện "Đất sét": `99g-dat-set.css`. Chỉ có tác dụng khi `html` có class `th-clay`.
-- `src/js/*.js`: chia theo chức năng. Một số file nên biết:
-  - `05-khoi-dong.js`: khởi động, lưu dữ liệu, chuyển bước.
-  - `40-tong-hop-theo-khach.js`: `todayData`, các nhóm việc Hôm nay.
-  - `42-lich-hom-nay.js`: Lịch và danh sách "Cần xử lý ngay" (`calHot`).
-  - `44-viec-hom-nay.js`: dải Hôm nay trên bảng.
-  - `55-thong-bao-day-len.js`: chứa `APP_VER` và `PUSH_URL`.
-  - `70-ctrl-k-tim-so.js`: Ctrl+K và thẻ Tờ khai (`tkCard`).
-  - `72-so-ghi-loi.js`: sổ ghi lỗi.
-  - `73-han-treo-bao-khach.js`: KTCN, hạn còn treo (nợ C/O, thuế bảo lãnh), tin báo khách.
-  - `75-boot.js`: khởi chạy.
-- `static-shim.js`: nối Firebase, đăng nhập, vai trò (owner / staff), màn **Cài đặt**.
+**Khung trang:** `src/so-job.html`. Các dòng `/*@include css/xx.css*/` và `//@include js/xx.js` được thay bằng nội dung file tương ứng.
+
+**CSS (`src/css/*.css`):** chồng theo lớp, số càng lớn càng nạp sau. Các file nên biết:
+
+| File | Nội dung |
+|---|---|
+| `70-macos.css`, `99d-macos-that.css`, `99e-ios-dien-thoai.css`, `99f-kinh-may-tinh.css`, `99l-kinh-long.css`, `99m-quy-trinh-kinh.css`, `99n-nen-kinh.css` | Các lớp của giao diện kính (Liquid Glass) |
+| `99j-the-do.css` | Thẻ lô trễ hoặc quá hạn tô đỏ cả thẻ, ở mọi giao diện |
+| `99o-eport.css` | **Toàn bộ giao diện ePort.** File này được sinh ra, xem mục 5 |
+| `99p-nut-tiep.css` | Nút "Sang <bước kế>" trên thẻ và ở đáy phiếu lô; chân hộp thoại trên điện thoại |
+| `99q-kinh-duc.css` | Chế độ Kính Đục |
+| `99r-han-nhanh.css` | Nút hạn nhanh: Hôm nay · Mai · Thứ 6 · Thứ 2 tuần sau |
+| `99s-tuong-phan.css` | Sửa độ tương phản chữ |
+
+**JS (`src/js/*.js`):** chia theo chức năng.
+
+| File | Nội dung |
+|---|---|
+| `05-khoi-dong.js` | Khởi động, lưu dữ liệu, chuyển bước, nút đổi sổ `#space` |
+| `10-price-memory.js` | Có `detBar`, dải nút ở đáy phiếu lô |
+| `30-thong-tin-lo-hang.js` | Phiếu lô |
+| `38-nhieu-to-khai.js` | Lô nhiều tờ khai |
+| `39-eport-mau.js` | Hàng icon mốc trên thẻ lô |
+| `40-tong-hop-theo-khach.js` | `todayData`, các nhóm việc Hôm nay |
+| `42-lich-hom-nay.js` | Lịch và danh sách "Cần xử lý ngay" (`calHot`) |
+| `44-viec-hom-nay.js` | Dải Hôm nay trên bảng |
+| `47-viec-vat.js` | Việc vặt |
+| `48b-han-nhanh.js` | Nút hạn nhanh; đọc hạn từ chữ gõ trong việc vặt ("mai", "thứ 6", "10h") |
+| `50-job-tu-email-may.js` | Mail; `cbadge` (số tin chưa đọc); số trên icon app (`sjBadge`) |
+| `55-thong-bao-day-len.js` | Chứa `APP_VER` và `PUSH_URL` |
+| `70-ctrl-k-tim-so.js` | Ctrl+K, thẻ Tờ khai (`tkCard`) |
+| `72-so-ghi-loi.js` | Sổ ghi lỗi từ máy từng người |
+| `73-han-treo-bao-khach.js` | KTCN; hạn còn treo (nợ C/O, thuế bảo lãnh); tin báo khách |
+| `75-boot.js` | Khởi chạy |
+
+**Các file khác:**
+- `static-shim.js`: nối Firebase, đăng nhập, vai trò (owner / staff), màn **Cài đặt** (gồm mục Giao diện và mục Kính), nút Đăng xuất `#sj-user`.
+- `glass/`: bộ kính Liquid Glass (React 19 + Tailwind v4, dựng bằng Vite). Xem mục 5.
+- `tools/eport-goc.css`: file gốc của giao diện ePort. Xem mục 5.
 - `tools/thong-bao-chat.gs`: máy chủ Apps Script.
 - `tests/logic.html`: 40 test logic. `tests/mau-lo.js`: dữ liệu mẫu (lô giả).
-- File được dựng ra: `so-job.html` ở thư mục gốc, `docs/index.html`, `docs/static-shim.js`. **Không sửa tay các file này.**
+
+**File được dựng ra, không sửa tay:** `so-job.html` ở thư mục gốc, `docs/index.html`, `docs/static-shim.js`.
 
 ### Dựng và kiểm tra (Windows, Git Bash)
 
 ```sh
 export PATH="/c/Program Files/nodejs:$PATH"
 PYTHONIOENCODING=utf-8 python tools/build.py
+rm -f docs/_full.html
 ```
 
-Lệnh dựng tự chạy 40 test logic và `tools/kiem-tra-man.mjs`. Bước này mở app có dữ liệu mẫu ở 3 cỡ: Edge 1366, Edge 390 giả iPhone, Safari WebKit 390. Nó bấm qua mọi tab và mở phiếu lô; có lỗi thì dừng. **Lỗi thì không được đẩy lên.**
-
-Thêm `--no-test` để dựng nhanh khi đang thử. Trước khi đẩy phải chạy bản đầy đủ.
+- Lần đầu cần chạy `cd tools && npm install` và `cd glass && npm install`.
+- Lệnh dựng tự dựng bộ kính, chạy 40 test logic và `tools/kiem-tra-man.mjs`. Bước này mở app có dữ liệu mẫu ở 3 cỡ: Edge 1366, Edge 390 giả iPhone, Safari WebKit 390. Nó bấm qua mọi tab và mở phiếu lô; gặp lỗi thì dừng. **Có lỗi thì không được đẩy lên.**
+- Thêm `--no-test` để dựng nhanh khi đang thử. Trước khi đẩy phải chạy bản đầy đủ.
+- Nếu gặp `OSError: [Errno 22] Invalid argument ... so-job.html` thì file đang bị khóa tạm. Chờ vài giây rồi dựng lại.
 
 ### Thử trên máy
 
-- Máy chủ tĩnh ở `http://127.0.0.1:8098`. Trang app: `/docs/index.html`.
-- Viết script Playwright (`tools/node_modules/playwright-core`, `channel:"msedge"`) để:
-  - chặn mọi request ra ngoài 127.0.0.1;
-  - nạp `/tests/mau-lo.js` bằng `eval`, rồi chờ `window.__mau===1`;
-  - đặt `S.view` và gọi `renderAll(true)`;
-  - chụp màn hình ở 1366/1536 (máy tính) và 390 (iPhone).
+**Mở bản thử:**
+- Chạy máy chủ tĩnh ở thư mục gốc: `python -m http.server 8098 --bind 127.0.0.1`.
+- Trang app: `http://127.0.0.1:8098/docs/index.html`. Thêm `?ui=eport` hoặc `?ui=glass` để chọn giao diện.
+
+**Nạp dữ liệu mẫu** (trang chưa đăng nhập vẫn chạy được):
+1. `eval(await (await fetch("/tests/mau-lo.js")).text())`.
+2. Chờ `window.__mau===1`.
+3. Xoá các `.modal` (hộp đăng nhập).
+4. Gọi `renderAll()`.
+
+**Script Playwright** (`tools/node_modules/playwright-core`, `channel:"msedge"`):
+- Chặn mọi request ra ngoài 127.0.0.1. Riêng ePort cần mở thêm `cdnjs.cloudflare.com` (Font Awesome) và `fonts.googleapis.com` / `fonts.gstatic.com` (Montserrat).
+- Đặt giao diện bằng `localStorage.setItem("sojob.giaodien","eport")` trong `addInitScript`.
+- Chụp màn hình ở 1366 cho máy tính và 390 cho iPhone (`isMobile:true, hasTouch:true`).
 - `b.close()` hay bị treo. Gọi `process.exit(0)` thay cho nó.
-- **Tuyệt đối không ghi dữ liệu thử vào Firestore thật.** Trong script phải stub `window.queueSave=()=>{}`, `saveDoc`, `vvSave`, `postJobMsg`.
-- Một số biến tiện dùng: `S.jobs` (chỉ sổ đang xem), `S.all`, `S.vv` (việc vặt), `S.view` (`board` / `today` …), `S.tdMode="lich"`, `openJobAny(id)`, `isOpen(status)`, `DONE`.
+- Gọi thẳng `manualJob()` có thể làm sập trình duyệt thử. Đây là lỗi của môi trường thử, có ở mọi bản. Muốn mở Lô mới thì bấm nút `#btnManual`.
+
+**Tuyệt đối không ghi dữ liệu thử vào Firestore thật.** Trong script phải stub `window.queueSave=()=>{}`, `saveDoc`, `vvSave`, `postJobMsg`.
+
+**Biến tiện dùng:**
+- `S.jobs`: sổ đang xem;
+- `S.all`: cả hai sổ;
+- `S.vv`: việc vặt;
+- `S.view`: `board` / `today` / `vv` …;
+- `openJobAny(id)`, `isOpen(status)`, `DONE`, `chatUnread(j)`.
 
 ---
 
 ## 3. Luật làm việc với chủ sổ
 
 1. **Luôn trả lời bằng tiếng Việt.** Văn xuôi rõ ràng, không dùng thuật ngữ lập trình khi nói với chủ sổ.
-2. Chủ sổ hay theo dõi từ điện thoại qua Remote Control. **Tin nhắn cuối mỗi lượt phải trọn ý.** Nếu có câu hỏi thì đặt ở cuối, kèm luôn các lựa chọn.
-3. **Thử trên máy trước, bằng dữ liệu mẫu.** Chụp ảnh gửi chủ sổ xem.
-4. **Quyền đẩy:** chủ sổ đã cho phép toàn bộ: "cấp quyền toàn bộ, làm xong tự đẩy lên", "xong thì đẩy lên, không cần hỏi lại, tạo đẹp nhất cho tao là đc, tao OCD lắm". Làm xong và kiểm tra đạt thì tự đẩy, không hỏi lại. Riêng việc **đổi giao diện lớn** thì chụp bản mẫu cỡ thật (1536×864) cho chủ sổ xem trước. Muốn đổi `firestore.rules` thì phải hỏi; rules do chủ sổ tự dán vào Firebase Console.
+2. **Tin nhắn cuối mỗi lượt phải trọn ý**, vì chủ sổ hay theo dõi từ điện thoại qua Remote Control. Nếu có câu hỏi thì đặt ở cuối, kèm luôn các lựa chọn.
+3. **Quyền đẩy (đổi ngày 17/12).** Chủ sổ dặn: "làm xong thì cho chạy thử để tao xem, duyệt rồi mới deploy lên". Quy trình:
+   1. Sửa, dựng, thử trên máy bằng dữ liệu mẫu.
+   2. Mở bản thử trong khung trình duyệt và gửi ảnh chụp, cả máy tính 1366 lẫn điện thoại 390.
+   3. Hỏi "Duyệt để đẩy lên?". **Chỉ commit và push khi chủ sổ trả lời "Đẩy lên".**
+   
+   Các câu cũ kiểu "làm xong tự đẩy lên, không cần hỏi" **không còn hiệu lực**.
+4. **Tính năng lớn:** mô tả kế hoạch trước, chờ đồng ý rồi mới làm.
 5. **Quy trình đẩy:**
-   - Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Bản hiện tại là `"2026-12-13b"`, bản kế tiếp là `2026-12-14a`.
-   - Chạy `python tools/build.py` bản đầy đủ.
-   - Xóa file tạm: `rm -f docs/_full.html`.
-   - `git add` **từng file cụ thể**. Không dùng `git add -A`.
-   - Commit message bằng tiếng Việt, mô tả điều người dùng thấy được.
-   - `git push -q && sh tools/mirror.sh`.
-   - Kiểm tra bản đã lên: `curl -s "https://opsdad.net/?v=$RANDOM" | grep -o 'APP_VER="20[^"]*"'`.
-   - Thông báo "error: task 'commit-graph' failed" vô hại, bỏ qua.
-6. **Không bao giờ commit** các thứ sau:
+   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-17x"`. Bản kế tiếp trong ngày 17/12 là `2026-12-17y`; sang ngày mới thì `2026-12-18a`.
+   2. Chạy `python tools/build.py` bản đầy đủ, rồi `rm -f docs/_full.html`.
+   3. `git add` **từng file cụ thể**. Không dùng `git add -A`.
+   4. Commit message bằng tiếng Việt, mô tả điều người dùng thấy được.
+   5. `git push -q`. **Không chạy `tools/mirror.sh`.**
+   6. Kiểm tra bản đã lên. GitHub Pages mất khoảng 1 phút. Lệnh: `curl -s "https://opsdad.net/?v=$RANDOM" | grep -o 'APP_VER="20[^"]*"'`.
+   
+   Thông báo "error: task 'commit-graph' failed" vô hại, bỏ qua.
+6. **Không bao giờ commit:**
    - `firestore.rules`;
    - `docs-research/`;
-   - `docs/_*.js`, `docs/_old_*.html`;
-   - `build/`, `node_modules`;
-   - `logo/`, `thu/`;
+   - `docs/_*` (file tạm, bản cũ);
+   - `build/`, `node_modules`, `glass/dist/`;
+   - `logo/`, `thu/`.
+   
+   Muốn đổi `firestore.rules` thì phải hỏi. Rules do chủ sổ tự dán vào Firebase Console.
 7. **Không nhập mật khẩu, API key.** Chủ sổ tự đăng nhập Google trong trình duyệt. Không bao giờ bấm đăng xuất.
-8. **Không gửi dữ liệu thật ra ngoài.** Đã có lần bị chặn vì định POST `S.all` từ opsdad.net về máy chủ cục bộ. Đừng thử lại bằng cách khác. Đọc số đếm ngay trong tab trình duyệt thì được.
-9. Đề xuất phải **nhỏ, thực dụng, hợp phòng 3–4 người**. Đi từ một tình huống hằng ngày của nhân viên khai quan hoặc điều xe: họ hay quên gì, hay gõ lại gì, hay hỏi nhau gì. Không đề xuất duyệt nhiều cấp, phân quyền nhiều tầng, SLA kiểu doanh nghiệp lớn. Ngày 06/12 chủ sổ đã gạt 9 ý kiểu đó.
+8. **Không gửi dữ liệu thật ra ngoài.** Đã có lần bị chặn vì định POST `S.all` từ opsdad.net về máy cục bộ. Đọc số đếm ngay trong tab trình duyệt thì được.
+9. **Đề xuất phải nhỏ, thực dụng, hợp phòng 3–4 người.** Đi từ một tình huống hằng ngày của nhân viên khai quan hoặc điều xe. Không đề xuất các thứ kiểu doanh nghiệp lớn: duyệt nhiều cấp, phân quyền nhiều tầng, SLA, bảng chỉ số.
+10. **Chủ sổ rất kỹ tính** ("tao OCD lắm"). Phải chăm từng chi tiết: canh lề, cỡ chữ, màu, khoảng cách, chữ không bị cắt, số đỏ không đè nút. Rà bằng máy trước khi đưa chủ sổ xem.
+11. **Quyết định đã chốt, đừng đề xuất lại:**
+    - Nhân viên **vẫn thấy** "Giá NET (nội bộ)" và "Lãi gộp" trong phiếu lô. Chủ sổ chọn để nguyên ngày 17/12.
+    - Nút đổi sổ chỉ có icon, không có chữ "Chung / Riêng".
+    - Mật khẩu vào Việc riêng đã bỏ từ 03/12.
+    - Mục "Việc cần làm" cũ trong phiếu lô đã thay bằng ô Trao đổi. Không đưa lại.
 
 ---
 
 ## 4. Bảo mật: Sổ chung và Việc riêng
 
 - **Sổ chung:** lô dùng chung với nhân viên.
-- **Việc riêng:** việc làm ăn riêng của chủ sổ. Mã lô bắt đầu bằng R, có đối tác riêng (collection `mypartners`). **Chỉ tài khoản chủ sổ được thấy.**
-- Mọi tính năng mới đều phải lọc bỏ Việc riêng với người không phải chủ sổ. Áp dụng cho thông báo, nhắc 8h, chat, mail, xuất file, tìm kiếm, AI. Trên máy chủ, lô Việc riêng chỉ gửi cho chủ sổ (`laViecRieng` trong `.gs`).
-- Trong app, dùng `S.jobs` / `S.vv` (sổ đang xem). Chỉ dùng `S.all` khi chắc chắn đúng chủ sổ.
-- Nút đổi sổ (`#space`) **chỉ có icon ổ khóa, không có chữ.** Chủ sổ đã hai lần phản đối khi chữ bị thêm vào.
-- Mật khẩu vào Việc riêng đã bỏ từ 03/12 theo ý chủ sổ. Không đưa lại.
-- Ngoại lệ: tab Tổng hợp chỉ hiện trong Việc riêng, gộp cả hai sổ.
+- **Việc riêng:** việc làm ăn riêng của chủ sổ. **Chỉ tài khoản chủ sổ được thấy.**
+  - Mã lô bắt đầu bằng R.
+  - Đối tác riêng lưu ở collection `mypartners`.
+  - Khi đang ở Việc riêng, thanh trên chuyển màu tím (`body.space-mine`).
+- **Mọi tính năng mới đều phải lọc bỏ Việc riêng với người không phải chủ sổ.** Áp dụng cho:
+  - thông báo, nhắc 8h;
+  - chat, mail;
+  - xuất file, tìm kiếm;
+  - AI;
+  - số trên icon app.
+  
+  Trên máy chủ, lô Việc riêng chỉ gửi cho chủ sổ (hàm `laViecRieng` trong `.gs`).
+- Trong app, dùng `S.jobs` / `S.vv` (sổ đang xem). Chỉ dùng `S.all` khi chắc chắn người dùng là chủ sổ.
+- Ngoại lệ: tab Tổng hợp chỉ hiện trong Việc riêng và gộp cả hai sổ.
 
 ---
 
-## 5. Gu giao diện
+## 5. Giao diện
+
+App có **hai giao diện**, chọn ở **Cài đặt → Giao diện**.
+- Lựa chọn nhớ theo từng máy, ở `localStorage sojob.giaodien` (`glass` hoặc `eport`). Đừng dùng khóa `sojob.ui`, vì `45-hen-gio` xoá khóa đó.
+- Thử nhanh bằng `?ui=eport` hoặc `?ui=glass`.
+- **Mọi thay đổi cấu trúc phải thử cả hai giao diện, cả máy tính lẫn điện thoại.**
+- Khi chủ sổ phàn nàn về giao diện, xem ảnh để biết đang nói giao diện nào.
+
+### Liquid Glass (mặc định)
+
+- Làm theo bộ linh kiện liquidglass.onemorethink.dev. Thư mục `glass/` (React 19 + Tailwind v4) được dựng ra `glass/dist/` rồi nhúng vào trang.
+- **Không bao giờ sửa** các file lõi trong `glass/src/components/liquid-glass/`. Đây là bản chép nguyên, giấy phép MIT.
+- Phần do mình viết:
+  - `glass/src/app/`: `Header.tsx`, `Board.tsx`, `Detail.tsx`, `Phone.tsx`, `upgrade.tsx`, `slots.tsx`…;
+  - `glass/src/glass.css`.
+  
+  Nút kính "bấm hộ" nút cũ đang ẩn.
+- `<html>` có các class `sjg`, `ios`, `mac`, `lg`.
+- `build.py` bọc CSS cũ bằng `:not(.sjg-root *)`. Vì vậy luật cho phần tử bên trong `.sjg-root` phải viết trong `glass/src/glass.css`.
+- Kính chỉ đặt trên nút điều khiển. **Không đặt kính lên từng thẻ lô.** Cột Quy trình là tấm phẳng, màu theo bước.
+- **Cài đặt → Kính:**
+  - **Trong**: mặc định.
+  - **Đục** (`sojob.kinh`, class `kinh-duc`): nền trắng đặc, dễ đọc khi màn hình chói.
+  
+  Máy bật Giảm độ trong suốt thì tự chuyển sang Đục.
+- Điện thoại: kính mờ, tab kính ở đáy. **Đừng gỡ kính mờ (backdrop-filter) để máy nhẹ hơn.** Chủ sổ nhận ra ngay.
+
+### ePort Cảng Đà Nẵng
+
+- Làm theo nhận diện thật của eport.danangport.com: chữ **Montserrat**, chỉ hai màu **navy #015198** và **vàng kim #E9B356**, Bootstrap 4, icon **Font Awesome 4.7**.
+- `<html>` có class `th-eport` và không gắn `sjg` / `ios` / `mac` / `lg`, nên kính không được dựng.
+- `svi(name)` trả `<i class="svi sfa fa fa-X">` qua bảng `SVI_FA`. Font Awesome 4.7 không có đủ mọi tên icon. Ví dụ `fa-note` không tồn tại, phải thay bằng mã `\f24a`.
+- **Cách sửa CSS ePort:**
+  1. Sửa file gốc `tools/eport-goc.css`. File này viết gọn với tiền tố `P`, ví dụ `P .kb .kc{...}`, `P.space-mine header.top{...}`.
+  2. Sinh lại `src/css/99o-eport.css` bằng lệnh dưới. **Không sửa tay `99o-eport.css`.**
+  ```sh
+  perl -pe 's/(?<![A-Za-z0-9_#-])P\.space-mine/html.th-eport body.space-mine:not(#_a):not(#_b):not(#_c):not(#_d)/g; s/(?<![A-Za-z0-9_#-])P(?=[ {:])/html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d)/g' tools/eport-goc.css > src/css/99o-eport.css
+  ```
+- **Kiểu dáng:**
+  - Thanh trên navy, có vạch vàng ở đáy.
+  - Nút "Lô mới" vàng kim, chữ navy.
+  - Tab và các mục trong phiếu gạch chân vàng.
+  - Tiêu đề mục chữ navy in hoa, có gạch vàng ngắn.
+  - Nút viền mảnh; chỉ nút chính tô navy.
+  - Hộp thoại có đầu navy, vạch vàng.
+  - Bảng Thông báo và Việc vặt cũng theo kiểu này, không dùng nút viên thuốc kiểu iOS.
+
+### Luật chung cho cả hai giao diện
 
 - **Chỉ có nền sáng.** Chế độ tối đã bỏ.
-- Trên laptop (14"), **tab nằm thanh trên cùng, không dùng thanh bên trái.**
-- Máy tính có 2 giao diện, chọn ở **Cài đặt → Giao diện trên máy tính**. Lựa chọn nhớ theo từng máy (`localStorage sojob.skin`, thử nhanh bằng `?sk=clay`).
-  - **macOS** (mặc định): thanh công cụ xám kiểu macOS, tab dạng segmented, kính mờ, nền loang màu nhạt. Chỉ áp dụng từ 1024px trở lên.
-  - **Đất sét** (thêm ngày 13/12, theo video mẫu "Glassy Dashboard Clay" chủ sổ gửi): nền tím lavender, thanh tab tím dày, khối nổi bóng mềm.
-- **Cột Quy trình luôn có màu riêng từng bước:** nền nhuộm nhạt, vạch màu trên, số bước tròn có màu. Chủ sổ phàn nàn ngay khi cột bị làm xám.
-- **Điện thoại:** kiểu iOS kính mờ, nút giọt kính, tab dưới. **Đừng gỡ kính mờ (backdrop-filter) để máy nhẹ hơn.** Chủ sổ nhận ra ngay khi nó mất.
-- Đã bị từ chối: giao diện Mây, Gọn, kiểu sidebar Linear/Notion, theme Rượu vang, bảng màu Navy / Đào / Vàng.
-- Chủ sổ rất kỹ tính ("OCD"). Phải chăm từng chi tiết: canh lề, cỡ chữ, màu, khoảng cách.
+- Trên laptop (14"), **tab nằm ở thanh trên cùng, không dùng thanh bên trái.**
+- **Cột Quy trình luôn có màu riêng từng bước.** Chủ sổ phàn nàn ngay khi cột bị làm xám.
+- **Thẻ lô trễ hoặc quá hạn tô đỏ cả thẻ**, không chỉ một vạch.
+- Thẻ lô có nút "Sang <bước kế> →" kèm chấm màu của bước đích. Trên điện thoại, đáy phiếu lô có nút to "Sang <bước kế>".
+- **Các kiểu đã bỏ hẳn, đừng đề xuất lại:**
+  - Mây, Gọn;
+  - sidebar kiểu Linear / Notion;
+  - Rượu vang, Đất sét, Ngà, Lam, Hoàng kim;
+  - bảng màu Navy / Đào / Vàng.
+  
+  Đừng đề xuất thêm giao diện mới trừ khi chủ sổ hỏi.
+- CSS có độ ưu tiên rất cao, ví dụ `html.ios.mac.lg body:not(#_a):not(#_g) header.top:not(#_m)`. Muốn đè thì thêm `:not(#_x)` và `!important`.
+- Hộp thoại dùng footer `.mrow`. Class này trùng tên với dòng mail `.mrow` trong `40-dien-thoai.css`, nên luật cho hộp thoại phải ghi rõ `.modal .sheet .mrow`.
 
 ---
 
 ## 6. Máy chủ Apps Script
 
-- Code nằm ở `tools/thong-bao-chat.gs`. Hiện chạy **Phiên bản 37**, ngày 13/12. 12 ký tự đầu mã băm SHA-256 của code (đổi CRLF thành LF trước khi băm) là `167d48aceb67`.
-- **Lưu code chưa làm web app đổi.** Hàm `doPost` (`/exec`) chạy theo phiên bản đã triển khai. Các trigger hẹn giờ (theoDoiToKhai, nhacViecSang, saoLuuDem…) thì chạy code vừa lưu.
-- **Cách cập nhật** (chủ sổ đã đăng nhập sẵn trong trình duyệt tích hợp):
-  1. Mở trình soạn Apps Script. Nên so mã băm code đang chạy với commit trước để không mất phần chỉ có trên máy chủ.
-  2. Lấy file thô `raw.githubusercontent.com/xduc2507/so-job-giao-nhan/<commit>/tools/thong-bao-chat.gs` (repo công khai). Thay toàn bộ code bằng `monaco ... executeEdits`, rồi bấm "Lưu dự án vào Drive".
-  3. Vào Triển khai → Quản lý tùy chọn triển khai → biểu tượng bút chì → Phiên bản: **"Phiên bản mới"** → Triển khai → Xong.
-  4. Kiểm tra: `curl -sL --data '{"health":1,"token":"x"}' <PUSH_URL>`. Phải trả về "Chỉ chủ sổ xem được tình trạng máy chủ." Không dùng `-X POST`, vì như vậy bị lỗi 411.
-  5. Sau khi triển khai, khoảng 1 phút đầu vẫn có request chạy vào bản cũ. Thử vài lần trước khi kết luận là hỏng.
-- Trang **Thực thi** trong Apps Script liệt kê từng lần chạy, kèm tên hàm và trạng thái.
-- Chủ sổ xem tình hình máy chủ ở **Cài đặt → Tình trạng máy chủ**, gồm cả kết quả "Thử khôi phục sao lưu" mỗi đêm.
+**Bản đang chạy:**
+- Code ở `tools/thong-bao-chat.gs`.
+- Bản ghi nhận cuối là **Phiên bản 37**, ngày 13/12. 12 ký tự đầu mã băm SHA-256 của code là `167d48aceb67` (đổi CRLF thành LF trước khi băm).
+- **Chưa chắc:** commit `3deb6bf` ngày 16/12 (lô nhiều tờ khai) có sửa `.gs`, nhưng không có ghi nhận đã triển khai phiên bản mới. Việc đầu tiên khi đụng tới máy chủ là so mã băm code đang chạy với file trong repo.
+
+**Lưu code chưa làm web app đổi:**
+- Hàm `doPost` (`/exec`) chạy theo phiên bản đã triển khai.
+- Các trigger hẹn giờ (theoDoiToKhai, nhacViecSang, saoLuuDem…) chạy code vừa lưu.
+
+**Cách cập nhật.** Chủ sổ đã đăng nhập sẵn trong trình duyệt tích hợp. Phải được chủ sổ đồng ý trước.
+1. Mở trình soạn Apps Script. So mã băm code đang chạy với commit trước, để không mất phần chỉ có trên máy chủ.
+2. Lấy file thô `raw.githubusercontent.com/xduc2507/so-job-giao-nhan/<commit>/tools/thong-bao-chat.gs`. Thay toàn bộ code bằng `monaco ... executeEdits`, rồi bấm "Lưu dự án vào Drive".
+3. Vào Triển khai → Quản lý tùy chọn triển khai → bút chì → Phiên bản: **"Phiên bản mới"** → Triển khai → Xong.
+4. Kiểm tra: `curl -sL --data '{"health":1,"token":"x"}' <PUSH_URL>` phải trả về "Chỉ chủ sổ xem được tình trạng máy chủ." Không dùng `-X POST`, vì bị lỗi 411.
+5. Khoảng 1 phút đầu sau khi triển khai vẫn có request chạy vào bản cũ. Thử vài lần trước khi kết luận là hỏng.
+
+**Theo dõi:** trang **Thực thi** trong Apps Script liệt kê từng lần chạy. Chủ sổ xem tình hình máy chủ ở **Cài đặt → Tình trạng máy chủ**.
 
 ---
 
-## 7. Tình trạng hiện tại (14/12/2026)
+## 7. Tình trạng hiện tại (17/12/2026)
 
-### Mới làm gần đây (đã lên opsdad.net)
+### Đã lên opsdad.net từ 14/12
 
-- **13/12, bản 2026-12-13a, máy chủ V37:**
-  - Mang hàng về bảo quản: nút "Đã báo hàng đến kho", "Qua Một cửa", "Gia hạn", "Đã nộp KTCN".
-  - Hạn còn treo sau thông quan: nợ C/O (mặc định 1 năm từ ngày tờ khai, chỉ tờ khai nhập) và thuế bảo lãnh (mặc định 30 ngày). Nhắc ở Cần xử lý ngay, Lịch, chip "Hạn treo" và nhắc 8h.
-  - Nút **Báo khách**: chép tin soạn sẵn theo mốc. Chủ sổ sửa mẫu ở Cài đặt → Mẫu tin báo khách.
-- **13/12, bản 2026-12-13b:** thêm giao diện **Đất sét** cho máy tính.
-- **Trước đó:**
-  - Sổ ghi lỗi từ máy từng người (Cài đặt → Lỗi trên máy mọi người).
-  - Khung "Tab gặp lỗi" thay cho màn trắng.
-  - Báo gõ sai số tờ khai và mã số thuế.
-  - Sao lưu đêm kèm thử khôi phục.
-  - Thông báo bấm vào là tới đúng chỗ.
-  - Đếm trễ bỏ qua ngày lễ.
-  - Ước phí lưu cont.
+- **15/12:**
+  - Chuông thông báo hiện đủ việc cần xử lý.
+  - Thông báo đẩy hiện cả khi đang mở app.
+- **16/12:**
+  - Lô nhiều tờ khai (tờ khai nhánh, tờ khai loại hình khác).
+  - Hộp "Tờ khai của lô" hiện ở màn xem lô.
+- **17/12, nhiều bản:**
+  - Thử rồi gỡ các kiểu Lam, Hoàng kim, Đất sét. Thẻ trễ tô đỏ cả thẻ.
+  - **Liquid Glass** thay tận gốc (đợt 1–7, bản 17j–17s): thanh trên, Quy trình, phiếu lô, Tổng hợp, Thông báo, dải Hôm nay, nền quầng màu pastel.
+  - **ePort:** thêm ở bản 17t, làm lại theo nhận diện thật ở 17w, rà soát và sửa lỗi ở 17x.
+  - **17u**, theo báo cáo xu hướng giao diện:
+    - nút "Sang <bước kế>" trên thẻ;
+    - số trên icon app (lô Gấp hôm nay + tin @ chưa xem, chỉ tính Sổ chung);
+    - Kính Trong / Đục.
+  - **17v**, cũng theo báo cáo đó:
+    - nút hạn nhanh;
+    - đọc hạn từ chữ gõ trong việc vặt;
+    - sửa độ tương phản;
+    - nút to ở đáy phiếu lô trên điện thoại.
 
 ### Chưa kiểm chứng
 
-- Các tính năng ngày 13/12 mới thử bằng dữ liệu mẫu, **chưa xem trên sổ thật**.
-- Chưa thấy một bản nhắc 8h thật có dòng "Hạn còn treo".
-- Chưa xem kết quả "Thử khôi phục sao lưu" của đêm 13/12.
-- **Lỗi iPhone:** tab Quy trình đôi khi trắng, không hiện. Chưa tái hiện được. Đang chờ sổ ghi lỗi bắt được lỗi thật; chủ sổ chép từ Cài đặt → Lỗi trên máy mọi người.
+- Các bản 17u–17x mới thử bằng dữ liệu mẫu, **chưa xem trên máy thật**. Cụ thể: số trên icon app iPhone, nút Đăng xuất trong ePort, Kính Đục tự bật.
+- **Lỗi iPhone cũ:** tab Quy trình đôi khi trắng. Chưa tái hiện được. Đang chờ sổ ghi lỗi bắt được (Cài đặt → Lỗi trên máy mọi người).
+- Máy chủ có thể chưa chạy code ngày 16/12 (xem mục 6).
 
-### Đang chờ chủ sổ quyết
+### Việc đang mở
 
-Phiên nghiên cứu MISA AMIS (13/12) đưa ra **5 ý** và đang chờ chủ sổ chọn. Chi tiết ở `docs-research/base-misa-workflow.md`, mục 4 và mục 7.
+Các việc dưới đây lấy từ bản đánh giá đề xuất 17/12, file `docs-research/danh-gia-de-xuat-1712.md`.
 
-1. Biến tin nhắn chat thành việc vặt: bấm ⋯ trên tin → "Thành việc vặt"; giao cho người được ＠; hạn đọc từ chữ như "mai", "15/12". Công sức nhỏ.
-2. Nhắc 8h thêm dòng "Trễ bước chưa ghi lý do". Trễ quá gấp đôi ngưỡng thì báo chủ sổ một lần. Phải sửa `.gs`.
-3. Khi "Trả về" (lùi bước), bắt ghi lý do, có gợi ý bấm sẵn. Lý do ghi vào lịch sử và nhắn ＠ người phụ trách. Công sức nhỏ.
-4. Người phụ trách mặc định theo bước, chủ sổ đặt trong Cài đặt. Công sức vừa.
-5. Báo cáo số ngày ở từng bước. Công sức vừa.
+1. **Đăng nhập Google báo lỗi.** Có thể do `https://opsdad.net` chưa có trong "Authorized JavaScript origins" (Google Cloud) và "Authorized domains" (Firebase). Chủ sổ tự làm, khoảng 10 phút.
+2. **Có thể có mật khẩu đăng trong Chat chung.** Chưa xác nhận. Nếu đúng thì chủ sổ đổi mật khẩu và xoá tin. Ý tùy chọn: thêm cảnh báo "tin có vẻ chứa mật khẩu, vẫn gửi?". Không chặn số điện thoại.
+3. **Chữ "undefined" hiện trên một màn hình.** Chưa biết màn nào; chờ chủ sổ gửi ảnh.
+4. **Ý nhỏ:** bấm vào số "job thiếu NET" trong Báo cáo tháng để ra danh sách.
 
-Ý đã đề xuất là làm 1, 2, 3 trước. **Đừng tự làm khi chủ sổ chưa chọn.**
+**Đừng tự làm khi chủ sổ chưa chọn.**
 
-### Kho ý để dành (chỉ nhắc khi chủ sổ hỏi "làm gì tiếp")
+### Kho ý để dành
 
-- `docs-research/1office-workflow.md`: 7 tiện ích nhỏ hằng ngày, đúng kiểu chủ sổ thích. Ví dụ: chép tin cho tài xế, nhắc hạn cont, chip thiếu chứng từ, nhân bản lô cũ.
-- `docs-research/viec-vat-de-xuat.md`, `chat-chung.md`, `cham-diem.md`, `de-xuat-phat-trien.md`, …: kết quả các phiên nghiên cứu và chấm điểm trước.
+Chỉ nhắc khi chủ sổ hỏi "làm gì tiếp".
+- `docs-research/1office-workflow.md`: 7 tiện ích nhỏ hằng ngày, ví dụ chép tin cho tài xế, nhắc hạn cont, chip thiếu chứng từ, nhân bản lô cũ.
+- `docs-research/base-misa-workflow.md`: ý kiểu doanh nghiệp; chủ sổ đã gạt phần lớn.
+- Các báo cáo khác trong `docs-research/`: chat chung, việc vặt, chấm điểm, xu hướng giao diện, đề xuất phát triển.
+
+**Lưu ý:** `docs-research/`, `logo/`, `thu/` **không có trên GitHub**, chỉ nằm trong thư mục làm việc cũ.
 
 ---
 
 ## 8. Mẹo và bẫy đã gặp
 
 - `S.jobs` vẫn chứa cả lô đã lưu trữ. `isArch` chỉ là bộ lọc hiển thị.
-- Tab "Hôm nay" cũ đã đổi thành dải trên bảng Quy trình (`tdBoardSets`). Lịch là `S.view="today"` + `S.tdMode="lich"`.
-- C/O có hai bộ trường khác nhau. `coNo`, `coNeed`, `coForm`, `coStatus` là xin C/O. `noCO`, `noCOHan`, `noCODone` là nợ C/O sau thông quan.
-- CSS máy tính có độ ưu tiên rất cao, ví dụ `html.ios.mac.lg body:not(#_a):not(#_g) header.top:not(#_m)`. Muốn đè thì thêm class hoặc thêm `:not(#_x)` và dùng `!important`.
-- Modal trong app: footer dùng `.mrow`. Hộp hỏi dùng hàm `ask(...)`, có ô ngày.
-- Khi tờ khai thông quan, máy chủ ghi dấu `tkCheck.tqBao` sau khi đã báo. Đừng dựa vào lần tra trước.
-- Đếm ngày trễ bỏ qua ngày lễ và Tết (chủ sổ sửa danh sách trong Cài đặt). Riêng hạn cont và lưu bãi vẫn đếm theo ngày lịch.
+- Lịch là `S.view="today"` + `S.tdMode="lich"`.
+- C/O có hai bộ trường khác nhau:
+  - `coNo`, `coNeed`, `coForm`, `coStatus`: xin C/O;
+  - `noCO`, `noCOHan`, `noCODone`: nợ C/O sau thông quan.
+- Hộp hỏi dùng hàm `ask(...)`, có ô ngày.
+- Khi tờ khai thông quan, máy chủ ghi `tkCheck.tqBao` sau khi đã báo.
+- Đếm ngày trễ bỏ qua ngày lễ và Tết (sửa danh sách ở Cài đặt). Riêng hạn cont và lưu bãi vẫn đếm theo ngày lịch.
+- Số tin chưa đọc trên thẻ lô là `cbadge(j,"corner")`, sinh ra `.cbadge.corner`. Nút ⋯ trên thẻ là `.kc .mn`. Hai thứ này hay đè nhau mỗi khi đổi kiểu thẻ.
+- `body.has-detail` bật khi đang mở phiếu lô. Lúc đó, trên điện thoại, Liquid Glass ẩn thanh tab kính để không che dải nút ở đáy phiếu.
 
 ---
 
 ## 9. Cách bắt đầu cho AI mới
 
-1. Đọc file này, rồi đọc `git log --oneline -15` để nắm việc gần nhất.
-2. Chạy `python tools/build.py` một lần, xem có đạt hết không.
-3. Hỏi chủ sổ chọn ý nào trong 5 ý ở mục 7, hoặc làm theo yêu cầu mới của chủ sổ.
-4. Mỗi thay đổi: thử trên máy, chụp ảnh, dựng đầy đủ, đẩy lên, kiểm tra `APP_VER` trên opsdad.net. Sau đó báo chủ sổ bằng tiếng Việt: đã làm gì, cách dùng, cái gì chưa kiểm chứng.
+1. Đọc file này, rồi đọc `git log --oneline -20` để nắm việc gần nhất.
+2. Chạy `cd tools && npm install` và `cd glass && npm install`, rồi chạy `python tools/build.py` một lần, xem có đạt hết không.
+3. Hỏi chủ sổ muốn làm gì, hoặc làm theo yêu cầu mới.
+4. Với mỗi thay đổi:
+   1. Thử trên máy ở **cả hai giao diện**, cả máy tính lẫn điện thoại.
+   2. Chụp ảnh gửi chủ sổ và **chờ "Đẩy lên"**.
+   3. Dựng đầy đủ, đẩy lên, kiểm tra `APP_VER` trên opsdad.net.
+   4. Báo chủ sổ bằng tiếng Việt: đã làm gì, cách dùng, cái gì chưa kiểm chứng.
