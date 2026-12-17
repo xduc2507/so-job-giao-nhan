@@ -32,7 +32,7 @@ window.sojobTheme();
 window.sojobBig=function(v){var h=document.documentElement;try{if(v===undefined)v=localStorage.getItem("sojob.big")==="1";else localStorage.setItem("sojob.big",v?"1":"0")}catch(e){}h.classList.toggle("big",!!v);try{window.dispatchEvent(new Event("resize"))}catch(e){}return !!v};
 window.sojobBig();
 /* Kiểu giao diện máy tính (13/12/2026): "mac" mặc định hoặc "clay" Đất sét (tím pastel, khối mềm); Cài đặt → Giao diện, nhớ trên từng máy; ?sk=clay để thử */
-window.sojobSkin=function(v){var h=document.documentElement;try{var q=location.search.match(/[?&]sk=(mac|clay|lam)/);if(v===undefined&&q)v=q[1];if(v===undefined)v=localStorage.getItem("sojob.skin")||"mac";else localStorage.setItem("sojob.skin",v)}catch(e){v=v||"mac"}if(v!=="clay"&&v!=="lam")v="mac";h.classList.toggle("th-clay",v==="clay");h.classList.toggle("th-lam",v==="lam");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=v==="clay"?"#E9E4FF":v==="lam"?"#13203B":"#F6F7F9";return v};
+window.sojobSkin=function(v){var h=document.documentElement;try{var q=location.search.match(/[?&]sk=(mac|clay|lam|gold)/);if(v===undefined&&q)v=q[1];if(v===undefined)v=localStorage.getItem("sojob.skin")||"mac";else localStorage.setItem("sojob.skin",v)}catch(e){v=v||"mac"}if(v!=="clay"&&v!=="lam"&&v!=="gold")v="mac";h.classList.toggle("th-clay",v==="clay");h.classList.toggle("th-lam",v==="lam"||v==="gold");h.classList.toggle("th-gold",v==="gold");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=v==="clay"?"#E9E4FF":v==="lam"?"#13203B":v==="gold"?"#0F1D33":"#F6F7F9";return v};
 window.sojobSkin();</script>
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <!-- màn hình khởi động app trên iPhone / iPad (sáng / tối): hết chớp trắng lúc mở -->
@@ -3851,6 +3851,78 @@ html.ios.mac.lg.th-lam body:not(#_a):not(#_g):not(#_t) .kb .kc.kg.lt:not(.on):no
 html.ios.mac.lg.th-lam body:not(#_a):not(#_g):not(#_t) .kb .kc.kg.lt .kg-st,html.ios.mac.lg.th-lam body:not(#_a):not(#_g):not(#_t) .kb .kc.kg:has(.due-l.bad) .kg-st{background:rgba(255,255,255,.8)!important}
 html.ios.mac.lg.th-lam body:not(#_a):not(#_g):not(#_t) .kb .kc.kg .kg-3 .due-l.bad{background:#DC2626!important;color:#fff!important}
 html.ios.mac.lg.th-lam body:not(#_a):not(#_g):not(#_t) .kb .kc.kg.lt .asgchip,html.ios.mac.lg.th-lam body:not(#_a):not(#_g):not(#_t) .kb .kc.kg:has(.due-l.bad) .asgchip,html.ios.mac.lg.th-lam body:not(#_a):not(#_g):not(#_t) .kb .kc.kg.lt .kn,html.ios.mac.lg.th-lam body:not(#_a):not(#_g):not(#_t) .kb .kc.kg:has(.due-l.bad) .kn{background:rgba(255,255,255,.85)!important}
+}
+/* ===== Giao diện "Hoàng kim" trên máy tính (17/12/2026, chủ sổ muốn sang trọng hơn): dựng trên kiểu Lam (html có cả .th-lam và .th-gold).
+   Thanh trên xanh đêm sâu có viền chỉ vàng, tab chọn = chữ vàng nhạt gạch chân vàng (không ô), nút Lô mới vàng champagne chữ xanh đêm.
+   Nền ngà xám, khung trắng viền tóc, bóng dài rất nhẹ; số bước = vòng màu mảnh; nút chính xanh đêm chữ vàng nhạt. Thẻ đỏ (trễ / quá hạn) vẫn đỏ ===== */
+@media (min-width:1024px){
+html.ios.mac.lg.th-gold{--gd:#C9A55C;--gd2:#E4D2A6;--gd3:#F3E6C4;--nv:#0D1A2E;--gl:#E9E3D6;--gl2:#DCD3C1}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h){--accent:#13233F;--accent-soft:#F1EBDD;background:#F5F3EE!important;color:var(--nv)}
+html.ios.mac.lg.th-gold body.space-mine:not(#_a):not(#_g):not(#_t):not(#_h){background:#F4F0F3!important}
+
+/* thanh trên */
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) header.top:not(#_m){height:60px!important;min-height:60px!important;background:linear-gradient(180deg,#132541 0%,#0B1628 100%)!important;box-shadow:inset 0 -1px 0 rgba(201,165,92,.6),0 10px 28px -14px rgba(11,22,40,.7)!important}
+html.ios.mac.lg.th-gold body.space-mine:not(#_a):not(#_g):not(#_t):not(#_h) header.top:not(#_m){background:linear-gradient(180deg,#2C1C49 0%,#1C1131 100%)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h).has-detail #detail{top:60px!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) header.top:not(#_m) .blogo{box-shadow:0 0 0 1px var(--gd),0 2px 6px rgba(0,0,0,.35)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) header.top:not(#_m)>.tabs{background:transparent!important;box-shadow:none!important;gap:4px!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) header.top:not(#_m)>.tabs>button{height:40px!important;min-height:40px!important;padding:0 14px!important;border-radius:0!important;color:rgba(232,226,210,.72)!important;font-weight:500!important;letter-spacing:.015em;background:transparent!important;box-shadow:none!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) header.top:not(#_m)>.tabs>button:hover:not(.on){background:transparent!important;color:#fff!important;box-shadow:inset 0 -2px 0 rgba(201,165,92,.35)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) header.top:not(#_m)>.tabs>button.on{background:transparent!important;color:var(--gd3)!important;font-weight:650!important;box-shadow:inset 0 -2px 0 var(--gd)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) header.top:not(#_m)>.space{background:transparent!important;box-shadow:inset 0 0 0 1px rgba(201,165,92,.35)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) header.top:not(#_m)>.space button{color:rgba(232,226,210,.72)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) header.top:not(#_m)>.space button.on,html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) header.top:not(#_m)>.space .ios-ind{background:rgba(201,165,92,.2)!important;color:var(--gd3)!important;box-shadow:inset 0 0 0 1px rgba(201,165,92,.55)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) header.top:not(#_m) #q{background-color:rgba(255,255,255,.06)!important;box-shadow:inset 0 0 0 1px rgba(201,165,92,.3)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) header.top:not(#_m) #q:focus{background-color:#fff!important;box-shadow:0 0 0 3px rgba(201,165,92,.45)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) header.top:not(#_m) #btnFind,html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) header.top:not(#_m) #btnSettings,html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) header.top:not(#_m) #nbell{background:transparent!important;color:#E8DFC8!important;box-shadow:inset 0 0 0 1px rgba(201,165,92,.3)!important;border-radius:50%!important;width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) header.top:not(#_m) #btnFind:hover,html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) header.top:not(#_m) #btnSettings:hover,html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) header.top:not(#_m) #nbell:hover{background:rgba(201,165,92,.15)!important;color:#fff!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) header.top:not(#_m) #btnManual{height:38px!important;min-height:38px!important;border-radius:999px!important;padding:0 18px 0 14px!important;background:linear-gradient(180deg,#E6CA86 0%,#C59D50 100%)!important;color:var(--nv)!important;font-weight:700!important;letter-spacing:.01em;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 14px -4px rgba(201,165,92,.7)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) header.top:not(#_m) #btnManual:hover{filter:brightness(1.06)}
+
+/* nút chung: chính = xanh đêm chữ vàng nhạt */
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) #main button.primary:not(.tdb-c):not(.kn),html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) #detail button.primary,html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .modal button.primary{background:linear-gradient(180deg,#1A2E50,#0F1D35)!important;color:var(--gd3)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 2px 6px -2px rgba(13,26,46,.5)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) #main button.primary:not(.tdb-c):not(.kn):hover,html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) #detail button.primary:hover,html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .modal button.primary:hover{background:linear-gradient(180deg,#22395F,#13233F)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) #detail button.ghost,html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .modal button.ghost,html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) #main .card button.ghost.sm{box-shadow:inset 0 0 0 1px var(--gl2)!important;color:var(--nv)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) #detail button.ghost:hover,html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .modal button.ghost:hover{background:#FBF8F1!important;box-shadow:inset 0 0 0 1px var(--gd)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) input:not(#q):not([type=checkbox]):not([type=radio]):focus,html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) textarea:focus,html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) select:focus{border-color:var(--gd)!important;box-shadow:0 0 0 3px rgba(201,165,92,.22)!important}
+
+/* dải Hôm nay */
+html.ios.mac.lg.th-gold body.view-board:not(#_a):not(#_g):not(#_t):not(#_h) #main .kb-head{margin:14px 16px 0!important;border-radius:18px!important;box-shadow:inset 0 0 0 1px var(--gl),0 1px 2px rgba(13,26,46,.04),0 18px 36px -28px rgba(13,26,46,.35)!important}
+html.ios.mac.lg.th-gold body.view-board:not(#_a):not(#_g):not(#_t):not(#_h) #main .tdb-l{color:#A88A4E!important;letter-spacing:.12em}
+html.ios.mac.lg.th-gold body.view-board:not(#_a):not(#_g):not(#_t):not(#_h) #main .tdb-c{border-radius:999px!important;background:#fff!important;box-shadow:inset 0 0 0 1px var(--gl)!important;color:var(--nv)!important}
+html.ios.mac.lg.th-gold body.view-board:not(#_a):not(#_g):not(#_t):not(#_h) #main .tdb-c:hover{box-shadow:inset 0 0 0 1px var(--gd2)!important}
+html.ios.mac.lg.th-gold body.view-board:not(#_a):not(#_g):not(#_t):not(#_h) #main .tdb-c b{border-radius:999px!important}
+html.ios.mac.lg.th-gold body.view-board:not(#_a):not(#_g):not(#_t):not(#_h) #main .tdb-t,html.ios.mac.lg.th-gold body.view-board:not(#_a):not(#_g):not(#_t):not(#_h) #main .kb-bar .kb-fbtn,html.ios.mac.lg.th-gold body.view-board:not(#_a):not(#_g):not(#_t):not(#_h) #main .kb-bar .fmine{border-radius:999px!important;box-shadow:inset 0 0 0 1px var(--gl2)!important}
+html.ios.mac.lg.th-gold body.view-board:not(#_a):not(#_g):not(#_t):not(#_h) #main .kb-bar .kg-sw{border-radius:999px!important;background:#F5F1E8!important;box-shadow:inset 0 0 0 1px var(--gl)!important}
+html.ios.mac.lg.th-gold body.view-board:not(#_a):not(#_g):not(#_t):not(#_h) #main .kb-bar .kg-sw button{border-radius:999px!important}
+
+/* cột: vẫn phớt màu bước, vạch trên mảnh 2px, số bước trong vòng màu mảnh */
+html.ios.mac.lg.th-gold body.view-board:not(#_a):not(#_g):not(#_t):not(#_h) .kb{gap:14px!important}
+html.ios.mac.lg.th-gold body.view-board:not(#_a):not(#_g):not(#_t):not(#_h) .kb>.col:not(#_c){border-radius:18px!important;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 9%,#fff) 0,color-mix(in srgb,var(--c) 3%,#FBFAF7) 160px)!important;box-shadow:inset 0 2px 0 var(--c),inset 0 0 0 1px var(--gl)!important}
+html.ios.mac.lg.th-gold body.view-board:not(#_a):not(#_g):not(#_t):not(#_h) .kb>.col .col-h .nm::before{background:#fff!important;color:color-mix(in srgb,var(--c) 80%,#0D1A2E)!important;box-shadow:inset 0 0 0 1.5px var(--c)!important;font-weight:650!important}
+html.ios.mac.lg.th-gold body.view-board:not(#_a):not(#_g):not(#_t):not(#_h) .kb>.col:not(.cempty) .col-h .nm .nm-s{color:var(--nv)!important;letter-spacing:.005em}
+html.ios.mac.lg.th-gold body.view-board:not(#_a):not(#_g):not(#_t):not(#_h) .kb>.col .col-h .n{box-shadow:inset 0 0 0 1px var(--gl2)!important;color:#7A6B4C!important}
+
+/* thẻ lô: trắng, viền tóc ngà, bóng dài nhẹ; rê chuột viền vàng */
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .kb .kc.kg:not(#_k){border-radius:14px!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .kb .kc.kg:not(.on):not(.rd):not(.gp):not(#_k){box-shadow:inset 0 0 0 1px var(--gl),0 1px 2px rgba(13,26,46,.04),0 12px 24px -20px rgba(13,26,46,.4)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .kb .kc.kg.gp:not(.on):not(.rd):not(#_k){box-shadow:inset 3px 0 0 var(--gd),inset 0 0 0 1px var(--gl),0 12px 24px -20px rgba(13,26,46,.4)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .kb .kc.kg:not(.on):not(.rd):not(#_k):hover{box-shadow:inset 0 0 0 1px var(--gd),0 14px 28px -16px rgba(13,26,46,.35)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .kb .kc.kg.on:not(#_k){box-shadow:inset 0 0 0 2px var(--gd),0 14px 28px -16px rgba(13,26,46,.35)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .kb .kc.kg:not(.rd) .t{color:var(--nv)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .kb .kc.kg .kg-u{background:#F6EBD2!important;color:#8A6A2A!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .kb .kc .kg-st{height:3px!important;background:#F0ECE3!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .kb .kc.kg .kn{border-radius:999px!important;background:#F5F0E4!important;color:var(--nv)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .kb .kc.kg .kn:hover{background:var(--nv)!important;color:var(--gd3)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .kb .kc .asgchip{background:#F5F1E8!important;color:#4A4232!important}
+
+/* màn khác, phiếu lô, hộp nổi */
+html.ios.mac.lg.th-gold body:not(.view-board):not(#_a):not(#_g):not(#_t):not(#_h) #content.card{border-radius:20px!important;box-shadow:inset 0 0 0 1px var(--gl),0 20px 40px -30px rgba(13,26,46,.4)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h).has-detail #detail{background:#FAF8F3!important;box-shadow:inset 1px 0 0 var(--gl2),-24px 0 48px -24px rgba(13,26,46,.35)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) #detail .tk-card,html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) #detail .odbox{border-radius:14px!important;box-shadow:inset 0 0 0 1px var(--gl),0 1px 2px rgba(13,26,46,.04)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) #detail .dnav>button.on{box-shadow:inset 0 -2px 0 var(--gd),0 1px 2px rgba(13,26,46,.1)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .npanel:not([hidden]),html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .kmenu,html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .modal .sheet{box-shadow:inset 0 0 0 1px var(--gl),0 30px 70px -24px rgba(13,26,46,.5)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .np-i.unread{background:#FBF6EA!important}
 }
 /* ===== Thẻ "đỏ" (17/12/2026, chủ sổ: "trễ, quá hạn thì tô đỏ cả job"): lô trễ bước, quá thời hạn xử lý, hoặc hạn lưu bãi / trả rỗng đã quá
    thì tô đỏ cả thẻ (nền đỏ nhạt, viền đỏ, vạch đỏ đậm bên trái), nhãn hạn đỏ đặc chữ trắng. Áp cho mọi giao diện, máy tính lẫn điện thoại ===== */
@@ -8217,7 +8289,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-17b";
+const APP_VER="2026-12-17c";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)

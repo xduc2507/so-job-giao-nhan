@@ -31,7 +31,7 @@ window.sojobTheme();
 window.sojobBig=function(v){var h=document.documentElement;try{if(v===undefined)v=localStorage.getItem("sojob.big")==="1";else localStorage.setItem("sojob.big",v?"1":"0")}catch(e){}h.classList.toggle("big",!!v);try{window.dispatchEvent(new Event("resize"))}catch(e){}return !!v};
 window.sojobBig();
 /* Kiểu giao diện máy tính (13/12/2026): "mac" mặc định hoặc "clay" Đất sét (tím pastel, khối mềm); Cài đặt → Giao diện, nhớ trên từng máy; ?sk=clay để thử */
-window.sojobSkin=function(v){var h=document.documentElement;try{var q=location.search.match(/[?&]sk=(mac|clay|lam)/);if(v===undefined&&q)v=q[1];if(v===undefined)v=localStorage.getItem("sojob.skin")||"mac";else localStorage.setItem("sojob.skin",v)}catch(e){v=v||"mac"}if(v!=="clay"&&v!=="lam")v="mac";h.classList.toggle("th-clay",v==="clay");h.classList.toggle("th-lam",v==="lam");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=v==="clay"?"#E9E4FF":v==="lam"?"#13203B":"#F6F7F9";return v};
+window.sojobSkin=function(v){var h=document.documentElement;try{var q=location.search.match(/[?&]sk=(mac|clay|lam|gold)/);if(v===undefined&&q)v=q[1];if(v===undefined)v=localStorage.getItem("sojob.skin")||"mac";else localStorage.setItem("sojob.skin",v)}catch(e){v=v||"mac"}if(v!=="clay"&&v!=="lam"&&v!=="gold")v="mac";h.classList.toggle("th-clay",v==="clay");h.classList.toggle("th-lam",v==="lam"||v==="gold");h.classList.toggle("th-gold",v==="gold");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=v==="clay"?"#E9E4FF":v==="lam"?"#13203B":v==="gold"?"#0F1D33":"#F6F7F9";return v};
 window.sojobSkin();</script>
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <!-- màn hình khởi động app trên iPhone / iPad (sáng / tối): hết chớp trắng lúc mở -->
@@ -87,6 +87,7 @@ window.sojobSkin();</script>
 /*@include css/99f-kinh-may-tinh.css*/
 /*@include css/99g-dat-set.css*/
 /*@include css/99i-lam.css*/
+/*@include css/99k-hoang-kim.css*/
 /*@include css/99j-the-do.css*/
 </style>
 
