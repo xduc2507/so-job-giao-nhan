@@ -3867,6 +3867,25 @@ html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q) .kb .kc.over:not(#_k)
 html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q) .kb .kc.over:not(#_k):not(#_r):not(#_z) .who .co{color:#6E6E73!important}
 /* cột trống đang thu hẹp: bỏ ô "Kéo thẻ vào đây" cho gọn (cột vẫn nhận thẻ kéo vào) */
 html.sjg body.view-board:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q) .kb>.col.cempty:not(.open):not(.over):not(#_c):not(#_d) .none{display:none!important}
+/* ===== Nền kiểu Liquid Glass (17/12/2026, chủ sổ: "làm thêm background cho phù hợp") =====
+   Kính chỉ đẹp khi có màu phía sau để khúc xạ: nền là vài quầng màu pastel loang nhẹ trên nền sáng, cố định theo màn hình
+   (cuộn trang không trôi). Sổ chung: xanh trời, xanh ngọc, tím nhạt, chút cam đào. Việc riêng: tím, hồng, xanh lam nhạt.
+   Độ đậm thấp để chữ trên tấm trắng vẫn rõ; kích thước theo % màn hình nên máy tính lẫn điện thoại đều cân. */
+html.sjg body:not(#_a):not(#_g):not(#_l):not(#_q){background:
+  radial-gradient(55% 60% at 4% 0%,rgba(110,170,255,.42) 0,rgba(110,170,255,0) 100%),
+  radial-gradient(50% 55% at 100% 8%,rgba(120,215,205,.38) 0,rgba(120,215,205,0) 100%),
+  radial-gradient(60% 60% at 88% 100%,rgba(170,150,255,.32) 0,rgba(170,150,255,0) 100%),
+  radial-gradient(50% 50% at 0% 100%,rgba(255,196,160,.30) 0,rgba(255,196,160,0) 100%),
+  linear-gradient(180deg,#F4F6FB 0,#ECEFF6 100%)!important;background-attachment:fixed!important;background-color:#EEF1F7!important}
+html.sjg body.space-mine:not(#_a):not(#_g):not(#_l):not(#_q){background:
+  radial-gradient(55% 60% at 4% 0%,rgba(175,135,255,.42) 0,rgba(175,135,255,0) 100%),
+  radial-gradient(50% 55% at 100% 8%,rgba(255,165,210,.34) 0,rgba(255,165,210,0) 100%),
+  radial-gradient(60% 60% at 88% 100%,rgba(140,170,255,.30) 0,rgba(140,170,255,0) 100%),
+  radial-gradient(50% 50% at 0% 100%,rgba(255,200,180,.26) 0,rgba(255,200,180,0) 100%),
+  linear-gradient(180deg,#F6F2FB 0,#EEE8F6 100%)!important;background-attachment:fixed!important;background-color:#F1ECF8!important}
+/* thanh đầu trang trong suốt hơn để nền ánh lên (vẫn mờ kính, chữ rõ) */
+html.sjg body:not(#_a):not(#_g):not(#_l):not(#_q) header.top{background:rgba(255,255,255,.55)!important}
+html.sjg body.space-mine:not(#_a):not(#_g):not(#_l):not(#_q) header.top{background:rgba(250,246,255,.55)!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgf" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="b"/><feDisplacementMap in="SourceGraphic" in2="b" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -8281,7 +8300,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-17q";
+const APP_VER="2026-12-17r";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)
