@@ -56,3 +56,6 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-rpref]");i
   const tr=e.target.closest("table.rp-stt tbody tr");if(!tr||e.target.closest("button,a,input,select"))return;
   const was=tr.classList.contains("sel");tr.closest("table").querySelectorAll("tr.sel").forEach(x=>x.classList.remove("sel"));if(!was)tr.classList.add("sel")});
 try{new MutationObserver(()=>requestAnimationFrame(()=>rpEnhance(document.getElementById("content")))).observe(document.getElementById("content"),{childList:true,subtree:true})}catch(e){}
+
+/* Giao diện ePort (Cài đặt → Giao diện): đổi nốt icon nét mảnh viết sẵn trong khung trang sang Font Awesome */
+if(window.SJ_UI==="eport")[["#btnFind svg.svi","search"],["#fMine svg.svi","user"],["#btnSettings svg.svi","gear"]].forEach(([s,n])=>{const e=document.querySelector(s);if(e)e.outerHTML=svi(n)});

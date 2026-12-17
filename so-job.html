@@ -20,7 +20,11 @@ setTimeout(function(){try{if(!window.sjErrN)return;var c=document.getElementById
   var d=document.createElement("div");d.className="boot-fail";d.setAttribute("role","alert");
   d.innerHTML='<b>App gặp lỗi khi mở</b><p>Lỗi đã được ghi lại để sửa.</p><button type="button" onclick="location.reload()">Tải lại</button>';document.body.appendChild(d)}catch(e){}},12000);
 })();</script>
-<script>document.documentElement.classList.add("ios");try{localStorage.removeItem("sojob.ios2");localStorage.removeItem("sojob.desk")}catch(e){} /* giao diện iOS là giao diện duy nhất (12/2026: bỏ ?ios=0 và kiểu app máy tính cũ) */
+<script>/* Giao diện (Cài đặt → Giao diện, nhớ trên từng máy): "glass" Liquid Glass (mặc định) hoặc "eport" kiểu ePort Cảng Đà Nẵng.
+   ePort: không gắn nhãn ios / mac / lg / sjg nên toàn bộ lớp iOS, macOS, kính tắt tận gốc; chạy trên lớp gốc ePort + 99o-eport.css + icon Font Awesome 4.7 */
+window.SJ_UI=(function(){var v="glass";try{var q=location.search.match(/[?&]ui=(glass|eport)/);if(q)localStorage.setItem("sojob.giaodien",q[1]);v=localStorage.getItem("sojob.giaodien")==="eport"?"eport":"glass"}catch(e){}return v})();
+if(window.SJ_UI==="eport"){document.documentElement.classList.add("th-eport");["https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css","https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap"].forEach(function(u){var l=document.createElement("link");l.rel="stylesheet";l.href=u;document.head.appendChild(l)})}
+if(window.SJ_UI!=="eport")document.documentElement.classList.add("ios");try{localStorage.removeItem("sojob.ios2");localStorage.removeItem("sojob.desk")}catch(e){} /* giao diện iOS là giao diện duy nhất (12/2026: bỏ ?ios=0 và kiểu app máy tính cũ) */
 try{localStorage.removeItem("sojob.may")}catch(e){} /* đã gỡ giao diện Mây (12/2026) */
 /* giao diện macOS (mặc định): ?mac=0 tắt, ?mac=1 bật lại (nhớ trên máy) */
 (function(){var h=document.documentElement,on=true;try{localStorage.removeItem("sojob.gon");var q=location.search.match(/[?&]mac=([01])/);if(q)localStorage.setItem("sojob.mac",q[1]);on=localStorage.getItem("sojob.mac")!=="0"}catch(e){}if(on&&h.classList.contains("ios"))h.classList.add("mac");var lg=true;try{var r=location.search.match(/[?&]lg=([01])/);if(r)localStorage.setItem("sojob.lg",r[1]);lg=localStorage.getItem("sojob.lg")!=="0"}catch(e){}if(lg&&h.classList.contains("mac"))h.classList.add("lg");try{localStorage.removeItem("sojob.th")}catch(e){}})();</script>
@@ -1044,7 +1048,7 @@ body.perm-view [data-mjgan],body.perm-view [data-mjpick]{display:none!important}
 .od-sec.od-over,.od-drop.od-over{outline:2px dashed #0066D6;outline-offset:2px}
 .od-foot{text-align:right;margin:0}
 .fa-cloud{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z'/%3E%3C/svg%3E")}
-.fa-cloud::before{content:""!important;display:inline-block;width:1.2em;height:1.2em;vertical-align:-.22em;background-color:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+html:not(.th-eport) .fa-cloud::before{content:""!important;display:inline-block;width:1.2em;height:1.2em;vertical-align:-.22em;background-color:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
 /* Email */
 .mailbox{display:grid;grid-template-columns:180px minmax(260px,360px) minmax(0,1fr);gap:0;height:calc(100vh - 140px);min-height:420px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r,12px);overflow:hidden}
 .mb-side{display:flex;flex-direction:column;gap:4px;padding:10px;border-right:1px solid var(--line);background:var(--surface-2)}
@@ -1708,7 +1712,7 @@ html.ios .kb .kc.on{outline:2px solid #0066D6!important;outline-offset:1px}
   
 /* icon nét mảnh (thay Font Awesome) */
 .fa{display:inline-block;font-style:normal;line-height:1}
-.fa-archive::before,.fa-table::before,.fa-cog::before,.fa-arrow-right::before,.fa-ban::before,.fa-bar-chart::before,.fa-barcode::before,.fa-bell::before,.fa-bell-slash::before,.fa-building::before,.fa-calendar::before,.fa-check::before,.fa-note::before,.fa-columns::before,.fa-comments::before,.fa-copy::before,.fa-download::before,.fa-ellipsis-h::before,.fa-envelope::before,.fa-file-excel-o::before,.fa-file-text-o::before,.fa-filter::before,.fa-folder-open::before,.fa-inbox::before,.fa-list::before,.fa-lock::before,.fa-paper-plane-o::before,.fa-paperclip::before,.fa-plus::before,.fa-print::before,.fa-refresh::before,.fa-remove::before,.fa-search::before,.fa-send::before,.fa-sun-o::before,.fa-times::before,.fa-trash-o::before,.fa-upload::before{content:""!important;display:inline-block;width:1.2em;height:1.2em;vertical-align:-.22em;background-color:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+html:not(.th-eport) .fa-archive::before,html:not(.th-eport) .fa-table::before,html:not(.th-eport) .fa-cog::before,html:not(.th-eport) .fa-arrow-right::before,html:not(.th-eport) .fa-ban::before,html:not(.th-eport) .fa-bar-chart::before,html:not(.th-eport) .fa-barcode::before,html:not(.th-eport) .fa-bell::before,html:not(.th-eport) .fa-bell-slash::before,html:not(.th-eport) .fa-building::before,html:not(.th-eport) .fa-calendar::before,html:not(.th-eport) .fa-check::before,html:not(.th-eport) .fa-note::before,html:not(.th-eport) .fa-columns::before,html:not(.th-eport) .fa-comments::before,html:not(.th-eport) .fa-copy::before,html:not(.th-eport) .fa-download::before,html:not(.th-eport) .fa-ellipsis-h::before,html:not(.th-eport) .fa-envelope::before,html:not(.th-eport) .fa-file-excel-o::before,html:not(.th-eport) .fa-file-text-o::before,html:not(.th-eport) .fa-filter::before,html:not(.th-eport) .fa-folder-open::before,html:not(.th-eport) .fa-inbox::before,html:not(.th-eport) .fa-list::before,html:not(.th-eport) .fa-lock::before,html:not(.th-eport) .fa-paper-plane-o::before,html:not(.th-eport) .fa-paperclip::before,html:not(.th-eport) .fa-plus::before,html:not(.th-eport) .fa-print::before,html:not(.th-eport) .fa-refresh::before,html:not(.th-eport) .fa-remove::before,html:not(.th-eport) .fa-search::before,html:not(.th-eport) .fa-send::before,html:not(.th-eport) .fa-sun-o::before,html:not(.th-eport) .fa-times::before,html:not(.th-eport) .fa-trash-o::before,html:not(.th-eport) .fa-upload::before{content:""!important;display:inline-block;width:1.2em;height:1.2em;vertical-align:-.22em;background-color:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
 .fa-archive{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' %3E%3Crect width='20' height='5' x='2' y='3' rx='1'/%3E%3Cpath d='M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8'/%3E%3Cpath d='M10 12h4'/%3E%3C/svg%3E")}
 .fa-arrow-right{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' %3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E")}
 .fa-ban{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' %3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m4.9 4.9 14.2 14.2'/%3E%3C/svg%3E")}
@@ -3890,6 +3894,155 @@ html.sjg body.space-mine:not(#_a):not(#_g):not(#_l):not(#_q){background:
 /* thanh đầu trang trong suốt hơn để nền ánh lên (vẫn mờ kính, chữ rõ) */
 html.sjg body:not(#_a):not(#_g):not(#_l):not(#_q) header.top{background:rgba(255,255,255,.55)!important}
 html.sjg body.space-mine:not(#_a):not(#_g):not(#_l):not(#_q) header.top{background:rgba(250,246,255,.55)!important}
+/* ===== Giao diện ePort Cảng Đà Nẵng (17/12/2026, chủ sổ: "làm thêm 1 giao diện như eport đà nẵng, triệt để tận gốc, thay cả icon") =====
+   Chọn ở Cài đặt → Giao diện. Khi chọn, trang KHÔNG gắn nhãn ios / mac / lg / sjg nên lớp iOS, macOS, kính tắt hết; còn lại lớp gốc
+   (10-co-ban, 20-eport…) + file này. Icon: Font Awesome 4.7 (svi() trả về <i class="fa">).
+   Nhận diện ePort: thanh trên xanh đậm #015198 chữ trắng, nền #f3f7fa, khung trắng viền #e7eaec bo 3px, tiêu đề khung có vạch màu,
+   nút phẳng (xanh #1c84c6, xanh lá #1ab394, đỏ #ed5565, cam #f8ac59), bước hình mũi tên xanh ngọc #059494, chữ Open Sans.
+   Giữ luật của chủ sổ: cột Quy trình mỗi bước một màu; thẻ trễ / quá hạn đỏ cả thẻ; chữ to vừa cho người lớn tuổi. */
+html.th-eport{--bg:#f3f7fa;--surface:#fff;--surface-2:#f7f9fb;--ink:#333;--muted:#676a6c;--line:#e7eaec;--accent:#1c84c6;--accent-ink:#fff;--accent-soft:#e3f0fa;
+  --ok:#1ab394;--ok-soft:#e1f5f1;--warn:#f8ac59;--warn-soft:#fdf2e3;--bad:#ed5565;--bad-soft:#fde8ea;--info:#1c84c6;--info-soft:#e3f0fa;--violet:#059494;--violet-soft:#dff2f2;
+  --ep-nav:#015198;--ep-nav2:#01417a;--ep-blue:#1c84c6;--ep-teal:#059494;--ep-green:#1ab394;--ep-red:#ed5565;--ep-orange:#f8ac59;--ep-line:#e7eaec;--ep-h:#2f4050}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d){background:#f3f7fa!important;color:#333!important;font-family:"Open Sans","Segoe UI",Arial,sans-serif!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) :is(button,input,select,textarea,.btn){font-family:inherit!important}
+
+/* ---------- icon Font Awesome ---------- */
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) i.sfa{display:inline-block;width:auto!important;height:auto!important;font-size:1.08em;line-height:1;vertical-align:-.06em;margin:0;stroke:none!important;fill:currentColor!important;flex:none;text-align:center;min-width:1em}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .fa{font-family:FontAwesome!important;font-style:normal!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .fa::before{-webkit-mask:none!important;mask:none!important;background:none!important;width:auto!important;height:auto!important;vertical-align:baseline!important}
+
+/* ---------- thanh trên ---------- */
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top{background:var(--ep-nav)!important;border:0!important;border-radius:0!important;box-shadow:0 2px 4px rgba(0,0,0,.2)!important;color:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top .brand b{color:#fff!important;font-weight:700!important;letter-spacing:.03em}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top .blogo{background:#fff!important;border-radius:3px!important;padding:2px 5px!important;display:inline-flex;align-items:center}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top button:not(#btnManual):not(#btnNew){background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:3px!important;box-shadow:none!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top button:not(#btnManual):not(#btnNew):hover{background:rgba(255,255,255,.14)!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top button :is(.svi,.fa,span){color:#fff!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top #btnManual,html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top #btnNew{background:var(--ep-green)!important;border:1px solid #18a689!important;color:#fff!important;border-radius:3px!important;box-shadow:none!important;font-weight:600!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top #btnManual:hover,html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top #btnNew:hover{background:#18a689!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top #btnManual :is(.fa,.svi,span),html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top #btnNew :is(.fa,.svi,span){color:#fff!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top #q{background:#fff!important;border:0!important;border-radius:3px!important;color:#333!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.1)!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top #space{background:rgba(0,0,0,.18)!important;border:0!important;border-radius:3px!important;padding:2px!important;gap:2px!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top #space button{border:0!important;border-radius:2px!important;background:transparent!important;color:rgba(255,255,255,.75)!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top #space button.on:not(#_x):not(#_y):not(#_z){background:#fff!important;color:var(--ep-nav)!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top #space button.on:not(#_x):not(#_y):not(#_z) :is(.fa,.svi){color:var(--ep-nav)!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top .nbell .nb,html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .tbadge,html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .cbadge{background:var(--ep-red)!important;color:#fff!important;border:0!important;box-shadow:none!important;border-radius:10px!important;font-weight:700!important}
+html.th-eport body.space-mine:not(#_a):not(#_b):not(#_c):not(#_d) header.top{background:#4a2a7a!important}
+
+/* ---------- thanh tab (kiểu nav-tabs của ePort) ---------- */
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .tabs{background:#fff!important;border:0!important;border-bottom:1px solid var(--ep-line)!important;border-radius:0!important;box-shadow:0 1px 2px rgba(0,0,0,.04)!important;padding:0 8px!important;gap:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .tabs button{background:transparent!important;border:0!important;border-bottom:3px solid transparent!important;border-radius:0!important;box-shadow:none!important;color:#555!important;font-weight:600!important;padding:11px 16px 9px!important;margin:0!important;min-height:44px}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .tabs button:hover{color:var(--ep-blue)!important;background:#f7f9fb!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .tabs button.on{color:var(--ep-blue)!important;border-bottom-color:var(--ep-blue)!important;background:#fff!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .tabs button :is(.fa,.svi){color:inherit!important;margin-right:6px}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .tabs{width:100%;box-sizing:border-box}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .tabs button :is(.tbadge,.cbadge){position:static!important;display:inline-block;margin:0 0 0 6px!important;transform:none!important;min-width:18px;height:18px;line-height:18px!important;padding:0 5px!important;font-size:11px!important;vertical-align:1px}
+
+/* ---------- khung (ibox) ---------- */
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) :is(#content.card,#prof.card,.card){border-radius:3px!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #banner>*{border-radius:3px!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .sec h3{background:var(--ep-blue)!important;color:#fff!important;border-radius:3px 3px 0 0!important;padding:8px 12px!important;font-size:15px!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .sec h3 :is(.fa,.svi,button){color:#fff!important}
+
+/* ---------- nút chung ---------- */
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) main button:not(.kc):not([class*="ms-"]),html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .modal button,html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #npanel button{border-radius:3px!important;box-shadow:none!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) button.primary:not(#btnManual):not(#btnNew),html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) button.go:not(#btnManual){background:var(--ep-blue)!important;border:1px solid #1a7bb9!important;color:#fff!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) button.primary:not(#btnManual):not(#btnNew):hover{background:#1a7bb9!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) button.primary:not(#btnManual):not(#btnNew) :is(.fa,.svi){color:#fff!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) :is(main,.modal) button.danger{background:var(--ep-red)!important;border-color:#ec4758!important;color:#fff!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){border:1px solid #cfdadd!important;border-radius:3px!important;box-shadow:none!important;background-color:#fff!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) :is(input,select,textarea):focus{border-color:var(--ep-blue)!important;outline:0!important;box-shadow:0 0 0 2px rgba(28,132,198,.18)!important}
+
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) button.ghost:not(.tdb-c):not(.tdb-x):not(.tdb-t){background:#fff!important;border:1px solid #d6dde1!important;color:#333!important;box-shadow:none!important;border-radius:3px!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) button.ghost:not(.tdb-c):not(.tdb-x):not(.tdb-t):hover{background:#f3f6f8!important;border-color:#c2ccd2!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) button.ghost.urg:not(#_x){color:var(--ep-red)!important;border-color:#f3b6bd!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) button.ghost.urg.on:not(#_x){background:var(--ep-red)!important;border-color:#ec4758!important;color:#fff!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) button.ghost.urg.on:not(#_x) :is(.fa,.svi){color:#fff!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .sec h3 button:not(#_x):not(#_y){background:transparent!important;border:1px solid rgba(255,255,255,.5)!important;color:#fff!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .sec h3 button:not(#_x):not(#_y):hover{background:rgba(255,255,255,.15)!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top button.ghost:not(#_x){background:transparent!important;border-color:rgba(255,255,255,.28)!important;color:#fff!important}
+
+/* ---------- dải Hôm nay + thanh lọc Quy trình ---------- */
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #main .tdb{background:#fff!important;border:1px solid var(--ep-line)!important;border-radius:3px!important;box-shadow:none!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #main .tdb>button{background:#fff!important;border:1px solid #e7e6e6!important;border-radius:3px!important;box-shadow:none!important;color:#333!important;font-weight:600!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #main .tdb>button:hover{background:#f7f9fb!important;border-color:#d2d2d2!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #main .tdb>button:is(.on,[aria-pressed=true]){background:var(--ep-blue)!important;border-color:#1a7bb9!important;color:#fff!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #main .tdb>button:is(.on,[aria-pressed=true]) :is(.fa,.svi,b,i,span){color:#fff!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #main .tdb>button b{background:#d1dade!important;color:#5e5e5e!important;border-radius:3px!important;padding:0 6px!important;font-weight:700!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #main .tdb>button.zero{color:#9aa0a6!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #main .tdb>button.zero :is(.fa,.svi){opacity:.55}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #main .tdb>button.k-bad:not(.zero) b{background:var(--ep-red)!important;color:#fff!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb-head{background:#fff!important;border:1px solid var(--ep-line)!important;border-radius:3px!important;box-shadow:none!important}
+
+/* ---------- cột Quy trình: khung trắng, vạch màu bước trên đầu, số bước ô vuông màu ---------- */
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .col.c0{--c:#1c84c6}html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .col.c1{--c:#f8ac59}html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .col.c2{--c:#23c6c8}html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .col.c3{--c:#9b59b6}html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .col.c4{--c:#3f51b5}html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .col.c5{--c:#ed5565}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .col.c6{--c:#f0732d}html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .col.c7{--c:#d4a20b}html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .col.c8{--c:#059494}html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .col.c9{--c:#8d6e63}html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .col.c10{--c:#888c90}html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .col.c11{--c:#1ab394}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb>.col{background:#fff!important;border:1px solid var(--ep-line)!important;border-top:3px solid var(--c)!important;border-radius:3px!important;box-shadow:0 1px 2px rgba(0,0,0,.05)!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb>.col .col-h{background:color-mix(in srgb,var(--c) 7%,#fff)!important;border-bottom:1px solid var(--ep-line)!important;border-radius:0!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb>.col .col-h .nm::before{background:var(--c)!important;color:#fff!important;border-radius:3px!important;box-shadow:none!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb>.col .col-h .nm{color:var(--ep-h)!important;font-weight:700!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb>.col .col-h .n{background:var(--c)!important;color:#fff!important;border-radius:3px!important;border:0!important;font-weight:700!important;padding:0 7px!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb>.col .col-h button{background:#fff!important;border:1px solid var(--ep-line)!important;border-radius:3px!important;box-shadow:none!important;color:var(--c)!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb>.col.over{background:color-mix(in srgb,var(--c) 10%,#fff)!important}
+
+/* ---------- thẻ lô: trắng, viền mảnh, vạch trái màu bước ---------- */
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc{background:#fff!important;border:1px solid var(--ep-line)!important;border-left:4px solid var(--c,var(--ep-blue))!important;border-radius:3px!important;box-shadow:0 1px 1px rgba(0,0,0,.04)!important;transform:none!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc:hover{border-color:#d2d6d9!important;border-left-color:var(--c,var(--ep-blue))!important;box-shadow:0 2px 6px rgba(0,0,0,.08)!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc.on{box-shadow:0 0 0 2px var(--ep-blue)!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc :is(.t,.kg-1 .t){color:var(--ep-h)!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc.rd,html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc.over{background:#fdeaec!important;border-color:#f5b5bc!important;border-left-color:var(--ep-red)!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc.rd::before,html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc.over::before{display:none!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc:is(.rd,.over) .t{color:#a3151f!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc .kg-u,html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc .tg .u{background:var(--ep-red)!important;color:#fff!important;border-radius:3px!important;box-shadow:none!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc .tg>span:not(.u){border-radius:3px!important;background:#f1f3f5!important;border:1px solid #e3e6e8!important;box-shadow:none!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc .due-l.bad{background:var(--ep-red)!important;color:#fff!important;border-radius:3px!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc .due-l:not(.bad){border-radius:3px!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc .asgchip{border-radius:3px!important;background:var(--accent-soft)!important;color:#1a6aa0!important;border:0!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc .kn{background:#fff!important;border:1px solid #d6dde1!important;border-radius:3px!important;color:var(--ep-blue)!important;box-shadow:none!important;font-weight:600!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc .kn:hover{background:var(--ep-blue)!important;color:#fff!important;border-color:var(--ep-blue)!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc .kn:hover :is(.fa,.svi){color:#fff!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc .mn{border-radius:3px!important;border:1px solid transparent!important;background:transparent!important;box-shadow:none!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc .mn:hover{border-color:var(--ep-line)!important;background:#f7f9fb!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc .ms-i{border-radius:3px!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc .ms-i.ok{background:#e1f5f1!important;color:var(--ep-green)!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc .ms-i.bad{background:#fde8ea!important;color:var(--ep-red)!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc .ms-i.wa{background:#fdf2e3!important;color:#d4851c!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc .kg-st.kg-pb>i,html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc .kg-pb>i{background:var(--ep-teal)!important}
+
+/* ---------- phiếu lô ---------- */
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .dsteps .dst{background:#e9ecef!important;color:#888!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .dsteps .dst.past{background:#bfe3e3!important;color:#05706f!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .dsteps .dst.cur{background:var(--ep-teal)!important;color:#fff!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .dsteps.bad .dst.cur{background:var(--ep-red)!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) :is(.dtabs,.dt-tabs,.jtabs) button.on{background:var(--ep-blue)!important;color:#fff!important;border-color:var(--ep-blue)!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #prof{border-left:1px solid var(--ep-line)!important}
+
+/* ---------- chọn kiểu chips (Gọn / Đủ, lọc…) ---------- */
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .chips2 button{border-radius:3px!important;border:1px solid #d6dde1!important;background:#fff!important;color:#333!important;box-shadow:none!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .chips2 button.on{background:var(--ep-blue)!important;border-color:var(--ep-blue)!important;color:#fff!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .chips2 button.on :is(.fa,.svi){color:#fff!important}
+
+/* ---------- bảng (Báo cáo, Tổng hợp) ---------- */
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) table th{background:#f5f5f6!important;color:var(--ep-h)!important;border-color:var(--ep-line)!important;font-weight:700!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) table td{border-color:var(--ep-line)!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) table tbody tr:hover td{background:#f5f9fc!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) table tr.sel td,html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) table tr.on td{background:#d9efff!important}
+
+/* ---------- hộp thoại, bảng thông báo ---------- */
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .modal>.box,html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .modal .mbox,html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #npanel{border-radius:4px!important;box-shadow:0 5px 20px rgba(0,0,0,.25)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#fff!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .modal .sheet{background:#fff!important;border:1px solid #d6dde1!important;border-radius:4px!important;box-shadow:0 5px 25px rgba(0,0,0,.3)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:#333!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .modal .sheet>h2:first-child{margin:-20px -20px 4px!important;padding:12px 20px!important;background:var(--ep-nav)!important;color:#fff!important;border-radius:3px 3px 0 0!important;font-size:17px!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .modal h2{color:var(--ep-h)!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .modal .sheet>h2:first-child{color:#fff!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #toast{border-radius:3px!important}
+
+/* ---------- điện thoại ---------- */
+@media (max-width:780px){
+  html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top{padding-top:calc(6px + env(safe-area-inset-top,0px))!important}
+  html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .tabs{position:sticky;top:0;z-index:20;overflow-x:auto;scrollbar-width:none}
+  html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .tabs button{padding:8px 12px 6px!important;font-size:14px!important;min-height:52px}
+  html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc{border-left-width:5px!important}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgf" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="b"/><feDisplacementMap in="SourceGraphic" in2="b" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -5591,7 +5744,9 @@ const EMO_IC={"📥":"inbox","📷":"cam","📸":"cam","🔁":"refresh","🔄":"
 const EMO_RE=new RegExp(Object.keys(EMO_IC).sort((a,b)=>b.length-a.length).join("|"),"g");
 const emoIc=h=>String(h).replace(EMO_RE,e=>svi(EMO_IC[e],"in"))
   .replace(/🔴/g,'<i class="ldot r"></i>').replace(/🟡/g,'<i class="ldot y"></i>').replace(/🟢/g,'<i class="ldot g"></i>');
-const svi=(n,c)=>SVI[n]?`<svg class="svi si-${n}${c?" "+c:""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SVI[n]}</svg>`:"";
+/* Giao diện ePort: icon Font Awesome 4.7 như ePort Cảng Đà Nẵng thay cho icon nét mảnh */
+const SVI_FA={bot:"android",trash:"trash-o",cal:"calendar",file:"file-text-o",phone:"phone",link:"link",warn:"exclamation-triangle",alarm:"clock-o",zap:"bolt",hour:"hourglass-half",okc:"check-circle",stop:"ban",back:"reply",rcpt:"money",wallet:"credit-card",sun:"sun-o",party:"star",user:"user",users:"users",folder:"folder-open",spark:"magic",sqchk:"check-square-o",pen:"pencil",gear:"cog",cam:"camera",penl:"pencil-square-o",mailp:"envelope-o",mail:"envelope",like:"thumbs-up",bell:"bell",belloff:"bell-slash",load:"spinner fa-spin",xc:"times-circle",pkg:"cube",fac:"industry",clip:"paperclip",chat:"comments",lock:"lock",search:"search",pin:"thumb-tack",copy:"copy",right:"arrow-right",inbox:"inbox",leaf:"leaf",paw:"paw",food:"cutlery",flask:"flask",scan:"search-plus",refresh:"refresh",arch:"archive",co:"certificate",hq:"university",vc:"truck",paste:"clipboard",imp:"download",exp:"upload",kh:"search-plus",tv:"leaf",dv:"paw",attp:"cutlery",cl:"flask",ok:"check",shield:"shield",barcode:"barcode",plus:"plus",send:"paper-plane",print:"print",flag:"flag",note:"sticky-note-o",left:"arrow-left",rgt:"chevron-right",tk:"file-text-o",vv:"thumb-tack",vvct:"building",vvtt:"credit-card",vvtk:"file-text-o",vvgt:"truck",vvkh:"user",vvok:"check-square-o"};
+const svi=(n,c)=>window.SJ_UI==="eport"&&SVI_FA[n]?`<i class="svi sfa fa fa-${SVI_FA[n]} si-${n}${c?" "+c:""}" aria-hidden="true"></i>`:SVI[n]?`<svg class="svi si-${n}${c?" "+c:""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SVI[n]}</svg>`:"";
 const SVC_LB=[svi("hq")+"Hải quan",svi("vc")+"Vận chuyển",`<span class="svi2">${svi("hq")}${svi("vc")}</span>Hải quan + Vận chuyển`];
 const CHECKS=[["kh","Kiểm hoá","kh","Phí kiểm hoá"],["tv","KDTV","tv","Phí kiểm dịch thực vật"],["dv","KDĐV","dv","Phí kiểm dịch động vật"],["attp","ATTP","attp","Phí kiểm tra ATTP"],["cl","KTCL","cl","Phí kiểm tra chất lượng"]];
 let OPT_OPEN="";
@@ -6483,6 +6638,9 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-rpref]");i
   const tr=e.target.closest("table.rp-stt tbody tr");if(!tr||e.target.closest("button,a,input,select"))return;
   const was=tr.classList.contains("sel");tr.closest("table").querySelectorAll("tr.sel").forEach(x=>x.classList.remove("sel"));if(!was)tr.classList.add("sel")});
 try{new MutationObserver(()=>requestAnimationFrame(()=>rpEnhance(document.getElementById("content")))).observe(document.getElementById("content"),{childList:true,subtree:true})}catch(e){}
+
+/* Giao diện ePort (Cài đặt → Giao diện): đổi nốt icon nét mảnh viết sẵn trong khung trang sang Font Awesome */
+if(window.SJ_UI==="eport")[["#btnFind svg.svi","search"],["#fMine svg.svi","user"],["#btnSettings svg.svi","gear"]].forEach(([s,n])=>{const e=document.querySelector(s);if(e)e.outerHTML=svi(n)});
 /* ---------- Tổng hợp · Theo khách: mỗi khách (MST) 1 dòng, nhóm theo FWD, kỳ chọn được, lọc Thực hiện (R / Tuấn / Chung tháng) để biết trả tiền cho ai ---------- */
 S.sumMode="tk";S.custRange="t06";S.custDoer="";S.custClosed=new Set();S.sumMst="";
 const FWD_ALIAS={"DKLOG":"DK LOGS","DK LOG":"DK LOGS","CTL":"CHAPTERLINK"};
@@ -8304,7 +8462,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-17s";
+const APP_VER="2026-12-17t";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)

@@ -232,6 +232,7 @@
       <div class="mrow" style="justify-content:flex-start;align-items:flex-end;flex-wrap:wrap"><label class="fld" style="flex:1;min-width:160px;margin:0"><span>Tên hiển thị của bạn (cả nhóm thấy)</span><input id="sj-myn" autocomplete="off" value="${esc(window.SOJOB_USER || "")}" placeholder="VD: Đức"></label><button class="primary" id="sj-mysave">Lưu tên</button></div>` : ""}`
         : `<p>Bản dùng thử trên GitHub Pages. Dữ liệu chỉ nằm <b>trong trình duyệt này</b>: máy khác, trình duyệt khác sẽ thấy sổ trống. Nhớ sao lưu thường xuyên.</p>`}
       
+      <h2 style="margin-top:14px">Giao diện</h2><div class="chips2 sj-ui" role="group" aria-label="Chọn giao diện">${[["glass","Liquid Glass"],["eport","ePort Cảng Đà Nẵng"]].map(([v, l]) => `<button type="button" data-ui-set="${v}" class="${(window.SJ_UI || "glass") === v ? "on" : ""}" aria-pressed="${(window.SJ_UI || "glass") === v}">${l}</button>`).join("")}</div><p class="note" style="margin-top:4px">Chỉ đổi trên máy này. Bấm chọn là app tải lại ngay.</p>
       ${FB && ROLE === "owner" ? `<h2 style="margin-top:14px">Tình trạng máy chủ</h2><div id="sj-health" class="note">Đang hỏi máy chủ…</div>` : ""}
       ${FB && ROLE === "owner" ? `<h2 style="margin-top:14px">Lỗi trên máy mọi người</h2><div id="sj-errs" class="note er-box">Đang tải…</div>` : ""}
       ${FB && ROLE === "owner" ? `<h2 style="margin-top:14px">Ngày nghỉ lễ, Tết của hải quan</h2><div id="sj-holi" class="note stall holi"></div>` : ""}
@@ -257,6 +258,7 @@
     const msg = (t, err) => { const n = $("#sj-msg", d); n.textContent = t; n.className = "note" + (err ? " err" : ""); };
     const close = () => { d.remove(); settingsOpen = false; };
     $("#sj-close", d).onclick = close;
+    d.querySelectorAll("[data-ui-set]").forEach(b => b.onclick = () => { const v = b.dataset.uiSet; if (v === (window.SJ_UI || "glass")) return; try { localStorage.setItem("sojob.giaodien", v); } catch (e) { } const u = new URL(location.href); u.searchParams.delete("ui"); location.replace(u.href); });
     d.querySelectorAll("[data-big-set]").forEach(b => b.onclick = () => { const v = window.sojobBig ? window.sojobBig(b.dataset.bigSet === "1") : false; d.querySelectorAll("[data-big-set]").forEach(x => { const on = (x.dataset.bigSet === "1") === v; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); });
     { const mt = $("#sj-msgtpl", d); if (mt) { if (window.sojobMsgTpl) window.sojobMsgTpl(mt); else mt.textContent = "Mở sổ xong mới sửa được."; } }
     { const hh = $("#sj-holi", d); if (hh) { if (window.sojobHoli) window.sojobHoli(hh); else hh.textContent = "Mở sổ xong mới sửa được."; } }
@@ -330,6 +332,7 @@
     const b = document.createElement("button");
     b.className = "ghost sm"; b.id = "btnSettings"; b.title = "Cài đặt"; b.setAttribute("aria-label", "Cài đặt");
     b.innerHTML = '<svg class="svi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span class="st-lb">Cài đặt</span>';
+    if (window.SJ_UI === "eport") { const sv = b.querySelector("svg.svi"); if (sv) sv.outerHTML = '<i class="svi sfa fa fa-cog si-gear" aria-hidden="true"></i>'; }
     b.onclick = () => openSettings();
     top.appendChild(b);
   });
