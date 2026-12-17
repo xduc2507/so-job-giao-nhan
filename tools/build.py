@@ -254,6 +254,114 @@ def page(html):
             '</head><body>' + html + '</body></html>')
 
 
+# ---------------------------------------------------------------- bộ kính Liquid Glass (React 19 + Tailwind v4, thư mục glass/)
+def glass_build():
+    """Dựng glass/dist/glass.js + glass.css bằng Vite (cần: cd glass && npm install một lần)."""
+    g = os.path.join(ROOT, "glass")
+    vite = os.path.join(g, "node_modules", "vite", "bin", "vite.js")
+    n = node()
+    if not n or not os.path.isfile(vite):
+        sys.exit("Chưa cài bộ kính: cd glass && npm install")
+    r = subprocess.run([n, vite, "build", "--logLevel", "error"], cwd=g, capture_output=True)
+    if r.returncode != 0:
+        sys.exit("Dựng bộ kính lỗi:\n" + (r.stdout + r.stderr).decode("utf-8", "replace")[-3000:])
+
+
+def glass_inject(html):
+    """Nhét bộ kính vào cuối trang (sau khối script chính của app, để app cũ dựng xong DOM trước)."""
+    glass_build()
+    d = os.path.join(ROOT, "glass", "dist")
+    js = rd(os.path.join(d, "glass.js")).replace("</script", "<\\/script")
+    css = rd(os.path.join(d, "glass.css")).replace("</style", "<\\/style")
+    tag = '<style id="sj-glass-css">' + css + '</style>\n<script id="sj-glass">' + js + '</script>\n'
+    i = html.rindex("</body>")
+    return html[:i] + tag + html[i:]
+
+
+# ---------------------------------------------------------------- CSS cũ không chạm vào linh kiện kính
+SJG_NOT = ":not(.sjg-root *)"
+
+
+def _scope_sel(sel):
+    """Gắn :not(.sjg-root *) vào phần tử đích của từng selector (trước ::pseudo-element)."""
+    out = []; depth = 0; cur = ""
+    for ch in sel:
+        if ch in "([": depth += 1
+        elif ch in ")]": depth -= 1
+        if ch == "," and depth == 0:
+            out.append(cur); cur = ""
+        else:
+            cur += ch
+    out.append(cur)
+    res = []
+    for one in out:
+        t = one.strip()
+        if not t or t in ("from", "to") or re.fullmatch(r"[\d.]+%", t):
+            res.append(one); continue
+        m = re.search(r"::?(before|after|placeholder|selection|marker|backdrop|-webkit-[\w-]+|-moz-[\w-]+|first-line|first-letter|file-selector-button)(\([^)]*\))?\s*$", t)
+        if m and (m.group(0).startswith("::") or m.group(1) in ("before", "after", "first-line", "first-letter")):
+            res.append(t[:m.start()] + SJG_NOT + t[m.start():])
+        else:
+            res.append(t + SJG_NOT)
+    return ",".join(res)
+
+
+def scope_legacy(css):
+    """css đã thu nhỏ (không chú thích). Đi từng khối; bỏ qua @font-face, @keyframes, @property, @page."""
+    out = []; i = 0; n = len(css); stack = []
+    while i < n:
+        c = css[i]
+        if c in "\"'":
+            j = i + 1
+            while j < n and css[j] != c:
+                j += 2 if css[j] == "\\" else 1
+            out.append(css[i:j + 1]); i = j + 1; continue
+        if c == "}":
+            if stack: stack.pop()
+            out.append(c); i += 1; continue
+        # đầu một khối: đọc tới { hoặc ; (ở cấp trên cùng / trong @media)
+        if stack and stack[-1] == "decl":
+            j = i
+            while j < n and css[j] not in "}\"'": j += 1
+            out.append(css[i:j]); i = j; continue
+        j = i; depth = 0
+        while j < n:
+            ch = css[j]
+            if ch in "\"'":
+                k = j + 1
+                while k < n and css[k] != ch: k += 2 if css[k] == "\\" else 1
+                j = k + 1; continue
+            if ch == "(": depth += 1
+            elif ch == ")": depth -= 1
+            elif depth == 0 and ch in "{;}": break
+            j += 1
+        pre = css[i:j]
+        if j >= n or css[j] in ";}":
+            out.append(pre); i = j
+            if j < n and css[j] == ";": out.append(";"); i = j + 1
+            continue
+        head = pre.strip()
+        if head.startswith("@"):
+            kw = re.match(r"@([\w-]+)", head).group(1)
+            stack.append("group" if kw in ("media", "supports", "layer", "container", "document") else "skip")
+            if stack[-1] == "skip":  # chép nguyên cả khối
+                k = j + 1; d = 1
+                while k < n and d:
+                    if css[k] == "{": d += 1
+                    elif css[k] == "}": d -= 1
+                    k += 1
+                out.append(pre + css[j:k]); stack.pop(); i = k; continue
+            out.append(pre + "{"); i = j + 1; continue
+        if stack and stack[-1] == "skip":
+            out.append(pre + "{"); stack.append("decl"); i = j + 1; continue
+        out.append(_scope_sel(pre) + "{"); stack.append("decl"); i = j + 1
+    return "".join(out)
+
+
+def scope_page(html):
+    return re.sub(r"(<style>)(.*?)(</style>)", lambda m: m.group(1) + scope_legacy(min_css(m.group(2))) + m.group(3), html, flags=re.S)
+
+
 def build(full=False, test=True):
     src = assemble()
     wr(os.path.join(ROOT, "so-job.html"), src)
@@ -262,7 +370,8 @@ def build(full=False, test=True):
     if os.path.isfile(fc): shutil.copy(fc, os.path.join(out, "firebase-config.js"))
     p = page(src)
     wr(os.path.join(ROOT, "build", "index.full.html"), p)
-    small = p if full else minify_page(p)
+    small = scope_page(p if full else minify_page(p))
+    small = glass_inject(small)
     wr(os.path.join(out, "index.html"), small)
     shutil.copy(os.path.join(ROOT, "static-shim.js"), os.path.join(out, "static-shim.js"))
     wr(os.path.join(out, ".nojekyll"), "")

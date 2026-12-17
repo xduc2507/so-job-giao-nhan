@@ -1,0 +1,31 @@
+/* Tailwind v4 KHÔNG kèm preflight: app cũ còn chạy song song, preflight sẽ xoá kiểu của nó */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./preflight-scoped.css";
+@source "./";
+
+/* ===== Sổ Job: chỗ đặt linh kiện kính trong khung cũ ===== */
+@media (min-width:1024px){
+  html.sjg body header.top:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .tabs,html.sjg body header.top:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) >#space,html.sjg body header.top:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) >#btnFind,html.sjg body header.top:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) >#btnSettings,html.sjg body header.top:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) >#nbell,html.sjg body header.top:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) >#btnManual{display:none!important}
+  html.sjg body header.top:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){gap:12px!important}
+  #sjg-tabs{flex:1 1 auto;display:flex;justify-content:center;min-width:0}
+  #sjg-acts{display:flex;align-items:center;margin-left:4px}
+  html.sjg body header.top:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #q{margin-left:auto!important;flex:0 1 240px!important}
+}
+@media (max-width:1023px){
+  #sjg-tabs{display:none}
+  html.sjg body header.top:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e)>#space,html.sjg body header.top:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e)>#btnFind,html.sjg body header.top:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e)>#nbell,html.sjg body header.top:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e)>#btnManual,html.sjg body header.top:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e)>#btnSettings{display:none!important}
+  #sjg-acts{display:flex;align-items:center;margin-left:auto}
+  html.sjg body:not(#_a):not(#_b) .tabs,html.sjg body:not(#_a) .tmore{display:none!important}
+  html.sjg body:not(#_a){padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
+  #sjg-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:6px 0 calc(6px + env(safe-area-inset-bottom));background:rgba(246,246,248,.94);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 -.5px 0 rgba(0,0,0,.12)}
+  html.sjg body.space-mine #sjg-bar{background:rgba(246,242,252,.94)}
+}
+@media (min-width:1024px){#sjg-bar{display:none}}
+/* thanh đáy điện thoại: hàng 48 px, mỗi ô gọn để 4 ô + nút Thêm vừa màn 360 px */
+#sjg-bar [data-slot=segmented-control]>[data-slot=segmented-control-item]{height:48px;padding-inline:6px}
+/* thông báo nhỏ cũ: kính đã thay */
+html.sjg #toast{display:none!important}
+.sjg-dot{position:absolute;top:-7px;right:-10px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#FF3B30;color:#fff;font:700 10px/16px system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;box-shadow:0 0 0 2px #fff;pointer-events:none}
+.sjg-root{color:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}

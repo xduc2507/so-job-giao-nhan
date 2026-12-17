@@ -8,3 +8,4 @@
 mirror/
 /build/
 node_modules/
+/glass/dist/
