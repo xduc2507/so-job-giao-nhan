@@ -1678,7 +1678,8 @@ html.ios #toast.ios-out{animation:ios-lift .32s var(--ease-in) both}
 @keyframes ios-drop{from{opacity:0;transform:translateX(-50%) translateY(-140%) scale(.9)}to{transform:translateX(-50%)}}
 @keyframes ios-lift{from{transform:translateX(-50%)}to{opacity:0;transform:translateX(-50%) translateY(-140%) scale(.92)}}
 html.ios .modal.thu-on .sheet{animation:none!important}
-html.ios .modal.ios-out:has(.sheet[style*="hidden"]) .sheet{animation:none!important}
+html.ios .modal.ios-out.ios-yen .sheet{animation:none!important}
+/* 18/12: trước dùng :has(.sheet[style*="hidden"]); quy tắc đó bắt trình duyệt dò lại cả trang mỗi lần vẽ (bảng vẽ 106 ms → 23 ms khi bỏ). Giờ iosHide gắn lớp ios-yen */
 @media (prefers-reduced-motion:reduce){html.ios *,html.ios *::before{animation:none!important;transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 /* ===== Quy trình: bảng màu kiểu iOS — mỗi bước một màu hệ thống, cột phủ màu nhạt, thẻ trắng bóng có vạch màu bước; quá hạn đỏ bóng, xong xanh bóng ===== */
 html.ios .kb .col.c0{--c:#0066D6}html.ios .kb .col.c1{--c:#FF9500}html.ios .kb .col.c2{--c:#32ADE6}html.ios .kb .col.c3{--c:#AF52DE}
@@ -2426,7 +2427,7 @@ html.ios .modal.ios-out .sheet{animation:cd-sheet-out 180ms var(--e-vao) both}
   html.ios .modal.ios-out .sheet{animation:ios-sheet-out .2s var(--e-vao) both}
 }
 html.ios .modal.thu-on .sheet{animation:none!important}
-html.ios .modal.ios-out:has(.sheet[style*="hidden"]) .sheet{animation:none!important}
+html.ios .modal.ios-out.ios-yen .sheet{animation:none!important}
 /* menu, bảng thông báo, gợi ý: mờ dần + phóng từ 96%, không làm mờ (blur) cho đỡ giật máy yếu */
 html.ios .kmenu,html.ios .npanel:not([hidden]),html.ios .tm-sug,html.ios #chatPops .cpop,html.ios .tmenu{animation:cd-menu 160ms var(--e-ra) both}
 @keyframes cd-menu{from{opacity:0;transform:scale(.96)}}
@@ -4415,6 +4416,34 @@ html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#
 html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(.view-board) .app:not(:has(.kb-head)){padding-left:14px!important;padding-right:14px!important}
 html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(.view-board) .app:not(:has(.kb-head)) #banner>*{margin:10px 0 0!important}
 }
+/* Việc nhỏ hằng ngày (18/12/2026): nút Tạo lô giống lô này, Chép tin cho nhà xe, danh sách job thiếu NET trong Báo cáo. Dùng cho cả Liquid Glass và ePort */
+#detail .end-acts{display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+#detail .xe-acts{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.rp-k .rp-mb{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;min-height:0;height:auto!important;font:inherit!important;color:#0A5FC7!important;text-decoration:underline;text-underline-offset:2px;cursor:pointer;text-align:left}
+.rp-k .rp-mb:hover{color:#06428C!important}
+.rp-k .rp-mb:focus-visible{outline:2px solid #0A66D6!important;outline-offset:2px;border-radius:4px}
+.rp-miss{margin:14px 0 4px}
+.rp-miss h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.rp-miss h3 .ghost{margin-left:auto}
+.rp-miss .sumlink .mono{font-weight:600;margin-right:4px}
+html.th-eport .rp-k .rp-mb{color:#015198!important}
+
+/* Hàng nút đáy hộp thoại (.mrow) trùng tên với dòng thư trong Email nên nhận luôn kiểu dòng thư:
+   vạch kẻ dưới nút (máy tính) và xếp dọc lệch trái (Liquid Glass trên điện thoại, vì nút kính có lớp bọc ngoài).
+   Bỏ vạch dưới; trên điện thoại Liquid Glass xếp nút thành một hàng dồn phải như trên máy tính, hết chỗ thì xuống dòng. */
+html body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet div.mrow{border-bottom:0!important}
+@media (max-width:780px){
+  html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet div.mrow{flex-direction:row!important;flex-wrap:wrap!important;justify-content:flex-end!important;align-items:center!important}
+  html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet div.mrow>span:empty:not(.sjg-host){display:none!important}
+  html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet div.mrow>.note:not(:empty){flex:1 1 100%;margin:0 0 2px!important}
+  html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet div.mrow>.sjg-host{flex:0 0 auto;display:flex!important;min-width:0}
+  html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet div.mrow>.sjg-host>button{min-width:96px;min-height:44px!important}
+}
+/* ePort trên máy tính: cùng lỗi trùng tên đó làm nút xếp chồng kéo hết bề ngang, nút phụ thấp. Xếp một hàng dồn phải, nút cao 32px. */
+@media (min-width:781px){
+  html.th-eport body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet div.mrow{flex-direction:row!important;flex-wrap:wrap!important;justify-content:flex-end!important;align-items:center!important;gap:8px!important;padding:12px 0 0!important}
+  html.th-eport body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet div.mrow>button{width:auto!important;min-width:96px;min-height:32px!important}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgf" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="b"/><feDisplacementMap in="SourceGraphic" in2="b" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -5147,7 +5176,7 @@ function openKmenu(btn){
     <button data-ka="next" class="hi" role="menuitem" ${nx?"":"disabled"}><i>${svi("right")}</i>Chuyển tiếp${nx?`: ${esc(nx)}`:""}</button>
     <button data-ka="prev" role="menuitem" ${pv?"":"disabled"}><i>${svi("back")}</i>Trả về${pv?`: ${esc(pv)}`:""}</button>
     <button data-ka="blk" role="menuitem" ${open?"":"disabled"}><i>${svi("warn")}</i>${j.blocker?"Sửa / bỏ vướng mắc":"Ghi vướng mắc"}</button>
-    <button data-ka="copy" role="menuitem"><i>${svi("copy")}</i>Copy tóm tắt job</button><hr>
+    <button data-ka="copy" role="menuitem"><i>${svi("copy")}</i>Copy tóm tắt job</button>${xeOn(j)?`<button data-ka="xe" role="menuitem"><i>${svi("send")}</i>Chép tin cho nhà xe</button>`:""}${canEdit()?`<button data-ka="clone" role="menuitem"><i>${svi("plus")}</i>Tạo lô giống lô này</button>`:""}<hr>
     ${open?"":`<button data-ka="reopen" role="menuitem"><i>${svi("refresh")}</i>Mở lại job</button>`}`;
   kmenu.dataset.id=j.id;
   document.body.appendChild(kmenu);
@@ -5172,6 +5201,8 @@ document.addEventListener("click",e=>{
   else if(a==="blk")editBlocker(j);
   else if(a==="reopen")moveAndRender(j,STAGES[0]);
   else if(a==="copy"){openJob(j.id);copy(briefText(j))}
+  else if(a==="xe")xeOpen(j);
+  else if(a==="clone")cloneJob(j);
 });
 /* iPhone: bàn phím bật lên có thể che ô đang gõ (ô chat ở đáy phiếu) → cuộn ô đó vào giữa vùng còn thấy */
 (function(){if(!/iPhone|iPad|iPod/i.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform)))return;
@@ -5206,7 +5237,7 @@ function thuTo(el,target,dir,done){const out=dir==="out",r=el.getBoundingClientR
 function thuClose(el,id,after){thuTo(el,thuCard(id),"out",()=>{el.getAnimations().forEach(a=>a.cancel());
   const land=()=>requestAnimationFrame(()=>thuLand(thuCard(id)));addEventListener("popstate",land,{once:true});setTimeout(()=>removeEventListener("popstate",land),400); // đóng bằng history.back: bảng vẽ lại sau popstate
   after();land()})}
-function iosHide(el,ms){if(!el||el.hidden)return;if(!iosOn()||iosCalm()){el.hidden=true;return}clearTimeout(el._iosH);el.classList.add("ios-out");el._iosH=setTimeout(()=>{el.classList.remove("ios-out");el.hidden=true},ms||300)}
+function iosHide(el,ms){if(!el||el.hidden)return;if(!iosOn()||iosCalm()){el.hidden=true;return}clearTimeout(el._iosH);el.classList.toggle("ios-yen",!!el.querySelector(".sheet[style*=\"hidden\"]"));el.classList.add("ios-out");el._iosH=setTimeout(()=>{el.classList.remove("ios-out","ios-yen");el.hidden=true},ms||300)}
 const detKids=()=>[...document.querySelectorAll("#main>:not(.bar)")];
 function detReset(){const d=$("#detail");d.style.transition=d.style.transform=d.style.boxShadow=d.style.willChange="";document.body.classList.remove("ios-drag")}
 function detKidsClear(){detKids().forEach(k=>{k.style.transition=k.style.transform=""});requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.remove("ios-snap")))}
@@ -5479,7 +5510,7 @@ function renderDetail(force){
     ${!(j.images||[]).length&&!(j.files||[]).length&&!(j.links||[]).length?`<p style="margin:0;color:var(--muted);font-size:13px">Chưa có ảnh hay tài liệu. Bấm “+ Ảnh / tệp” (hoặc dán ảnh Ctrl+V khi đang mở job), hoặc “+ Link OneDrive” để gắn thư mục / tệp trên OneDrive, Google Drive.</p>`:""}
     ${j.docCheck?`<div class="dchk"><span class="vd ${/^khớp/i.test(j.docCheck.verdict)?"vd-ok":/lệch/i.test(j.docCheck.verdict)?"vd-bad":"vd-warn"}">${svi("spark")}${esc(j.docCheck.verdict)}</span><span style="color:var(--muted)">${(j.docCheck.issues||[]).length} điểm cần xem · ${new Date(j.docCheck.at).toLocaleDateString("vi-VN")}</span><button class="ghost sm" data-act="aiDocsView">Xem kết quả</button></div>`:""}
     ${j.raw?`<textarea id="f-raw" data-f="raw" rows="3">${esc(j.raw)}</textarea>`:""}${sizeBar(j)}</div>
-  <div class="sec"><div class="acts" style="justify-content:space-between"><span style="color:var(--muted);font-size:12px">Tạo ${new Date(j.createdAt||Date.now()).toLocaleString("vi-VN")}${j.createdByName?" · bởi "+esc(j.createdByName):""}</span>${boss()?`<button class="danger" data-act="del">${ic("del")}Xoá job</button>`:""}</div></div>
+  <div class="sec"><div class="acts" style="justify-content:space-between"><span style="color:var(--muted);font-size:12px">Tạo ${new Date(j.createdAt||Date.now()).toLocaleString("vi-VN")}${j.createdByName?" · bởi "+esc(j.createdByName):""}</span><span class="end-acts">${canEdit()&&j.kind!=="vv"?`<button type="button" class="ghost" data-act="cloneJob" title="Lô mới cùng khách, MST, FWD, loại hình, cảng, hàng, nhà xe; để trống tờ khai, cont, ngày, tiền">${svi("plus")}Tạo lô giống lô này</button>`:""}${boss()?`<button class="danger" data-act="del">${ic("del")}Xoá job</button>`:""}</span></div></div>
   </div>`;
   renderTotals(j);secFold(el,j);lotMark(el,j);dnavBuild(el);viewLock(el);odFill(el,j);detBar(el,j);
 }
@@ -5499,7 +5530,7 @@ function dnavBuild(el){const d=el.querySelector(":scope>.d");if(!d)return;d.quer
     nav.querySelectorAll("button").forEach(b=>{const on=+b.dataset.dn===k;if(on!==b.classList.contains("on")){b.classList.toggle("on",on);if(on){const L=b.offsetLeft,R=L+b.offsetWidth;if(L<nav.scrollLeft+8)nav.scrollLeft=L-8;else if(R>nav.scrollLeft+nav.clientWidth-8)nav.scrollLeft=R-nav.clientWidth+8}}})};
   if(sc._dnavOn)sc.removeEventListener("scroll",sc._dnavOn);sc._dnavOn=()=>{if(!raf)raf=requestAnimationFrame(mark)};sc.addEventListener("scroll",sc._dnavOn,{passive:true});mark()}
 /* Chỉ xem: khoá ô nhập và nút sửa trong phiếu; vẫn cho đọc, nhắn tin, copy, chuyển mục */
-const VIEW_OK=["close","copyQuote","copyBrief","chatSend","aiSum","mailJob"];
+const VIEW_OK=["close","copyQuote","copyBrief","chatSend","aiSum","mailJob","xeMsg"];
 function viewLock(el){document.body.classList.toggle("perm-view",!canEdit());if(canEdit())return;
   el.querySelectorAll("input,select,textarea").forEach(x=>{if(x.id!=="chatTxt")x.disabled=true});
   el.querySelectorAll("button").forEach(b=>{if(b.closest(".dnav,.chatin,.chat,.mreply")||VIEW_OK.includes(b.dataset.act)||b.dataset.mact)return;b.disabled=true});
@@ -6181,7 +6212,7 @@ function lotSec(j){
       <div class="fld seg"><span>Loại xe</span>${chips2("vehicle",VEHICLES,j.vehicle||"Xe cont")}</div>${LF("carrier","Nhà xe",j.carrier,"VD: Tân Cảng")}${LF("truck","Biển số xe",j.truck,"VD: 51C-123.45")}${LF("pickAt","Lấy hàng lúc",j.pickAt,"","","datetime-local")}
       ${hq||!truck?"":LC("cont","Số xe / tải trọng",j.cont,"VD: 1 xe 8 tấn")}${LF("pol","Nơi lấy hàng",j.pol,"VD: Cảng Tiên Sa")}${LF("pod","Nơi giao hàng",j.pod,"VD: KCN Hoà Khánh")}
       ${truck?LF("cbm","Số khối (m³)",j.cbm,"VD: 12,5"):LF("yard","Bãi hạ cont",j.yard,"VD: Phước Long")}
-      ${truck?"":`<div class="fld seg w2"><span>Hoàn cược</span>${chips2("deposit",["Chưa hoàn","Đã hoàn","Không có cược"],j.deposit||"",["Chưa hoàn","Đã hoàn","Không cược"])}</div>`}</div>${hq||truck?"":contEd(j)}`;
+      ${truck?"":`<div class="fld seg w2"><span>Hoàn cược</span>${chips2("deposit",["Chưa hoàn","Đã hoàn","Không có cược"],j.deposit||"",["Chưa hoàn","Đã hoàn","Không cược"])}</div>`}</div>${hq||truck?"":contEd(j)}${xeBtn(j)}`;
   const xk=j.type==="Khai HQ xuất",dn=dueNext(j);
   const cd=contDue(j);
   const dueBlk=truck?"":`<div class="sub due-h">Hạn cont${cd?` <span class="due-l ${cd.cls}">${svi("alarm")}${esc(cd.text)}</span>`:""}${cd&&cd.fee?` <span class="due-l bad due-fee2" title="${contN(j)} cont × ${fmt(num(j.demRate),"VND")} đ × ${-cd.days} ngày quá hạn. Chỉ là ước, không phải hoá đơn.">Ước phí lưu ${fmt(cd.fee,"VND")} đ</span>`:""}</div>
@@ -6274,7 +6305,7 @@ function lotView(j){const sv=svcOf(j),hq=sv!=="VC",vc=sv!=="HQ",truck=isTruck(j)
   r("Hạn",dueAll(j).map(d=>`<span class="due-l ${d.cls}">${svi("alarm")}${esc(d.k==="ktcn"?d.text.replace(/:.*$/,""):d.text)}${d.fee?` · <b>ước ${esc(fmt(d.fee,"VND"))} đ phí lưu</b>`:""}</span>`).join(""));
   if(vc&&!truck&&!xk&&num(j.demRate))r("Phí lưu ước",esc(fmt(num(j.demRate),"VND"))+" đ / cont / ngày"+`<small>${contN(j)} cont · chỉ để ước khi quá hạn, không phải hoá đơn</small>`);
   if(j.emptyAt)r("Đã trả rỗng",esc(dmy(j.emptyAt)));
-  return `<dl class="lv">${rows.join("")}</dl>`}
+  return `<dl class="lv">${rows.join("")}</dl>${xeBtn(j)}`}
 /* các khối ô gom lại theo bước: Mới nhận / Báo giá: hiện hết; chứng từ → kiểm hoá: Hải quan; xe: Vận chuyển + hạn cont; bảng kê / Ksmart: thu chi */
 function stepFold(j){const i=stIdx(j.status),F=new Set();if(!isOpen(j.status)||i<=1||S.stpAll)return F;const dn=contDue(j),soon=dn&&dn.days<=3;
   if(i<=stIdx("Kiểm hóa")){F.add("vc");if(!soon)F.add("due")}
@@ -6454,6 +6485,7 @@ function chatWatch(j){
 async function chatSend(j){
   const t=$("#chatTxt");const text=(t&&t.value||"").trim();if(!text)return;
   if(text.length>4000){toast("Tin quá dài (tối đa 4000 ký tự).");return}
+  if(!(await secretOk(text,"Trao đổi của lô")))return;
   const msg=Object.assign({text,by:me(),byName:window.SOJOB_USER||me(),at:Date.now()},mnTags("chatTxt",text),replyTake("job"));mnClose();
   t.value="";S.chatDraft[j.id]="";
   (S.chat[j.id]=S.chat[j.id]||[]).push(Object.assign({id:"tmp"+msg.at},msg));chatPaint(j.id);
@@ -6726,9 +6758,10 @@ function renderReport(el){
     <div class="rp-k">
       <div><b>${r.n}</b><span>job trong tháng</span><small>${r.done} xong · ${r.open} đang làm</small></div>
       <div><b>${v(r.dv)}</b><span>phí dịch vụ (chưa VAT)</span><small>chi hộ ${v(r.ch)}</small></div>
-      <div><b>${v(r.lai)}</b><span>${SPACE==="mine"?"lãi (tiền debit − chi phí)":"lãi gộp (phí dịch vụ − NET)"}</span><small>${SPACE==="mine"?`${r.R.filter(x=>!(num(x.j.debitAmount)>0)).length} job chưa có tiền debit`:r.noNet?`${r.noNet} job chưa nhập đủ NET`:"đủ NET"}</small></div>
+      <div><b>${v(r.lai)}</b><span>${SPACE==="mine"?"lãi (tiền debit − chi phí)":"lãi gộp (phí dịch vụ − NET)"}</span><small>${SPACE==="mine"?(n=>n?`<button type="button" class="rp-mb" data-rpmiss aria-expanded="${S.rpMiss}">${n} job chưa có tiền debit ›</button>`:"đủ tiền debit")(r.R.filter(x=>!(num(x.j.debitAmount)>0)).length):r.noNet?`<button type="button" class="rp-mb" data-rpmiss aria-expanded="${S.rpMiss}">${r.noNet} job chưa nhập đủ NET ›</button>`:"đủ NET"}</small></div>
       <div class="${r.noAll?"warn":""}"><b>${v(r.noAll)}</b><span>công nợ chưa thu (mọi tháng)</span><small>${r.noAllN} job đã gửi debit</small></div>
       <div class="${r.late?"bad":""}"><b>${r.late}</b><span>job quá hạn trong tháng</span><small>gồm đã ghi lý do</small></div>${SPACE==="mine"?mineRpHtml(S.rpMonth):""}</div>
+    ${rpMissHtml(r)}
     ${team()&&SPACE!=="mine"?rpLoad():""}
     <div class="qwrap"><table class="rp-t"><thead><tr><th>FWD / khách</th><th class="num">Job</th><th class="num">Phí dịch vụ</th><th class="num">Chi hộ</th><th class="num">NET</th><th class="num">Lãi gộp</th><th class="num">Chưa thu</th></tr></thead><tbody>
       ${r.groups.map(g=>`<tr><td>${esc(g.k)}</td><td class="num">${g.n}</td><td class="num">${v(g.dv)}</td><td class="num">${v(g.ch)}</td><td class="num">${v(g.net)}</td><td class="num"><b>${v(g.lai)}</b></td><td class="num">${g.no?v(g.no):""}</td></tr>`).join("")||`<tr><td colspan="7" class="muted">Tháng này chưa có job.</td></tr>`}
@@ -8646,6 +8679,7 @@ async function teamSend(){
   const t=$("#tmTxt");const text=(t?.value||"").trim(),imgs=S.teamImgs.slice();if(!text&&!imgs.length)return;
   if(S.teamImgBusy)return toast("Đang nén ảnh, chờ một chút rồi bấm Gửi.");
   if(text.length>4000)return toast("Tin quá dài (tối đa 4000 ký tự).");
+  if(!(await secretOk(text,"Chat chung")))return;
   const j=S.teamJob&&S.all.find(x=>x.id===S.teamJob);
   S.teamNewFrom=null;
   const msg=Object.assign({text,by:me(),byName:window.SOJOB_USER||me(),at:Date.now()},imgs.length?{imgs}:{},mnTags("tmTxt",text),replyTake("team"));mnClose();
@@ -8882,7 +8916,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-17zb";
+const APP_VER="2026-12-18a";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)
@@ -10274,6 +10308,93 @@ window.sojobMsgTpl=el=>{if(!boss()||!S.loaded){el.textContent="Chỉ chủ sổ 
   el.querySelectorAll("[data-bkt]").forEach(t=>t.addEventListener("change",()=>{const s=t.dataset.bkt,v=t.value.trim(),def=BK_STEPS.find(x=>x[0]===s)[2];
     if(!v||v===def)delete S.msgTpl[s];else S.msgTpl[s]=v.slice(0,600);saveTpl();toast("Đã lưu mẫu tin báo khách",{kind:"ok"});window.sojobMsgTpl(el)}));
   el.querySelectorAll("[data-bkdef]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();delete S.msgTpl[b.dataset.bkdef];saveTpl();window.sojobMsgTpl(el)}))};
+/* ===== Việc nhỏ hằng ngày (18/12/2026, chủ sổ: "Làm cả 7 mục" sau bản chấm điểm 18/12) =====
+   ★4 Tạo lô giống lô này: khách quen, hàng lặp lại. Chép khách, MST, FWD, loại hình, dịch vụ, cảng, hàng, nhà xe;
+      bỏ trống mọi thứ của riêng chuyến đó (tờ khai, B/L, cont, ngày, hạn cont, tiền, ảnh, trao đổi).
+   ★5 Chép tin cho nhà xe: một tin gọn dán Zalo tài xế / nhà xe (giờ lấy, nơi lấy, nơi giao, cont, hạn). Không có giá.
+   ★6 Báo cáo tháng: bấm "N job chưa nhập đủ NET" (hoặc "chưa có tiền debit" ở Việc riêng) ra danh sách, bấm dòng mở phiếu.
+   ★7 Gửi tin có vẻ chứa mật khẩu / mã OTP / số CCCD: hỏi lại trước khi gửi. Không chặn số điện thoại, số tài khoản. */
+
+/* ---------- ★4 Tạo lô giống lô này ---------- */
+const CLONE_KEEP=["fwd","company","contact","mst","custName","source","type","service","mode","pol","pod","incoterm","cargo","vehicle","carrier","yard","demRate","coNeed","coForm"];
+async function cloneJob(j){
+  if(!j||j.kind==="vv")return;
+  if(!canEdit()){viewWarn();return}
+  if(spaceOn()&&isMine(j)!==mineOn()){toast("Lô này ở sổ khác. Mở đúng sổ rồi tạo lại.");return}
+  const ok=await ask({title:"Tạo lô giống "+j.code,ok:"Tạo lô",
+    text:"Chép sang lô mới: khách, MST, FWD, loại hình, dịch vụ, nơi lấy / giao, hàng, nhà xe. Để trống: số tờ khai, B/L, cont, ngày, hạn cont, tiền, ảnh, trao đổi."});
+  if(!ok)return;
+  const d={};CLONE_KEEP.forEach(k=>{const v=j[k];if(v!=null&&v!=="")d[k]=Array.isArray(v)?v.slice():v});
+  d.title=String(j.title||"").replace(/^\s*\d{1,2}\/\d{1,2}\s*-\s*/,"").trim();
+  d.cloneOf={id:j.id,code:j.code};
+  const n=await createJob(d);
+  logH(n,{kind:"note",note:"Tạo giống lô "+j.code});queueSave(n);
+  renderAll(true);toast(`Đã tạo ${n.code} giống ${j.code}. Điền số tờ khai, B/L, cont cho chuyến này.`);
+}
+
+/* ---------- ★5 Chép tin cho nhà xe ---------- */
+const xeWhen=p=>{if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(p||""))return "";const d=new Date(p.slice(0,10)+"T00:00:00"),th=["Chủ nhật","thứ Hai","thứ Ba","thứ Tư","thứ Năm","thứ Sáu","thứ Bảy"][d.getDay()];
+  return `${p.slice(11,16)} ${th} ${dmShow(p.slice(0,10))}`};
+function xeText(j){
+  const xk=j.type==="Khai HQ xuất",truck=isTruck(j),L=[];
+  let cn={size:"",nums:[]};try{cn=cnGet(j)}catch(e){}
+  const nums=(cn.nums||[]).filter(Boolean),size=String(cn.size||"").trim();
+  L.push(`Lô ${j.code}${custShort(j)?" · "+custShort(j):""}`);
+  if(j.pickAt)L.push("Lấy hàng: "+xeWhen(j.pickAt));
+  if(j.pol)L.push("Nơi lấy: "+j.pol);
+  if(j.pod)L.push("Nơi giao: "+j.pod);
+  if(truck){if(j.cont)L.push("Xe: "+String(j.cont).trim());if(j.cbm)L.push("Số khối: "+j.cbm+" m³")}
+  else{if(size||nums.length)L.push("Cont: "+[size,nums.join(", ")].filter(Boolean).join(" · "));if(j.vehicle&&j.vehicle!=="Xe cont")L.push("Loại xe: "+j.vehicle)}
+  if(j.bl)L.push((xk?"Booking / B/L: ":"B/L: ")+j.bl);
+  if(j.cargo)L.push("Hàng: "+j.cargo);
+  if(!truck){
+    if(xk&&isYmd(j.cutoff))L.push("Cut-off: "+dmShow(j.cutoff));
+    if(!xk&&isYmd(j.lfd))L.push("Hạn lưu bãi: "+dmShow(j.lfd));
+    if(isYmd(j.det)&&!j.emptyAt)L.push("Trả rỗng trước "+dmShow(j.det)+(j.yard?" tại "+j.yard:""));
+    else if(j.yard)L.push("Hạ rỗng: "+j.yard)}
+  if(j.contact)L.push("Liên hệ: "+j.contact);
+  if(j.truck)L.push("Xe đã báo: "+j.truck);
+  return L.join("\n")}
+function xeOpen(j){if(!j)return;const d=document.createElement("div");d.className="modal ask bk";
+  const miss=[!j.pickAt&&"giờ lấy",!j.pol&&"nơi lấy",!j.pod&&"nơi giao"].filter(Boolean);
+  d.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="Tin cho nhà xe" style="max-width:520px;margin-top:10vh"><h2>Tin cho nhà xe · ${esc(j.code)}</h2>
+    <label class="fld"><span>Sửa lại nếu cần rồi bấm Chép</span><textarea id="xeTx" rows="${Math.min(13,xeText(j).split("\n").length+1)}">${esc(xeText(j))}</textarea></label>
+    <p class="muted bk-n">${miss.length?`Lô chưa có ${miss.join(", ")}: gõ thêm vào tin hoặc điền ở mục Vận chuyển. `:""}Tin không có giá. App không tự gửi: chép rồi dán vào Zalo nhà xe.</p>
+    <div class="mrow"><span style="flex:1"></span><button type="button" data-xex>Đóng</button><button type="button" class="primary" data-xecp>${svi("copy")}Chép</button></div></div>`;
+  document.body.appendChild(d);
+  const esck=e=>{if(e.key==="Escape"){e.stopPropagation();close()}};const close=()=>{d.remove();document.removeEventListener("keydown",esck,true)};document.addEventListener("keydown",esck,true);
+  d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-xex]"))return close();
+    if(e.target.closest("[data-xecp]")){copy(d.querySelector("#xeTx").value);if(canEdit()){logH(j,{kind:"note",note:"Chép tin cho nhà xe"});queueSave(j)}close()}});
+  setTimeout(()=>d.querySelector("[data-xecp]").focus(),20)}
+const xeOn=j=>!!j&&j.kind!=="vv"&&svcOf(j)!=="HQ";
+function xeBtn(j){return xeOn(j)?`<div class="acts xe-acts"><button type="button" class="ghost sm" data-act="xeMsg" title="Chép sẵn tin cho tài xế / nhà xe: giờ lấy, nơi lấy, nơi giao, cont, hạn. Dán Zalo">${svi("send")}Chép tin cho nhà xe</button></div>`:""}
+
+/* nút trong phiếu (bắt trước bộ bắt chung, như nút Báo khách) */
+document.addEventListener("click",e=>{const b=e.target.closest('[data-act="xeMsg"],[data-act="cloneJob"]');if(!b||!b.closest("#detail"))return;e.preventDefault();e.stopImmediatePropagation();
+  const j=cur();if(!j)return;if(b.dataset.act==="xeMsg")xeOpen(j);else cloneJob(j)},true);
+
+/* ---------- ★6 Báo cáo tháng: danh sách job còn thiếu ---------- */
+S.rpMiss=false;
+function rpMissHtml(r){if(!S.rpMiss)return "";
+  const mine=SPACE==="mine",L=mine?r.R.filter(x=>!(num(x.j.debitAmount)>0)):r.R.filter(x=>x.noNet);
+  const why=x=>{if(mine)return "chưa có tiền debit";const n=(x.j.quote||[]).filter(q=>!q.ch&&num(q.price)>0&&!(num(q.net)>0)).length;return n+" dòng phí chưa có NET"};
+  return `<div class="rp-miss"><h3>${mine?"Job chưa có tiền debit":"Job chưa nhập đủ NET"} <span class="muted">(${L.length} job · bấm để mở phiếu)</span><button type="button" class="ghost sm" data-rpmiss>Thu gọn</button></h3>
+    ${L.length?`<table class="rp-t"><tbody>${L.map(x=>`<tr><td><button type="button" class="sumlink" data-rpjob="${esc(x.j.id)}"><span class="mono">${esc(x.j.code)}</span> ${esc(String(x.j.title||"").slice(0,70))}</button></td><td>${esc(x.j.fwd||x.j.company||"")}</td><td class="muted">${esc(why(x))}</td></tr>`).join("")}</tbody></table>`:`<p class="muted">Không còn job nào thiếu.</p>`}</div>`}
+document.addEventListener("click",e=>{if(S.view!=="report")return;
+  const m=e.target.closest("[data-rpmiss]");if(m){e.preventDefault();S.rpMiss=!S.rpMiss;renderMain();return}
+  const o=e.target.closest("[data-rpjob]");if(o){e.preventDefault();openJob(o.dataset.rpjob)}});
+
+/* ---------- ★7 Tin có vẻ chứa mật khẩu ---------- */
+/* Chỉ bắt khi có chữ báo hiệu ("mật khẩu:", "mk:", "pass:", "OTP 123456", "CCCD 0…"). Số điện thoại, số tài khoản, số tờ khai gửi bình thường. */
+const SECRET_RE=[
+  /(mật\s*khẩu|mat\s*khau|\bmk\b|\bpass(?:word|wd)?\b|\bpwd\b)(?:\s+[^\s:=]+){0,3}?\s*(?:[:=]|\s(?:là|la)(?=\s))\s*\S{3,}/i,
+  /(mật\s*khẩu|mat\s*khau|password)(?:\s+\S+){0,2}?\s+(?:(?=\S*\d)(?=\S*[A-Za-z])\S{4,}|\d{4,})/i,
+  /(\botp\b|mã\s*xác\s*(?:nhận|thực)|ma\s*xac\s*(?:nhan|thuc))\D{0,12}\d{4,8}\b/i,
+  /(\bcccd\b|\bcmnd\b|căn\s*cước|can\s*cuoc)\D{0,15}\d{9,12}\b/i];
+const secretLike=t=>SECRET_RE.some(r=>r.test(String(t||"")));
+async function secretOk(text,where){if(!secretLike(text))return true;
+  return !!(await ask({title:"Tin này có vẻ chứa mật khẩu hoặc mã bí mật",ok:"Vẫn gửi",danger:true,
+    text:`${where} lưu lâu dài và ${where==="Chat chung"?"cả phòng":"mọi người xem lô"} đều đọc được. Mật khẩu, mã OTP, số CCCD nên nói trực tiếp hoặc nhắn riêng. Vẫn gửi?`}))}
 /* ---------- boot ---------- */
 const OLDST={"Chờ thu tiền":"Nhập Ksmart","Mới":"Mới nhận","Huỷ":DONE,"Đã thu":DONE,"Chờ thông quan":"Đã truyền tờ khai","Chờ trả rỗng":"Bảng kê / debit",[FAIL]:DONE}; // 2026-11-25: đổi/bỏ bước
 function fixJob(j){

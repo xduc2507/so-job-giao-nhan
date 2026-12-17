@@ -478,27 +478,33 @@ function nhacViecSang() {
     // hạn nộp kết quả KTCN (mang hàng về bảo quản): còn 7 ngày trở xuống hoặc đã quá
     var kt = cua.filter(function (j) { var h = hanKt_(j); return h && ngay_(h) <= 7; });
     // cont quá hạn lưu bãi / trả rỗng (ngày lịch, kể cả ngày lễ), kèm phí lưu ước nếu lô có ghi giá
-    var cq = [];
+    // 18/12/2026: báo cả cont SẮP hết hạn (hôm nay, mai, còn 2 ngày) và cut-off hàng xuất, để kịp lấy hàng / trả rỗng / hạ hàng trước khi mất phí
+    var cq = [], cs = [];
     cua.forEach(function (j) {
       var xk = j.type === "Khai HQ xuất";
-      [["lfd", "lưu bãi"], ["det", "trả rỗng"]].forEach(function (k) {
+      [["lfd", "lưu bãi"], ["det", "trả rỗng"], ["cutoff", "cut-off"]].forEach(function (k) {
         var d = j[k[0]]; if (!/^\d{4}-\d{2}-\d{2}$/.test(d || "")) return;
         if (k[0] === "lfd" && (xk || ["Đang vận chuyển", "Bảng kê / debit", "Nhập Ksmart"].indexOf(j.status) >= 0)) return;
         if (k[0] === "det" && j.emptyAt) return;
-        var n = ngay_(d); if (n >= 0) return;
+        if (k[0] === "cutoff" && (!xk || ["Bảng kê / debit", "Nhập Ksmart"].indexOf(j.status) >= 0)) return;
+        var n = ngay_(d);
+        if (n >= 0) { if (n <= 2) cs.push({ n: n, t: j.code + " " + k[1] + " " + (n === 2 ? "còn 2 ngày" : (k[0] === "cutoff" ? "" : "hết ") + (n === 0 ? "hôm nay" : "mai")) + " (" + dm(d) + ")" }); return; }
+        if (k[0] === "cutoff") { cq.push(j.code + " đã qua cut-off " + dm(d)); return; }
         var phi = Number(String(j.demRate || "").replace(/\D/g, "")) || 0;
         cq.push(j.code + " quá " + k[1] + " " + (-n) + " ngày" + (phi ? " ≈ " + tien_(phi * soCont_(j) * -n) : ""));
       });
     });
-    if (!hn.length && !qh.length && !no.length && !kt.length && !cq.length && !tr.length) return;
+    cs.sort(function (a, b) { return a.n - b.n; });
+    if (!hn.length && !qh.length && !no.length && !kt.length && !cq.length && !cs.length && !tr.length) return;
     var dong = [];
     if (kt.length) dong.push("Nộp kết quả KTCN: " + kt.slice(0, 5).map(function (j) { var n = ngay_(hanKt_(j)); return j.code + (n < 0 ? " (quá " + (-n) + " ngày)" : " (hạn " + dm(hanKt_(j)) + ")"); }).join(", ") + (kt.length > 5 ? "…" : ""));
     if (tr.length) dong.push("Hạn còn treo: " + tr.slice(0, 5).map(function (x) { return x.t; }).join(", ") + (tr.length > 5 ? "…" : ""));
     if (cq.length) dong.push("Cont quá hạn: " + cq.slice(0, 5).join(", ") + (cq.length > 5 ? "…" : ""));
+    if (cs.length) dong.push("Cont sắp hết hạn: " + cs.slice(0, 5).map(function (x) { return x.t; }).join(", ") + (cs.length > 5 ? "…" : ""));
     if (no.length) dong.push("Công nợ quá 15 ngày: " + no.slice(0, 5).map(function (j) { return j.code + " (gửi " + dm(j.debitDate) + ")"; }).join(", ") + (no.length > 5 ? "…" : ""));
     if (hn.length) dong.push("Đến hạn hôm nay: " + hn.slice(0, 5).map(function (j) { return j.code; }).join(", ") + (hn.length > 5 ? "…" : ""));
     if (qh.length) dong.push("Quá hạn chưa ghi lý do: " + qh.slice(0, 5).map(function (j) { return j.code + " (hạn " + dm(j.deadline) + ")"; }).join(", ") + (qh.length > 5 ? "…" : ""));
-    var n = guiToi([mail], "☀ Nhắc việc: " + hn.length + " lô đến hạn, " + qh.length + " lô quá hạn" + (kt.length ? ", " + kt.length + " lô nộp KTCN" : "") + (tr.length ? ", " + tr.length + " hạn còn treo" : "") + (cq.length ? ", " + cq.length + " cont quá hạn" : "") + (no.length ? ", " + no.length + " lô nợ lâu" : ""), dong.join("\n"), { view: "today" }, APP + "?view=today", "nhac-sang");
+    var n = guiToi([mail], "☀ Nhắc việc: " + hn.length + " lô đến hạn, " + qh.length + " lô quá hạn" + (kt.length ? ", " + kt.length + " lô nộp KTCN" : "") + (tr.length ? ", " + tr.length + " hạn còn treo" : "") + (cq.length ? ", " + cq.length + " cont quá hạn" : "") + (cs.length ? ", " + cs.length + " cont sắp hết hạn" : "") + (no.length ? ", " + no.length + " lô nợ lâu" : ""), dong.join("\n"), { view: "today" }, APP + "?view=today", "nhac-sang");
     kq.push(mail.slice(0, 3) + "…: " + n);
   });
   Logger.log(kq.join(" | ") || "Không có gì cần nhắc"); return { ok: true, kq: kq };

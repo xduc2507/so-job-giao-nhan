@@ -190,9 +190,10 @@ function renderReport(el){
     <div class="rp-k">
       <div><b>${r.n}</b><span>job trong tháng</span><small>${r.done} xong · ${r.open} đang làm</small></div>
       <div><b>${v(r.dv)}</b><span>phí dịch vụ (chưa VAT)</span><small>chi hộ ${v(r.ch)}</small></div>
-      <div><b>${v(r.lai)}</b><span>${SPACE==="mine"?"lãi (tiền debit − chi phí)":"lãi gộp (phí dịch vụ − NET)"}</span><small>${SPACE==="mine"?`${r.R.filter(x=>!(num(x.j.debitAmount)>0)).length} job chưa có tiền debit`:r.noNet?`${r.noNet} job chưa nhập đủ NET`:"đủ NET"}</small></div>
+      <div><b>${v(r.lai)}</b><span>${SPACE==="mine"?"lãi (tiền debit − chi phí)":"lãi gộp (phí dịch vụ − NET)"}</span><small>${SPACE==="mine"?(n=>n?`<button type="button" class="rp-mb" data-rpmiss aria-expanded="${S.rpMiss}">${n} job chưa có tiền debit ›</button>`:"đủ tiền debit")(r.R.filter(x=>!(num(x.j.debitAmount)>0)).length):r.noNet?`<button type="button" class="rp-mb" data-rpmiss aria-expanded="${S.rpMiss}">${r.noNet} job chưa nhập đủ NET ›</button>`:"đủ NET"}</small></div>
       <div class="${r.noAll?"warn":""}"><b>${v(r.noAll)}</b><span>công nợ chưa thu (mọi tháng)</span><small>${r.noAllN} job đã gửi debit</small></div>
       <div class="${r.late?"bad":""}"><b>${r.late}</b><span>job quá hạn trong tháng</span><small>gồm đã ghi lý do</small></div>${SPACE==="mine"?mineRpHtml(S.rpMonth):""}</div>
+    ${rpMissHtml(r)}
     ${team()&&SPACE!=="mine"?rpLoad():""}
     <div class="qwrap"><table class="rp-t"><thead><tr><th>FWD / khách</th><th class="num">Job</th><th class="num">Phí dịch vụ</th><th class="num">Chi hộ</th><th class="num">NET</th><th class="num">Lãi gộp</th><th class="num">Chưa thu</th></tr></thead><tbody>
       ${r.groups.map(g=>`<tr><td>${esc(g.k)}</td><td class="num">${g.n}</td><td class="num">${v(g.dv)}</td><td class="num">${v(g.ch)}</td><td class="num">${v(g.net)}</td><td class="num"><b>${v(g.lai)}</b></td><td class="num">${g.no?v(g.no):""}</td></tr>`).join("")||`<tr><td colspan="7" class="muted">Tháng này chưa có job.</td></tr>`}

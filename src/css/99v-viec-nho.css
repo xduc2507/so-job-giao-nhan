@@ -1,0 +1,28 @@
+/* Việc nhỏ hằng ngày (18/12/2026): nút Tạo lô giống lô này, Chép tin cho nhà xe, danh sách job thiếu NET trong Báo cáo. Dùng cho cả Liquid Glass và ePort */
+#detail .end-acts{display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+#detail .xe-acts{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.rp-k .rp-mb{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;min-height:0;height:auto!important;font:inherit!important;color:#0A5FC7!important;text-decoration:underline;text-underline-offset:2px;cursor:pointer;text-align:left}
+.rp-k .rp-mb:hover{color:#06428C!important}
+.rp-k .rp-mb:focus-visible{outline:2px solid #0A66D6!important;outline-offset:2px;border-radius:4px}
+.rp-miss{margin:14px 0 4px}
+.rp-miss h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.rp-miss h3 .ghost{margin-left:auto}
+.rp-miss .sumlink .mono{font-weight:600;margin-right:4px}
+html.th-eport .rp-k .rp-mb{color:#015198!important}
+
+/* Hàng nút đáy hộp thoại (.mrow) trùng tên với dòng thư trong Email nên nhận luôn kiểu dòng thư:
+   vạch kẻ dưới nút (máy tính) và xếp dọc lệch trái (Liquid Glass trên điện thoại, vì nút kính có lớp bọc ngoài).
+   Bỏ vạch dưới; trên điện thoại Liquid Glass xếp nút thành một hàng dồn phải như trên máy tính, hết chỗ thì xuống dòng. */
+html body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet div.mrow{border-bottom:0!important}
+@media (max-width:780px){
+  html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet div.mrow{flex-direction:row!important;flex-wrap:wrap!important;justify-content:flex-end!important;align-items:center!important}
+  html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet div.mrow>span:empty:not(.sjg-host){display:none!important}
+  html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet div.mrow>.note:not(:empty){flex:1 1 100%;margin:0 0 2px!important}
+  html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet div.mrow>.sjg-host{flex:0 0 auto;display:flex!important;min-width:0}
+  html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet div.mrow>.sjg-host>button{min-width:96px;min-height:44px!important}
+}
+/* ePort trên máy tính: cùng lỗi trùng tên đó làm nút xếp chồng kéo hết bề ngang, nút phụ thấp. Xếp một hàng dồn phải, nút cao 32px. */
+@media (min-width:781px){
+  html.th-eport body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet div.mrow{flex-direction:row!important;flex-wrap:wrap!important;justify-content:flex-end!important;align-items:center!important;gap:8px!important;padding:12px 0 0!important}
+  html.th-eport body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet div.mrow>button{width:auto!important;min-width:96px;min-height:32px!important}
+}

@@ -157,7 +157,8 @@ html.ios #toast.ios-out{animation:ios-lift .32s var(--ease-in) both}
 @keyframes ios-drop{from{opacity:0;transform:translateX(-50%) translateY(-140%) scale(.9)}to{transform:translateX(-50%)}}
 @keyframes ios-lift{from{transform:translateX(-50%)}to{opacity:0;transform:translateX(-50%) translateY(-140%) scale(.92)}}
 html.ios .modal.thu-on .sheet{animation:none!important}
-html.ios .modal.ios-out:has(.sheet[style*="hidden"]) .sheet{animation:none!important}
+html.ios .modal.ios-out.ios-yen .sheet{animation:none!important}
+/* 18/12: trước dùng :has(.sheet[style*="hidden"]); quy tắc đó bắt trình duyệt dò lại cả trang mỗi lần vẽ (bảng vẽ 106 ms → 23 ms khi bỏ). Giờ iosHide gắn lớp ios-yen */
 @media (prefers-reduced-motion:reduce){html.ios *,html.ios *::before{animation:none!important;transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 /* ===== Quy trình: bảng màu kiểu iOS — mỗi bước một màu hệ thống, cột phủ màu nhạt, thẻ trắng bóng có vạch màu bước; quá hạn đỏ bóng, xong xanh bóng ===== */
 html.ios .kb .col.c0{--c:#0066D6}html.ios .kb .col.c1{--c:#FF9500}html.ios .kb .col.c2{--c:#32ADE6}html.ios .kb .col.c3{--c:#AF52DE}

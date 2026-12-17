@@ -68,6 +68,7 @@ Chuông trên thanh trên mở **bảng Thông báo**, gồm Cần xử lý ngay
 | `99s-tuong-phan.css` | Sửa độ tương phản chữ |
 | `99t-vung-bam.css` | Vùng bấm đủ lớn (44px trên điện thoại), viền khi đi bằng phím Tab |
 | `99u-kinh-sau.css` | **Liquid Glass "Kính sâu"** (17/12, chủ sổ chọn bản mẫu B): tấm kính nổi, đầu cột cao bằng nhau. File này được sinh ra, xem mục 5 |
+| `99v-viec-nho.css` | Nút Tạo lô giống lô này, Chép tin cho nhà xe, danh sách job thiếu NET trong Báo cáo (18/12, cả hai giao diện) |
 
 **JS (`src/js/*.js`):** chia theo chức năng.
 
@@ -88,6 +89,7 @@ Chuông trên thanh trên mở **bảng Thông báo**, gồm Cần xử lý ngay
 | `70-ctrl-k-tim-so.js` | Ctrl+K, thẻ Tờ khai (`tkCard`) |
 | `72-so-ghi-loi.js` | Sổ ghi lỗi từ máy từng người |
 | `73-han-treo-bao-khach.js` | KTCN; hạn còn treo (nợ C/O, thuế bảo lãnh); tin báo khách |
+| `74-lo-giong-bao-xe.js` | (18/12) Tạo lô giống lô này; chép tin cho nhà xe; Báo cáo bấm số job thiếu NET / thiếu tiền debit ra danh sách; hỏi lại khi gửi tin có vẻ chứa mật khẩu, mã OTP, số CCCD (Chat chung và Trao đổi) |
 | `75-boot.js` | Khởi chạy |
 
 **Các file khác:**
@@ -363,6 +365,10 @@ Chỉ nhắc khi chủ sổ hỏi "làm gì tiếp".
 - Đếm ngày trễ bỏ qua ngày lễ và Tết (sửa danh sách ở Cài đặt). Riêng hạn cont và lưu bãi vẫn đếm theo ngày lịch.
 - Số tin chưa đọc trên thẻ lô là `cbadge(j,"corner")`, sinh ra `.cbadge.corner`. Nút ⋯ trên thẻ là `.kc .mn`. Hai thứ này hay đè nhau mỗi khi đổi kiểu thẻ.
 - `body.has-detail` bật khi đang mở phiếu lô. Lúc đó, trên điện thoại, Liquid Glass ẩn thanh tab kính để không che dải nút ở đáy phiếu.
+- **Đừng thêm quy tắc CSS có `:has(`** nếu tránh được. Ngày 18/12, một quy tắc `.modal.ios-out:has(.sheet[style*="hidden"])` làm mỗi lần vẽ bảng Liquid Glass mất 106 ms (bỏ nó: còn khoảng 25 ms). Thay bằng lớp do JS gắn (ví dụ `ios-yen` trong `iosHide`). Đo bằng cách xoá thử từng quy tắc `:has(` trong trình duyệt rồi đo `renderAll()`.
+- Liquid Glass đứng khoảng 2,7 giây ở **lần mở đầu tiên** trên mỗi máy (dịch shader kính). Từ lần sau trình duyệt nhớ sẵn, còn khoảng 0,02 giây. Thử bằng Playwright phải dùng hồ sơ giữ lại (`launchPersistentContext`) mới thấy đúng như máy thật.
+- Lớp `.mrow` dùng cho **hai thứ khác nhau**: dòng thư trong Email (`<button class="mrow">`) và hàng nút đáy hộp thoại (`<div class="mrow">`). Kiểu dòng thư từng lan sang hộp thoại (nút xếp dọc, vạch kẻ thừa). Sửa kiểu hộp thoại thì nhắm `.modal .sheet div.mrow` (xem `99v-viec-nho.css`).
+- `tools/minjs.mjs` phải gom đủ dữ liệu rồi mới đổi sang chữ. Trước 18/12 nó đổi từng khúc, nên chữ có dấu nằm ở chỗ nối bị vỡ thành ký tự lạ (ví dụ "Vẫn g��i"). `build.py` nay tự dừng nếu bản thu nhỏ có ký tự vỡ.
 
 ---
 

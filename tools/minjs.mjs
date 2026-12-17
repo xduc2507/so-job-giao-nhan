@@ -2,8 +2,10 @@
 // Không đổi tên biến / hàm cấp ngoài cùng (toplevel: false) vì onclick="..." trong HTML gọi chúng theo tên.
 import { minify } from "terser";
 
-let src = "";
-for await (const c of process.stdin) src += c;
+// Gom đủ các khúc rồi mới đổi sang chữ: đổi từng khúc riêng sẽ cắt đôi chữ có dấu nằm ở chỗ nối (ra ký tự �).
+const parts = [];
+for await (const c of process.stdin) parts.push(c);
+const src = Buffer.concat(parts).toString("utf8");
 const r = await minify(src, {
   ecma: 2020,
   toplevel: false,

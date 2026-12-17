@@ -307,7 +307,7 @@ function openKmenu(btn){
     <button data-ka="next" class="hi" role="menuitem" ${nx?"":"disabled"}><i>${svi("right")}</i>Chuyển tiếp${nx?`: ${esc(nx)}`:""}</button>
     <button data-ka="prev" role="menuitem" ${pv?"":"disabled"}><i>${svi("back")}</i>Trả về${pv?`: ${esc(pv)}`:""}</button>
     <button data-ka="blk" role="menuitem" ${open?"":"disabled"}><i>${svi("warn")}</i>${j.blocker?"Sửa / bỏ vướng mắc":"Ghi vướng mắc"}</button>
-    <button data-ka="copy" role="menuitem"><i>${svi("copy")}</i>Copy tóm tắt job</button><hr>
+    <button data-ka="copy" role="menuitem"><i>${svi("copy")}</i>Copy tóm tắt job</button>${xeOn(j)?`<button data-ka="xe" role="menuitem"><i>${svi("send")}</i>Chép tin cho nhà xe</button>`:""}${canEdit()?`<button data-ka="clone" role="menuitem"><i>${svi("plus")}</i>Tạo lô giống lô này</button>`:""}<hr>
     ${open?"":`<button data-ka="reopen" role="menuitem"><i>${svi("refresh")}</i>Mở lại job</button>`}`;
   kmenu.dataset.id=j.id;
   document.body.appendChild(kmenu);
@@ -332,6 +332,8 @@ document.addEventListener("click",e=>{
   else if(a==="blk")editBlocker(j);
   else if(a==="reopen")moveAndRender(j,STAGES[0]);
   else if(a==="copy"){openJob(j.id);copy(briefText(j))}
+  else if(a==="xe")xeOpen(j);
+  else if(a==="clone")cloneJob(j);
 });
 /* iPhone: bàn phím bật lên có thể che ô đang gõ (ô chat ở đáy phiếu) → cuộn ô đó vào giữa vùng còn thấy */
 (function(){if(!/iPhone|iPad|iPod/i.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform)))return;
@@ -366,7 +368,7 @@ function thuTo(el,target,dir,done){const out=dir==="out",r=el.getBoundingClientR
 function thuClose(el,id,after){thuTo(el,thuCard(id),"out",()=>{el.getAnimations().forEach(a=>a.cancel());
   const land=()=>requestAnimationFrame(()=>thuLand(thuCard(id)));addEventListener("popstate",land,{once:true});setTimeout(()=>removeEventListener("popstate",land),400); // đóng bằng history.back: bảng vẽ lại sau popstate
   after();land()})}
-function iosHide(el,ms){if(!el||el.hidden)return;if(!iosOn()||iosCalm()){el.hidden=true;return}clearTimeout(el._iosH);el.classList.add("ios-out");el._iosH=setTimeout(()=>{el.classList.remove("ios-out");el.hidden=true},ms||300)}
+function iosHide(el,ms){if(!el||el.hidden)return;if(!iosOn()||iosCalm()){el.hidden=true;return}clearTimeout(el._iosH);el.classList.toggle("ios-yen",!!el.querySelector(".sheet[style*=\"hidden\"]"));el.classList.add("ios-out");el._iosH=setTimeout(()=>{el.classList.remove("ios-out","ios-yen");el.hidden=true},ms||300)}
 const detKids=()=>[...document.querySelectorAll("#main>:not(.bar)")];
 function detReset(){const d=$("#detail");d.style.transition=d.style.transform=d.style.boxShadow=d.style.willChange="";document.body.classList.remove("ios-drag")}
 function detKidsClear(){detKids().forEach(k=>{k.style.transition=k.style.transform=""});requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.remove("ios-snap")))}

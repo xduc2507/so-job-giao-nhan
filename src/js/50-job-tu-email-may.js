@@ -181,6 +181,7 @@ async function teamSend(){
   const t=$("#tmTxt");const text=(t?.value||"").trim(),imgs=S.teamImgs.slice();if(!text&&!imgs.length)return;
   if(S.teamImgBusy)return toast("Đang nén ảnh, chờ một chút rồi bấm Gửi.");
   if(text.length>4000)return toast("Tin quá dài (tối đa 4000 ký tự).");
+  if(!(await secretOk(text,"Chat chung")))return;
   const j=S.teamJob&&S.all.find(x=>x.id===S.teamJob);
   S.teamNewFrom=null;
   const msg=Object.assign({text,by:me(),byName:window.SOJOB_USER||me(),at:Date.now()},imgs.length?{imgs}:{},mnTags("tmTxt",text),replyTake("team"));mnClose();

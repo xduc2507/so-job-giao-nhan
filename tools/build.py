@@ -197,7 +197,12 @@ def terser(js):
     r = subprocess.run([n, os.path.join(ROOT, "tools", "minjs.mjs")], input=js.encode("utf-8"), capture_output=True)
     if r.returncode != 0:
         sys.exit("terser lỗi:\n" + r.stderr.decode("utf-8", "replace")[:2000])
-    return r.stdout.decode("utf-8") + "\n"
+    out = r.stdout.decode("utf-8")
+    # chữ có dấu bị cắt đôi thành ký tự vỡ (U+FFFD) là hỏng chữ trên màn hình: dừng, không ra trang hỏng
+    if out.count("\ufffd") > js.count("\ufffd"):
+        i = out.index("\ufffd")
+        sys.exit("Thu nhỏ JS làm vỡ chữ có dấu gần: " + out[max(0, i - 60):i + 20])
+    return out + "\n"
 
 
 def run_tests():

@@ -37,7 +37,7 @@ html.ios .modal.ios-out .sheet{animation:cd-sheet-out 180ms var(--e-vao) both}
   html.ios .modal.ios-out .sheet{animation:ios-sheet-out .2s var(--e-vao) both}
 }
 html.ios .modal.thu-on .sheet{animation:none!important}
-html.ios .modal.ios-out:has(.sheet[style*="hidden"]) .sheet{animation:none!important}
+html.ios .modal.ios-out.ios-yen .sheet{animation:none!important}
 /* menu, bảng thông báo, gợi ý: mờ dần + phóng từ 96%, không làm mờ (blur) cho đỡ giật máy yếu */
 html.ios .kmenu,html.ios .npanel:not([hidden]),html.ios .tm-sug,html.ios #chatPops .cpop,html.ios .tmenu{animation:cd-menu 160ms var(--e-ra) both}
 @keyframes cd-menu{from{opacity:0;transform:scale(.96)}}

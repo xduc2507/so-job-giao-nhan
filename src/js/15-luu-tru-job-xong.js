@@ -155,7 +155,7 @@ function renderDetail(force){
     ${!(j.images||[]).length&&!(j.files||[]).length&&!(j.links||[]).length?`<p style="margin:0;color:var(--muted);font-size:13px">Chưa có ảnh hay tài liệu. Bấm “+ Ảnh / tệp” (hoặc dán ảnh Ctrl+V khi đang mở job), hoặc “+ Link OneDrive” để gắn thư mục / tệp trên OneDrive, Google Drive.</p>`:""}
     ${j.docCheck?`<div class="dchk"><span class="vd ${/^khớp/i.test(j.docCheck.verdict)?"vd-ok":/lệch/i.test(j.docCheck.verdict)?"vd-bad":"vd-warn"}">${svi("spark")}${esc(j.docCheck.verdict)}</span><span style="color:var(--muted)">${(j.docCheck.issues||[]).length} điểm cần xem · ${new Date(j.docCheck.at).toLocaleDateString("vi-VN")}</span><button class="ghost sm" data-act="aiDocsView">Xem kết quả</button></div>`:""}
     ${j.raw?`<textarea id="f-raw" data-f="raw" rows="3">${esc(j.raw)}</textarea>`:""}${sizeBar(j)}</div>
-  <div class="sec"><div class="acts" style="justify-content:space-between"><span style="color:var(--muted);font-size:12px">Tạo ${new Date(j.createdAt||Date.now()).toLocaleString("vi-VN")}${j.createdByName?" · bởi "+esc(j.createdByName):""}</span>${boss()?`<button class="danger" data-act="del">${ic("del")}Xoá job</button>`:""}</div></div>
+  <div class="sec"><div class="acts" style="justify-content:space-between"><span style="color:var(--muted);font-size:12px">Tạo ${new Date(j.createdAt||Date.now()).toLocaleString("vi-VN")}${j.createdByName?" · bởi "+esc(j.createdByName):""}</span><span class="end-acts">${canEdit()&&j.kind!=="vv"?`<button type="button" class="ghost" data-act="cloneJob" title="Lô mới cùng khách, MST, FWD, loại hình, cảng, hàng, nhà xe; để trống tờ khai, cont, ngày, tiền">${svi("plus")}Tạo lô giống lô này</button>`:""}${boss()?`<button class="danger" data-act="del">${ic("del")}Xoá job</button>`:""}</span></div></div>
   </div>`;
   renderTotals(j);secFold(el,j);lotMark(el,j);dnavBuild(el);viewLock(el);odFill(el,j);detBar(el,j);
 }
@@ -175,7 +175,7 @@ function dnavBuild(el){const d=el.querySelector(":scope>.d");if(!d)return;d.quer
     nav.querySelectorAll("button").forEach(b=>{const on=+b.dataset.dn===k;if(on!==b.classList.contains("on")){b.classList.toggle("on",on);if(on){const L=b.offsetLeft,R=L+b.offsetWidth;if(L<nav.scrollLeft+8)nav.scrollLeft=L-8;else if(R>nav.scrollLeft+nav.clientWidth-8)nav.scrollLeft=R-nav.clientWidth+8}}})};
   if(sc._dnavOn)sc.removeEventListener("scroll",sc._dnavOn);sc._dnavOn=()=>{if(!raf)raf=requestAnimationFrame(mark)};sc.addEventListener("scroll",sc._dnavOn,{passive:true});mark()}
 /* Chỉ xem: khoá ô nhập và nút sửa trong phiếu; vẫn cho đọc, nhắn tin, copy, chuyển mục */
-const VIEW_OK=["close","copyQuote","copyBrief","chatSend","aiSum","mailJob"];
+const VIEW_OK=["close","copyQuote","copyBrief","chatSend","aiSum","mailJob","xeMsg"];
 function viewLock(el){document.body.classList.toggle("perm-view",!canEdit());if(canEdit())return;
   el.querySelectorAll("input,select,textarea").forEach(x=>{if(x.id!=="chatTxt")x.disabled=true});
   el.querySelectorAll("button").forEach(b=>{if(b.closest(".dnav,.chatin,.chat,.mreply")||VIEW_OK.includes(b.dataset.act)||b.dataset.mact)return;b.disabled=true});

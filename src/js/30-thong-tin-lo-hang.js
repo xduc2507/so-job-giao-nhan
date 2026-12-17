@@ -72,7 +72,7 @@ function lotView(j){const sv=svcOf(j),hq=sv!=="VC",vc=sv!=="HQ",truck=isTruck(j)
   r("Hạn",dueAll(j).map(d=>`<span class="due-l ${d.cls}">${svi("alarm")}${esc(d.k==="ktcn"?d.text.replace(/:.*$/,""):d.text)}${d.fee?` · <b>ước ${esc(fmt(d.fee,"VND"))} đ phí lưu</b>`:""}</span>`).join(""));
   if(vc&&!truck&&!xk&&num(j.demRate))r("Phí lưu ước",esc(fmt(num(j.demRate),"VND"))+" đ / cont / ngày"+`<small>${contN(j)} cont · chỉ để ước khi quá hạn, không phải hoá đơn</small>`);
   if(j.emptyAt)r("Đã trả rỗng",esc(dmy(j.emptyAt)));
-  return `<dl class="lv">${rows.join("")}</dl>`}
+  return `<dl class="lv">${rows.join("")}</dl>${xeBtn(j)}`}
 /* các khối ô gom lại theo bước: Mới nhận / Báo giá: hiện hết; chứng từ → kiểm hoá: Hải quan; xe: Vận chuyển + hạn cont; bảng kê / Ksmart: thu chi */
 function stepFold(j){const i=stIdx(j.status),F=new Set();if(!isOpen(j.status)||i<=1||S.stpAll)return F;const dn=contDue(j),soon=dn&&dn.days<=3;
   if(i<=stIdx("Kiểm hóa")){F.add("vc");if(!soon)F.add("due")}
@@ -252,6 +252,7 @@ function chatWatch(j){
 async function chatSend(j){
   const t=$("#chatTxt");const text=(t&&t.value||"").trim();if(!text)return;
   if(text.length>4000){toast("Tin quá dài (tối đa 4000 ký tự).");return}
+  if(!(await secretOk(text,"Trao đổi của lô")))return;
   const msg=Object.assign({text,by:me(),byName:window.SOJOB_USER||me(),at:Date.now()},mnTags("chatTxt",text),replyTake("job"));mnClose();
   t.value="";S.chatDraft[j.id]="";
   (S.chat[j.id]=S.chat[j.id]||[]).push(Object.assign({id:"tmp"+msg.at},msg));chatPaint(j.id);
