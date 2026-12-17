@@ -1,0 +1,70 @@
+/* ===== Học cách làm của ePort Cảng Đà Nẵng (17/12/2026) trên giao diện macOS: icon mốc, thanh bước mũi tên, icon nút tô màu theo nghĩa,
+   dấu * bắt buộc + gợi ý dưới ô, báo lỗi đỏ dưới ô, công tắc bật/tắt, bảng có số thứ tự / dòng chọn / tìm trong bảng ===== */
+
+/* 1. hàng icon mốc */
+.kc .kg-ms{display:flex;align-items:center;gap:8px;margin:7px 0 3px}
+.kc .kg-ms .kg-st{flex:1 1 auto;min-width:24px;margin:0!important}
+.ms{display:inline-flex;align-items:center;gap:3px;flex:none}
+.ms-i{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:6px;background:#EFF1F4;color:#A9AEB6;font-style:normal;flex:none}
+.ms-i svg.svi{width:13px!important;height:13px!important;stroke-width:2.1!important;margin:0!important;color:inherit!important}
+.ms-i.ok{background:#E2F4E9;color:#1A8A4A}
+.ms-i.wa{background:#FFF0D4;color:#B86A00}
+.ms-i.bad{background:#FDE3E1;color:#D92D20}
+.kc.kg.rd .ms-i:not(.ok):not(.bad):not(.wa){background:rgba(255,255,255,.75)}
+.ms.ms-big{display:flex;flex-wrap:wrap;gap:6px}
+.ms.ms-big .ms-i{width:auto;height:28px;padding:0 10px 0 8px;gap:6px;border-radius:8px}
+.ms.ms-big .ms-i svg.svi{width:15px!important;height:15px!important}
+.ms.ms-big .ms-i em{font-style:normal;font-size:12.5px;font-weight:600;white-space:nowrap}
+@media (max-width:780px){.kc .ms-i{width:24px;height:24px;border-radius:7px}.kc .ms-i svg.svi{width:15px!important;height:15px!important}}
+
+/* 2. thanh bước mũi tên ở đầu phiếu lô */
+#detail .d-prog{display:flex;flex-direction:column;gap:8px;margin:8px 0 10px}
+.dsteps{display:flex;align-items:stretch;gap:3px;min-width:0}
+.dst{display:flex;align-items:center;justify-content:center;gap:6px;flex:0 0 auto;min-width:34px;height:30px;padding:0 12px 0 18px;background:#ECEEF1;color:#8C919A;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,10px 50%)}
+.dst:first-child{padding-left:12px;border-radius:9px 0 0 9px;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%)}
+.dst:last-child{padding-right:14px;border-radius:0 9px 9px 0;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,10px 50%)}
+.dst:first-child:last-child{clip-path:none;border-radius:9px}
+.dst b{font-weight:700}
+.dst.past{background:#DCE9FB;color:#2D67C4}
+.dst.cur{flex:1 1 auto;min-width:0;background:#0A6FE0;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.dst.cur em{font-style:normal;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.dsteps.bad .dst.cur{background:#D92D20}
+@media (max-width:780px){.dst{height:32px;min-width:28px;padding:0 9px 0 15px;font-size:12px}.dst:first-child{padding-left:10px}}
+
+/* 3. icon trên nút tô màu theo nghĩa: thêm / làm mới = xanh lá, sửa = cam, xoá = đỏ, gửi / in / email / đính kèm / sao chép = xanh dương */
+button:not(.primary) svg.si-plus,button:not(.primary) svg.si-refresh,button:not(.primary) svg.si-ok,button:not(.primary) svg.si-okc,button:not(.primary) svg.si-sqchk{color:#1E9E58!important}
+button:not(.primary) svg.si-pen,button:not(.primary) svg.si-penl{color:#E07B00!important}
+button:not(.primary) svg.si-trash,button:not(.primary) svg.si-xc,button:not(.primary) svg.si-stop{color:#E0352B!important}
+button:not(.primary) svg.si-send,button:not(.primary) svg.si-print,button:not(.primary) svg.si-mail,button:not(.primary) svg.si-mailp,button:not(.primary) svg.si-clip,button:not(.primary) svg.si-copy,button:not(.primary) svg.si-exp,button:not(.primary) svg.si-paste,button:not(.primary) svg.si-link,button:not(.primary) svg.si-barcode{color:#0A6FE0!important}
+header.top button svg.svi{color:inherit!important}
+
+/* 4. dấu * bắt buộc, gợi ý dưới ô, công tắc bật/tắt */
+.fld .req{color:#E0352B;font-style:normal;font-weight:700;margin-right:3px}
+.fld .fld-hint{display:block;margin-top:4px;font-size:12px;line-height:1.35;color:#8A8F98;font-weight:400;white-space:normal}
+.fld.bad .fld-hint{display:none}
+#lfKeep,.tkap-r input[data-step],.tkap-r input[data-done],input.sw{-webkit-appearance:none;appearance:none;position:relative;flex:none;width:40px!important;min-width:40px;height:24px!important;margin:0;border:0!important;border-radius:999px!important;background:#D5D8DD!important;cursor:pointer;transition:background .18s;box-shadow:none!important;padding:0!important}
+#lfKeep::before,.tkap-r input[data-step]::before,.tkap-r input[data-done]::before,input.sw::before{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .18s}
+#lfKeep:checked,.tkap-r input[data-step]:checked,.tkap-r input[data-done]:checked,input.sw:checked{background:#34C759!important}
+#lfKeep:checked::before,.tkap-r input[data-step]:checked::before,.tkap-r input[data-done]:checked::before,input.sw:checked::before{transform:translateX(16px)}
+
+/* 5. báo lỗi đỏ ngay dưới ô (kèm ✕); nhắc sai số tờ khai / MST trong phiếu lô cũng đỏ */
+.fld .fld-err{display:flex;align-items:flex-start;gap:5px;margin-top:5px;font-size:12.5px;line-height:1.35;color:#D92D20;font-weight:600;white-space:normal}
+.fld .fld-err svg.svi{width:14px;height:14px;flex:none;margin-top:1px;color:#D92D20!important}
+html body .fld.bad input:not([type=checkbox]),html body .fld.bad textarea,html body .fld.bad select,html body .fld.bad .dmbox{border-color:#E0352B!important;box-shadow:0 0 0 3px rgba(224,53,43,.14)!important}
+html body .fld.warn input{border-color:#E0352B!important;box-shadow:0 0 0 3px rgba(224,53,43,.14)!important}
+html body .fld .fld-msg{color:#D92D20!important;font-weight:600!important}
+html body .fld .fld-msg::before{content:"✕";display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;margin-right:5px;border-radius:50%;border:1.5px solid currentColor;font-size:8px;font-weight:800;vertical-align:-2px}
+
+/* 6. bảng: số thứ tự, dòng đang chọn, tìm trong bảng */
+table.rp-stt th.stt,table.rp-stt td.stt{width:34px;padding-right:8px!important;text-align:right;color:#A0A5AD!important;font-size:12px!important;font-weight:500!important;font-variant-numeric:tabular-nums}
+table.rp-stt tbody tr{cursor:pointer}
+table.rp-stt tbody tr:hover>td{background:#F5F7FA}
+table.rp-stt tbody tr.sel>td{background:#E1ECFC!important}
+table.rp-stt tbody tr.sel>td.stt{color:#0A6FE0!important;font-weight:700!important;box-shadow:inset 3px 0 0 #0A6FE0}
+.rp-find{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.rp-find .rp-q{position:relative;flex:0 1 300px;min-width:180px}
+.rp-find .rp-q svg.svi{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:#8E8E93;pointer-events:none}
+.rp-find .rp-q input{width:100%;height:34px;padding-left:32px!important;border-radius:9px}
+.rp-find .rp-n{font-size:12.5px}
+.ms.ms-big .ms-i.ok em::after{content:" ✓";font-weight:700}
+@media (max-width:780px){.ms.ms-big{gap:5px}.ms.ms-big .ms-i{height:30px;padding:0 9px 0 7px}.ms.ms-big .ms-i em{font-size:13px}}

@@ -130,18 +130,18 @@ async function manualJob(status,qa){if(!canEdit()){viewWarn();return}
   const st={service:"",hang:"Nhập khẩu",vehicle:"Xe cont"};
   const d=document.createElement("div");d.className="modal ask";
   const pre=S.group!=="__all"&&S.group!==NOGROUP?S.group:"";
-  const IN=(id,label,ph="",type="text",cls="")=>`<label class="fld ${cls}"><span>${label}</span><input name="${id}" type="${type}" placeholder="${esc(ph)}" autocomplete="off" ${id==="fwd"||id==="company"?'list="mj-names"':""}></label>`;
+  const IN=(id,label,ph="",type="text",cls="",hint="")=>`<label class="fld ${cls}"><span>${label.replace(/ \*$/,"").replace(/^/,label.endsWith(" *")?'<i class="req" aria-label="bắt buộc">*</i>':"")}</span><input name="${id}" type="${type}" placeholder="${esc(ph)}" autocomplete="off" ${id==="fwd"||id==="company"?'list="mj-names"':""}>${hint?`<small class="fld-hint">${hint}</small>`:""}</label>`;
   d.innerHTML=`<div class="sheet lot" role="dialog" aria-modal="true" style="max-width:560px;margin-top:6vh"><h2>Tạo job</h2>
     <div class="mj-img"><span>${svi("cam")}Có ảnh chụp email / Zalo / chứng từ, hoặc tệp tờ khai? <b>Dán / kéo thả vào đây</b> hoặc</span>
       <span class="mj-acts"><button type="button" class="primary" data-mj="img">Chọn ảnh</button><button type="button" class="ghost" data-mj="text">Dán chữ</button><button type="button" class="ghost" data-mj="tk" title="Chọn tệp ToKhaiHQ7N / ToKhaiHQ7X (.xlsx, .xls), có thể chọn nhiều tệp: tự đọc số tờ khai, ngày, luồng, mã HQ, MST, công ty, B/L, cont, hàng hoá rồi tạo job">${svi("file")}Tờ khai ECUS</button></span>
       <input type="file" accept="image/*" multiple hidden data-mj="file"><input type="file" accept=".xls,.xlsx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple hidden data-mj="tkf"></div>
     <p class="note" style="margin:0">Hoặc gõ tay: chỉ cần tiêu đề. Ô nào biết thì điền, còn lại điền sau trong phiếu job.${status&&status!==STAGES[0]?` Job sẽ nằm ở cột “${esc(status)}”.`:""}</p>
-    <form><div class="g2">${IN("title","Tiêu đề *","VD: Khai nhập 2x40 máy móc cho Cty A","text","full")}
+    <form><div class="g2">${IN("title","Tiêu đề *","VD: Khai nhập 2x40 máy móc cho Cty A","text","full","Ngày nhận - tên khách - hàng, ví dụ: 17/12 - MẪU AN máy ép")}
       ${IN("fwd","FWD / đại lý")}${IN("company","Công ty / chủ hàng")}</div>
       <datalist id="mj-names">${known.map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
       <div id="mj-chips"></div>
-      <div class="g2">${IN("bl","Số B/L / booking")}${IN("cont","Số cont / xe","VD: 2x40HC")}
-        ${IN("tkNo","Số tờ khai","12 số")}${IN("mst","MST khách","10 hoặc 13 số")}
+      <div class="g2">${IN("bl","Số B/L / booking","","text","","Ví dụ: HPH2440 hoặc số booking")}${IN("cont","Số cont / xe","VD: 2x40HC","text","","Số lượng x loại, ví dụ: 2x40HC, 1x20DC")}
+        ${IN("tkNo","Số tờ khai","12 số","text","","Nhập 10…, xuất 30…, ví dụ: 108872272940")}${IN("mst","MST khách","10 hoặc 13 số","text","","Ví dụ: 0105107021 hoặc 0105107021-001")}
         <label class="fld"><span>Hạn xử lý (ngày/tháng)</span><span class="dmbox"><input name="deadline" placeholder="dd/mm" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="Hạn xử lý, ngày/tháng"><button type="button" class="dmcal" aria-label="Chọn ngày trên lịch"><i class="fa fa-calendar" aria-hidden="true"></i></button><input type="date" class="dmpick" tabindex="-1" aria-hidden="true"></span></label>${IN("contact","Người liên hệ","Tên, số điện thoại")}
         ${IN("cargo","Hàng hoá / số lượng","VD: Máy móc, 25 kiện","text","full")}
         <label class="fld full"><span>Ghi chú / yêu cầu của khách</span><textarea name="summary" rows="2"></textarea></label></div>
@@ -177,8 +177,8 @@ async function manualJob(status,qa){if(!canEdit()){viewWarn();return}
     d.addEventListener("drop",e=>{const fs=[...(e.dataTransfer?.files||[])];if(!fs.length)return;e.preventDefault();e.stopPropagation();if(fs.some(x=>TK_XL.test(x.name||"")))toTk(fs);else toImg(fs.filter(x=>x.type&&x.type.startsWith("image/")))});
     d.addEventListener("paste",e=>{const fs=[...(e.clipboardData?.items||[])].filter(i=>i.kind==="file").map(i=>i.getAsFile()).filter(Boolean);if(fs.length){e.preventDefault();e.stopPropagation();toImg(fs)}});d.addEventListener("click",e=>{if(e.target===d)done()});
     f.onsubmit=async e=>{e.preventDefault();const v={};new FormData(f).forEach((x,k)=>v[k]=String(x).trim());
-      if(!v.title.replace(/^\d{1,2}\/\d{1,2}\s*-?\s*/,"").trim()){d.querySelector("[data-e]").textContent="Chưa điền tiêu đề.";f.querySelector("[name=title]").focus();return}
-      {const dl=dmParse(v.deadline);if(dl===null){d.querySelector("[data-e]").textContent="Hạn xử lý ghi dạng ngày/tháng, VD 25/11.";f.querySelector("[name=deadline]").focus();return}v.deadline=dl}
+      if(!v.title.replace(/^\d{1,2}\/\d{1,2}\s*-?\s*/,"").trim()){fErr(f.querySelector("[name=title]"),"Chưa điền tiêu đề.");return}
+      {const dl=dmParse(v.deadline);if(dl===null){fErr(f.querySelector("[name=deadline]"),"Hạn xử lý ghi dạng ngày/tháng, ví dụ 25/11.");return}v.deadline=dl}
       const sv=st.service,type=!sv?"Khác":sv==="VC"?"Vận chuyển":st.hang==="Xuất khẩu"?"Khai HQ xuất":"Khai HQ nhập";
       const data={title:v.title,fwd:v.fwd,company:v.company,type,source:"Điện thoại",tasks:sv?tplTasks(type):[],
         status:status||STAGES[0],bl:v.bl,cont:v.cont,tkNo:v.tkNo.replace(/\D/g,"").slice(0,12),mst:v.mst,deadline:v.deadline,contact:v.contact,cargo:v.cargo,summary:v.summary};
