@@ -1,19 +1,21 @@
 /* ===== Nền kiểu Liquid Glass (17/12/2026, chủ sổ: "làm thêm background cho phù hợp") =====
    Kính chỉ đẹp khi có màu phía sau để khúc xạ: nền là vài quầng màu pastel loang nhẹ trên nền sáng, cố định theo màn hình
    (cuộn trang không trôi). Sổ chung: xanh trời, xanh ngọc, tím nhạt, chút cam đào. Việc riêng: tím, hồng, xanh lam nhạt.
-   Độ đậm thấp để chữ trên tấm trắng vẫn rõ; kích thước theo % màn hình nên máy tính lẫn điện thoại đều cân. */
+   Kích thước theo % màn hình nên máy tính lẫn điện thoại đều cân.
+   Tối 17/12/2026 (chủ sổ chọn bản mẫu B "Kính sâu"): màu đậm hơn kiểu hình nền iOS 26 để kính khúc xạ rõ; chữ luôn nằm trên tấm trắng
+   (thẻ, phiếu, hộp thoại) nên vẫn đủ tương phản. Ngồi chỗ chói: Cài đặt → Kính → Đục. Các tấm kính xem 99u-kinh-sau.css. */
 html.sjg body:not(#_a):not(#_g):not(#_l):not(#_q){background:
-  radial-gradient(55% 60% at 4% 0%,rgba(110,170,255,.42) 0,rgba(110,170,255,0) 100%),
-  radial-gradient(50% 55% at 100% 8%,rgba(120,215,205,.38) 0,rgba(120,215,205,0) 100%),
-  radial-gradient(60% 60% at 88% 100%,rgba(170,150,255,.32) 0,rgba(170,150,255,0) 100%),
-  radial-gradient(50% 50% at 0% 100%,rgba(255,196,160,.30) 0,rgba(255,196,160,0) 100%),
-  linear-gradient(180deg,#F4F6FB 0,#ECEFF6 100%)!important;background-attachment:fixed!important;background-color:#EEF1F7!important}
+  radial-gradient(50% 55% at 0% 0%,rgba(80,130,255,.62) 0,rgba(80,130,255,0) 72%),
+  radial-gradient(45% 50% at 100% 0%,rgba(60,205,190,.5) 0,rgba(60,205,190,0) 72%),
+  radial-gradient(55% 55% at 85% 100%,rgba(160,110,255,.5) 0,rgba(160,110,255,0) 72%),
+  radial-gradient(45% 45% at 5% 100%,rgba(255,165,120,.48) 0,rgba(255,165,120,0) 72%),
+  #E6ECF7!important;background-attachment:fixed!important;background-color:#E6ECF7!important}
 html.sjg body.space-mine:not(#_a):not(#_g):not(#_l):not(#_q){background:
-  radial-gradient(55% 60% at 4% 0%,rgba(175,135,255,.42) 0,rgba(175,135,255,0) 100%),
-  radial-gradient(50% 55% at 100% 8%,rgba(255,165,210,.34) 0,rgba(255,165,210,0) 100%),
-  radial-gradient(60% 60% at 88% 100%,rgba(140,170,255,.30) 0,rgba(140,170,255,0) 100%),
-  radial-gradient(50% 50% at 0% 100%,rgba(255,200,180,.26) 0,rgba(255,200,180,0) 100%),
-  linear-gradient(180deg,#F6F2FB 0,#EEE8F6 100%)!important;background-attachment:fixed!important;background-color:#F1ECF8!important}
+  radial-gradient(50% 55% at 0% 0%,rgba(160,110,255,.6) 0,rgba(160,110,255,0) 72%),
+  radial-gradient(45% 50% at 100% 0%,rgba(255,130,200,.46) 0,rgba(255,130,200,0) 72%),
+  radial-gradient(55% 55% at 85% 100%,rgba(110,140,255,.46) 0,rgba(110,140,255,0) 72%),
+  radial-gradient(45% 45% at 5% 100%,rgba(255,170,150,.42) 0,rgba(255,170,150,0) 72%),
+  #EEE8F6!important;background-attachment:fixed!important;background-color:#EEE8F6!important}
 /* thanh đầu trang trong suốt hơn để nền ánh lên (vẫn mờ kính, chữ rõ) */
 html.sjg body:not(#_a):not(#_g):not(#_l):not(#_q) header.top{background:rgba(255,255,255,.55)!important}
 html.sjg body.space-mine:not(#_a):not(#_g):not(#_l):not(#_q) header.top{background:rgba(250,246,255,.55)!important}

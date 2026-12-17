@@ -1,0 +1,84 @@
+/* ===== Liquid Glass "Kính sâu" (17/12/2026, chủ sổ chọn bản mẫu B) =====
+   File gốc. Sinh ra src/css/99u-kinh-sau.css bằng lệnh trong BAN-GIAO.md mục 5, không sửa tay file sinh ra.
+   Tiền tố: «Q» = Liquid Glass, cả Kính trong lẫn Kính đục (chỉ bố cục, không màu);
+            «G» = chỉ Kính trong (nền cực quang, tấm kính nổi). Kính đục giữ nguyên trắng đặc ở 99q.
+   Nền cực quang nằm ở 99n-nen-kinh.css. */
+
+/* ---------- Bố cục (Trong lẫn Đục) ---------- */
+/* thanh trên máy tính: tab sát logo; ô tìm đứng ngay trước nhóm nút thay vì lạc ra mép phải */
+@media (min-width:1024px){
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) header.top #sjg-tabs{flex:0 1 auto!important;justify-content:flex-start!important;margin-left:4px!important}
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) header.top #q{order:1!important;margin-left:auto!important;width:260px!important}
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) header.top #sjg-acts{order:2!important;margin-left:10px!important}
+}
+/* 1024–1440: ô tìm ẩn (tìm bằng nút kính lúp) nên nhóm nút tự dạt về mép phải */
+@media (min-width:1024px) and (max-width:1440px){html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) header.top #sjg-acts{margin-left:auto!important}}
+/* đầu cột cao bằng nhau để thẻ đầu mọi cột thẳng hàng; dòng dưới: "2 lô", "1 trễ", nút +. Cột trống thu hẹp (.cempty) giữ kiểu cũ */
+@media (min-width:781px){
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb>.col:not(.cempty) .col-h{position:relative!important;display:block!important;min-height:92px!important;padding:14px 14px 0!important}
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb>.col:not(.cempty) .col-h .nm{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;position:static!important;padding-left:36px!important;min-height:26px!important;line-height:1.3!important;padding-top:3px!important}
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb>.col:not(.cempty) .col-h .nm::before{position:absolute!important;left:14px!important;top:14px!important}
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb>.col:not(.cempty) .col-h .nr{position:absolute!important;left:14px!important;right:12px!important;bottom:10px!important;display:flex!important;align-items:center!important;gap:6px!important;margin:0!important}
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb>.col:not(.cempty) .col-h .nr .n{order:0!important;margin:0!important;width:auto!important;min-width:0!important;white-space:nowrap!important;display:inline-flex!important;align-items:center!important;height:24px!important;padding:0 9px!important;font-size:12.5px!important}
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb>.col:not(.cempty) .col-h .nr .n::after{content:"\00a0lô";font-weight:600}
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb>.col:not(.cempty) .col-h .nr .sjg-slot{order:2!important;margin-left:auto!important}
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb>.col:not(.cempty) .col-h .sub{position:absolute!important;left:78px!important;bottom:14px!important;padding:0!important;font-size:12.5px!important}
+}
+/* nút + trong cột: nút phẳng viền mảnh (kính chỉ dành cho thanh điều khiển, nội dung để phẳng cho dễ đọc) */
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb .col-h [data-sjg=addcol] button canvas{display:none!important}
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb .col-h [data-sjg=addcol] button{width:30px!important;height:30px!important;background:transparent!important;box-shadow:none!important;border:1.5px solid rgba(0,0,0,.14)!important;color:#3a3a3c!important}
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb .col-h [data-sjg=addcol] button:hover{background:#fff!important}
+@media (max-width:780px){html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb .col-h [data-sjg=addcol] button{width:40px!important;height:40px!important}}
+/* thẻ: số tin chưa đọc nằm gọn góc dưới trong thẻ thay vì lòi ra góc trên */
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb .kc .cbadge.corner{top:auto!important;bottom:12px!important;right:12px!important;box-shadow:0 0 0 2px #fff!important}
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb .kc:has(>.cbadge.corner)>.kg-3{padding-right:28px!important}
+/* thẻ: người phụ trách và hạn nối tiếp nhau, ít dòng hơn */
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb .kc{flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;column-gap:8px!important;row-gap:6px!important}
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb .kc>*:not(.ft):not(.kg-3):not(.mn):not(.cbadge){flex:1 0 100%!important}
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb .kc>.ft{flex:0 0 auto!important;margin:0!important;padding:0!important}
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb .kc>.kg-3{flex:1 1 auto!important;flex-wrap:wrap!important;gap:6px!important;margin:0!important}
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb .kc .kg-ms{margin:2px 0!important}
+/* nút "Sang bước kế" trên thẻ: phẳng */
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb .kc .kn{background:#fff!important;box-shadow:0 0 0 1px rgba(0,0,0,.1)!important}
+
+/* ---------- Kính trong: tấm kính nổi trên nền cực quang ---------- */
+/* thanh trên máy tính: viên kính nổi bo tròn, cách mép */
+@media (min-width:1024px){
+html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) header.top{margin:10px 12px 0!important;border-radius:24px!important;top:10px!important;background:rgba(255,255,255,.42)!important;-webkit-backdrop-filter:blur(26px) saturate(1.9)!important;backdrop-filter:blur(26px) saturate(1.9)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.45),0 10px 30px -12px rgba(30,40,90,.35)!important;border:0!important}
+html.sjg:not(.kinh-duc):not(#_u1) body.space-mine:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) header.top{background:rgba(252,248,255,.42)!important}
+/* phiếu lô: tấm kính nổi bên phải, cách thanh trên và mép */
+html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) #npanel{top:76px!important}
+html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) #detail{top:76px!important;bottom:12px!important;right:12px!important;height:auto!important;max-height:none!important;border-radius:26px!important;background:rgba(255,255,255,.8)!important;-webkit-backdrop-filter:blur(30px) saturate(1.8)!important;backdrop-filter:blur(30px) saturate(1.8)!important;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(255,255,255,.6),0 20px 50px -20px rgba(30,40,90,.45)!important;overflow:hidden!important}
+}
+/* dải Hôm nay */
+html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) #main .kb-head{border-radius:24px!important;background:rgba(255,255,255,.4)!important;-webkit-backdrop-filter:blur(26px) saturate(1.9)!important;backdrop-filter:blur(26px) saturate(1.9)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.45),0 10px 30px -14px rgba(30,40,90,.3)!important}
+/* cột: kính trong thấy màu nền phía sau, đầu cột nhuộm nhẹ màu bước, vạch màu bước trên cùng */
+html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb>.col{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 16%,rgba(255,255,255,.55)) 0,rgba(255,255,255,.42) 120px,rgba(255,255,255,.26) 100%)!important;-webkit-backdrop-filter:blur(24px) saturate(1.7)!important;backdrop-filter:blur(24px) saturate(1.7)!important;border-radius:26px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.5),inset 0 4px 0 -1px var(--c),0 12px 30px -16px rgba(30,40,90,.35)!important}
+html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb>.col .col-h .nm{color:#16181d!important;font-size:15px!important;font-weight:700!important}
+html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb>.col .col-h .nm::before{box-shadow:0 0 0 3px rgba(255,255,255,.7),0 4px 12px -2px var(--c)!important}
+html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb>.col .col-h .nr .n{background:rgba(255,255,255,.8)!important;color:#1d1d1f!important}
+/* thẻ: trắng đặc nổi lên khỏi kính */
+html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb .col .kc:not(.rd):not(.over){background:rgba(255,255,255,.95)!important;border-radius:18px!important;box-shadow:0 0 0 1px rgba(255,255,255,.8),0 2px 4px rgba(30,40,90,.06),0 12px 26px -12px rgba(30,40,90,.3)!important}
+html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb .col .kc:not(.rd):not(.over):hover{box-shadow:0 0 0 1px rgba(0,102,214,.25),0 4px 8px rgba(30,40,90,.08),0 18px 34px -14px rgba(30,40,90,.38)!important}
+/* thẻ trễ / quá hạn: đỏ nhạt cả thẻ, viền đỏ */
+html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb .col .kc:is(.rd,.over){background:linear-gradient(180deg,#FFF0F0,#FFE3E3)!important;border-radius:18px!important;box-shadow:0 0 0 1.5px #F3A9A9,0 12px 26px -12px rgba(200,30,30,.35)!important}
+@media (max-width:780px){
+html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb>.col{border-radius:24px!important}
+html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb .col .kc:not(.rd):not(.over),html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb .col .kc:is(.rd,.over){border-radius:18px!important}
+}
+/* các màn Chat chung, Việc vặt, Email, Báo cáo: một tấm kính lớn bo tròn */
+html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) #content.card{border-radius:26px!important;background:rgba(255,255,255,.66)!important;-webkit-backdrop-filter:blur(28px) saturate(1.8)!important;backdrop-filter:blur(28px) saturate(1.8)!important;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.5),0 16px 40px -18px rgba(30,40,90,.38)!important;border:0!important}
+html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) #content.card .mailbox{background:rgba(255,255,255,.86)!important;border-radius:20px!important;border-color:rgba(255,255,255,.6)!important}
+html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) #content.card .mb-side{background:rgba(242,244,250,.7)!important}
+html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) #content.card .rp-z,html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) #content.card .rp-z~div,html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) #content.card div:has(>.rp-z)>div{border-radius:16px!important}
+html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) #content.card .vv-board{border-radius:22px!important}
+@media (max-width:780px){
+html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) #content.card{border-radius:24px!important}
+html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) #content.card .mailbox{border-radius:18px!important}
+}
+/* hộp thoại (Cài đặt, Tạo job…) và bảng Thông báo: bo tròn hơn, viền sáng */
+html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .modal .sheet{border-radius:26px!important;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(255,255,255,.6),0 30px 70px -24px rgba(20,30,70,.5)!important}
+html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) #npanel{border-radius:24px!important;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(255,255,255,.6),0 24px 60px -20px rgba(20,30,70,.45)!important}
+@media (max-width:780px){html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .modal .sheet{border-radius:26px 26px 0 0!important}}
+/* dải cảnh báo đầu trang (mất kết nối…): nền cam đặc để chữ cam đậm vẫn đủ tương phản trên nền cực quang */
+html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) #banner .banner{background:#FFF1E0!important}

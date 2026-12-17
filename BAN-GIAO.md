@@ -66,6 +66,8 @@ Chuông trên thanh trên mở **bảng Thông báo**, gồm Cần xử lý ngay
 | `99q-kinh-duc.css` | Chế độ Kính Đục |
 | `99r-han-nhanh.css` | Nút hạn nhanh: Hôm nay · Mai · Thứ 6 · Thứ 2 tuần sau |
 | `99s-tuong-phan.css` | Sửa độ tương phản chữ |
+| `99t-vung-bam.css` | Vùng bấm đủ lớn (44px trên điện thoại), viền khi đi bằng phím Tab |
+| `99u-kinh-sau.css` | **Liquid Glass "Kính sâu"** (17/12, chủ sổ chọn bản mẫu B): tấm kính nổi, đầu cột cao bằng nhau. File này được sinh ra, xem mục 5 |
 
 **JS (`src/js/*.js`):** chia theo chức năng.
 
@@ -92,6 +94,7 @@ Chuông trên thanh trên mở **bảng Thông báo**, gồm Cần xử lý ngay
 - `static-shim.js`: nối Firebase, đăng nhập, vai trò (owner / staff), màn **Cài đặt** (gồm mục Giao diện và mục Kính), nút Đăng xuất `#sj-user`.
 - `glass/`: bộ kính Liquid Glass (React 19 + Tailwind v4, dựng bằng Vite). Xem mục 5.
 - `tools/eport-goc.css`: file gốc của giao diện ePort. Xem mục 5.
+- `tools/kinh-sau-goc.css` và `tools/kinh-sau-sinh.sh`: file gốc của lớp "Kính sâu" và lệnh sinh ra `99u-kinh-sau.css`. Xem mục 5.
 - `tools/thong-bao-chat.gs`: máy chủ Apps Script.
 - `tests/logic.html`: 40 test logic. `tests/mau-lo.js`: dữ liệu mẫu (lô giả).
 
@@ -219,7 +222,15 @@ App có **hai giao diện**, chọn ở **Cài đặt → Giao diện**.
   Nút kính "bấm hộ" nút cũ đang ẩn.
 - `<html>` có các class `sjg`, `ios`, `mac`, `lg`.
 - `build.py` bọc CSS cũ bằng `:not(.sjg-root *)`. Vì vậy luật cho phần tử bên trong `.sjg-root` phải viết trong `glass/src/glass.css`.
-- Kính chỉ đặt trên nút điều khiển. **Không đặt kính lên từng thẻ lô.** Cột Quy trình là tấm phẳng, màu theo bước.
+- Kính chỉ đặt trên nút điều khiển và các tấm lớn. **Không đặt kính lên từng thẻ lô**: thẻ là tấm trắng đặc.
+- **Kiểu "Kính sâu"** (17/12/2026, chủ sổ chọn bản mẫu B trong 3 bản A Sáng gọn, B Kính sâu, C Màu bước):
+  - nền cực quang đậm (xanh lam, xanh ngọc, tím, cam đào; Việc riêng: tím, hồng) ở `99n-nen-kinh.css`;
+  - trên máy tính, thanh trên là viên kính nổi bo 24px cách mép; dải Hôm nay, cột Quy trình, phiếu lô, các màn Chat chung, Việc vặt, Email, Báo cáo là tấm kính bo tròn;
+  - cột Quy trình là kính trong: đầu cột nhuộm nhẹ màu bước, vạch màu bước trên cùng, số bước màu;
+  - đầu cột cao bằng nhau (tên bước tối đa 2 dòng, dòng dưới "2 lô · 1 trễ" và nút +) để thẻ đầu mọi cột thẳng hàng; cột trống thu hẹp giữ kiểu cũ;
+  - nút + trong cột là nút phẳng viền mảnh; số tin chưa đọc nằm góc dưới trong thẻ.
+  
+  Sửa ở `tools/kinh-sau-goc.css` (tiền tố `Q` = cả Trong lẫn Đục, chỉ bố cục; `G` = chỉ Kính trong), rồi chạy `sh tools/kinh-sau-sinh.sh` ở thư mục gốc. **Không sửa tay `99u-kinh-sau.css`.**
 - **Cài đặt → Kính:**
   - **Trong**: mặc định.
   - **Đục** (`sojob.kinh`, class `kinh-duc`): nền trắng đặc, dễ đọc khi màn hình chói.
