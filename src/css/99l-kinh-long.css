@@ -78,3 +78,26 @@ html.ios.mac body:not(#_a):not(#_g):not(#_l) #detail .dnav>button:last-child{bor
 html.ios.mac body:not(#_a):not(#_g):not(#_l) #detail .dnav>button.on{color:#111!important}
 html.ios.mac body:not(#_a):not(#_g):not(#_l) #detail .dnav>button.on::after{inset:3px!important;border-radius:999px!important;background:#fff!important;box-shadow:var(--lq-pill)!important}
 }
+
+/* ===== Sửa lệch sau khi lên kính lỏng (17/12) ===== */
+/* nút đổi sổ: ở Việc riêng ô đang chọn giữ màu tím (icon ổ khoá trắng), không bị viên trắng che mất icon */
+@media (min-width:1024px){
+html.ios.mac.lg body.space-mine:not(#_a):not(#_g):not(#_l) header.top:not(#_m)>.space button.on,html.ios.mac.lg body.space-mine:not(#_a):not(#_g):not(#_l) header.top:not(#_m)>.space .ios-ind{background:linear-gradient(180deg,#A45BE8,#8B3FD6)!important;color:#fff!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),0 1px 3px rgba(90,30,150,.3)!important}
+html.ios.mac.lg body.space-mine:not(#_a):not(#_g):not(#_l) header.top:not(#_m)>.space button.on svg,html.ios.mac.lg body.space-mine:not(#_a):not(#_g):not(#_l) header.top:not(#_m)>.space button.on i{color:#fff!important}
+html.ios.mac.lg body:not(.space-mine):not(#_a):not(#_g):not(#_l) header.top:not(#_m)>.space button.on svg,html.ios.mac.lg body:not(.space-mine):not(#_a):not(#_g):not(#_l) header.top:not(#_m)>.space button.on i{color:#111!important}
+}
+/* hàng có ô nhập + nút (Cài đặt → Tên hiển thị, Lưu tên): nút đứng ngang đáy ô nhập */
+html.ios.mac .modal .mrow:has(>label.fld){align-items:flex-end!important}
+html.ios.mac .modal .mrow:has(>label.fld)>button{align-self:flex-end!important;height:36px!important;min-height:36px!important;margin:0!important}
+@media (max-width:780px){html.ios.mac .modal .mrow:has(>label.fld)>button{height:44px!important;min-height:44px!important}}
+/* Việc vặt: chừa lề trong khung, tiêu đề không dính mép */
+@media (min-width:781px){
+html.ios.mac body.view-report:not(#_a) #content>.vv{padding:14px 16px 40px!important}
+/* Chat chung: cột chat trong suốt, hoà vào khung kính, có lề trên */
+html.ios.mac body.view-team:not(#_a) #content>.teamchat{background:transparent!important;box-shadow:none!important;padding-top:16px!important}
+/* Báo cáo: ô chọn tháng, nút Xuất Excel, dòng ghi chú cùng một đường đáy */
+html.ios.mac body:not(#_a) #content .rp-h{align-items:flex-end!important}
+html.ios.mac body:not(#_a) #content .rp-h>button{height:34px!important;min-height:34px!important}
+}
+/* viên chọn trượt của nút đổi sổ lệch ra ngoài rãnh ở máy tính: bỏ, để chính nút đang chọn làm viên */
+@media (min-width:1024px){html.ios.mac.lg body:not(#_a):not(#_g):not(#_l) header.top:not(#_m)>.space .ios-ind{display:none!important}}

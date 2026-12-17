@@ -3696,6 +3696,29 @@ html.ios.mac body:not(#_a):not(#_g):not(#_l) #detail .dnav>button:last-child{bor
 html.ios.mac body:not(#_a):not(#_g):not(#_l) #detail .dnav>button.on{color:#111!important}
 html.ios.mac body:not(#_a):not(#_g):not(#_l) #detail .dnav>button.on::after{inset:3px!important;border-radius:999px!important;background:#fff!important;box-shadow:var(--lq-pill)!important}
 }
+
+/* ===== Sửa lệch sau khi lên kính lỏng (17/12) ===== */
+/* nút đổi sổ: ở Việc riêng ô đang chọn giữ màu tím (icon ổ khoá trắng), không bị viên trắng che mất icon */
+@media (min-width:1024px){
+html.ios.mac.lg body.space-mine:not(#_a):not(#_g):not(#_l) header.top:not(#_m)>.space button.on,html.ios.mac.lg body.space-mine:not(#_a):not(#_g):not(#_l) header.top:not(#_m)>.space .ios-ind{background:linear-gradient(180deg,#A45BE8,#8B3FD6)!important;color:#fff!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),0 1px 3px rgba(90,30,150,.3)!important}
+html.ios.mac.lg body.space-mine:not(#_a):not(#_g):not(#_l) header.top:not(#_m)>.space button.on svg,html.ios.mac.lg body.space-mine:not(#_a):not(#_g):not(#_l) header.top:not(#_m)>.space button.on i{color:#fff!important}
+html.ios.mac.lg body:not(.space-mine):not(#_a):not(#_g):not(#_l) header.top:not(#_m)>.space button.on svg,html.ios.mac.lg body:not(.space-mine):not(#_a):not(#_g):not(#_l) header.top:not(#_m)>.space button.on i{color:#111!important}
+}
+/* hàng có ô nhập + nút (Cài đặt → Tên hiển thị, Lưu tên): nút đứng ngang đáy ô nhập */
+html.ios.mac .modal .mrow:has(>label.fld){align-items:flex-end!important}
+html.ios.mac .modal .mrow:has(>label.fld)>button{align-self:flex-end!important;height:36px!important;min-height:36px!important;margin:0!important}
+@media (max-width:780px){html.ios.mac .modal .mrow:has(>label.fld)>button{height:44px!important;min-height:44px!important}}
+/* Việc vặt: chừa lề trong khung, tiêu đề không dính mép */
+@media (min-width:781px){
+html.ios.mac body.view-report:not(#_a) #content>.vv{padding:14px 16px 40px!important}
+/* Chat chung: cột chat trong suốt, hoà vào khung kính, có lề trên */
+html.ios.mac body.view-team:not(#_a) #content>.teamchat{background:transparent!important;box-shadow:none!important;padding-top:16px!important}
+/* Báo cáo: ô chọn tháng, nút Xuất Excel, dòng ghi chú cùng một đường đáy */
+html.ios.mac body:not(#_a) #content .rp-h{align-items:flex-end!important}
+html.ios.mac body:not(#_a) #content .rp-h>button{height:34px!important;min-height:34px!important}
+}
+/* viên chọn trượt của nút đổi sổ lệch ra ngoài rãnh ở máy tính: bỏ, để chính nút đang chọn làm viên */
+@media (min-width:1024px){html.ios.mac.lg body:not(#_a):not(#_g):not(#_l) header.top:not(#_m)>.space .ios-ind{display:none!important}}
 /* ===== Thẻ "đỏ" (17/12/2026, chủ sổ: "trễ, quá hạn thì tô đỏ cả job"): lô trễ bước, quá thời hạn xử lý, hoặc hạn lưu bãi / trả rỗng đã quá
    thì tô đỏ cả thẻ (nền đỏ nhạt, viền đỏ, vạch đỏ đậm bên trái), nhãn hạn đỏ đặc chữ trắng. Áp cho mọi giao diện, máy tính lẫn điện thoại ===== */
 html body:not(#_a):not(#_g):not(#_t) .kb .kc.kg.rd:not(#_k):not(#_r){background:#FFE4E4!important;border-color:#F28B8B!important}
@@ -8190,7 +8213,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-17g";
+const APP_VER="2026-12-17h";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)
