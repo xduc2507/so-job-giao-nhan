@@ -3852,6 +3852,16 @@ html.ios.mac.lg.th-lam body:not(#_a):not(#_g):not(#_t) .kb .kc.kg.lt .kg-st,html
 html.ios.mac.lg.th-lam body:not(#_a):not(#_g):not(#_t) .kb .kc.kg .kg-3 .due-l.bad{background:#DC2626!important;color:#fff!important}
 html.ios.mac.lg.th-lam body:not(#_a):not(#_g):not(#_t) .kb .kc.kg.lt .asgchip,html.ios.mac.lg.th-lam body:not(#_a):not(#_g):not(#_t) .kb .kc.kg:has(.due-l.bad) .asgchip,html.ios.mac.lg.th-lam body:not(#_a):not(#_g):not(#_t) .kb .kc.kg.lt .kn,html.ios.mac.lg.th-lam body:not(#_a):not(#_g):not(#_t) .kb .kc.kg:has(.due-l.bad) .kn{background:rgba(255,255,255,.85)!important}
 }
+/* ===== Thẻ "đỏ" (17/12/2026, chủ sổ: "trễ, quá hạn thì tô đỏ cả job"): lô trễ bước, quá thời hạn xử lý, hoặc hạn lưu bãi / trả rỗng đã quá
+   thì tô đỏ cả thẻ (nền đỏ nhạt, viền đỏ, vạch đỏ đậm bên trái), nhãn hạn đỏ đặc chữ trắng. Áp cho mọi giao diện, máy tính lẫn điện thoại ===== */
+html body:not(#_a):not(#_g):not(#_t) .kb .kc.kg.rd:not(#_k):not(#_r){background:#FFE4E4!important;border-color:#F28B8B!important}
+html body:not(#_a):not(#_g):not(#_t) .kb .kc.kg.rd:not(.on):not(#_k):not(#_r){box-shadow:inset 4px 0 0 #DC2626,inset 0 0 0 1.5px #F28B8B,0 2px 8px -2px rgba(220,38,38,.3)!important}
+html body:not(#_a):not(#_g):not(#_t) .kb .kc.kg.rd:not(.on):not(#_k):not(#_r):hover{box-shadow:inset 4px 0 0 #DC2626,inset 0 0 0 1.5px #E86060,0 8px 20px -8px rgba(220,38,38,.45)!important}
+html body:not(#_a):not(#_g):not(#_t) .kb .kc.kg.rd:not(#_k):not(#_r) .t{color:#7F1D1D!important}
+html body:not(#_a):not(#_g):not(#_t) .kb .kc.kg.rd:not(#_k):not(#_r) .kg-st{background:rgba(255,255,255,.85)!important}
+html body:not(#_a):not(#_g):not(#_t) .kb .kc.kg.rd:not(#_k):not(#_r) .ft{border-top-color:rgba(220,38,38,.18)!important}
+html body:not(#_a):not(#_g):not(#_t) .kb .kc.kg.rd:not(#_k):not(#_r) .asgchip,html body:not(#_a):not(#_g):not(#_t) .kb .kc.kg.rd:not(#_k):not(#_r) .kn{background:rgba(255,255,255,.88)!important}
+html body:not(#_a):not(#_g):not(#_t) .kb .kc.kg:not(#_k):not(#_r) .due-l.bad{padding:1px 8px 1px 6px!important;border-radius:999px!important;background:#DC2626!important;color:#fff!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgf" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="b"/><feDisplacementMap in="SourceGraphic" in2="b" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -4450,7 +4460,7 @@ function kanbanCardG(j){
     lv?`<span class="kg-ln ln-${ln}" title="Luồng ${esc(lv)}${nx2?" (tờ nặng nhất)":""}">● ${esc(lv.toLowerCase())}</span>`:"",mvMissing(j)?'<span class="kg-w" title="Tờ khai đã thông quan, chưa lấy mã vạch">chưa MV</span>':""].filter(Boolean).join('<i class="kg-dot">·</i>');
   const warn=j.returnNote&&isOpen(j.status)?"↩ "+j.returnNote:j.blocker&&isOpen(j.status)?j.blocker:ll&&!ll.cls?"Trễ, chưa ghi lý do":"";
   const coS=cardCo(j),tt=timeTag(j).replace(/>Mới chuyển</,"><").replace(/ ngày ở bước này</," ngày<").replace(/<span class="tm"[^>]*><\/span>/,"");
-  return `<div class="kc kg ln-${ln}${j.priority==="Gấp"?" gp":""}${late?" lt":""}${S.sel===j.id?" on":""}${S.bulkOn&&S.bulk.has(j.id)?" bsel":""}" draggable="true" data-drag="${j.id}" data-open="${j.id}" data-peek="${j.id}">${cbadge(j,"corner")}
+  return `<div class="kc kg ln-${ln}${j.priority==="Gấp"?" gp":""}${late?" lt":""}${late||isOverdue(j)||(dn&&dn.cls==="bad")?" rd":""}${S.sel===j.id?" on":""}${S.bulkOn&&S.bulk.has(j.id)?" bsel":""}" draggable="true" data-drag="${j.id}" data-open="${j.id}" data-peek="${j.id}">${cbadge(j,"corner")}
     <button class="mn" data-kmenu="${j.id}" aria-label="Thao tác với job ${esc(j.code)}">⋯</button>
     <span class="t" title="${esc(j.title||"")}">${j.priority==="Gấp"?'<em class="kg-u">GẤP</em> ':""}${esc(j.title||"(chưa có tiêu đề)")}</span>
     ${l2?`<span class="kg-2">${l2}</span>`:""}
@@ -8207,7 +8217,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-17a";
+const APP_VER="2026-12-17b";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)

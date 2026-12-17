@@ -1,0 +1,10 @@
+/* ===== Thẻ "đỏ" (17/12/2026, chủ sổ: "trễ, quá hạn thì tô đỏ cả job"): lô trễ bước, quá thời hạn xử lý, hoặc hạn lưu bãi / trả rỗng đã quá
+   thì tô đỏ cả thẻ (nền đỏ nhạt, viền đỏ, vạch đỏ đậm bên trái), nhãn hạn đỏ đặc chữ trắng. Áp cho mọi giao diện, máy tính lẫn điện thoại ===== */
+html body:not(#_a):not(#_g):not(#_t) .kb .kc.kg.rd:not(#_k):not(#_r){background:#FFE4E4!important;border-color:#F28B8B!important}
+html body:not(#_a):not(#_g):not(#_t) .kb .kc.kg.rd:not(.on):not(#_k):not(#_r){box-shadow:inset 4px 0 0 #DC2626,inset 0 0 0 1.5px #F28B8B,0 2px 8px -2px rgba(220,38,38,.3)!important}
+html body:not(#_a):not(#_g):not(#_t) .kb .kc.kg.rd:not(.on):not(#_k):not(#_r):hover{box-shadow:inset 4px 0 0 #DC2626,inset 0 0 0 1.5px #E86060,0 8px 20px -8px rgba(220,38,38,.45)!important}
+html body:not(#_a):not(#_g):not(#_t) .kb .kc.kg.rd:not(#_k):not(#_r) .t{color:#7F1D1D!important}
+html body:not(#_a):not(#_g):not(#_t) .kb .kc.kg.rd:not(#_k):not(#_r) .kg-st{background:rgba(255,255,255,.85)!important}
+html body:not(#_a):not(#_g):not(#_t) .kb .kc.kg.rd:not(#_k):not(#_r) .ft{border-top-color:rgba(220,38,38,.18)!important}
+html body:not(#_a):not(#_g):not(#_t) .kb .kc.kg.rd:not(#_k):not(#_r) .asgchip,html body:not(#_a):not(#_g):not(#_t) .kb .kc.kg.rd:not(#_k):not(#_r) .kn{background:rgba(255,255,255,.88)!important}
+html body:not(#_a):not(#_g):not(#_t) .kb .kc.kg:not(#_k):not(#_r) .due-l.bad{padding:1px 8px 1px 6px!important;border-radius:999px!important;background:#DC2626!important;color:#fff!important}
