@@ -3924,6 +3924,91 @@ html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) #detail .dnav>b
 html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .npanel:not([hidden]),html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .kmenu,html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .modal .sheet{box-shadow:inset 0 0 0 1px var(--gl),0 30px 70px -24px rgba(13,26,46,.5)!important}
 html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .np-i.unread{background:#FBF6EA!important}
 }
+/* ===== 17/12 (2): các tab khác theo Hoàng kim, sang và dễ nhìn hơn: Chat chung, Việc vặt, Email, Báo cáo, Lịch ===== */
+@media (min-width:1024px){
+html.ios.mac.lg.th-gold body:not(.view-board):not(#_a):not(#_g):not(#_t):not(#_h) #content.card{background:#FFFEFB!important}
+/* nút chọn trong nhóm (Tuần/Tháng, Cả nhóm/Của tôi, Gọn/Đủ…): đang chọn = xanh đêm chữ vàng nhạt */
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) #main .chips2{border-radius:999px!important;background:#F5F1E8!important;box-shadow:inset 0 0 0 1px var(--gl)!important;padding:3px!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) #main .chips2 button{border-radius:999px!important;background:transparent!important;color:#4A4232!important;box-shadow:none!important;font-weight:550!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) #main .chips2 button.on{background:linear-gradient(180deg,#1A2E50,#0F1D35)!important;color:var(--gd3)!important;box-shadow:0 2px 6px -2px rgba(13,26,46,.5)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) #main .chips2 button.on *{color:inherit!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) #main input:not([type=checkbox]):not([type=radio]):not([type=color]),html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) #main select{background-color:#fff!important;border:0!important;box-shadow:inset 0 0 0 1px var(--gl2)!important;border-radius:10px!important;color:var(--nv)!important}
+
+/* Chat chung */
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .teamchat .tm-h{padding-bottom:12px!important;border-bottom:1px solid var(--gl2)!important;box-shadow:0 1px 0 rgba(201,165,92,.35)}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .teamchat .tm-h>b{font-size:18px!important;color:var(--nv)!important;letter-spacing:-.005em}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .teamchat .tm-h svg{color:var(--gd)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .teamchat .tm-note{color:#7A6F5C!important;font-size:13px!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .tm-list .tday{background:#F5EFE1!important;color:#7A5E26!important;font-weight:600!important;border-radius:999px!important;box-shadow:inset 0 0 0 1px var(--gd2)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .tm-list .m{background:#fff!important;border:0!important;border-radius:16px!important;box-shadow:inset 0 0 0 1px var(--gl),0 1px 2px rgba(13,26,46,.04),0 8px 18px -14px rgba(13,26,46,.3)!important;color:var(--nv)!important;font-size:15px!important;line-height:1.5!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .tm-list .m .mw{color:var(--nv)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .tm-list .m .av{background:linear-gradient(180deg,#1A2E50,#0F1D35)!important;color:var(--gd3)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .teamchat .tm-in{border-top:1px solid var(--gl)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .teamchat .chatin textarea{background:#fff!important;border:0!important;border-radius:14px!important;box-shadow:inset 0 0 0 1px var(--gl2)!important;font-size:15px!important;color:var(--nv)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .teamchat .chatin textarea:focus{box-shadow:inset 0 0 0 1px var(--gd),0 0 0 3px rgba(201,165,92,.22)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .teamchat .chatin button.ghost{border-radius:999px!important;background:#fff!important;box-shadow:inset 0 0 0 1px var(--gl2)!important;color:var(--nv)!important}
+
+/* Việc vặt */
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .vv .vv-top h1{color:var(--nv)!important;font-size:26px!important;font-weight:700!important;letter-spacing:-.015em}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .vv .vv-new{background:#fff!important;border:0!important;border-radius:16px!important;box-shadow:inset 0 0 0 1px var(--gl2),0 8px 20px -16px rgba(13,26,46,.35)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) #main .vv .vv-new input{background-color:transparent!important;box-shadow:none!important;font-size:14.5px!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) #main .vv .vv-new input+input{box-shadow:inset 1px 0 0 var(--gl)!important;border-radius:0!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .vv .vv-new button.primary{border-radius:12px!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .vv .vv-board{border:0!important;border-radius:20px!important;background:radial-gradient(circle,rgba(168,138,78,.22) 1px,transparent 1.2px) 0 0/22px 22px,#FBF9F4!important;box-shadow:inset 0 0 0 1px var(--gl),inset 0 2px 10px rgba(13,26,46,.03)!important;outline:0!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .vv .vv-empty b{color:var(--nv)!important;font-size:17px!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .vv .vv-empty{color:#7A6F5C!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .vv .vv-pool{background:#fff!important;border:0!important;border-radius:16px!important;box-shadow:inset 0 0 0 1px var(--gl),0 8px 20px -16px rgba(13,26,46,.35)!important;color:var(--nv)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .vv .vv-pool:hover{box-shadow:inset 0 0 0 1px var(--gd),0 10px 24px -16px rgba(13,26,46,.4)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .vv .vv-pool b,html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .vv .vv-pool>span>b{color:#7A5E26!important}
+
+/* Email */
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .mailbox .mb-side{background:#F8F5EE!important;box-shadow:inset -1px 0 0 var(--gl)!important;border:0!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .mailbox .mb-side .mb-f{border-radius:10px!important;color:#3B3527!important;font-size:14.5px!important;font-weight:500!important;background:transparent!important;box-shadow:none!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .mailbox .mb-side .mb-f:hover{background:rgba(201,165,92,.1)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .mailbox .mb-side .mb-f.on{background:#fff!important;color:var(--nv)!important;font-weight:650!important;box-shadow:inset 3px 0 0 var(--gd),inset 0 0 0 1px var(--gl),0 2px 6px -3px rgba(13,26,46,.25)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .mailbox .mb-side .mb-f i{color:#A88A4E!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .mailbox .mb-side button.primary{border-radius:999px!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .mailbox .mb-list{box-shadow:inset -1px 0 0 var(--gl)!important;border:0!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .mailbox .mb-tools{border-bottom:1px solid var(--gl)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .mailbox .mb-read{background:#FFFEFB!important;color:var(--nv)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .mailbox .none{border-color:var(--gd2)!important;color:#5E5545!important}
+
+/* Báo cáo */
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .rp .rp-k>div{background:#fff!important;border:0!important;border-radius:16px!important;box-shadow:inset 0 2px 0 var(--gd),inset 0 0 0 1px var(--gl),0 10px 24px -18px rgba(13,26,46,.35)!important;padding:16px 18px!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .rp .rp-k>div b{font-size:28px!important;font-weight:700!important;color:var(--nv)!important;letter-spacing:-.02em}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .rp .rp-k>div.rp-z b{color:#B9AE98!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .rp .rp-k>div small{color:#6B6150!important;font-size:13px!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .rp h3{color:var(--nv)!important;font-size:16px!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .rp table.rp-t{border-collapse:separate!important;border-spacing:0!important;border-radius:14px!important;overflow:hidden;box-shadow:inset 0 0 0 1px var(--gl)!important;background:#fff!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .rp table.rp-t th{background:#F8F5EE!important;color:#7A6B4C!important;font-size:12px!important;font-weight:650!important;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--gl2)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .rp table.rp-t td{border-bottom:1px solid #F1ECE1!important;color:var(--nv)!important;font-size:14.5px!important;padding-top:11px!important;padding-bottom:11px!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .rp table.rp-t tbody tr:hover td{background:#FCFAF4!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .rp table.rp-t tfoot td{background:#FBF8F0!important;border-top:1.5px solid var(--gd2)!important;font-weight:700!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .rp .ldbar{background:linear-gradient(90deg,#1A2E50,#C9A55C)!important;border-radius:999px!important}
+
+/* Lịch */
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .cal .cal-t{color:var(--nv)!important;letter-spacing:-.01em}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .cal .cal-back,html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .cal .cal-nav button,html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .cal .cal-lg .lgb{border-radius:999px!important;background:#fff!important;border:0!important;box-shadow:inset 0 0 0 1px var(--gl2)!important;color:var(--nv)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .cal .cd{background:#fff!important;border:0!important;border-radius:16px!important;box-shadow:inset 0 0 0 1px var(--gl),0 8px 18px -16px rgba(13,26,46,.35)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .cal .cd.past{background:#FBF9F4!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .cal .cd.now{box-shadow:inset 0 0 0 2px var(--gd),0 12px 26px -16px rgba(168,138,78,.55)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .cal .cd .cd-h .wd{color:#8A7D62!important;font-weight:650!important;letter-spacing:.06em}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .cal .cd .cd-h .dn{color:var(--nv)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .cal .cd.now .cd-h .wd{color:#A88A4E!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .cal .cd.now .cd-h .dn{background:linear-gradient(180deg,#1A2E50,#0F1D35)!important;color:var(--gd3)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .cal .cd-add{border-radius:12px!important;border-color:var(--gl2)!important;color:#7A6F5C!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .cal .hot.side{background:#fff!important;border:0!important;border-radius:18px!important;box-shadow:inset 0 0 0 1px var(--gl),0 12px 28px -20px rgba(13,26,46,.4)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .cal .hot-h{border-bottom:1px solid var(--gl)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .cal .hot-h h3{color:var(--nv)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .cal .hx{border-radius:12px!important}
+}
+@media (min-width:1024px){
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .teamchat{background:transparent!important;box-shadow:none!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) #main .vv .vv-new input:not([type=checkbox]):not([type=radio]):not([type=color]){background-color:transparent!important;box-shadow:none!important;border-radius:0!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) #main .vv .vv-new input:not([type=checkbox]):not([type=radio]):not([type=color])+input{box-shadow:inset 1px 0 0 var(--gl2)!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .vv .vv-board::before{box-shadow:none!important}
+html.ios.mac.lg.th-gold body:not(#_a):not(#_g):not(#_t):not(#_h) .vv .vv-board::after{height:5px!important;bottom:-14px!important;width:min(30%,360px)!important;border-radius:999px!important;background:linear-gradient(90deg,transparent,#C9A55C,transparent)!important;box-shadow:none!important}
+}
 /* ===== Thẻ "đỏ" (17/12/2026, chủ sổ: "trễ, quá hạn thì tô đỏ cả job"): lô trễ bước, quá thời hạn xử lý, hoặc hạn lưu bãi / trả rỗng đã quá
    thì tô đỏ cả thẻ (nền đỏ nhạt, viền đỏ, vạch đỏ đậm bên trái), nhãn hạn đỏ đặc chữ trắng. Áp cho mọi giao diện, máy tính lẫn điện thoại ===== */
 html body:not(#_a):not(#_g):not(#_t) .kb .kc.kg.rd:not(#_k):not(#_r){background:#FFE4E4!important;border-color:#F28B8B!important}
@@ -8289,7 +8374,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-17c";
+const APP_VER="2026-12-17d";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)
