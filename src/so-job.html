@@ -31,7 +31,7 @@ window.sojobTheme();
 window.sojobBig=function(v){var h=document.documentElement;try{if(v===undefined)v=localStorage.getItem("sojob.big")==="1";else localStorage.setItem("sojob.big",v?"1":"0")}catch(e){}h.classList.toggle("big",!!v);try{window.dispatchEvent(new Event("resize"))}catch(e){}return !!v};
 window.sojobBig();
 /* Kiểu giao diện máy tính (13/12/2026): "mac" mặc định hoặc "clay" Đất sét (tím pastel, khối mềm); Cài đặt → Giao diện, nhớ trên từng máy; ?sk=clay để thử */
-window.sojobSkin=function(v){var h=document.documentElement;try{var q=location.search.match(/[?&]sk=(mac|clay)/);if(v===undefined&&q)v=q[1];if(v===undefined)v=localStorage.getItem("sojob.skin")||"mac";else localStorage.setItem("sojob.skin",v)}catch(e){v=v||"mac"}if(v!=="clay")v="mac";h.classList.toggle("th-clay",v==="clay");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=v==="clay"?"#E9E4FF":"#F6F7F9";return v};
+window.sojobSkin=function(v){var h=document.documentElement;try{var q=location.search.match(/[?&]sk=(mac|clay|lam)/);if(v===undefined&&q)v=q[1];if(v===undefined)v=localStorage.getItem("sojob.skin")||"mac";else localStorage.setItem("sojob.skin",v)}catch(e){v=v||"mac"}if(v!=="clay"&&v!=="lam")v="mac";h.classList.toggle("th-clay",v==="clay");h.classList.toggle("th-lam",v==="lam");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=v==="clay"?"#E9E4FF":v==="lam"?"#13203B":"#F6F7F9";return v};
 window.sojobSkin();</script>
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <!-- màn hình khởi động app trên iPhone / iPad (sáng / tối): hết chớp trắng lúc mở -->
@@ -86,6 +86,7 @@ window.sojobSkin();</script>
 /*@include css/99e-ios-dien-thoai.css*/
 /*@include css/99f-kinh-may-tinh.css*/
 /*@include css/99g-dat-set.css*/
+/*@include css/99i-lam.css*/
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgf" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="b"/><feDisplacementMap in="SourceGraphic" in2="b" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
