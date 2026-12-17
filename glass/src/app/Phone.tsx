@@ -25,7 +25,7 @@ export function PhoneActions() {
         />
       )}
       {s.bell.on && (
-        <GlassButtonGroup aria-label="Thông báo">
+        <GlassButtonGroup aria-label="Thông báo" material="clear">
           <GlassButtonGroupItem data-sjg-bell="" aria-label="Thông báo" onClick={() => press('#nbell')}>
             <span className="relative inline-flex"><Icon name="bell" />{s.bell.n && <span className="sjg-dot">{s.bell.n}</span>}</span>
           </GlassButtonGroupItem>

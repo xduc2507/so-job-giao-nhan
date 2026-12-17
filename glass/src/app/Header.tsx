@@ -44,7 +44,7 @@ export function HeadActions() {
           />
         </div>
       )}
-      <GlassButtonGroup aria-label="Công cụ">
+      <GlassButtonGroup aria-label="Công cụ" material="clear">
         <GlassButtonGroupItem reveal="Tìm" onClick={() => press('#btnFind')}><Icon name="search" /></GlassButtonGroupItem>
         {s.bell.on && (
           <GlassButtonGroupItem data-sjg-bell="" reveal="Thông báo" aria-expanded={s.bell.open} onClick={() => press('#nbell')}>
