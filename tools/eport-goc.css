@@ -21,6 +21,8 @@ P :is(button,a,label,span,b,h3,h2,em)>i.sfa:not(:only-child):not(:last-child){ma
 P :is(button,a)>i.sfa:last-child:not(:only-child){margin-left:.35em!important}
 /* icon Việc vặt (fa-note không có trong Font Awesome 4.7) */
 P .fa-note::before{content:"\f24a"}
+/* icon đứng trước chữ trần (JS 39-eport-mau đánh dấu .sfa-t): chừa khoảng */
+P i.sfa.sfa-t{margin-right:.42em!important}
 /* nút "← Quy trình" trong phiếu: nhẹ như liên kết */
 P #detail button.back{background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;color:var(--ep-nav)!important;font-weight:600!important;padding-left:6px!important;padding-right:10px!important}
 P #detail button.back:hover{background:var(--ep-navs)!important}

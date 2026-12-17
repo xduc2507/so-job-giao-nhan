@@ -213,7 +213,7 @@ let mailTimer=null;
 function renderMail(el){
   if(el.dataset.v!=="mail"||!$("#mbList")){
     el.dataset.v="mail";
-    el.innerHTML=`<div class="mailbox" id="mailbox"><div class="mb-side" id="mbSide"></div><div class="mb-list"><div class="mb-tools"><input id="mbQ" type="search" placeholder="Tìm thư: mã job, công ty, người gửi…" value="${esc(S.mail.q)}"><button class="ghost sm" data-mail="reload" title="Tải lại">⟳</button></div><div id="mbList" class="mb-rows"></div></div><div class="mb-read" id="mbRead"></div></div>`;
+    el.innerHTML=`<div class="mailbox" id="mailbox"><div class="mb-side" id="mbSide"></div><div class="mb-list"><div class="mb-tools"><input id="mbQ" type="search" aria-label="Tìm thư" placeholder="Tìm thư: mã job, công ty, người gửi…" value="${esc(S.mail.q)}"><button class="ghost sm" data-mail="reload" title="Tải lại">⟳</button></div><div id="mbList" class="mb-rows"></div></div><div class="mb-read" id="mbRead"></div></div>`;
     $("#mbQ").addEventListener("keydown",e=>{if(e.key==="Enter"){S.mail.q=e.target.value.trim();S.mail.sel=null;S.mail.msg=null;S.mail.list=null;mailLoad()}});
     $("#mbQ").addEventListener("search",e=>{if(!e.target.value&&S.mail.q){S.mail.q="";S.mail.list=null;mailLoad()}});
   }

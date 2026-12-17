@@ -21,6 +21,8 @@ html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) :is(button,a,label,span,b
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) :is(button,a)>i.sfa:last-child:not(:only-child){margin-left:.35em!important}
 /* icon Việc vặt (fa-note không có trong Font Awesome 4.7) */
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .fa-note::before{content:"\f24a"}
+/* icon đứng trước chữ trần (JS 39-eport-mau đánh dấu .sfa-t): chừa khoảng */
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) i.sfa.sfa-t{margin-right:.42em!important}
 /* nút "← Quy trình" trong phiếu: nhẹ như liên kết */
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #detail button.back{background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;color:var(--ep-nav)!important;font-weight:600!important;padding-left:6px!important;padding-right:10px!important}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #detail button.back:hover{background:var(--ep-navs)!important}

@@ -209,7 +209,7 @@ function lateBox0(j){
     ${stale&&a.rejected&&!editing?`<div>Lý do “${esc(a.reason)}” bị trả về${a.rejectNote?": <b>"+esc(a.rejectNote)+"</b>":""}. Ghi lại lý do.</div>`:""}
     <div>Vì sao chưa chuyển sang <b>${esc(nx)}</b>?</div>
     <div class="chips">${(LATE_REASONS[j.status]||[]).map(r=>`<button class="ghost" data-act="lateChip" data-r="${esc(r)}">${esc(r)}</button>`).join("")}</div>
-    <div class="lrow"><input id="lateTxt" placeholder="Chọn ở trên hoặc gõ lý do, thêm chi tiết nếu cần" value="${esc(stale&&(a.rejected||editing)?a.reason:"")}"><button class="sm primary" data-act="lateSend">${boss()?"Lưu lý do":"Gửi lý do"}</button></div></div>`;
+    <div class="lrow"><input id="lateTxt" aria-label="Lý do trễ bước" placeholder="Chọn ở trên hoặc gõ lý do, thêm chi tiết nếu cần" value="${esc(stale&&(a.rejected||editing)?a.reason:"")}"><button class="sm primary" data-act="lateSend" aria-label="${boss()?"Lưu lý do":"Gửi lý do"}">${boss()?"Lưu lý do":"Gửi lý do"}</button></div></div>`;
 }
 function lateSend(j,reason){
   reason=(reason||"").trim();if(!reason){toast("Chọn hoặc gõ lý do trước.");$("#lateTxt")&&$("#lateTxt").focus();return}

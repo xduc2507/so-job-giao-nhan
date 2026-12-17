@@ -3919,6 +3919,8 @@ html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) :is(button,a,label,span,b
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) :is(button,a)>i.sfa:last-child:not(:only-child){margin-left:.35em!important}
 /* icon Việc vặt (fa-note không có trong Font Awesome 4.7) */
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .fa-note::before{content:"\f24a"}
+/* icon đứng trước chữ trần (JS 39-eport-mau đánh dấu .sfa-t): chừa khoảng */
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) i.sfa.sfa-t{margin-right:.42em!important}
 /* nút "← Quy trình" trong phiếu: nhẹ như liên kết */
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #detail button.back{background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;color:var(--ep-nav)!important;font-weight:600!important;padding-left:6px!important;padding-right:10px!important}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #detail button.back:hover{background:var(--ep-navs)!important}
@@ -4237,6 +4239,51 @@ html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_s) .vv-empty{color:
 html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_s) .qd .qd-b:not(.on):hover{color:#0057B8!important}
 html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_s) .qd .qd-b:not(.on){color:#1D1D1F!important}
 html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_s) .qd .qd-b:not(.on) em{color:#55555B!important}
+/* ===== Rà soát theo UI UX Pro Max (17/12/2026): vùng bấm, ô nhập, viền khi dùng phím =====
+   Áp cho cả Liquid Glass lẫn ePort. Tiền tố 9 id để thắng mọi lớp giao diện trước đó.
+   - Máy tính: mọi chỗ bấm tối thiểu 24px (WCAG 2.2), nút chữ nhỏ trong bảng Thông báo / Báo cáo đủ cao.
+   - Điện thoại: nút và ô nhập tối thiểu 44px (Apple HIG), ô nhập chữ 16px để iPhone không tự phóng to. */
+
+/* --- chấm màu giấy Việc vặt: hình vẫn 18px, vùng bấm nới ra 30px --- */
+html:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) .vv-dot::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+html:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) .vv-dots{gap:12px!important}
+
+/* --- nút chữ nhỏ (Đánh dấu đã xem, Bật, Thử, tên người trong Báo cáo): đủ cao để bấm --- */
+html:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) :is(.npanel .np-lnk,button.sumlink){min-height:28px!important;display:inline-flex!important;align-items:center;padding-block:4px!important}
+
+/* --- ePort trên máy tính: nút thanh trên và nhóm khách trong Chat chung quá dẹt (22px) --- */
+html.th-eport:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) header.top :is(#btnFind,#btnManual,#btnSettings,#sj-user,#space button){min-height:32px!important}
+html.th-eport:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) aside button.g{min-height:30px!important}
+
+/* --- viền khi đi bằng phím Tab: luôn thấy đang đứng ở đâu --- */
+html:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) :is(button,a[href],[role=tab],select,input,textarea,summary):focus-visible{outline:2px solid #0066D6!important;outline-offset:2px!important}
+html.th-eport:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) :is(button,a[href],[role=tab],select,input,textarea,summary):focus-visible{outline-color:#E9B356!important}
+
+/* --- điện thoại --- */
+@media (max-width:780px){
+  /* ô nhập: cao 44px, chữ 16px (iPhone phóng to trang khi chữ ô nhập dưới 16px) */
+  html:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),select){min-height:44px!important;font-size:16px!important}
+  html:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) textarea{font-size:16px!important}
+  html:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) .vv-dot input{min-height:0!important}
+  /* nút: cao 44px */
+  html:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) :is(
+    #detail button.back,#detail .det-bar button,#detail nav.dnav>button,#detail .d-head .l2>button,
+    .qd-b,.chips2>button,.kb-bar .kst-late,
+    .npanel .np-x,.npanel .np-b,.npanel .np-more,.npanel .np-seg button,.npanel .np-lnk,
+    .mb-tools button,.mb-err button,.mb-side button,
+    #sj-logout,#sj-mysave,.modal .sheet .mrow>button,button.sumlink){min-height:44px!important}
+  html:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) :is(.npanel .np-x,.mb-tools button.sm){min-width:44px!important}
+  html:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) .vv-nf .vv-ok{min-width:44px!important}
+  /* ePort: nút thanh trên và nút đổi sổ (Tìm kiếm trước chỉ cao 15px) */
+  html.th-eport:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) header.top :is(#btnFind,#btnManual,#nbell,#btnSettings){min-width:44px!important;min-height:44px!important;height:44px!important;display:inline-flex!important;align-items:center;justify-content:center}
+  html.th-eport:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) header.top #space button{min-width:44px!important;min-height:40px!important}
+  html.th-eport:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) .col-h .add,html.th-eport:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) .nr .add{min-width:44px!important;min-height:44px!important}
+  /* thẻ lô: nút "Sang bước kế" cao 44px */
+  html:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) .kc .kn{min-height:44px!important;height:auto!important}
+  html:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) .kb-bar .kst-late{height:auto!important}
+  html.th-eport:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) aside button.g{min-height:44px!important}
+  html:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) .npanel .np-lnk{padding-inline:8px!important}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgf" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="b"/><feDisplacementMap in="SourceGraphic" in2="b" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -5355,7 +5402,7 @@ function lateBox0(j){
     ${stale&&a.rejected&&!editing?`<div>Lý do “${esc(a.reason)}” bị trả về${a.rejectNote?": <b>"+esc(a.rejectNote)+"</b>":""}. Ghi lại lý do.</div>`:""}
     <div>Vì sao chưa chuyển sang <b>${esc(nx)}</b>?</div>
     <div class="chips">${(LATE_REASONS[j.status]||[]).map(r=>`<button class="ghost" data-act="lateChip" data-r="${esc(r)}">${esc(r)}</button>`).join("")}</div>
-    <div class="lrow"><input id="lateTxt" placeholder="Chọn ở trên hoặc gõ lý do, thêm chi tiết nếu cần" value="${esc(stale&&(a.rejected||editing)?a.reason:"")}"><button class="sm primary" data-act="lateSend">${boss()?"Lưu lý do":"Gửi lý do"}</button></div></div>`;
+    <div class="lrow"><input id="lateTxt" aria-label="Lý do trễ bước" placeholder="Chọn ở trên hoặc gõ lý do, thêm chi tiết nếu cần" value="${esc(stale&&(a.rejected||editing)?a.reason:"")}"><button class="sm primary" data-act="lateSend" aria-label="${boss()?"Lưu lý do":"Gửi lý do"}">${boss()?"Lưu lý do":"Gửi lý do"}</button></div></div>`;
 }
 function lateSend(j,reason){
   reason=(reason||"").trim();if(!reason){toast("Chọn hoặc gõ lý do trước.");$("#lateTxt")&&$("#lateTxt").focus();return}
@@ -6839,6 +6886,17 @@ try{new MutationObserver(()=>requestAnimationFrame(()=>rpEnhance(document.getEle
 
 /* Giao diện ePort (Cài đặt → Giao diện): đổi nốt icon nét mảnh viết sẵn trong khung trang sang Font Awesome */
 if(window.SJ_UI==="eport")[["#btnFind svg.svi","search"],["#fMine svg.svi","user"],["#btnSettings svg.svi","gear"]].forEach(([s,n])=>{const e=document.querySelector(s);if(e)e.outerHTML=svi(n)});
+
+// ePort: icon Font Awesome đứng ngay trước chữ trần (vd. <i> Nhắc tôi) — CSS không phân biệt được với nút chỉ có icon,
+// nên đánh dấu .sfa-t cho icon có chữ theo sau để chừa khoảng (luật trong tools/eport-goc.css).
+(function(){
+  if(!document.documentElement.classList.contains("th-eport")||typeof MutationObserver!=="function")return;
+  let q=0;
+  const pass=()=>{q=0;for(const i of document.querySelectorAll("i.sfa:not(.sfa-t):not(.sfa-n)")){let n=i.nextSibling;while(n&&n.nodeType===3&&!n.textContent.trim())n=n.nextSibling;
+    i.classList.add(n&&(n.nodeType===3||n.nodeType===1&&n.tagName!=="I")&&(n.textContent||"").trim()?"sfa-t":"sfa-n")}};
+  new MutationObserver(()=>{if(!q)q=requestAnimationFrame(pass)}).observe(document.documentElement,{childList:true,subtree:true});
+  pass();
+})();
 /* ---------- Tổng hợp · Theo khách: mỗi khách (MST) 1 dòng, nhóm theo FWD, kỳ chọn được, lọc Thực hiện (R / Tuấn / Chung tháng) để biết trả tiền cho ai ---------- */
 S.sumMode="tk";S.custRange="t06";S.custDoer="";S.custClosed=new Set();S.sumMst="";
 const FWD_ALIAS={"DKLOG":"DK LOGS","DK LOG":"DK LOGS","CTL":"CHAPTERLINK"};
@@ -7319,7 +7377,7 @@ let mailTimer=null;
 function renderMail(el){
   if(el.dataset.v!=="mail"||!$("#mbList")){
     el.dataset.v="mail";
-    el.innerHTML=`<div class="mailbox" id="mailbox"><div class="mb-side" id="mbSide"></div><div class="mb-list"><div class="mb-tools"><input id="mbQ" type="search" placeholder="Tìm thư: mã job, công ty, người gửi…" value="${esc(S.mail.q)}"><button class="ghost sm" data-mail="reload" title="Tải lại">⟳</button></div><div id="mbList" class="mb-rows"></div></div><div class="mb-read" id="mbRead"></div></div>`;
+    el.innerHTML=`<div class="mailbox" id="mailbox"><div class="mb-side" id="mbSide"></div><div class="mb-list"><div class="mb-tools"><input id="mbQ" type="search" aria-label="Tìm thư" placeholder="Tìm thư: mã job, công ty, người gửi…" value="${esc(S.mail.q)}"><button class="ghost sm" data-mail="reload" title="Tải lại">⟳</button></div><div id="mbList" class="mb-rows"></div></div><div class="mb-read" id="mbRead"></div></div>`;
     $("#mbQ").addEventListener("keydown",e=>{if(e.key==="Enter"){S.mail.q=e.target.value.trim();S.mail.sel=null;S.mail.msg=null;S.mail.list=null;mailLoad()}});
     $("#mbQ").addEventListener("search",e=>{if(!e.target.value&&S.mail.q){S.mail.q="";S.mail.list=null;mailLoad()}});
   }
@@ -8693,7 +8751,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-17y";
+const APP_VER="2026-12-17z";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)

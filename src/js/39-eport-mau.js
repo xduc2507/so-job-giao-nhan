@@ -59,3 +59,14 @@ try{new MutationObserver(()=>requestAnimationFrame(()=>rpEnhance(document.getEle
 
 /* Giao diện ePort (Cài đặt → Giao diện): đổi nốt icon nét mảnh viết sẵn trong khung trang sang Font Awesome */
 if(window.SJ_UI==="eport")[["#btnFind svg.svi","search"],["#fMine svg.svi","user"],["#btnSettings svg.svi","gear"]].forEach(([s,n])=>{const e=document.querySelector(s);if(e)e.outerHTML=svi(n)});
+
+// ePort: icon Font Awesome đứng ngay trước chữ trần (vd. <i> Nhắc tôi) — CSS không phân biệt được với nút chỉ có icon,
+// nên đánh dấu .sfa-t cho icon có chữ theo sau để chừa khoảng (luật trong tools/eport-goc.css).
+(function(){
+  if(!document.documentElement.classList.contains("th-eport")||typeof MutationObserver!=="function")return;
+  let q=0;
+  const pass=()=>{q=0;for(const i of document.querySelectorAll("i.sfa:not(.sfa-t):not(.sfa-n)")){let n=i.nextSibling;while(n&&n.nodeType===3&&!n.textContent.trim())n=n.nextSibling;
+    i.classList.add(n&&(n.nodeType===3||n.nodeType===1&&n.tagName!=="I")&&(n.textContent||"").trim()?"sfa-t":"sfa-n")}};
+  new MutationObserver(()=>{if(!q)q=requestAnimationFrame(pass)}).observe(document.documentElement,{childList:true,subtree:true});
+  pass();
+})();

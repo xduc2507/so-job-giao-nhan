@@ -60,3 +60,12 @@ html.kinh-duc .sjg-root :is([class^="bg-white/"],[class*=" bg-white/"]){backgrou
 html.kinh-duc #sjg-bar,html.kinh-duc #sjg-bar *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 /* điện thoại: đang mở phiếu lô thì cất thanh tab kính dưới đáy — nhường chỗ dải nút của phiếu (Sang bước kế, Bước, Nhắn, Tệp, Email); về bảng bằng "← Quy trình" */
 @media (max-width:1023px){body.has-detail #sjg-bar{display:none!important}}
+
+/* Rà soát theo UI UX Pro Max (17/12): viền khi đi bằng phím Tab cho nút kính; điện thoại: nút kính cao 44px */
+.sjg-root :is(button,[role=tab],a[href]):focus-visible{outline:2px solid #0066D6!important;outline-offset:2px!important}
+@media (max-width:780px){
+  .sjg-root :is(button,[role=tab]):not([data-slot=segmented-control-item]):not(.absolute){min-height:44px}
+  .sjg-root :is(button,[role=tab]).absolute{min-width:32px;min-height:32px}
+  .sjg-root [data-slot=segmented-control-item]{min-height:40px}
+}
+@media (max-width:780px){.sjg-root button.shrink-0:not([data-slot=segmented-control-item]){min-width:44px}}
