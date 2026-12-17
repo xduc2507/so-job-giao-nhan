@@ -8224,7 +8224,7 @@ function nPanelPaint(items){
     if(itm.go)itm.go();else if(itm.id)openJobAny(itm.id)};
   p.onkeydown=e=>{if(e.key==="Enter"&&e.target.matches(".np-i")){e.preventDefault();e.target.click()}}}
 function nToggle(o){nOpen=o;$("#nbell")?.setAttribute("aria-expanded",o?"true":"false");if(o){nMore.clear();nPanelPaint(notifItems())}else $("#npanel")?.remove()}
-document.addEventListener("click",e=>{if(e.target.closest("#nbell")){nToggle(!nOpen);return}if(nOpen&&e.target.isConnected&&!e.target.closest("#npanel,.modal,#ask,#toast"))nToggle(false)});
+document.addEventListener("click",e=>{if(e.target.closest("#nbell")){nToggle(!nOpen);return}if(nOpen&&e.target.isConnected&&!e.target.closest("#npanel,.modal,#ask,#toast,[data-sjg-bell]"))nToggle(false)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nOpen)nToggle(false)});
 /* âm báo: tiếng "ting" ngắn khi có tin / nhắc lúc app đang mở (tắt trong bảng thông báo) */
 const nSound=()=>{try{return localStorage.getItem("sojob.sound")!=="0"}catch(e){return true}};
@@ -8281,7 +8281,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-17p";
+const APP_VER="2026-12-17q";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)

@@ -353,7 +353,7 @@ function nPanelPaint(items){
     if(itm.go)itm.go();else if(itm.id)openJobAny(itm.id)};
   p.onkeydown=e=>{if(e.key==="Enter"&&e.target.matches(".np-i")){e.preventDefault();e.target.click()}}}
 function nToggle(o){nOpen=o;$("#nbell")?.setAttribute("aria-expanded",o?"true":"false");if(o){nMore.clear();nPanelPaint(notifItems())}else $("#npanel")?.remove()}
-document.addEventListener("click",e=>{if(e.target.closest("#nbell")){nToggle(!nOpen);return}if(nOpen&&e.target.isConnected&&!e.target.closest("#npanel,.modal,#ask,#toast"))nToggle(false)});
+document.addEventListener("click",e=>{if(e.target.closest("#nbell")){nToggle(!nOpen);return}if(nOpen&&e.target.isConnected&&!e.target.closest("#npanel,.modal,#ask,#toast,[data-sjg-bell]"))nToggle(false)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nOpen)nToggle(false)});
 /* âm báo: tiếng "ting" ngắn khi có tin / nhắc lúc app đang mở (tắt trong bảng thông báo) */
 const nSound=()=>{try{return localStorage.getItem("sojob.sound")!=="0"}catch(e){return true}};

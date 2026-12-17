@@ -47,7 +47,7 @@ export function HeadActions() {
       <GlassButtonGroup aria-label="Công cụ">
         <GlassButtonGroupItem reveal="Tìm" onClick={() => press('#btnFind')}><Icon name="search" /></GlassButtonGroupItem>
         {s.bell.on && (
-          <GlassButtonGroupItem reveal="Thông báo" aria-expanded={s.bell.open} onClick={() => press('#nbell')}>
+          <GlassButtonGroupItem data-sjg-bell="" reveal="Thông báo" aria-expanded={s.bell.open} onClick={() => press('#nbell')}>
             <span className="relative inline-flex"><Icon name="bell" />{s.bell.n && <span className="sjg-dot">{s.bell.n}</span>}</span>
           </GlassButtonGroupItem>
         )}

@@ -1,6 +1,10 @@
 // Sổ Job × Liquid Glass (17/12/2026): thay giao diện tận gốc theo hướng dẫn liquidglass.onemorethink.dev.
 // Đợt 1: thanh trên (máy tính) và thông báo nhỏ. Các màn khác lần lượt chuyển sang ở các đợt sau.
 import './glass.css'
+import { COHESION } from '@/components/liquid-glass/engine'
+// Nút kính đứng sát nhau (dưới 6px) mặc định chảy dính vào nhau như giọt nước: ở app dày nút như Sổ Job nó làm loang mảng trắng
+// vào nút màu (Chuyển tiếp cạnh Nhắc tôi / Báo khách). Tắt cho toàn trang; không sửa bộ máy kính.
+COHESION.on = false
 import { createRoot } from 'react-dom/client'
 import { HeadActions, HeadTabs } from './app/Header'
 import { PhoneActions, PhoneBar } from './app/Phone'
