@@ -5,8 +5,8 @@
 .kn .kn-d{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;flex:none;background:#8E8E93;box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}
 .kn .kd0,.go-nx .kd0{background:#0066D6}.kn .kd1,.go-nx .kd1{background:#FF9500}.kn .kd2,.go-nx .kd2{background:#32ADE6}.kn .kd3,.go-nx .kd3{background:#AF52DE}.kn .kd4,.go-nx .kd4{background:#5856D6}.kn .kd5,.go-nx .kd5{background:#FF2D55}
 .kn .kd6,.go-nx .kd6{background:#FF6B22}.kn .kd7,.go-nx .kd7{background:#E6B800}.kn .kd8,.go-nx .kd8{background:#00C7BE}.kn .kd9,.go-nx .kd9{background:#A2845E}.kn .kd10,.go-nx .kd10{background:#8E8E93}.kn .kd11,.go-nx .kd11{background:#34C759}
-html.th-eport .kn .kd0,html.th-eport .go-nx .kd0{background:#1c84c6}html.th-eport .kn .kd1,html.th-eport .go-nx .kd1{background:#f8ac59}html.th-eport .kn .kd2,html.th-eport .go-nx .kd2{background:#23c6c8}html.th-eport .kn .kd3,html.th-eport .go-nx .kd3{background:#9b59b6}html.th-eport .kn .kd4,html.th-eport .go-nx .kd4{background:#3f51b5}html.th-eport .kn .kd5,html.th-eport .go-nx .kd5{background:#ed5565}
-html.th-eport .kn .kd6,html.th-eport .go-nx .kd6{background:#f0732d}html.th-eport .kn .kd7,html.th-eport .go-nx .kd7{background:#d4a20b}html.th-eport .kn .kd8,html.th-eport .go-nx .kd8{background:#059494}html.th-eport .kn .kd9,html.th-eport .go-nx .kd9{background:#8d6e63}html.th-eport .kn .kd10,html.th-eport .go-nx .kd10{background:#888c90}html.th-eport .kn .kd11,html.th-eport .go-nx .kd11{background:#1ab394}
+/* ePort: chấm cùng bảng màu cột ePort */
+html.th-eport .kn .kd0,html.th-eport .go-nx .kd0{background:#015198}html.th-eport .kn .kd1,html.th-eport .go-nx .kd1{background:#d4891a}html.th-eport .kn .kd2,html.th-eport .go-nx .kd2{background:#1b8fb5}html.th-eport .kn .kd3,html.th-eport .go-nx .kd3{background:#7a4fb0}html.th-eport .kn .kd4,html.th-eport .go-nx .kd4{background:#3a4fb0}html.th-eport .kn .kd5,html.th-eport .go-nx .kd5{background:#c2416b}html.th-eport .kn .kd6,html.th-eport .go-nx .kd6{background:#d0602a}html.th-eport .kn .kd7,html.th-eport .go-nx .kd7{background:#b38a12}html.th-eport .kn .kd8,html.th-eport .go-nx .kd8{background:#16897f}html.th-eport .kn .kd9,html.th-eport .go-nx .kd9{background:#86624f}html.th-eport .kn .kd10,html.th-eport .go-nx .kd10{background:#6c757d}html.th-eport .kn .kd11,html.th-eport .go-nx .kd11{background:#1e7e34}
 /* đề xuất 6: phiếu lô trên điện thoại — dải đáy có nút chính rộng hết màn ghi bước kế "Sang Thông quan →",
    hàng dưới là các nút nhỏ (Bước để chọn bước khác, Nhắn, Tệp, Email). Dải chỉ hiện trên điện thoại. */
 html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q) #detail .det-bar:has(.go-nx){flex-wrap:wrap!important;row-gap:6px!important}
@@ -16,3 +16,11 @@ html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q) #detail .det-bar button.g
 html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q) #detail .det-bar:has(.go-nx) button:not(.go-nx){flex:1 1 0!important;flex-direction:row!important;gap:5px!important;min-height:38px!important;font-size:13.5px!important}
 html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q) #detail .det-bar:has(.go-nx) button:not(.go-nx) .svi,html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q) #detail .det-bar:has(.go-nx) button:not(.go-nx) .fa{width:17px!important;height:17px!important;font-size:16px!important}
 html.th-eport body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q) #detail .det-bar{margin:12px 0 0!important;width:auto!important;left:auto;right:auto}
+/* hộp thoại trên điện thoại: hàng nút đáy (.mrow — trùng tên với dòng thư nên bị luật dòng thư làm nền trong suốt)
+   dính đáy nhưng nền trong, đè lên các ô nhập phía sau. Nay có nền đặc + vạch mảnh phía trên. */
+@media (max-width:780px){
+  html body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet .mrow{background:#fff!important;border:0!important;border-top:1px solid rgba(0,0,0,.08)!important;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px))!important;gap:8px!important;z-index:3}
+  html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet .mrow{background:rgba(248,248,250,.96)!important}
+  html.th-eport body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet .mrow{flex-direction:row!important;justify-content:flex-end!important}
+  html.th-eport body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet .mrow>button{width:auto!important;flex:1 1 0;min-height:44px}
+}
