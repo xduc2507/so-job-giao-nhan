@@ -3915,8 +3915,10 @@ html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) :is(b,strong,h1,h2,h3,h4)
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d){letter-spacing:-.012em}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb>.col .col-h .nm{font-size:13.5px!important;letter-spacing:-.02em}
 /* icon đứng liền chữ trong nút (Nhắc tôi, Báo khách, Gấp…) thì chừa khoảng */
-html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) :is(button,a,label,span,b)>i.sfa:not(:only-child):not(:last-child){margin-right:.38em}
-html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) :is(button,a)>i.sfa:last-child:not(:only-child){margin-left:.3em}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) :is(button,a,label,span,b,h3,h2,em)>i.sfa:not(:only-child):not(:last-child){margin-right:.42em!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) :is(button,a)>i.sfa:last-child:not(:only-child){margin-left:.35em!important}
+/* icon Việc vặt (fa-note không có trong Font Awesome 4.7) */
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .fa-note::before{content:"\f24a"}
 /* nút "← Quy trình" trong phiếu: nhẹ như liên kết */
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #detail button.back{background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;color:var(--ep-nav)!important;font-weight:600!important;padding-left:6px!important;padding-right:10px!important}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #detail button.back:hover{background:var(--ep-navs)!important}
@@ -4037,6 +4039,12 @@ html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc .ms-i.wa{backgrou
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc .kg-st.kg-pb>i,html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc .kg-pb>i{background:var(--ep-nav)!important}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc .kg-st,html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc .kg-pb{background:#e9ecef!important}
 
+/* số tin chưa đọc trên thẻ: trước nằm lòi ra góc thẻ, bị mép cột cắt và đè nút ⋯ — nay nằm gọn trong thẻ, ngay bên trái nút ⋯; tên lô chừa chỗ */
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc .mn{width:26px!important;height:24px!important;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc .cbadge.corner{top:7px!important;right:40px!important;box-shadow:0 0 0 2px #fff!important;min-width:19px;height:19px;line-height:19px!important;font-size:11px!important;padding:0 5px!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc:has(>.cbadge.corner) :is(.t,.kg-1){padding-right:52px!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb .kc:is(.rd,.over) .cbadge.corner{box-shadow:0 0 0 2px #fdf0f0!important}
+
 /* ---------- phiếu lô ---------- */
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .dsteps .dst{background:#e9ecef!important;color:#6c757d!important}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .dsteps .dst.past{background:var(--ep-navs)!important;color:var(--ep-nav)!important}
@@ -4080,6 +4088,64 @@ html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #toast{border-radius:4px!
 /* ---------- tương phản: số 0 trên dải Hôm nay, mục thư đang mở ---------- */
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .mb-f.on:not(#_x){color:var(--ep-nav)!important;background:var(--ep-navs)!important}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .kb-pg button.on:not(#_x){background:var(--ep-nav)!important;border-color:var(--ep-nav)!important;color:#fff!important}
+
+
+/* ---------- chấm "có tin mới" dưới chuông: trước là chấm xanh viền trắng lạc tông trên nền navy → chấm vàng kim ---------- */
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #nbell .nbdot{background:var(--ep-gold)!important;box-shadow:0 0 0 2px var(--ep-nav)!important;width:9px!important;height:9px!important;bottom:2px!important;right:2px!important}
+html.th-eport body.space-mine:not(#_a):not(#_b):not(#_c):not(#_d) #nbell .nbdot{box-shadow:0 0 0 2px #3f2a6b!important}
+
+/* ---------- nút đổi sổ trên thanh trên: số đỏ không chen giữa hai nút, nằm ở góc nút ---------- */
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top #space button{position:relative!important;min-width:34px}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top #space button .n{position:absolute!important;top:-7px!important;right:-7px!important;margin:0!important;min-width:17px;height:17px;line-height:17px!important;padding:0 4px!important;font-size:10.5px!important;border-radius:9px!important;box-shadow:0 0 0 2px var(--ep-nav)!important;background:var(--ep-red)!important;color:#fff!important;z-index:2}
+html.th-eport body.space-mine:not(#_a):not(#_b):not(#_c):not(#_d) header.top #space button .n{box-shadow:0 0 0 2px #3f2a6b!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top #space{gap:4px!important;padding:3px!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top #sj-user{border:1px solid rgba(255,255,255,.35)!important;padding:5px 12px!important;font-size:13px!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) header.top #sj-user::before{content:"\f08b";font-family:FontAwesome;margin-right:6px;font-weight:400}
+
+/* ---------- bảng thông báo: bỏ kiểu iOS (viên thuốc, nền hồng loang) cho hợp ePort ---------- */
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .npanel{border-radius:6px!important;border:1px solid var(--ep-line)!important;box-shadow:0 10px 30px rgba(1,30,60,.22)!important;background:#fff!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .npanel .np-h{background:var(--ep-nav)!important;color:#fff!important;padding:12px 16px!important;box-shadow:inset 0 -3px 0 var(--ep-gold)!important;margin-bottom:10px!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .npanel .np-h b{color:#fff!important;font-size:16px!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .npanel .np-x{background:rgba(255,255,255,.15)!important;color:#fff!important;border-radius:4px!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .npanel .np-seg{border-radius:4px!important;background:transparent!important;padding:0!important;gap:0;border:1px solid var(--ep-line2)}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .npanel .np-seg button{border-radius:0!important;color:#343a40!important;border-right:1px solid var(--ep-line2)!important;height:34px!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .npanel .np-seg button:last-child{border-right:0!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .npanel .np-seg button.on{background:var(--ep-nav)!important;color:#fff!important;box-shadow:none!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .npanel .np-seg i{background:var(--ep-red)!important}html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .npanel .np-seg i.b{background:var(--ep-nav)!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .npanel .np-seg button.on i{box-shadow:0 0 0 1px rgba(255,255,255,.6)}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .npanel .np-g{color:var(--ep-nav)!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .npanel .np-i{border-radius:4px!important;border:1px solid var(--ep-line)!important;box-shadow:none!important;background:#fff!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .npanel .np-i:hover{border-color:#b9cde2!important;background:#fafcfe!important;box-shadow:none!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .npanel .np-i.g-act{background:#fdf6f6!important;border-color:#f1c4c4!important;box-shadow:inset 3px 0 0 var(--ep-red)!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .npanel .np-ic{border-radius:4px!important;width:34px!important;height:34px!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .npanel .g-act .np-ic{background:var(--ep-red)!important}html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .npanel .g-apv .np-ic{background:#d4891a!important}html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .npanel .g-tag .np-ic{background:#7a4fb0!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .npanel .g-msg .np-ic{background:var(--ep-nav)!important}html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .npanel .g-soon .np-ic{background:#1b8fb5!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .npanel .unread .np-r b::before{background:var(--ep-gold)!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .npanel .np-b{border-radius:4px!important;background:#fff!important;border:1px solid var(--ep-line2)!important;color:#343a40!important;height:32px!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .npanel .np-b.nb-r{background:var(--ep-red)!important;border-color:var(--ep-red)!important;color:#fff!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .npanel .np-b.nb-p{background:var(--ep-nav)!important;border-color:var(--ep-nav)!important;color:#fff!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .npanel .np-b.nb-g{background:var(--ep-green)!important;border-color:var(--ep-green)!important;color:#fff!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .npanel :is(.np-lnk,.np-more){color:var(--ep-nav)!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .npanel .np-f{background:#f8f9fa!important;border-top:1px solid var(--ep-line)!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .npanel .np-sw input:checked+i{background:var(--ep-nav)!important}
+
+/* ---------- Việc vặt: bảng thành khung trắng phẳng (bỏ khay viền kính), nút trạng thái kiểu ePort ---------- */
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .vv-board{border:1px solid var(--ep-line)!important;border-radius:4px!important;box-shadow:var(--ep-sh)!important;background:radial-gradient(rgba(1,81,152,.10) 1px,transparent 1.3px) 0 0/22px 22px,#fff!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .vv-board::before,html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .vv-board::after{display:none!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .vv-lane h3{border-radius:4px!important;color:var(--ep-nav)!important;box-shadow:none!important;border:1px solid var(--ep-line)!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .vv-modal .sheet{border-radius:6px!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .vv-modal .vv-steps button,html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .vv-steps button{border-radius:4px!important;background:#fff!important;border:1px solid var(--ep-line2)!important;color:#343a40!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .vv-modal .vv-steps button.on,html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .vv-steps button.on{background:var(--ep-nav)!important;border-color:var(--ep-nav)!important;color:#fff!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .vv-modal .vv-ty{border-radius:4px!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .vv-pinbox{min-height:58px!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .vv-seg{background:transparent!important;border:1px solid var(--ep-line2)!important;border-radius:4px!important;padding:0!important;gap:0!important;box-shadow:none!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .vv-seg button{border-radius:0!important;background:#fff!important;color:#343a40!important;box-shadow:none!important;border:0!important;border-right:1px solid var(--ep-line2)!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .vv-seg button:last-child{border-right:0!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .vv-seg button.on{background:var(--ep-nav)!important;color:#fff!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .vv-seg button.on :is(em,i,b,span){color:#fff!important}
+
+/* ---------- Cài đặt: nút "Lưu tên" thành nút bình thường, không phải thanh dẹt ---------- */
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #sj-mysave{width:auto!important;min-height:36px!important;padding:6px 18px!important;margin-top:8px!important}
 
 /* ---------- điện thoại ---------- */
 @media (max-width:780px){
@@ -8627,7 +8693,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-17w";
+const APP_VER="2026-12-17x";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)
