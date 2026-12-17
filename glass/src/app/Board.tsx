@@ -1,6 +1,7 @@
 // Quy trình: thanh công cụ (Lọc, Gọn/Đủ, Việc của tôi / người) và nút + đầu cột bằng kính.
 // Cột, thẻ lô là tấm phẳng (theo hướng dẫn: kính chỉ đặt lên nút điều khiển), vẫn màu theo bước, thẻ trễ đỏ cả thẻ.
 import { GlassButton, GlassTabs } from '@/components/liquid-glass'
+import { useEffect } from 'react'
 import { GlassDropdownMenu, GlassDropdownMenuContent, GlassDropdownMenuItem, GlassDropdownMenuTrigger } from '@/components/liquid-glass/glass-dropdown-menu'
 import { Icon } from './icons'
 import { defineSlot } from './slots'
@@ -148,6 +149,52 @@ function Tdb({ el }: { el: HTMLElement }) {
   )
 }
 
+// Điện thoại: dải tên bước trên bảng (mỗi lần thấy 1 cột) thành tab kính; ống kính trượt theo cột đang xem.
+function KbPg({ el }: { el: HTMLElement }) {
+  const s = useDom(() => {
+    const pg = el.parentElement
+    const bs = pg ? [...pg.querySelectorAll<HTMLButtonElement>(':scope>button[data-kbpg]')] : []
+    const on = bs.findIndex((b) => b.classList.contains('on'))
+    const fil = !!document.querySelector('#main .tdb-on, #main.tdb-on')
+    return {
+      on: String(Math.max(0, on)),
+      o: bs.map((b) => ({ i: b.dataset.kbpg ?? '', t: [...b.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').trim(), n: (b.querySelector('i')?.textContent ?? '').trim(), c: b.style.getPropertyValue('--c'), has: fil && b.classList.contains('td-has') })),
+    }
+  })
+  useEffect(() => {
+    const go = (smooth: boolean) => {
+      const pg = el.parentElement
+      const it = el.querySelectorAll<HTMLElement>('[data-slot=segmented-control-item]')[+s.on]
+      if (!pg || !it || !pg.clientWidth) return
+      const a = pg.getBoundingClientRect(), b = it.getBoundingClientRect()
+      pg.scrollTo({ left: pg.scrollLeft + b.left - a.left - (a.width - b.width) / 2, behavior: smooth ? 'smooth' : 'auto' })
+    }
+    const r = requestAnimationFrame(() => go(true)), t = setTimeout(() => go(false), 400)
+    return () => { cancelAnimationFrame(r); clearTimeout(t) }
+  }, [s.on, s.o.length, el])
+  if (!s.o.length) return null
+  return (
+    <GlassTabs
+      aria-label="Các bước quy trình"
+      size="sm"
+      value={s.on}
+      onValueChange={(v) => el.parentElement?.querySelector<HTMLButtonElement>(`:scope>button[data-kbpg="${v}"]`)?.click()}
+      options={s.o.map((o) => ({
+        value: o.i,
+        'aria-label': o.t,
+        label: (
+          <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+            <span className="size-2 shrink-0 rounded-full" style={{ background: o.c || '#0A6FE0' }} />
+            {o.t}
+            <b className={`min-w-5 rounded-full px-1.5 text-center text-[11.5px] leading-5 tabular-nums ${o.has ? 'bg-[#0A6FE0] text-white' : 'bg-black/[0.07]'}`}>{o.n}</b>
+          </span>
+        ),
+      }))}
+    />
+  )
+}
+
+defineSlot('kbpg', (el) => <KbPg el={el} />)
 defineSlot('tdb', (el) => <Tdb el={el} />)
 defineSlot('kbtools', () => <KbTools />)
 defineSlot('who', () => <Who />)
