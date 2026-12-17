@@ -3719,6 +3719,11 @@ html.ios.mac body:not(#_a) #content .rp-h>button{height:34px!important;min-heigh
 }
 /* viên chọn trượt của nút đổi sổ lệch ra ngoài rãnh ở máy tính: bỏ, để chính nút đang chọn làm viên */
 @media (min-width:1024px){html.ios.mac.lg body:not(#_a):not(#_g):not(#_l) header.top:not(#_m)>.space .ios-ind{display:none!important}}
+/* nút đổi sổ: icon đứng chính giữa từng ô (trước lệch trái 2.5px do lề phải 5px của icon), số đỏ của ô trái nằm góc ngoài bên trái, không đè lên ô đang chọn */
+html.ios #space.space:not(#_l) button{display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:0!important}
+html.ios #space.space:not(#_l) button>svg,html.ios #space.space:not(#_l) button>i{margin:0!important;flex:none}
+html.ios #space.space:not(#_l) button:first-of-type .n{left:-6px!important;right:auto!important}
+html.ios #space.space:not(#_l) button:last-of-type .n{right:-6px!important;left:auto!important}
 /* ===== Thẻ "đỏ" (17/12/2026, chủ sổ: "trễ, quá hạn thì tô đỏ cả job"): lô trễ bước, quá thời hạn xử lý, hoặc hạn lưu bãi / trả rỗng đã quá
    thì tô đỏ cả thẻ (nền đỏ nhạt, viền đỏ, vạch đỏ đậm bên trái), nhãn hạn đỏ đặc chữ trắng. Áp cho mọi giao diện, máy tính lẫn điện thoại ===== */
 html body:not(#_a):not(#_g):not(#_t) .kb .kc.kg.rd:not(#_k):not(#_r){background:#FFE4E4!important;border-color:#F28B8B!important}
@@ -8213,7 +8218,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-17h";
+const APP_VER="2026-12-17i";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)

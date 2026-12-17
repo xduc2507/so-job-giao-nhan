@@ -101,3 +101,8 @@ html.ios.mac body:not(#_a) #content .rp-h>button{height:34px!important;min-heigh
 }
 /* viên chọn trượt của nút đổi sổ lệch ra ngoài rãnh ở máy tính: bỏ, để chính nút đang chọn làm viên */
 @media (min-width:1024px){html.ios.mac.lg body:not(#_a):not(#_g):not(#_l) header.top:not(#_m)>.space .ios-ind{display:none!important}}
+/* nút đổi sổ: icon đứng chính giữa từng ô (trước lệch trái 2.5px do lề phải 5px của icon), số đỏ của ô trái nằm góc ngoài bên trái, không đè lên ô đang chọn */
+html.ios #space.space:not(#_l) button{display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:0!important}
+html.ios #space.space:not(#_l) button>svg,html.ios #space.space:not(#_l) button>i{margin:0!important;flex:none}
+html.ios #space.space:not(#_l) button:first-of-type .n{left:-6px!important;right:auto!important}
+html.ios #space.space:not(#_l) button:last-of-type .n{right:-6px!important;left:auto!important}
