@@ -164,7 +164,7 @@ rm -f docs/_full.html
    Các câu cũ kiểu "làm xong tự đẩy lên, không cần hỏi" **không còn hiệu lực**.
 4. **Tính năng lớn:** mô tả kế hoạch trước, chờ đồng ý rồi mới làm.
 5. **Quy trình đẩy:**
-   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-18f"`. Bản kế tiếp trong ngày 18/12 là `2026-12-18g`; sang ngày mới thì `2026-12-19a`.
+   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-19a"`. Bản kế tiếp trong ngày 19/12 là `2026-12-19b`; sang ngày mới thì `2026-12-20a`.
    2. Chạy `python tools/build.py` bản đầy đủ, rồi `rm -f docs/_full.html`.
    3. `git add` **từng file cụ thể**. Không dùng `git add -A`.
    4. Commit message bằng tiếng Việt, mô tả điều người dùng thấy được.
@@ -360,6 +360,12 @@ App có **ba giao diện**, chọn ở **Cài đặt → Giao diện** (ba ô đ
   - 18b: khung Tóm tắt lô ở đầu phiếu. 18c: nút cài app. 18d: luật dò lần sửa tờ khai.
   - 18e: nối file Excel tờ khai trên OneDrive với Việc riêng; giao diện thứ ba **Bãi container**.
   - 18f: Bãi container trên iPhone: đầu trang dời xuống cho số đỏ khỏi dải mờ; đầu trang và hàng tab dính trên cùng khi cuộn.
+- **19/12:**
+  - 19a: rà lệch Bãi container.
+    - Điện thoại: ô nhắn Chat chung không còn bị thanh tab che; hộp thoại dài (Tạo job…) cuộn được tới ô cuối.
+    - Thanh tab đáy ẩn bằng visibility, không dùng display:none, vì app còn đo nó để vừa khít bảng và Chat chung.
+    - Số đỏ trên nút đổi sổ và góc thẻ không bị cắt.
+    - Máy tính: nút đầu trang cao 32, hàng lọc cao 34, dải Hôm nay vừa một hàng ở 1366, nút cạnh ô nhập trong hộp thoại thẳng đáy.
 
 ### Chưa kiểm chứng
 
