@@ -164,7 +164,7 @@ rm -f docs/_full.html
    Các câu cũ kiểu "làm xong tự đẩy lên, không cần hỏi" **không còn hiệu lực**.
 4. **Tính năng lớn:** mô tả kế hoạch trước, chờ đồng ý rồi mới làm.
 5. **Quy trình đẩy:**
-   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-18e"`. Bản kế tiếp trong ngày 18/12 là `2026-12-18f`; sang ngày mới thì `2026-12-19a`.
+   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-18f"`. Bản kế tiếp trong ngày 18/12 là `2026-12-18g`; sang ngày mới thì `2026-12-19a`.
    2. Chạy `python tools/build.py` bản đầy đủ, rồi `rm -f docs/_full.html`.
    3. `git add` **từng file cụ thể**. Không dùng `git add -A`.
    4. Commit message bằng tiếng Việt, mô tả điều người dùng thấy được.
@@ -300,6 +300,7 @@ App có **ba giao diện**, chọn ở **Cài đặt → Giao diện** (ba ô đ
   
   Đừng đề xuất thêm giao diện mới trừ khi chủ sổ hỏi.
 - CSS có độ ưu tiên rất cao, ví dụ `html.ios.mac.lg body:not(#_a):not(#_g) header.top:not(#_m)`. Muốn đè thì thêm `:not(#_x)` và `!important`.
+- **iPhone đời mới làm mờ một dải ngay dưới thanh giờ / pin** (ảnh chủ sổ 18/12, app cài trên màn hình chính). Dải này lấn xuống trang khoảng 20–25pt, nên nút và số đỏ đặt sát mép trên bị mờ. Máy thử Playwright không tạo được dải này. Bãi container chừa `padding-top: calc(16px + env(safe-area-inset-top))` trên điện thoại. Vùng thanh giờ (`body::before`) tô cùng màu đầu trang. Đầu trang phải giữ `position:sticky` như lớp gốc, đừng đổi thành `relative`.
 - `#toast` ở lớp gốc không có `position`, nên nằm tĩnh dưới đáy trang. Giao diện nào muốn tin báo nổi thì tự đặt `position:fixed` (Bãi container đã làm).
 - Hộp thoại dùng footer `.mrow`. Class này trùng tên với dòng mail `.mrow` trong `40-dien-thoai.css`, nên luật cho hộp thoại phải ghi rõ `.modal .sheet .mrow`.
 
@@ -358,6 +359,7 @@ App có **ba giao diện**, chọn ở **Cài đặt → Giao diện** (ba ô đ
   - 18a: bảy mục nâng cấp (Tạo lô giống lô này, Chép tin cho nhà xe, job thiếu NET trong Báo cáo, hỏi lại khi tin có vẻ chứa mật khẩu…).
   - 18b: khung Tóm tắt lô ở đầu phiếu. 18c: nút cài app. 18d: luật dò lần sửa tờ khai.
   - 18e: nối file Excel tờ khai trên OneDrive với Việc riêng; giao diện thứ ba **Bãi container**.
+  - 18f: Bãi container trên iPhone: đầu trang dời xuống cho số đỏ khỏi dải mờ; đầu trang và hàng tab dính trên cùng khi cuộn.
 
 ### Chưa kiểm chứng
 
