@@ -286,8 +286,10 @@ App có **hai giao diện**, chọn ở **Cài đặt → Giao diện**.
 
 **Bản đang chạy:**
 - Code ở `tools/thong-bao-chat.gs`.
-- Bản đang chạy là **Phiên bản 39**, triển khai lúc 10:03 ngày 18/12/2026 (commit `9c7ceaf`, thêm dòng "Cont sắp hết hạn" vào tin nhắc 8 giờ sáng). 12 ký tự đầu mã băm SHA-256 của code là `545496bb33a7` (đổi CRLF thành LF trước khi băm).
-- Dự án tên **"So Job - Thong bao chat"** (trong script.google.com, mục Dự án của tôi), một tệp `Mã.gs`. Phiên bản 38 (16/12 16:07) là bản lô nhiều tờ khai `3deb6bf`, mã băm `a85b41b7dbe1`.
+- Bản đang chạy là **Phiên bản 40**, triển khai lúc 14:54 ngày 18/12/2026 (commit `74b7983`, sửa luật dò lần sửa tờ khai: không còn dò lên tới đuôi 9 khi trang tra cứu báo lỗi). 12 ký tự đầu mã băm SHA-256 của code là `9a425681b026` (đổi CRLF thành LF trước khi băm).
+- Dự án tên **"So Job - Thong bao chat"** (trong script.google.com, mục Dự án của tôi), một tệp `Mã.gs`. Các bản trước:
+  - Phiên bản 39 (18/12 10:03): commit `9c7ceaf`, thêm dòng "Cont sắp hết hạn" vào tin nhắc 8 giờ sáng. Mã băm `545496bb33a7`.
+  - Phiên bản 38 (16/12 16:07): bản lô nhiều tờ khai `3deb6bf`. Mã băm `a85b41b7dbe1`.
 - Năm trigger hẹn giờ chạy code vừa lưu ("Phần đầu"): theoDoiToKhai, thuMoi, saoLuuDem, nhacViecSang (8 giờ sáng), nhacHen.
 - Trình duyệt tích hợp có thể bị đăng xuất Google; khi đó chủ sổ tự đăng nhập lại (trang accounts.google.com mở trong khung trình duyệt).
 
