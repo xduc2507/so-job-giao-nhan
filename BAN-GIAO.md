@@ -69,6 +69,7 @@ Chuông trên thanh trên mở **bảng Thông báo**, gồm Cần xử lý ngay
 | `99t-vung-bam.css` | Vùng bấm đủ lớn (44px trên điện thoại), viền khi đi bằng phím Tab |
 | `99u-kinh-sau.css` | **Liquid Glass "Kính sâu"** (17/12, chủ sổ chọn bản mẫu B): tấm kính nổi, đầu cột cao bằng nhau. File này được sinh ra, xem mục 5 |
 | `99v-viec-nho.css` | Nút Tạo lô giống lô này, Chép tin cho nhà xe, danh sách job thiếu NET trong Báo cáo (18/12, cả hai giao diện) |
+| `99w-tom-tat-lo.css` | Khung Tóm tắt lô ở đầu phiếu (18/12): kiểu hộp, nút chép, nút cam "chưa có …", nhãn tiền; bản ePort phẳng góc vuông; dải nút đáy phiếu điện thoại nằm trên thanh tab |
 
 **JS (`src/js/*.js`):** chia theo chức năng.
 
@@ -90,6 +91,7 @@ Chuông trên thanh trên mở **bảng Thông báo**, gồm Cần xử lý ngay
 | `72-so-ghi-loi.js` | Sổ ghi lỗi từ máy từng người |
 | `73-han-treo-bao-khach.js` | KTCN; hạn còn treo (nợ C/O, thuế bảo lãnh); tin báo khách |
 | `74-lo-giong-bao-xe.js` | (18/12) Tạo lô giống lô này; chép tin cho nhà xe; Báo cáo bấm số job thiếu NET / thiếu tiền debit ra danh sách; hỏi lại khi gửi tin có vẻ chứa mật khẩu, mã OTP, số CCCD (Chat chung và Trao đổi) |
+| `74t-tom-tat-lo.js` | (18/12) `sumBox(j)`: khung Tóm tắt lô ngay dưới thanh bước trong phiếu (khách, hạn gần nhất, tờ khai + luồng, B/L, cont / xe tải, xe, lấy hàng, tiền + debit). Chỉ hiện với lô đang làm, không hiện với việc vặt và lô đã xong; dùng chung nút chép `[data-copyv]` và nút mở ô thiếu `[data-lotneed]` của phần Lô hàng |
 | `75-boot.js` | Khởi chạy |
 
 **Các file khác:**

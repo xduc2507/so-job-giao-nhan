@@ -4444,6 +4444,44 @@ html body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet div.mrow{border-bott
   html.th-eport body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet div.mrow{flex-direction:row!important;flex-wrap:wrap!important;justify-content:flex-end!important;align-items:center!important;gap:8px!important;padding:12px 0 0!important}
   html.th-eport body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet div.mrow>button{width:auto!important;min-width:96px;min-height:32px!important}
 }
+/* Khung "Tóm tắt lô" ở đầu phiếu (18/12). Nhãn bên trái, giá trị bên phải, một cột; chữ dài thì xuống dòng, không cắt. */
+html body:not(#_a):not(#_g) #detail .ts-sum{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:6px 10px;margin:10px 0 6px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.82);border:1px solid rgba(0,0,0,.07);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+html body:not(#_a):not(#_g) #detail .ts-sum dt{margin:0;font-size:12px;font-weight:600;color:#5F6672;line-height:1.3}
+html body:not(#_a):not(#_g) #detail .ts-sum dd{margin:0;min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:14px;font-weight:600;color:#111827;line-height:1.35}
+html body:not(#_a):not(#_g) #detail .ts-sum .ts-t{min-width:0;overflow-wrap:anywhere}
+html body:not(#_a):not(#_g) #detail .ts-sum .ts-g{display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:100%}
+html body:not(#_a):not(#_g) #detail .ts-sum .ts-t small,html body:not(#_a):not(#_g) #detail .ts-sum .ts-s{font-size:12px;font-weight:500;color:#5F6672}
+html body:not(#_a):not(#_g) #detail .ts-sum .mono{font-weight:600}
+html body:not(#_a):not(#_g) #detail .ts-sum .cpb{position:relative!important;top:auto!important;right:auto!important;transform:none!important;flex:none;width:26px!important;height:26px!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:7px!important;background:rgba(10,95,199,.08)!important;color:#0A5FC7!important;box-shadow:none!important;opacity:1!important}
+html body:not(#_a):not(#_g) #detail .ts-sum .cpb .svi{width:14px;height:14px}
+html body:not(#_a):not(#_g) #detail .ts-sum .cpb.ok{background:rgba(30,142,62,.12);color:#1E8E3E}
+html body:not(#_a):not(#_g) #detail .ts-sum .lv-ln{font-size:12px;font-weight:700;padding:1px 9px}
+html body:not(#_a):not(#_g) #detail .ts-sum .due-l{margin:0;font-size:13px}
+/* nút "chưa có …": màu cam nhắc thiếu (giao diện kính tô mọi nút thành xanh nên phải giữ bằng !important) */
+html body:not(#_a):not(#_g) #detail .ts-sum .ts-miss{display:inline-flex!important;align-items:center;gap:5px;min-height:26px!important;height:auto!important;margin:0!important;padding:2px 9px!important;border:1px dashed #C77700!important;border-radius:8px!important;background:#FFF7E6!important;color:#7A4A00!important;font-size:12.5px!important;font-weight:600!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;cursor:pointer;width:auto!important}
+html body:not(#_a):not(#_g) #detail .ts-sum .ts-miss .svi{width:13px;height:13px;margin:0;color:#B26A00!important}
+html body:not(#_a):not(#_g) #detail .ts-sum .ts-miss:hover{background:#FFEFCC!important}
+html body:not(#_a):not(#_g) #detail .ts-chip{font-size:12px;font-weight:700;padding:1px 9px;border-radius:999px;background:#EEF0F3;color:#4B5563;white-space:nowrap}
+html body:not(#_a):not(#_g) #detail .ts-chip.wa{background:#FFF1CC;color:#734700}
+html body:not(#_a):not(#_g) #detail .ts-chip.ok{background:#DFF5E5;color:#146C2E}
+html body:not(#_a):not(#_g) #detail .ts-mt{color:#5F6672;font-weight:500;font-style:italic}
+/* điện thoại: nhãn hẹp hơn; nút chép / nút "chưa có" nhìn nhỏ nhưng vùng bấm đủ 44px */
+@media (max-width:780px){
+  html body:not(#_a):not(#_g) #detail .ts-sum{grid-template-columns:84px minmax(0,1fr);padding:10px 12px;gap:8px 10px}
+  html body:not(#_a):not(#_g) #detail .ts-sum .cpb{width:30px!important;height:30px!important}
+  html body:not(#_a):not(#_g) #detail .ts-sum .cpb::after,html body:not(#_a):not(#_g) #detail .ts-sum .ts-miss::after{content:"";position:absolute;inset:-7px}
+  html body:not(#_a):not(#_g) #detail .ts-sum .ts-miss{position:relative!important;min-height:30px!important}
+}
+/* ePort: hộp phẳng, góc vuông, màu navy */
+html.th-eport body:not(#_a):not(#_g) #detail .ts-sum{border-radius:4px;background:#F6F8FB;border:1px solid #D3DBE6;box-shadow:none}
+html.th-eport body:not(#_a):not(#_g) #detail .ts-sum dt{color:#4E5E73}
+html.th-eport body:not(#_a):not(#_g) #detail .ts-sum dd{color:#0B2545}
+html.th-eport body:not(#_a):not(#_g) #detail .ts-sum .cpb{border-radius:3px!important;background:#E4ECF6!important;color:#015198!important}
+html.th-eport body:not(#_a):not(#_g) #detail .ts-sum .ts-miss{border-radius:3px!important}
+html.th-eport body:not(#_a):not(#_g) #detail .ts-chip{border-radius:3px}
+/* Thanh tab trong phiếu (.dnav, z 7) và dải nút đáy (.det-bar, z 6) cùng dính: khi phần đầu phiếu dài (có khung tóm tắt),
+   thanh tab nằm ngay chỗ dải nút đáy và đè lên nó. Cho dải nút đáy luôn nằm trên. */
+html body:not(#_a):not(#_g) #detail .det-bar{z-index:8}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgf" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="b"/><feDisplacementMap in="SourceGraphic" in2="b" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -5463,6 +5501,7 @@ function renderDetail(force){
     <div class="l1"><button class="back" data-act="close">← ${S.view==="team"?"Chat chung":S.view==="today"?"Hôm nay":S.view==="archive"?"Lưu trữ":"Quy trình"}</button>${isArch(j)?`<span class="pill archpill" title="Mở lại: chuyển lô về một bước đang làm">${svi("arch")}Đã lưu trữ</span>`:""}<span class="acts">${isOpen(j.status)?`<span class="sjg-slot sjg-root" data-sjg="dgo"></span><button class="primary go" data-act="stpop" aria-haspopup="true" aria-expanded="false" aria-controls="stpop">Chuyển tiếp ▾</button>`:`<button class="sm" data-st="${esc(STAGES[0])}">Mở lại</button>`}</span></div>
     <div class="l2"><span class="mono jcode">${esc(j.code)}${j.example?' <span class="ex">VÍ DỤ</span>':""}</span>${asgSel(j)}<span class="sjg-slot sjg-root" data-sjg="dacts"></span><button class="ghost sm" data-act="remind" title="Hẹn giờ nhắc lô này lên điện thoại">${svi("alarm")}Nhắc tôi</button><button class="ghost sm" data-act="custMsg" title="Chép sẵn tin báo khách theo mốc (truyền tờ khai, thông quan, giao hàng) để dán Zalo">${svi("send")}Báo khách</button><button class="ghost sm urg${j.priority==="Gấp"?" on":""}" data-act="urgent" title="Bật / tắt job gấp">${svi("zap")}Gấp</button>${spaceOn()&&isMine(j)?`<button class="ghost sm shr" data-act="share" title="Đưa job này sang Sổ chung: nhân viên thấy và làm cùng">→ Chuyển sang Sổ chung</button>`:""}</div>
     <div class="d-prog">${stepBar(j)}${msRow(j,true)}</div>
+    ${sumBox(j)}
     ${remList(j)}
     <div id="stpop" class="stpop" hidden role="dialog" aria-label="Chọn bước"><div class="stp-h">${nextStage(j)&&isOpen(j.status)?`<button class="primary go stp-next" data-st="${esc(nextStage(j))}">→ Sang bước tiếp: ${esc(nextStage(j))}</button>`:""}<span class="muted">hoặc chọn bước khác</span></div><div id="stagebar">${stagesHtml(j)}</div></div>
     ${lateBox(j)}${tkSugHtml(j)}
@@ -8916,7 +8955,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-18a";
+const APP_VER="2026-12-18b";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)
@@ -10395,6 +10434,57 @@ const secretLike=t=>SECRET_RE.some(r=>r.test(String(t||"")));
 async function secretOk(text,where){if(!secretLike(text))return true;
   return !!(await ask({title:"Tin này có vẻ chứa mật khẩu hoặc mã bí mật",ok:"Vẫn gửi",danger:true,
     text:`${where} lưu lâu dài và ${where==="Chat chung"?"cả phòng":"mọi người xem lô"} đều đọc được. Mật khẩu, mã OTP, số CCCD nên nói trực tiếp hoặc nhắn riêng. Vẫn gửi?`}))}
+/* ---------- Khung "Tóm tắt lô" ở đầu phiếu (18/12, chủ sổ chọn hướng A) ----------
+   Mở phiếu là thấy ngay, không phải cuộn xuống dưới khung Trao đổi:
+   khách, hạn gần nhất, tờ khai + luồng, B/L, cont, xe, lấy hàng, tiền.
+   Chỉ để đọc. Số hay dùng có nút chép (dùng chung [data-copyv] của phần Lô hàng).
+   Ô mà bước đang làm cần nhưng còn trống thì hiện nút "chưa có …";
+   bấm là mở phần Lô hàng và đưa con trỏ tới đúng ô đó (dùng chung [data-lotneed]). */
+function sumBox(j){try{return sumBoxIn(j)}catch(e){console.warn("Tóm tắt lô:",e);return ""}}
+function sumBoxIn(j){
+  if(!j||j.kind==="vv"||!isOpen(j.status))return "";
+  const sv=svcOf(j),hq=sv!=="VC",vc=sv!=="HQ",truck=isTruck(j),xk=j.type==="Khai HQ xuất";
+  const need=new Set(needF(j).map(x=>x[0])),rows=[];
+  const miss=(f,t)=>need.has(f)?`<button type="button" class="ts-miss" data-lotneed="${f}" title="Bấm để điền">${svi("warn")}${esc(t)}</button>`:"";
+  const cp=(v,l)=>v?`<button type="button" class="cpb" data-copyv="${esc(v)}" aria-label="Chép ${esc(l)}" title="Chép ${esc(l)}">${svi("copy")}</button>`:"";
+  const tx=h=>`<span class="ts-t">${h}</span>`;
+  const tc=(h,v,l)=>`<span class="ts-g">${tx(h)}${cp(v,l)}</span>`; /* chữ + nút chép dính nhau: chữ dài thì tự xuống dòng, nút chép vẫn ở cạnh */
+  const row=(l,h)=>{if(h)rows.push(`<dt>${l}</dt><dd>${h}</dd>`)};
+  const dm=s=>dmy(s).slice(0,5);
+
+  const co=String(j.company||j.custName||"").trim();
+  row("Khách",co?tx(esc(co)):"");
+
+  const dn=dueNext(j);
+  row("Hạn gần nhất",dn?`<span class="due-l ${dn.cls}">${svi("alarm")}${esc((dn.k==="ktcn"?dn.text.replace(/:.*$/,""):dn.text).replace(/\/\d{2}\)$/,")"))}</span>${dn.fee?`<small class="ts-s">ước ${esc(feeShort(dn.fee))} phí lưu</small>`:""}`
+    :miss(xk?"cutoff":"lfd",xk?"chưa có cut-off":"chưa có hạn lưu bãi"));
+
+  if(hq){const L=lnShow(j),n=tkX(j).length;
+    row("Tờ khai",j.tkNo?tc(`<span class="mono">${esc(j.tkNo)}</span>${n?` <small>+${n} tờ</small>`:""}`,j.tkNo,"số tờ khai")
+      +(L?`<span class="lv-ln ln-${{Xanh:"g",Vàng:"y",Đỏ:"r"}[L]||"0"}">Luồng ${esc(String(L).toLowerCase())}</span>`:miss("lane","chưa có luồng"))
+      :miss("tkNo","chưa có số tờ khai"))}
+  row(xk?"Booking":"B/L",j.bl?tc(`<span class="mono">${esc(j.bl)}</span>`,j.bl,xk?"số booking":"số B/L"):hq?miss("bl",xk?"chưa có số booking":"chưa có số B/L"):"");
+
+  if(truck)row("Xe tải",j.cont?tx(esc(j.cont)):"");
+  else{const P=cnGet(j),ns=P.nums.filter(Boolean);
+    row("Cont",ns.length?tc(`${P.size?`<span class="mono">${esc(P.size)}</span> · `:""}${ns.map(esc).join(", ")}`,ns.join(", "),"số cont")
+      :(P.size?tx(`<span class="mono">${esc(P.size)}</span>`):"")+miss("cont","chưa có số cont"))}
+
+  if(vc){const xe=[j.carrier,j.truck].filter(Boolean).map(esc).join(" · ");
+    row("Xe",(xe?tx(xe):"")+(miss("carrier","chưa có nhà xe")||miss("truck","chưa có biển số")));
+    const pk=xeWhen(j.pickAt),rt=j.pol||j.pod?`${esc(j.pol||"?")} → ${esc(j.pod||"?")}`:"";
+    row("Lấy hàng",(pk||rt?tx([esc(pk),rt].filter(Boolean).join(" · ")):"")+(miss("pickAt","chưa có giờ lấy")||miss("pol","chưa có nơi lấy")||miss("pod","chưa có nơi giao")))}
+
+  const t=totals(j),ct=chTotals(j),vat=vatRate(j);
+  const money=[...new Set(Object.keys(t).concat(Object.keys(ct)))].map(c=>{const fee=t[c]||0,g=(fee?grandOf(fee,vat,c):0)+(ct[c]||0);return g?fmt(g,c)+(c==="VND"?" đ":" "+c):""}).filter(Boolean).join(" + ");
+  const gom=[Object.values(t).some(v=>v>0)&&"VAT "+vat+"%",Object.values(ct).some(v=>v>0)&&"chi hộ"].filter(Boolean);
+  const late=stIdx(j.status)>=stIdx("Bảng kê / debit");
+  const db=!dbOn(j)?"":j.paidDate?`<span class="ts-chip ok">Đã thu ${esc(dm(j.paidDate))}</span>`
+    :j.debitDate?`<span class="ts-chip wa">Debit gửi ${esc(dm(j.debitDate))} · chờ thu</span>`:late?`<span class="ts-chip wa">Chưa gửi debit</span>`:"";
+  row("Tiền",(money?tx(`Báo ${esc(money)}${gom.length?` <small>gồm ${gom.join(", ")}</small>`:""}`):`<span class="ts-mt">chưa báo giá</span>`)+db);
+
+  if(rows.length<2)return "";
+  return `<dl class="ts-sum" aria-label="Tóm tắt lô">${rows.join("")}</dl>`}
 /* ---------- boot ---------- */
 const OLDST={"Chờ thu tiền":"Nhập Ksmart","Mới":"Mới nhận","Huỷ":DONE,"Đã thu":DONE,"Chờ thông quan":"Đã truyền tờ khai","Chờ trả rỗng":"Bảng kê / debit",[FAIL]:DONE}; // 2026-11-25: đổi/bỏ bước
 function fixJob(j){
