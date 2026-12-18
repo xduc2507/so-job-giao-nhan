@@ -26,3 +26,9 @@ html body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet div.mrow{border-bott
   html.th-eport body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet div.mrow{flex-direction:row!important;flex-wrap:wrap!important;justify-content:flex-end!important;align-items:center!important;gap:8px!important;padding:12px 0 0!important}
   html.th-eport body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet div.mrow>button{width:auto!important;min-width:96px;min-height:32px!important}
 }
+/* Cài đặt → App trên máy này (18/12): dòng "Đã cài" màu xanh lá có dấu tích */
+html body:not(#_a) .sj-app .ca-ok{display:flex;align-items:flex-start;gap:6px;margin:0;color:#146C2E;font-weight:600}
+html body:not(#_a) .sj-app .ca-ok>span{min-width:0}
+html body:not(#_a) .sj-app .ca-ok .svi{width:16px;height:16px;flex:none;margin-top:2px}
+html body:not(#_a) .sj-app .ca-n{margin:8px 0 0}
+@media (min-width:781px){html body:not(#_a):not(#_g) .sj-app [data-caiapp]{min-height:34px;padding-left:16px;padding-right:16px}}

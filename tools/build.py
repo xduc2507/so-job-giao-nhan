@@ -244,7 +244,36 @@ def sha10(p):
         return hashlib.sha1(f.read()).hexdigest()[:10]
 
 
+def head_tags(html):
+    """Tách các dòng chỉ gồm thẻ <title>, <meta>, <link> nằm trước <header class="top"> (ngoài khối <script>, <style>)
+    để đặt vào <head>. Chrome / Edge chỉ đọc khai báo app (manifest), biểu tượng, màu thanh trên khi chúng nằm trong
+    <head>; trước 18/12 chúng nằm ở thân trang nên trình duyệt không nhận ra trang là app cài được."""
+    cut = html.find('<header class="top">')
+    if cut <= 0:
+        return html, []
+    keep, tags, blk = [], [], None
+    for ln in html[:cut].split("\n"):
+        s = ln.strip()
+        if blk:
+            keep.append(ln)
+            if "</" + blk + ">" in ln:
+                blk = None
+            continue
+        m = re.match(r"<(script|style)\b", s)
+        if m:
+            keep.append(ln)
+            if "</" + m.group(1) + ">" not in ln:
+                blk = m.group(1)
+            continue
+        if s and re.fullmatch(r"(?:<(?:title>[^<]*</title|meta\b[^>]*|link\b[^>]*)>\s*)+", s):
+            tags.append(s)
+            continue
+        keep.append(ln)
+    return "\n".join(keep) + html[cut:], tags
+
+
 def page(html):
+    html, tags = head_tags(html)
     shim = '<script src="static-shim.js?v=' + sha10(os.path.join(ROOT, "static-shim.js")) + '"></script>\n'
     fc = os.path.join(ROOT, "firebase-config.js")
     if os.path.isfile(fc):
@@ -256,6 +285,7 @@ def page(html):
             '<meta name="referrer" content="same-origin">'
             '<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}'
             'body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>'
+            + "".join(tags) +
             '</head><body>' + html + '</body></html>')
 
 

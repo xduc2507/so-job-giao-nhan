@@ -92,6 +92,7 @@ Chuông trên thanh trên mở **bảng Thông báo**, gồm Cần xử lý ngay
 | `73-han-treo-bao-khach.js` | KTCN; hạn còn treo (nợ C/O, thuế bảo lãnh); tin báo khách |
 | `74-lo-giong-bao-xe.js` | (18/12) Tạo lô giống lô này; chép tin cho nhà xe; Báo cáo bấm số job thiếu NET / thiếu tiền debit ra danh sách; hỏi lại khi gửi tin có vẻ chứa mật khẩu, mã OTP, số CCCD (Chat chung và Trao đổi) |
 | `74t-tom-tat-lo.js` | (18/12) `sumBox(j)`: khung Tóm tắt lô ngay dưới thanh bước trong phiếu (khách, hạn gần nhất, tờ khai + luồng, B/L, cont / xe tải, xe, lấy hàng, tiền + debit). Chỉ hiện với lô đang làm, không hiện với việc vặt và lô đã xong; dùng chung nút chép `[data-copyv]` và nút mở ô thiếu `[data-lotneed]` của phần Lô hàng |
+| `74c-cai-app.js` | (18/12) Cài đặt → **App trên máy này**: giữ sự kiện `beforeinstallprompt` (không chặn gợi ý cài của trình duyệt), nút "Cài app vào máy tính / điện thoại"; báo "Đang mở bằng app đã cài" khi chạy dạng app; iPhone chưa thêm vào màn hình chính thì hướng dẫn. Mục do `static-shim.js` vẽ qua `window.sojobAppOn` / `window.sojobApp` |
 | `75-boot.js` | Khởi chạy |
 
 **Các file khác:**
@@ -285,8 +286,10 @@ App có **hai giao diện**, chọn ở **Cài đặt → Giao diện**.
 
 **Bản đang chạy:**
 - Code ở `tools/thong-bao-chat.gs`.
-- Bản ghi nhận cuối là **Phiên bản 37**, ngày 13/12. 12 ký tự đầu mã băm SHA-256 của code là `167d48aceb67` (đổi CRLF thành LF trước khi băm).
-- **Chưa chắc:** commit `3deb6bf` ngày 16/12 (lô nhiều tờ khai) có sửa `.gs`, nhưng không có ghi nhận đã triển khai phiên bản mới. Việc đầu tiên khi đụng tới máy chủ là so mã băm code đang chạy với file trong repo.
+- Bản đang chạy là **Phiên bản 39**, triển khai lúc 10:03 ngày 18/12/2026 (commit `9c7ceaf`, thêm dòng "Cont sắp hết hạn" vào tin nhắc 8 giờ sáng). 12 ký tự đầu mã băm SHA-256 của code là `545496bb33a7` (đổi CRLF thành LF trước khi băm).
+- Dự án tên **"So Job - Thong bao chat"** (trong script.google.com, mục Dự án của tôi), một tệp `Mã.gs`. Phiên bản 38 (16/12 16:07) là bản lô nhiều tờ khai `3deb6bf`, mã băm `a85b41b7dbe1`.
+- Năm trigger hẹn giờ chạy code vừa lưu ("Phần đầu"): theoDoiToKhai, thuMoi, saoLuuDem, nhacViecSang (8 giờ sáng), nhacHen.
+- Trình duyệt tích hợp có thể bị đăng xuất Google; khi đó chủ sổ tự đăng nhập lại (trang accounts.google.com mở trong khung trình duyệt).
 
 **Lưu code chưa làm web app đổi:**
 - Hàm `doPost` (`/exec`) chạy theo phiên bản đã triển khai.
@@ -373,6 +376,8 @@ Chỉ nhắc khi chủ sổ hỏi "làm gì tiếp".
 - `tools/minjs.mjs` phải gom đủ dữ liệu rồi mới đổi sang chữ. Trước 18/12 nó đổi từng khúc, nên chữ có dấu nằm ở chỗ nối bị vỡ thành ký tự lạ (ví dụ "Vẫn g��i"). `build.py` nay tự dừng nếu bản thu nhỏ có ký tự vỡ.
 
 ---
+
+- **Thẻ đầu trang phải nằm trong `<head>`** (sửa 18/12). `tools/build.py` bọc trang bằng `<head>` riêng; trước đây các dòng `<title>`, `<meta>`, `<link>` ở đầu `src/so-job.html` rơi xuống thân trang, nên Chrome / Edge không thấy khai báo app (manifest) và biểu tượng: trang **không cài thành app được** (CDP `Page.getInstallabilityErrors` báo `no-manifest`). Nay hàm `head_tags()` dời các dòng chỉ gồm những thẻ này (trước `<header class="top">`, ngoài khối `<script>` / `<style>`) vào `<head>`. Thêm thẻ đầu trang mới thì viết mỗi thẻ một dòng riêng ở đầu file. Kiểm tra cài được: Playwright `launchPersistentContext` (không dùng ẩn danh), `Page.getInstallabilityErrors` phải rỗng.
 
 ## 9. Cách bắt đầu cho AI mới
 
