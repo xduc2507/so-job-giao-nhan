@@ -20,7 +20,7 @@ function tdBoardStrip(inBar){if(!S.loaded)return "";const L=tdBoardSets(),nTk=ca
   if(S.kbTd&&!L.some(x=>x[0]===S.kbTd))S.kbTd="";
   return `<${inBar?"span":"div"} class="tdb${inBar?" tdb-in":""}" role="group" aria-label="Hôm nay"><span class="tdb-l">${svi("sun")}Hôm nay${team()&&!bdAll()?" <small>của tôi</small>":""}</span><span class="sjg-slot sjg-root" data-sjg="tdb" data-keep></span>${L.map(([k,t,s,ic,tt])=>{const n=typeof s==="number"?s:s.size;
     return `<button type="button" class="ghost tdb-c k-${k}${S.kbTd===k?" on":""}${n?"":" zero"}" data-kbtd="${k}" aria-pressed="${S.kbTd===k}" title="${t}: ${n} · ${tt}">${svi(ic)}<span class="tdb-t1">${t}</span><span class="tdb-t0">${TDB_SH[k]||t}</span><b>${n}</b></button>`}).join("")}${S.kbTd?`<button type="button" class="ghost tdb-x" data-kbtd="" aria-label="Bỏ lọc" title="Bỏ lọc">✕</button>`:""}
-    <span class="tdb-sp"></span><button type="button" class="ghost tdb-t" data-tdgo="cal">${svi("cal")}Lịch</button><button type="button" class="ghost tdb-t" data-tdgo="tk">${svi("tk")}Tờ khai${nTk?` <b>${nTk}</b>`:""}</button></${inBar?"span":"div"}>`}
+    <span class="tdb-sp"></span>${xlStripBtn()}<button type="button" class="ghost tdb-t" data-tdgo="cal">${svi("cal")}Lịch</button><button type="button" class="ghost tdb-t" data-tdgo="tk">${svi("tk")}Tờ khai${nTk?` <b>${nTk}</b>`:""}</button></${inBar?"span":"div"}>`}
 function tdBoardApply(el){el.classList.toggle("tdb-on",!!S.kbTd);if(!S.kbTd)return;
   const f=tdBoardSets().find(x=>x[0]===S.kbTd),s=f&&typeof f[2]!=="number"?f[2]:new Set();
   el.querySelectorAll(".kb .kc[data-drag]").forEach(c=>c.classList.toggle("td-hi",s.has(c.dataset.drag)));
@@ -29,7 +29,7 @@ function tdBoardApply(el){el.classList.toggle("tdb-on",!!S.kbTd);if(!S.kbTd)retu
   pg.forEach((b,i)=>b.classList.toggle("td-has",!!(cols[i]&&cols[i].querySelector(".kc.td-hi"))));
   if(S.kbTdJump){S.kbTdJump=false;const i=cols.findIndex(c=>c.querySelector(".kc.td-hi"));if(i>=0)requestAnimationFrame(()=>{if(pg[i]&&pg[i].offsetWidth)pg[i].click();else{const c=cols[i].querySelector(".kc.td-hi");c&&c.scrollIntoView({block:"nearest",inline:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}})}}
 document.addEventListener("click",e=>{if(S.view!=="board")return;
-  const g=e.target.closest("[data-tdgo]");if(g){e.stopImmediatePropagation();S.view="today";S.tdMode="lich";S.calV=g.dataset.tdgo==="tk"?"tk":S.calV==="tk"?"tuan":S.calV;renderMain();return}
+  const g=e.target.closest("[data-tdgo]");if(g&&g.dataset.tdgo!=="xl"){e.stopImmediatePropagation();S.view="today";S.tdMode="lich";S.calV=g.dataset.tdgo==="tk"?"tk":S.calV==="tk"?"tuan":S.calV;renderMain();return}
   const b=e.target.closest("[data-kbtd]");if(!b)return;e.stopImmediatePropagation();
   const k=b.dataset.kbtd;if(k==="treo"){S.view="today";S.tdMode="lich";if(S.calV==="tk")S.calV="tuan";renderMain();return}if(k==="vv"){const t=document.querySelector('.tabs button[data-view="vv"]');if(t)t.click();return}
   S.kbTd=S.kbTd===k?"":k;S.kbTdJump=!!S.kbTd;renderMain()},true);

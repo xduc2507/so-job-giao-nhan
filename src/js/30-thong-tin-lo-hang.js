@@ -122,8 +122,10 @@ let XLlib=null;
 const loadXL=()=>XLlib||(XLlib=new Promise((res,rej)=>{if(window.ExcelJS)return res(window.ExcelJS);const sc=document.createElement("script");
   sc.src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js";sc.onload=()=>res(window.ExcelJS);sc.onerror=()=>{XLlib=null;rej(new Error("Không tải được bộ đọc Excel. Kiểm tra mạng."))};document.head.appendChild(sc)}));
 const noAcc=x=>String(x||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase().replace(/\s+/g," ").trim();
-const XCOLS=[["date","ngay","NGÀY",12],["company","cong ty","CÔNG TY",44],["mst","ma so thue","MÃ SỐ THUẾ",16],["tkNo","so to khai","SỐ TỜ KHAI",16],["fwd","cty","CTY",9],
-  ["kind","loai hang","LOẠI HÀNG",10],["qty","so luong","SỐ LƯỢNG",9],["thu","thu","THU",12],["chi","chi","CHI",11],["hqOfficer","hq","HQ",10],["state","tinh trang","TÌNH TRẠNG",11],["doer","thuc hien","THỰC HIỆN",13],["monthly","chung thang","CHUNG THÁNG",13],["note","ghi chu","GHI CHÚ",24]];
+/* cột file Excel tờ khai của chủ sổ: [ô trong job, tên cột (bỏ dấu, chữ thường; nhận mọi tên trong danh sách), tiêu đề khi xuất, độ rộng].
+   File 2026 ghi FWD (file cũ ghi CTY), có thêm CHI THÊM; CHUNG THÁNG chỉ có ở file cũ. */
+const XCOLS=[["date",["ngay"],"NGÀY",12],["company",["cong ty"],"CÔNG TY",44],["mst",["ma so thue","mst"],"MÃ SỐ THUẾ",16],["tkNo",["so to khai"],"SỐ TỜ KHAI",16],["fwd",["fwd","cty"],"FWD",9],
+  ["kind",["loai hang"],"LOẠI HÀNG",10],["qty",["so luong"],"SỐ LƯỢNG",9],["thu",["thu"],"THU",12],["chi",["chi"],"CHI",11],["hqOfficer",["hq"],"HQ",10],["state",["tinh trang"],"TÌNH TRẠNG",11],["doer",["thuc hien"],"THỰC HIỆN",13],["chiThem",["chi them"],"CHI THÊM",11],["monthly",["chung thang"],"CHUNG THÁNG",13],["note",["ghi chu"],"GHI CHÚ",24]];
 const KIND2MODE={AIR:"Air",LCL:"Sea LCL",FCL:"Sea FCL",CPN:"Express"};
 const LANE_RGB={Đỏ:"FFFF0000",Vàng:"FFFFFF00",Xanh:"FF00B050"};
 function cellVal(c){let v=c&&c.value;if(v&&typeof v==="object"&&!(v instanceof Date)){if(v.result!==undefined)v=v.result;else if(v.richText)v=v.richText.map(r=>r.text).join("");else if(v.text!==undefined)v=v.text}return v}
@@ -132,54 +134,14 @@ function laneOf(c){const a=c&&c.fill&&c.fill.fgColor&&c.fill.fgColor.argb;if(!a|
 function xlDate(v){if(v instanceof Date)return `${v.getUTCFullYear()}-${String(v.getUTCMonth()+1).padStart(2,"0")}-${String(v.getUTCDate()).padStart(2,"0")}`;
   const m=/(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/.exec(String(v||""));if(!m)return "";const y=m[3].length===2?"20"+m[3]:m[3];return `${y}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`}
 const xlNum=v=>typeof v==="number"?v:num(String(v||"").replace(/[.,\s]/g,""));
-function codeFor(d){const p=`R${d.slice(2,4)}${d.slice(5,7)}${d.slice(8,10)}`;const n=S.all.filter(j=>(j.code||"").startsWith(p+"-")).length+1;return `${p}-${pad(n)}`}
-async function xlImport(){
+function codeFor(d){const p=`R${d.slice(2,4)}${d.slice(5,7)}${d.slice(8,10)}`,re=new RegExp("^"+p+"-(\\d+)$");let n=0;S.all.forEach(j=>{const m=re.exec(String(j.code||""));if(m)n=Math.max(n,+m[1])});return `${p}-${pad(n+1)}`} // số lớn nhất + 1 (đếm số lô dễ trùng mã khi có lô đã xoá)
+/* Nhập từ file Excel trên máy: chọn file rồi dùng chung hộp xem trước với nút Excel OneDrive (31-excel-onedrive.js) */
+function xlImport(){
   if(!mineOn()){toast("Nhập Excel chỉ dùng trong Việc riêng.");return}
   const fi=document.createElement("input");fi.type="file";fi.accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
-  fi.onchange=async()=>{const f=fi.files[0];if(!f)return;
-    const m=aiModal("Nhập từ Excel – "+f.name);m.busy("Đang đọc file…");
-    try{
-      const X=await loadXL(),wb=new X.Workbook();await wb.xlsx.load(await f.arrayBuffer());
-      const cands=[];
-      for(const sh of wb.worksheets){for(let r=1;r<=Math.min(15,sh.rowCount);r++){const map={};sh.getRow(r).eachCell((c,ci)=>{const t=noAcc(cellVal(c));XCOLS.forEach(([k,key])=>{if(t===key&&!map[k])map[k]=ci})});
-        if(map.tkNo&&map.company){cands.push({ws:sh,hr:r,cols:map});break}}}
-      if(!cands.length)throw new Error("Không thấy sheet nào có cột “SỐ TỜ KHAI” và “CÔNG TY”.");
-      const show=ci=>{const {ws,hr,cols}=cands[ci];
-      const rows=[];
-      for(let r=hr+1;r<=ws.rowCount;r++){const row=ws.getRow(r),g=k=>cols[k]?cellVal(row.getCell(cols[k])):"";
-        const tkS=String(g("tkNo")??""),tk=(tkS.match(/\d{11,12}/)||[tkS.replace(/\D/g,"")])[0]; // ô có nhiều số (lô nhiều tờ khai): lấy tờ chínhconst company=String(g("company")||"").trim();if(!tk&&!company)continue;
-        rows.push({r,tk,company,date:xlDate(g("date")),mst:(v=>typeof v==="number"?String(v).padStart(v>=1e9?10:10,"0"):String(v||"").trim())(g("mst")),note:String(g("note")||"").trim(),fwd:String(g("fwd")||"").trim(),kind:String(g("kind")||"").trim().toUpperCase(),
-          qty:String(g("qty")??"").trim(),thu:xlNum(g("thu")),chi:xlNum(g("chi")),hqOfficer:String(g("hqOfficer")||"").trim(),state:noAcc(g("state")),stateRaw:String(g("state")||"").trim(),
-          doer:String(g("doer")||"").trim(),monthly:String(g("monthly")||"").trim(),lane:cols.tkNo?laneOf(row.getCell(cols.tkNo)):""})}
-      const mine=S.all.filter(isMine),byTk=new Map(mine.flatMap(j=>tkAllNos(j).map(n=>[tkDig(n),j])));
-      rows.forEach(x=>{x.old=x.tk&&byTk.get(x.tk)||null;x.skip=!x.tk});
-      const nNew=rows.filter(x=>!x.skip&&!x.old).length,nUpd=rows.filter(x=>x.old).length,nSkip=rows.filter(x=>x.skip).length;
-      const dot=l=>l?`<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#${LANE_RGB[l].slice(2)};border:1px solid #999"></span> ${l}`:"";
-      m.body.innerHTML=`${cands.length>1?`<label class="fld" style="max-width:320px"><span>Sheet</span><select id="xlSheet">${cands.map((c,i)=>`<option value="${i}" ${i===ci?"selected":""}>${esc(c.ws.name)}</option>`).join("")}</select></label>`:""}<p>Sheet “${esc(ws.name)}”: <b>${nNew}</b> job mới · <b>${nUpd}</b> job cập nhật (trùng số tờ khai)${nSkip?` · ${nSkip} dòng bỏ qua (thiếu số tờ khai)`:""}.</p>
-        <label class="fld" style="max-width:320px"><span>Dòng “TQ” đưa vào bước</span><select id="xlTq"><option>Nhập Ksmart</option><option>Hoàn thành</option></select></label>
-        <div style="max-height:46vh;overflow:auto;margin-top:8px"><table class="lf-t"><tr><td></td><td><b>Ngày</b></td><td><b>Công ty</b></td><td><b>Số TK</b></td><td><b>Luồng</b></td><td><b>Thu</b></td><td><b>TT</b></td></tr>
-        ${rows.slice(0,300).map(x=>`<tr style="${x.skip?"opacity:.45":""}"><td>${x.skip?"Bỏ":x.old?"Cập nhật":"Mới"}</td><td>${esc(x.date?dmy(x.date):"")}</td><td>${esc(x.company.slice(0,40))}</td><td class="mono">${esc(x.tk)}</td><td>${dot(x.lane)}</td><td class="mono">${x.thu?fmt(x.thu,"VND"):""}</td><td>${esc(x.stateRaw)}</td></tr>`).join("")}</table></div>`;
-      const sel=m.body.querySelector("#xlSheet");if(sel)sel.onchange=()=>show(+sel.value);
-      m.setActs([{label:`Nhập ${nNew+nUpd} dòng`,primary:true,fn:async b=>{
-        const tqStage=m.body.querySelector("#xlTq").value;b.disabled=true;let done=0;S.bulk=true;
-        try{for(const x of rows){if(x.skip)continue;
-          const huy=/^huy/.test(x.state),stage=huy?DONE:/chua|^bq/.test(x.state)?"Đã truyền tờ khai":/^tq/.test(x.state)?tqStage:"Đang khai báo";
-          const d=x.date||TODAY(),at=new Date(d+"T08:00:00").getTime();
-          const fields={summary:x.note,failReason:huy?"Huỷ tờ khai":"",company:x.company,mst:x.mst,fwd:x.fwd,kind:x.kind,mode:KIND2MODE[x.kind]||"",qty:x.qty,hqOfficer:x.hqOfficer,doer:x.doer,monthly:x.monthly,tkDate:x.date};
-          if(x.lane)fields.lane=x.lane;
-          if(x.old){const j=x.old;Object.entries(fields).forEach(([k,v])=>{if(v)j[k]=v});if(x.thu)j.debitAmount=x.thu;if(x.chi)j.cost=x.chi;
-            if(j.status!==stage&&stIdx(stage)>stIdx(j.status))setStatus(j,stage,"auto","Cập nhật từ Excel");else{logH(j,{kind:"note",note:"Cập nhật từ Excel"});queueSave(j)}}
-          else await createJob(Object.assign(fields,{title:`${x.kind?x.kind+" · ":""}${x.company}`.slice(0,90),tkNo:x.tk,debitAmount:x.thu,debitCurrency:"VND",cost:x.chi,
-            service:"HQ",type:x.tk.startsWith("3")?"Khai HQ xuất":"Khai HQ nhập",status:stage,code:codeFor(d),createdAt:at,stageAt:/chua/.test(x.state)?at:Date.now(),source:"Excel",tasks:[]}));
-          if(++done%20===0)b.textContent=`Đang nhập ${done}/${nNew+nUpd}…`}}
-        finally{S.bulk=false}
-        b.textContent="Đang lưu…";await Promise.all(S.bulkP||[]);S.bulkP=[];const err=S.bulkErr||0;S.bulkErr=0;if(err)toast(`${err} job chưa lưu được, thử nhập lại file.`);
-        S.sel=null;renderAll(true);b.textContent=`Đã nhập ${done} dòng`;toast(`Đã nhập ${done} dòng vào Việc riêng.`)}}]);
-      };
-      show(0);
-    }catch(e){m.fail({code:"x",message:e.message||String(e)})}
-  };fi.click();
+  fi.onchange=()=>{const f=fi.files[0];if(f)xlOpen({file:f})};fi.click();
 }
+
 async function xlExport(){
   if(!mineOn()){toast("Xuất Excel chỉ dùng trong Việc riêng.");return}
   const ym=TODAY().slice(0,7);
@@ -190,18 +152,20 @@ async function xlExport(){
   if(!list.length){toast("Không có job nào trong khoảng ngày này.");return}
   try{
     const X=await loadXL(),wb=new X.Workbook(),ws=wb.addWorksheet("Việc riêng",{views:[{state:"frozen",ySplit:1}]});
-    ws.columns=XCOLS.map(([k,,h,w])=>({header:h,key:k,width:w}));
+    const XC=XCOLS.filter(c=>c[0]!=="monthly"||list.some(j=>j.monthly)),XL_=k=>String.fromCharCode(65+XC.findIndex(c=>c[0]===k)); // CHUNG THÁNG chỉ còn ở file cũ
+    ws.columns=XC.map(([k,,h,w])=>({header:h,key:k,width:w}));
     const hd=ws.getRow(1);hd.font={bold:true,color:{argb:"FFFFFFFF"}};hd.alignment={horizontal:"center",vertical:"middle"};hd.height=22;
     hd.eachCell(c=>{c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF1F6E43"}};c.border={bottom:{style:"thin"}}});
     list.forEach(j=>{const d=jobDate(j);const tq=!isOpen(j.status)||stIdx(j.status)>stIdx("Kiểm hóa");
       const r=ws.addRow({date:new Date(d+"T00:00:00Z"),company:j.company||j.title,mst:j.mst||"",tkNo:tkAllNos(j).join(", ")+(tkX(j).length?` (${tkX(j).length+1} TK)`:""),fwd:j.fwd||"",kind:j.kind||Object.keys(KIND2MODE).find(k=>KIND2MODE[k]===j.mode)||"",
-        qty:j.qty?(isNaN(+j.qty)?j.qty:+j.qty):"",thu:num(j.debitAmount)||0,chi:num(j.cost)||0,hqOfficer:j.hqOfficer||"",state:j.status===FAIL||j.failReason==="Huỷ tờ khai"?"HỦY":tq?"TQ":"Chưa TQ",doer:j.doer||"",monthly:j.monthly||"",note:j.summary||""});
-      r.getCell("date").numFmt="dd/mm/yyyy";r.getCell("thu").numFmt="#,##0";r.getCell("chi").numFmt="#,##0";
+        qty:j.qty?(isNaN(+j.qty)?j.qty:+j.qty):"",thu:num(j.debitAmount)||0,chi:Math.max(0,num(j.cost)-num(j.costX))||0,chiThem:num(j.costX)||"",hqOfficer:j.hqOfficer||"",state:j.status===FAIL||j.failReason==="Huỷ tờ khai"?"HỦY":tq?"TQ":"Chưa TQ",doer:j.doer||"",monthly:j.monthly||"",note:j.summary||""});
+      r.getCell("date").numFmt="dd/mm/yyyy";r.getCell("thu").numFmt="#,##0";r.getCell("chi").numFmt="#,##0";r.getCell("chiThem").numFmt="#,##0";
       r.getCell("tkNo").alignment={horizontal:"center"};r.getCell("state").alignment={horizontal:"center"};r.getCell("doer").alignment={horizontal:"center"};
       if(LANE_RGB[lnShow(j)])r.getCell("tkNo").fill={type:"pattern",pattern:"solid",fgColor:{argb:LANE_RGB[lnShow(j)]}}});
-    const last=ws.rowCount;ws.autoFilter={from:"A1",to:{row:last,column:XCOLS.length}};
-    const t=ws.addRow({company:`TỔNG (${list.length} tờ khai) · LÃI = THU − CHI`,thu:{formula:`SUM(H2:H${last})`},chi:{formula:`SUM(I2:I${last})`},hqOfficer:{formula:`H${last+1}-I${last+1}`}});
-    t.font={bold:true};["thu","chi","hqOfficer"].forEach(k=>t.getCell(k).numFmt="#,##0");
+    const last=ws.rowCount;ws.autoFilter={from:"A1",to:{row:last,column:XC.length}};
+    const [cT,cC,cX]=["thu","chi","chiThem"].map(XL_);
+    const t=ws.addRow({company:`TỔNG (${list.length} tờ khai) · LÃI = THU − CHI − CHI THÊM`,thu:{formula:`SUM(${cT}2:${cT}${last})`},chi:{formula:`SUM(${cC}2:${cC}${last})`},chiThem:{formula:`SUM(${cX}2:${cX}${last})`},hqOfficer:{formula:`${cT}${last+1}-${cC}${last+1}-${cX}${last+1}`}});
+    t.font={bold:true};["thu","chi","chiThem","hqOfficer"].forEach(k=>t.getCell(k).numFmt="#,##0");
     const buf=await wb.xlsx.writeBuffer(),blob=new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
     const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`Viec-rieng_${v.from}_${v.to}.xlsx`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
     toast(`Đã xuất ${list.length} job ra Excel.`);

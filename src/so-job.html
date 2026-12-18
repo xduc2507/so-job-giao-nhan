@@ -19,11 +19,13 @@ setTimeout(function(){try{if(!window.sjErrN)return;var c=document.getElementById
   var d=document.createElement("div");d.className="boot-fail";d.setAttribute("role","alert");
   d.innerHTML='<b>App gặp lỗi khi mở</b><p>Lỗi đã được ghi lại để sửa.</p><button type="button" onclick="location.reload()">Tải lại</button>';document.body.appendChild(d)}catch(e){}},12000);
 })();</script>
-<script>/* Giao diện (Cài đặt → Giao diện, nhớ trên từng máy): "glass" Liquid Glass (mặc định) hoặc "eport" kiểu ePort Cảng Đà Nẵng.
+<script>/* Giao diện (Cài đặt → Giao diện, nhớ trên từng máy): "glass" Liquid Glass (mặc định), "eport" kiểu ePort Cảng Đà Nẵng, hoặc "bai" Bãi container.
+   Bãi container (18/12, chủ sổ chọn mẫu B bản 2): như ePort, không gắn ios / mac / lg / sjg; lớp gốc + 99y-bai.css, icon nét mảnh SVG, chữ Be Vietnam Pro + số sơn khuôn Big Shoulders Stencil.
    ePort: không gắn nhãn ios / mac / lg / sjg nên toàn bộ lớp iOS, macOS, kính tắt tận gốc; chạy trên lớp gốc ePort + 99o-eport.css + icon Font Awesome 4.7 */
-window.SJ_UI=(function(){var v="glass";try{var q=location.search.match(/[?&]ui=(glass|eport)/);if(q)localStorage.setItem("sojob.giaodien",q[1]);v=localStorage.getItem("sojob.giaodien")==="eport"?"eport":"glass"}catch(e){}return v})();
+window.SJ_UI=(function(){var v="glass";try{var q=location.search.match(/[?&]ui=(glass|eport|bai)/);if(q)localStorage.setItem("sojob.giaodien",q[1]);var g=localStorage.getItem("sojob.giaodien");v=g==="eport"||g==="bai"?g:"glass"}catch(e){}return v})();
 if(window.SJ_UI==="eport"){document.documentElement.classList.add("th-eport");["https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css","https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&subset=vietnamese&display=swap"].forEach(function(u){var l=document.createElement("link");l.rel="stylesheet";l.href=u;document.head.appendChild(l)})}
-if(window.SJ_UI!=="eport")document.documentElement.classList.add("ios");
+if(window.SJ_UI==="bai"){document.documentElement.classList.add("th-bai");var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Big+Shoulders+Stencil+Display:wght@800&subset=vietnamese&display=swap";document.head.appendChild(l)}
+if(window.SJ_UI==="glass")document.documentElement.classList.add("ios");
 /* Kính Trong / Đục (Cài đặt → Kính, nhớ trên từng máy). Chưa chọn: máy bật Giảm độ trong suốt / Tăng tương phản thì Đục */
 (function(){var k="";try{k=localStorage.getItem("sojob.kinh")||""}catch(e){}if(!k)try{k=matchMedia("(prefers-reduced-transparency: reduce),(prefers-contrast: more)").matches?"duc":"trong"}catch(e){k="trong"}window.SJ_KINH=k;if(k==="duc")document.documentElement.classList.add("kinh-duc")})();try{localStorage.removeItem("sojob.ios2");localStorage.removeItem("sojob.desk")}catch(e){} /* giao diện iOS là giao diện duy nhất (12/2026: bỏ ?ios=0 và kiểu app máy tính cũ) */
 try{localStorage.removeItem("sojob.may")}catch(e){} /* đã gỡ giao diện Mây (12/2026) */
@@ -103,6 +105,8 @@ try{localStorage.removeItem("sojob.skin")}catch(e){} /* 17/12/2026: chủ sổ c
 /*@include css/99u-kinh-sau.css*/
 /*@include css/99v-viec-nho.css*/
 /*@include css/99w-tom-tat-lo.css*/
+/*@include css/99x-excel-onedrive.css*/
+/*@include css/99y-bai.css*/
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgf" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="b"/><feDisplacementMap in="SourceGraphic" in2="b" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -175,6 +179,7 @@ try{localStorage.removeItem("sojob.skin")}catch(e){} /* 17/12/2026: chủ sổ c
 //@include js/20-text-exports.js
 //@include js/25-xem-anh-goc-ngay.js
 //@include js/30-thong-tin-lo-hang.js
+//@include js/31-excel-onedrive.js
 //@include js/35-tag-nguoi-bang-trao.js
 //@include js/38-nhieu-to-khai.js
 //@include js/39-eport-mau.js

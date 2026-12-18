@@ -1,0 +1,55 @@
+/* Hộp "Lấy từ Excel OneDrive" của Việc riêng (18/12) và nút Excel trên dải Hôm nay */
+/* hộp sát mép trên (không chừa chỗ thanh trên như hộp thường) để bảng dài vẫn thấy hàng nút; max-height 100% = cao màn hình trừ lề hộp */
+html body .modal.xl-box{padding-top:16px!important;padding-bottom:16px!important}
+.modal.xl-box .sheet{display:flex;flex-direction:column;width:min(780px,calc(100vw - 24px));max-width:780px;max-height:100%;margin:0 auto}
+/* hộp dài: phần giữa cuộn, tiêu đề và hàng nút luôn thấy */
+.modal.xl-box .xl-b{flex:1 1 auto;min-height:0;overflow:auto;margin:0 -6px;padding:0 6px 4px}
+.modal.xl-box .sheet>h2,.modal.xl-box .xl-acts{flex:none}
+.modal.xl-box h2{display:flex;align-items:center;gap:8px;min-width:0}
+.modal.xl-box h2 .svi{flex:none;width:20px;height:20px;color:#1D7A46}
+.modal.xl-box .xl-h{min-width:0;overflow-wrap:anywhere}
+.xl-b .note{margin:4px 0}
+.xl-b .xl-busy,.xl-b .xl-none,.xl-b .xl-warn,.xl-set .xl-cur,.xl-b .xl-cur{display:flex;align-items:flex-start;gap:8px}
+.xl-b .xl-busy .svi,.xl-b .xl-none .svi,.xl-b .xl-warn .svi,.xl-cur .svi{flex:none;width:17px;height:17px;margin-top:1px}
+.xl-b .xl-none .svi,.xl-cur .svi{color:#1D7A46}
+.xl-b .xl-warn{padding:8px 10px;border-radius:10px;background:#FFF6E5;color:#7A4B00}
+.xl-b .xl-warn .svi{color:#B86E00}
+.xl-top{display:flex;align-items:flex-end;flex-wrap:wrap;gap:4px 12px}
+.xl-top .xl-sh{margin:0;min-width:140px;max-width:220px}
+.xl-sum{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.xl-k{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:0 10px;border-radius:99px;background:rgba(120,120,128,.1);font-size:13px;color:#3C4250;white-space:nowrap}
+.xl-k b{font:700 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#111827}
+.xl-k.k-up b{color:#0A5BD3}.xl-k.k-nw b{color:#1D7A46}
+.xl-b h3.xl-s{display:flex;align-items:center;gap:8px;margin:14px 0 6px;font-size:14px}
+.xl-b h3.xl-s .mono,.xl-d summary .mono{font-weight:700;color:#5F6672}
+.xl-tw{overflow-x:auto;border:1px solid var(--line,#e5e5ea);border-radius:10px;background:rgba(255,255,255,.7)}
+.xl-t{margin:0}
+.xl-t td{vertical-align:top;line-height:1.35}
+.xl-t td:first-child{width:auto;white-space:nowrap}
+.xl-t td small{display:block;font-size:12px;color:#5F6672;margin-top:1px}
+.xl-t tr.xl-th td{background:#F4F5F7;font-size:12px;font-weight:600;color:#5F6672}
+.xl-t .xl-c{display:inline-block;margin:0 14px 2px 0}
+.xl-t .xl-c b{font-weight:600}
+.xl-t .xl-c s{color:#8A909C}
+.xl-dot{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:50%;border:1px solid rgba(0,0,0,.25);vertical-align:-1px}
+.xl-d{margin:10px 0 0}
+.xl-d summary{cursor:pointer;min-height:32px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-weight:600}
+.xl-d summary small{font-weight:500;color:#5F6672}
+.xl-d .xl-chk{margin:4px 0 8px;color:inherit}
+.xl-b .xl-tq{margin:14px 0 0;max-width:340px}
+.xl-acts{margin-top:14px}
+.xl-set .fld input,.xl-b .fld input{width:100%}
+.xl-b .note.err,.xl-set .note.err,.xl-cur .err{color:#C62828}
+#main .tdb-t.xl-tb.bad b{background:#FDECEC;color:#C62828}
+/* điện thoại: chừa đáy cho thanh tab; bảng xếp dọc từng dòng */
+@media (max-width:640px){
+  html body .modal.xl-box{padding:10px 8px calc(92px + env(safe-area-inset-bottom,0px))!important}
+  .modal.xl-box .sheet{width:100%}
+  .xl-t,.xl-t tbody,.xl-t tr{display:block}
+  .xl-t tr.xl-th{display:none}
+  .xl-t tr{padding:8px 10px;border-bottom:1px solid var(--line,#e5e5ea)}
+  .xl-t tr:last-child{border-bottom:0}
+  .xl-t td{display:inline-block;padding:0!important;margin:0 10px 2px 0;border:0!important;width:auto!important}
+  .xl-t td.xl-co,.xl-t td.xl-chs{display:block;margin-right:0}
+  .xl-t td.xl-co{margin-bottom:3px}
+}

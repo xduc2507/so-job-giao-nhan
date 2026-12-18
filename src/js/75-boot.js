@@ -66,6 +66,7 @@ renderAll(true);
     renderProfile();
   },()=>{});
   if(spaceOn())db.collection("mypartners").onSnapshot(snap=>{
+    {const xe=snap.docs.find(d=>d.id==="_excel"),nc=xe?JSON.parse(JSON.stringify(xe.data())):null;if(stab(nc)!==stab(S.xlCfg)){if(!nc||!S.xlCfg||nc.url!==S.xlCfg.url){S.xlRes=null;xlT=0}S.xlCfg=nc;xlBadge();xlAutoSoon(true)}} // _excel: link file Excel tờ khai (31-excel-onedrive.js)
     snap.docs.forEach(d=>{if(d.id[0]==="_")return;/* _calnotes: ghi chú lịch Việc riêng, không phải đối tác */if(!dirty.has("mypartners/"+d.id))S.pMine[d.id]=JSON.parse(JSON.stringify(d.data()))});
     renderProfile();
   },()=>{});

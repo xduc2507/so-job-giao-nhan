@@ -232,9 +232,10 @@
       <div class="mrow" style="justify-content:flex-start;align-items:flex-end;flex-wrap:wrap"><label class="fld" style="flex:1;min-width:160px;margin:0"><span>Tên hiển thị của bạn (cả nhóm thấy)</span><input id="sj-myn" autocomplete="off" value="${esc(window.SOJOB_USER || "")}" placeholder="VD: Đức"></label><button class="primary" id="sj-mysave">Lưu tên</button></div>` : ""}`
         : `<p>Bản dùng thử trên GitHub Pages. Dữ liệu chỉ nằm <b>trong trình duyệt này</b>: máy khác, trình duyệt khác sẽ thấy sổ trống. Nhớ sao lưu thường xuyên.</p>`}
       
-      <h2 style="margin-top:14px">Giao diện</h2><div class="chips2 sj-ui" role="group" aria-label="Chọn giao diện">${[["glass","Liquid Glass"],["eport","ePort Cảng Đà Nẵng"]].map(([v, l]) => `<button type="button" data-ui-set="${v}" class="${(window.SJ_UI || "glass") === v ? "on" : ""}" aria-pressed="${(window.SJ_UI || "glass") === v}">${l}</button>`).join("")}</div><p class="note" style="margin-top:4px">Chỉ đổi trên máy này. Bấm chọn là app tải lại ngay.</p>
+      <h2 style="margin-top:14px">Giao diện</h2><div class="chips2 sj-ui" role="group" aria-label="Chọn giao diện" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:540px;width:100%">${[["glass","Liquid Glass"],["eport","ePort Cảng Đà Nẵng"],["bai","Bãi container"]].map(([v, l]) => `<button type="button" data-ui-set="${v}" style="white-space:normal;line-height:1.2;text-align:center;justify-content:center;min-width:0;min-height:34px" class="${(window.SJ_UI || "glass") === v ? "on" : ""}" aria-pressed="${(window.SJ_UI || "glass") === v}">${l}</button>`).join("")}</div><p class="note" style="margin-top:4px">Chỉ đổi trên máy này. Bấm chọn là app tải lại ngay.</p>
       ${(window.SJ_UI || "glass") === "glass" ? `<h2 style="margin-top:14px">Kính</h2><div class="chips2 sj-kinh" role="group" aria-label="Độ trong của kính">${[["trong","Trong"],["duc","Đục (dễ đọc hơn)"]].map(([v, l]) => `<button type="button" data-kinh-set="${v}" class="${(window.SJ_KINH || "trong") === v ? "on" : ""}" aria-pressed="${(window.SJ_KINH || "trong") === v}">${l}</button>`).join("")}</div><p class="note" style="margin-top:4px">Đục: nền phẳng, các tấm thành trắng đặc, chữ rõ hơn khi màn hình chói. Chỉ đổi trên máy này.</p>` : ""}
       ${window.sojobAppOn && window.sojobAppOn() ? `<h2 style="margin-top:14px">App trên máy này</h2><div id="sj-app" class="note sj-app"></div>` : ""}
+      ${FB && ROLE === "owner" && window.sojobXl ? `<h2 style="margin-top:14px">File Excel tờ khai (Việc riêng)</h2><div id="sj-xl" class="note xl-set"></div>` : ""}
       ${FB && ROLE === "owner" ? `<h2 style="margin-top:14px">Tình trạng máy chủ</h2><div id="sj-health" class="note">Đang hỏi máy chủ…</div>` : ""}
       ${FB && ROLE === "owner" ? `<h2 style="margin-top:14px">Lỗi trên máy mọi người</h2><div id="sj-errs" class="note er-box">Đang tải…</div>` : ""}
       ${FB && ROLE === "owner" ? `<h2 style="margin-top:14px">Ngày nghỉ lễ, Tết của hải quan</h2><div id="sj-holi" class="note stall holi"></div>` : ""}
@@ -282,6 +283,7 @@
     };
     const zl = $("#sj-zalo", d); if (zl && window.sojobZalo) window.sojobZalo(zl); else if (zl) zl.remove();
     { const ap = $("#sj-app", d); if (ap && window.sojobApp) window.sojobApp(ap); } // Cài app vào máy tính / điện thoại (18/12)
+    { const xb = $("#sj-xl", d); if (xb) { const h = xb.previousElementSibling; window.sojobXl(xb); if (!xb.isConnected && h) h.remove(); } } // nối file Excel tờ khai trên OneDrive với Việc riêng (18/12)
     const dg = $("#sj-dung", d);
     if (dg) { if (window.sojobDung) window.sojobDung(dg); else dg.textContent = "Chưa xem được dung lượng."; }
     const memBox = $("#sj-mem", d);

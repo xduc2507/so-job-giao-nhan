@@ -32,8 +32,9 @@ function slot(id: string, place: (el: HTMLElement) => void) {
 }
 
 function boot() {
-  // Giao diện ePort (Cài đặt → Giao diện): không dựng kính, để nguyên nút cũ
-  if (document.documentElement.classList.contains('th-eport')) return
+  // Giao diện ePort / Bãi container (Cài đặt → Giao diện): không dựng kính, để nguyên nút cũ
+  const h = document.documentElement.classList
+  if (h.contains('th-eport') || h.contains('th-bai')) return
   const hd = document.querySelector<HTMLElement>('header.top')
   if (!hd) return
   document.documentElement.classList.add('sjg')

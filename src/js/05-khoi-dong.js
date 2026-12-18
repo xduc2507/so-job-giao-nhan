@@ -151,7 +151,7 @@ window.sojobRieng=()=>mineOn(); // shim gửi cờ này để máy chủ dùng C
 const isMine=j=>!j.shared&&(!j.createdBy||j.createdBy===me());
 const inSpace=j=>!spaceOn()||(SPACE==="mine"?isMine(j):!isMine(j));
 function applySpace(){S.jobs=S.all.filter(inSpace);S.vv=(S.vvAll||[]).filter(inSpace);if(S.sel&&!cur())S.sel=null;if(S.group!=="__all"&&!S.jobs.some(j=>groupKey(j)===S.group))S.group="__all";document.body.classList.toggle("space-mine",mineOn())}
-async function setSpace(v){ckClose();peekHide(0);SPACE=v==="mine"?"mine":"team";try{localStorage.setItem(SPACE_LS,SPACE)}catch(e){}S.fLate=false;applySpace();renderAll(true);notifySoon()}
+async function setSpace(v){ckClose();peekHide(0);SPACE=v==="mine"?"mine":"team";try{localStorage.setItem(SPACE_LS,SPACE)}catch(e){}S.fLate=false;applySpace();renderAll(true);notifySoon();xlAutoSoon(true)}
 function renderSpace(){
   const el=$("#space");if(!el)return;el.hidden=!spaceOn();if(!spaceOn())return;
   const alert=v=>S.all.filter(j=>(v==="mine")===isMine(j)&&((lateState(j)&&lateState(j)!=="ok")||chatNew(j))).length;

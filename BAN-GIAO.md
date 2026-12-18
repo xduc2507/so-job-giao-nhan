@@ -70,6 +70,8 @@ Chuông trên thanh trên mở **bảng Thông báo**, gồm Cần xử lý ngay
 | `99u-kinh-sau.css` | **Liquid Glass "Kính sâu"** (17/12, chủ sổ chọn bản mẫu B): tấm kính nổi, đầu cột cao bằng nhau. File này được sinh ra, xem mục 5 |
 | `99v-viec-nho.css` | Nút Tạo lô giống lô này, Chép tin cho nhà xe, danh sách job thiếu NET trong Báo cáo (18/12, cả hai giao diện) |
 | `99w-tom-tat-lo.css` | Khung Tóm tắt lô ở đầu phiếu (18/12): kiểu hộp, nút chép, nút cam "chưa có …", nhãn tiền; bản ePort phẳng góc vuông; dải nút đáy phiếu điện thoại nằm trên thanh tab |
+| `99x-excel-onedrive.css` | Hộp "Lấy từ Excel OneDrive" (xem trước các dòng sẽ ghi), nút Excel trên dải Hôm nay của Việc riêng, mục link trong Cài đặt (18/12) |
+| `99y-bai.css` | **Toàn bộ giao diện Bãi container** (18/12). File này được sinh ra, xem mục 5 |
 
 **JS (`src/js/*.js`):** chia theo chức năng.
 
@@ -78,6 +80,7 @@ Chuông trên thanh trên mở **bảng Thông báo**, gồm Cần xử lý ngay
 | `05-khoi-dong.js` | Khởi động, lưu dữ liệu, chuyển bước, nút đổi sổ `#space` |
 | `10-price-memory.js` | Có `detBar`, dải nút ở đáy phiếu lô |
 | `30-thong-tin-lo-hang.js` | Phiếu lô |
+| `31-excel-onedrive.js` | (18/12) Nối file Excel tờ khai trên OneDrive với Việc riêng. Xem mục 4 và mục 8 |
 | `38-nhieu-to-khai.js` | Lô nhiều tờ khai |
 | `39-eport-mau.js` | Hàng icon mốc trên thẻ lô |
 | `40-tong-hop-theo-khach.js` | `todayData`, các nhóm việc Hôm nay |
@@ -100,6 +103,7 @@ Chuông trên thanh trên mở **bảng Thông báo**, gồm Cần xử lý ngay
 - `glass/`: bộ kính Liquid Glass (React 19 + Tailwind v4, dựng bằng Vite). Xem mục 5.
 - `tools/eport-goc.css`: file gốc của giao diện ePort. Xem mục 5.
 - `tools/kinh-sau-goc.css` và `tools/kinh-sau-sinh.sh`: file gốc của lớp "Kính sâu" và lệnh sinh ra `99u-kinh-sau.css`. Xem mục 5.
+- `tools/bai-goc.css` và `tools/bai-sinh.sh`: file gốc của giao diện Bãi container và lệnh sinh ra `99y-bai.css`. Xem mục 5.
 - `tools/thong-bao-chat.gs`: máy chủ Apps Script.
 - `tests/logic.html`: 40 test logic. `tests/mau-lo.js`: dữ liệu mẫu (lô giả).
 
@@ -122,7 +126,7 @@ rm -f docs/_full.html
 
 **Mở bản thử:**
 - Chạy máy chủ tĩnh ở thư mục gốc: `python -m http.server 8098 --bind 127.0.0.1`.
-- Trang app: `http://127.0.0.1:8098/docs/index.html`. Thêm `?ui=eport` hoặc `?ui=glass` để chọn giao diện.
+- Trang app: `http://127.0.0.1:8098/docs/index.html`. Thêm `?ui=eport`, `?ui=bai` hoặc `?ui=glass` để chọn giao diện.
 
 **Nạp dữ liệu mẫu** (trang chưa đăng nhập vẫn chạy được):
 1. `eval(await (await fetch("/tests/mau-lo.js")).text())`.
@@ -131,7 +135,7 @@ rm -f docs/_full.html
 4. Gọi `renderAll()`.
 
 **Script Playwright** (`tools/node_modules/playwright-core`, `channel:"msedge"`):
-- Chặn mọi request ra ngoài 127.0.0.1. Riêng ePort cần mở thêm `cdnjs.cloudflare.com` (Font Awesome) và `fonts.googleapis.com` / `fonts.gstatic.com` (Montserrat).
+- Chặn mọi request ra ngoài 127.0.0.1. Riêng ePort cần mở thêm `cdnjs.cloudflare.com` (Font Awesome) và `fonts.googleapis.com` / `fonts.gstatic.com` (Montserrat); Bãi container cần `fonts.googleapis.com` / `fonts.gstatic.com` (Be Vietnam Pro, Big Shoulders Stencil Display).
 - Đặt giao diện bằng `localStorage.setItem("sojob.giaodien","eport")` trong `addInitScript`.
 - Chụp màn hình ở 1366 cho máy tính và 390 cho iPhone (`isMobile:true, hasTouch:true`).
 - `b.close()` hay bị treo. Gọi `process.exit(0)` thay cho nó.
@@ -160,7 +164,7 @@ rm -f docs/_full.html
    Các câu cũ kiểu "làm xong tự đẩy lên, không cần hỏi" **không còn hiệu lực**.
 4. **Tính năng lớn:** mô tả kế hoạch trước, chờ đồng ý rồi mới làm.
 5. **Quy trình đẩy:**
-   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-17x"`. Bản kế tiếp trong ngày 17/12 là `2026-12-17y`; sang ngày mới thì `2026-12-18a`.
+   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-18e"`. Bản kế tiếp trong ngày 18/12 là `2026-12-18f`; sang ngày mới thì `2026-12-19a`.
    2. Chạy `python tools/build.py` bản đầy đủ, rồi `rm -f docs/_full.html`.
    3. `git add` **từng file cụ thể**. Không dùng `git add -A`.
    4. Commit message bằng tiếng Việt, mô tả điều người dùng thấy được.
@@ -194,7 +198,8 @@ rm -f docs/_full.html
 - **Việc riêng:** việc làm ăn riêng của chủ sổ. **Chỉ tài khoản chủ sổ được thấy.**
   - Mã lô bắt đầu bằng R.
   - Đối tác riêng lưu ở collection `mypartners`.
-  - Khi đang ở Việc riêng, thanh trên chuyển màu tím (`body.space-mine`).
+  - Khi đang ở Việc riêng, thanh trên chuyển màu tím (`body.space-mine`); ở Bãi container thì chuyển đen thép.
+  - Link file Excel tờ khai trên OneDrive (18/12) lưu ở `mypartners/_excel`, nên chỉ chủ sổ đọc được. Mọi nút, hộp và việc tự đọc file đều chặn bằng `xlOn()` (= `spaceOn()&&boss()`). Dòng FWD là FDI, hoặc tờ khai đã có lô ở Sổ chung, thì để nguyên bên Sổ chung, không chép gì sang Việc riêng.
 - **Mọi tính năng mới đều phải lọc bỏ Việc riêng với người không phải chủ sổ.** Áp dụng cho:
   - thông báo, nhắc 8h;
   - chat, mail;
@@ -210,10 +215,10 @@ rm -f docs/_full.html
 
 ## 5. Giao diện
 
-App có **hai giao diện**, chọn ở **Cài đặt → Giao diện**.
-- Lựa chọn nhớ theo từng máy, ở `localStorage sojob.giaodien` (`glass` hoặc `eport`). Đừng dùng khóa `sojob.ui`, vì `45-hen-gio` xoá khóa đó.
-- Thử nhanh bằng `?ui=eport` hoặc `?ui=glass`.
-- **Mọi thay đổi cấu trúc phải thử cả hai giao diện, cả máy tính lẫn điện thoại.**
+App có **ba giao diện**, chọn ở **Cài đặt → Giao diện** (ba ô đều nhau, ghi kiểu ngay trong `static-shim.js` để giao diện nào cũng xếp giống nhau).
+- Lựa chọn nhớ theo từng máy, ở `localStorage sojob.giaodien` (`glass`, `eport` hoặc `bai`). Đừng dùng khóa `sojob.ui`, vì `45-hen-gio` xoá khóa đó.
+- Thử nhanh bằng `?ui=eport`, `?ui=bai` hoặc `?ui=glass`.
+- **Mọi thay đổi cấu trúc phải thử cả ba giao diện, cả máy tính lẫn điện thoại.**
 - Khi chủ sổ phàn nàn về giao diện, xem ảnh để biết đang nói giao diện nào.
 
 ### Liquid Glass (mặc định)
@@ -263,7 +268,24 @@ App có **hai giao diện**, chọn ở **Cài đặt → Giao diện**.
   - Hộp thoại có đầu navy, vạch vàng.
   - Bảng Thông báo và Việc vặt cũng theo kiểu này, không dùng nút viên thuốc kiểu iOS.
 
-### Luật chung cho cả hai giao diện
+### Bãi container (18/12/2026)
+
+- Chủ sổ chọn từ bản mẫu B bản 2 (phong cách bãi cảng, logistics) và dặn "thiết kế lại toàn bộ": mọi màn, không chỉ Quy trình.
+- `<html>` có class `th-bai`, không gắn `sjg` / `ios` / `mac` / `lg`. `glass/src/main.tsx` không dựng kính khi có `th-eport` hoặc `th-bai`. Icon là SVG của lớp gốc (không dùng Font Awesome).
+- Chữ **Be Vietnam Pro**; số bước kiểu chữ sơn khuôn **Big Shoulders Stencil Display** (cả hai nạp từ Google Fonts trong `src/so-job.html`).
+- Màu: nền xám bãi #E6E9ED, thép đen #15181D, vàng cảnh báo #FFC20E, đỏ #C8232A; vạch sọc vàng đen 45° (`--bx-stripe`), vân tôn container (`--bx-ribs`). Màu bước c0–c11 giữ như lớp gốc.
+- **Kiểu dáng:**
+  - Thanh trên trắng, vạch sọc ở đáy; nút Lô mới vàng. Việc riêng: thanh trên đen thép, nút sổ đang chọn vàng.
+  - Dải Hôm nay: số như bảng số lật (số 0 nhạt, số cần chú ý đỏ).
+  - Cột Quy trình: đầu cột vân tôn màu bước, số bước 01, 02… chữ sơn khuôn, số lô trên tấm biển có đinh tán; đầu cột cao bằng nhau trên máy tính. Cột trống không thu hẹp, chỉ có ô "Kéo thẻ vào đây" viền nét đứt màu bước.
+  - Thẻ lô: số cont trên dải tôn đen; mốc hải quan là đường hành trình, mốc đang làm có vòng vàng; nhãn GẤP viền sọc.
+  - Phiếu lô: phần đầu tô màu bước đang làm (lớp `dc<số bước>` trên `#detail .d`, do `15-luu-tru-job-xong.js` gắn).
+  - Hộp thoại, Thông báo: đầu đen, vạch sọc vàng ở đáy đầu. Chân hộp thoại một hàng dồn phải.
+  - Điện thoại: thanh tab nằm ở đáy (icon trên, chữ dưới, tab đang chọn có vạch sọc). Mở phiếu lô (`body.has-detail`) hoặc hộp thoại thì thanh tab ẩn để khỏi đè nút đáy.
+- **Cách sửa CSS:** sửa `tools/bai-goc.css` (tiền tố `P` như ePort; `P.ten-lop` = chỉ khi body có lớp đó, ví dụ `P.space-mine`, `P.has-detail`), rồi chạy `sh tools/bai-sinh.sh` ở thư mục gốc. **Không sửa tay `99y-bai.css`.**
+- Lớp gốc có vài luật độ ưu tiên rất cao (ví dụ `99s-tuong-phan.css` dùng 11 `:not(#id)` cho chữ trên thẻ). Muốn đè thì thêm chuỗi `:not(#_x)` vào luật trong `bai-goc.css`.
+
+### Luật chung cho mọi giao diện
 
 - **Chỉ có nền sáng.** Chế độ tối đã bỏ.
 - Trên laptop (14"), **tab nằm ở thanh trên cùng, không dùng thanh bên trái.**
@@ -278,6 +300,7 @@ App có **hai giao diện**, chọn ở **Cài đặt → Giao diện**.
   
   Đừng đề xuất thêm giao diện mới trừ khi chủ sổ hỏi.
 - CSS có độ ưu tiên rất cao, ví dụ `html.ios.mac.lg body:not(#_a):not(#_g) header.top:not(#_m)`. Muốn đè thì thêm `:not(#_x)` và `!important`.
+- `#toast` ở lớp gốc không có `position`, nên nằm tĩnh dưới đáy trang. Giao diện nào muốn tin báo nổi thì tự đặt `position:fixed` (Bãi container đã làm).
 - Hộp thoại dùng footer `.mrow`. Class này trùng tên với dòng mail `.mrow` trong `40-dien-thoai.css`, nên luật cho hộp thoại phải ghi rõ `.modal .sheet .mrow`.
 
 ---
@@ -308,7 +331,7 @@ App có **hai giao diện**, chọn ở **Cài đặt → Giao diện**.
 
 ---
 
-## 7. Tình trạng hiện tại (17/12/2026)
+## 7. Tình trạng hiện tại (18/12/2026)
 
 ### Đã lên opsdad.net từ 14/12
 
@@ -331,9 +354,15 @@ App có **hai giao diện**, chọn ở **Cài đặt → Giao diện**.
     - đọc hạn từ chữ gõ trong việc vặt;
     - sửa độ tương phản;
     - nút to ở đáy phiếu lô trên điện thoại.
+- **18/12:**
+  - 18a: bảy mục nâng cấp (Tạo lô giống lô này, Chép tin cho nhà xe, job thiếu NET trong Báo cáo, hỏi lại khi tin có vẻ chứa mật khẩu…).
+  - 18b: khung Tóm tắt lô ở đầu phiếu. 18c: nút cài app. 18d: luật dò lần sửa tờ khai.
+  - 18e: nối file Excel tờ khai trên OneDrive với Việc riêng; giao diện thứ ba **Bãi container**.
 
 ### Chưa kiểm chứng
 
+- Nối Excel (18e) mới thử bằng bản chép file thật (603 dòng, 144 dòng FDI) trên máy, **chưa bấm ghi vào sổ thật**. Lần đầu chủ sổ tự dán link trong Cài đặt.
+- Bãi container (18e) mới thử bằng dữ liệu mẫu (Edge 1366, Edge 390, Safari WebKit 390), chưa xem trên máy thật.
 - Các bản 17u–17x mới thử bằng dữ liệu mẫu, **chưa xem trên máy thật**. Cụ thể: số trên icon app iPhone, nút Đăng xuất trong ePort, Kính Đục tự bật.
 - **Lỗi iPhone cũ:** tab Quy trình đôi khi trắng. Chưa tái hiện được. Đang chờ sổ ghi lỗi bắt được (Cài đặt → Lỗi trên máy mọi người).
 - Máy chủ có thể chưa chạy code ngày 16/12 (xem mục 6).
@@ -375,6 +404,7 @@ Chỉ nhắc khi chủ sổ hỏi "làm gì tiếp".
 - **Đừng thêm quy tắc CSS có `:has(`** nếu tránh được. Ngày 18/12, một quy tắc `.modal.ios-out:has(.sheet[style*="hidden"])` làm mỗi lần vẽ bảng Liquid Glass mất 106 ms (bỏ nó: còn khoảng 25 ms). Thay bằng lớp do JS gắn (ví dụ `ios-yen` trong `iosHide`). Đo bằng cách xoá thử từng quy tắc `:has(` trong trình duyệt rồi đo `renderAll()`.
 - Liquid Glass đứng khoảng 2,7 giây ở **lần mở đầu tiên** trên mỗi máy (dịch shader kính). Từ lần sau trình duyệt nhớ sẵn, còn khoảng 0,02 giây. Thử bằng Playwright phải dùng hồ sơ giữ lại (`launchPersistentContext`) mới thấy đúng như máy thật.
 - Lớp `.mrow` dùng cho **hai thứ khác nhau**: dòng thư trong Email (`<button class="mrow">`) và hàng nút đáy hộp thoại (`<div class="mrow">`). Kiểu dòng thư từng lan sang hộp thoại (nút xếp dọc, vạch kẻ thừa). Sửa kiểu hộp thoại thì nhắm `.modal .sheet div.mrow` (xem `99v-viec-nho.css`).
+- **Nối Excel OneDrive** (`31-excel-onedrive.js`): link chia sẻ `1drv.ms/x/c/<cid>/<mã>` đổi thành link tải `my.microsoftpersonalcontent.com/personal/<cid>/_layouts/15/download.aspx?share=<mã>` (trình duyệt đọc thẳng, không cần đăng nhập Microsoft, không qua máy chủ, không sửa file). Tìm sheet có cột SỐ TỜ KHAI + CÔNG TY, mặc định sheet "TK <năm>" mới nhất. Khớp lô theo **11 số đầu** của số tờ khai (tờ đã sửa lần vẫn khớp). Lô đã có thì chỉ ghi ô khác đi, bước chỉ đi tới, số tờ khai chỉ lên lần sửa cao hơn; dòng chưa có lô thì tạo lô Việc riêng, dòng cũ hơn 30 ngày phải tick mới tạo. Luôn xem trước rồi mới ghi. Ở Việc riêng app tự đọc lại 15 phút một lần.
 - `tools/minjs.mjs` phải gom đủ dữ liệu rồi mới đổi sang chữ. Trước 18/12 nó đổi từng khúc, nên chữ có dấu nằm ở chỗ nối bị vỡ thành ký tự lạ (ví dụ "Vẫn g��i"). `build.py` nay tự dừng nếu bản thu nhỏ có ký tự vỡ.
 
 ---
@@ -393,7 +423,7 @@ Chỉ nhắc khi chủ sổ hỏi "làm gì tiếp".
 2. Chạy `cd tools && npm install` và `cd glass && npm install`, rồi chạy `python tools/build.py` một lần, xem có đạt hết không.
 3. Hỏi chủ sổ muốn làm gì, hoặc làm theo yêu cầu mới.
 4. Với mỗi thay đổi:
-   1. Thử trên máy ở **cả hai giao diện**, cả máy tính lẫn điện thoại.
+   1. Thử trên máy ở **cả ba giao diện**, cả máy tính lẫn điện thoại.
    2. Chụp ảnh gửi chủ sổ và **chờ "Đẩy lên"**.
    3. Dựng đầy đủ, đẩy lên, kiểm tra `APP_VER` trên opsdad.net.
    4. Báo chủ sổ bằng tiếng Việt: đã làm gì, cách dùng, cái gì chưa kiểm chứng.
