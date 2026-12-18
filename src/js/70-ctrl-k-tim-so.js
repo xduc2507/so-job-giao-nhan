@@ -72,7 +72,7 @@ function tkCheckRow(j){const c=j.tkCheck,busy=TK_BUSY===j.id;
     <div class="tkinfo">${line}${when}</div></div>
     ${MV_OPEN===j.id&&c&&c.url?`<div class="mvframe"><iframe src="${esc(c.url)}" title="Bản kê mã vạch"></iframe></div>`:""}`}
 function tkInputs(j){const g=f=>{const el=document.getElementById("f-"+f);return String((el&&el.value)||j[f]||"").trim()};
-  const mst=g("mst").replace(/[^\d-]/g,""),hq=g("hqCode").toUpperCase(),tk=g("tkNo").replace(/\D/g,"");let d=g("tkDate");
+  const mst=g("mst").replace(/[^\d-]/g,""),hq=g("hqCode").toUpperCase();let tk=g("tkNo").replace(/\D/g,""),d=g("tkDate"); // tk thêm đuôi 0 ở dưới (trước 18/12 là hằng: số 11 chữ số báo lỗi)
   const m=d.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);if(m)d=`${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`;
   const miss=[!mst&&"MST khách",!hq&&"Mã Hải quan",!tk&&"Số tờ khai",!d&&"Ngày tờ khai"].filter(Boolean);
   if(miss.length)throw new Error("Chưa kiểm tra được, còn thiếu: "+miss.join(", ")+".");
@@ -80,23 +80,31 @@ function tkInputs(j){const g=f=>{const el=document.getElementById("f-"+f);return
   if(tk.length!==12)throw new Error("Số tờ khai phải đủ 12 số (đang có "+tk.length+" số).");
   if(!/^\d{4}-\d{2}-\d{2}$/.test(d))throw new Error("Ngày tờ khai chưa đúng dạng ngày.");
   return{mst,hq,tk,date:d}}
-/* Số tờ khai: 11 số đầu cố định, số cuối là lần sửa (0 = gốc, 1, 2…). Dò lên tới khi hải quan báo "không tồn tại" thì bản trước đó là bản mới nhất. */
-const TK_NONE=/không tồn tại/i;
+/* Số tờ khai: 11 số đầu cố định, số cuối là lần sửa (0 = gốc, 1, 2…). Dò lên tới tờ "không tồn tại" thì dừng, bản trước đó là bản mới nhất.
+ * Sửa 18/12/2026: chỉ câu trả lời cho thấy CÓ tờ khai số đó mới được dò tiếp / đổi số (có bảng kê, "chưa được cấp phép qua khu vực giám sát",
+ * "đã được HQ giám sát xác nhận"). Câu khác (Thông tin chưa đúng, ngày không khớp, trang lỗi, lỗi mạng) là không rõ: dừng, giữ số đang ghi.
+ * Trước đây mọi câu khác "không tồn tại" đều bị coi là có, nên lô sai MST hay trang lỗi bị dò lên tới đuôi 9. Máy chủ (tkCo_) đọc y như vậy. */
+const TK_NONE=/không tồn tại/i,TK_HAS=/chưa được cấp phép|giám sát xác nhận/i;
+const tkCo=o=>!o?"":o.ok?"co":TK_NONE.test(o.msg||"")?"khong":TK_HAS.test(o.msg||"")?"co":"";
+const tkDoiDuoi=(cu,moi)=>{cu=String(cu||"").replace(/\D/g,"");return cu.length===12?cu!==moi:moi.slice(11)!=="0"}; // 11 số thêm đuôi 0 cho đủ: không tính là đổi
 async function tkQuery(q){const api=tkApi(),r=await fetch(api+(api.includes("?")?"&":"?")+new URLSearchParams(q),{redirect:"follow"});if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}
+const tkHoi=q=>tkQuery(q).catch(()=>null); // dò thêm đuôi: lỗi mạng = không rõ, dừng dò
 async function tkLatest(q){
-  const base=q.tk.slice(0,11);let s=+q.tk.slice(11)||0,o=await tkQuery(q);
-  if(TK_NONE.test(o.msg||"")){ // số đang ghi không có: lùi về bản có thật gần nhất
-    while(s>0){s--;const x=await tkQuery({...q,tk:base+s});if(!TK_NONE.test(x.msg||""))return {tk:base+s,o:x}}
+  const base=q.tk.slice(0,11);let s=+q.tk.slice(11)||0,o=await tkQuery(q);const k=tkCo(o);
+  if(k==="khong"){ // số đang ghi không có: lùi về bản có thật gần nhất
+    for(let i=s-1;i>=0;i--){const x=await tkHoi({...q,tk:base+i}),kx=tkCo(x);if(kx==="co")return {tk:base+i,o:x};if(kx!=="khong")break}
     return {tk:q.tk,o}}
-  while(s<9){const x=await tkQuery({...q,tk:base+(s+1)});if(TK_NONE.test(x.msg||""))break;s++;o=x}
+  if(k!=="co")return {tk:q.tk,o}; // không rõ: không dò, giữ số
+  while(s<9){const x=await tkHoi({...q,tk:base+(s+1)});if(tkCo(x)!=="co")break;s++;o=x}
   return {tk:base+s,o}}
 async function tkCheck(id){const j=S.all.find(x=>x.id===id);if(!j)return;
   let q;try{q=tkInputs(j)}catch(e){return toast(e.message)}
   if(!tkApi())return toast("Chưa cài máy chủ kiểm tra tờ khai (Apps Script).");
   TK_BUSY=id;renderAll(true);
   try{const L=await tkLatest(q),o=L.o;
-    if(L.tk!==String(j.tkNo||"")){const old=j.tkNo;j.tkNo=L.tk;q.tk=L.tk;logH(j,{kind:"note",note:`Số tờ khai cập nhật theo lần sửa mới nhất: ${old||"(trống)"} → ${L.tk}`});
-      const el=document.getElementById("f-tkNo");if(el)el.value=L.tk;toast(`Tờ khai đã sửa ${L.tk.slice(-1)} lần: đã đổi số tờ khai thành ${L.tk}.`)}
+    if(L.tk!==String(j.tkNo||"")&&tkCo(o)==="co"){const old=j.tkNo,doi=tkDoiDuoi(old,L.tk);j.tkNo=L.tk;q.tk=L.tk;
+      if(doi)logH(j,{kind:"note",note:`Số tờ khai cập nhật theo lần sửa mới nhất: ${old||"(trống)"} → ${L.tk}`});
+      const el=document.getElementById("f-tkNo");if(el)el.value=L.tk;if(doi)toast(`Tờ khai đã sửa ${L.tk.slice(-1)} lần: đã đổi số tờ khai thành ${L.tk}.`)}
     const _ck=j.tkCheck||{},_keep={};["laneBao","tqBao","bqBao","ketBao","probeAt"].forEach(k=>{if(_ck[k])_keep[k]=_ck[k]});if(!_keep.tqBao&&_ck.auto&&_ck.ok&&/thông quan|giải phóng|mang hàng về|bảo quản/i.test(_ck.status||""))_keep.tqBao=_ck.q; // giữ dấu "máy chủ đã báo" (luồng, thông quan…): bấm kiểm tra tay không làm máy chủ bỏ lỡ hay báo trùng
     j.tkCheck=Object.assign({at:Date.now(),q:q.tk},_keep,o.ok?{ok:true,mv:!!o.mv,status:o.status,lane:o.lane,kind:o.kind,tkNo:o.tkNo,url:o.url}:{ok:false,msg:o.msg});
     if(o.ok)tkLogAdd(j,o,q.tk);

@@ -377,6 +377,12 @@ Chỉ nhắc khi chủ sổ hỏi "làm gì tiếp".
 
 ---
 
+- **Dò lần sửa tờ khai** (đuôi số tờ khai, 0 = bản gốc). Luật của chủ sổ: dò lên tới tờ "không tồn tại" thì dừng, lấy đuôi trước đó. Câu trả lời của trang tra cứu chia ba loại, máy chủ (`tkCo_`, `tkBuoc_` trong `tools/thong-bao-chat.gs`) và app (`tkCo`, `tkLatest` trong `70-ctrl-k-tim-so.js`) đọc giống hệt nhau:
+  - **có tờ này**: có bảng kê, hoặc báo "chưa được cấp phép qua khu vực giám sát" / "đã được HQ giám sát xác nhận";
+  - **không tồn tại**;
+  - **không rõ**: "Thông tin chưa đúng", ngày không khớp, "Không đọc được kết quả", lỗi mạng. Gặp loại này thì dừng, giữ số đang ghi.
+
+  Chỉ loại "có" mới được dò tiếp hay đổi số. Trước 18/12, mọi câu khác "không tồn tại" đều bị coi là có, nên lô sai MST hay trang tra cứu lỗi bị dò lên tới đuôi 9 và đổi luôn số tờ khai. Thử phía máy chủ bằng cách chạy `theoDoiToKhai` trong Node `vm` với `UrlFetchApp.fetchAll` giả.
 - **Thẻ đầu trang phải nằm trong `<head>`** (sửa 18/12). `tools/build.py` bọc trang bằng `<head>` riêng; trước đây các dòng `<title>`, `<meta>`, `<link>` ở đầu `src/so-job.html` rơi xuống thân trang, nên Chrome / Edge không thấy khai báo app (manifest) và biểu tượng: trang **không cài thành app được** (CDP `Page.getInstallabilityErrors` báo `no-manifest`). Nay hàm `head_tags()` dời các dòng chỉ gồm những thẻ này (trước `<header class="top">`, ngoài khối `<script>` / `<style>`) vào `<head>`. Thêm thẻ đầu trang mới thì viết mỗi thẻ một dòng riêng ở đầu file. Kiểm tra cài được: Playwright `launchPersistentContext` (không dùng ẩn danh), `Page.getInstallabilityErrors` phải rỗng.
 
 ## 9. Cách bắt đầu cho AI mới

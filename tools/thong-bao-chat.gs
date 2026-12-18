@@ -250,12 +250,45 @@ function tinhTrang(token) {
   return { ok: true, now: Date.now(), h: H, aiNghi: Number(P.getProperty("AI_NGHI") || 0), zoho: !!P.getProperty("ZOHO_REFRESH"), claude: coClaude(), dung: U };
 }
 var TK_LUOT = 30, TK_HAN = 150e3; // mỗi lượt theo dõi tờ khai: tối đa 30 tờ khai, không mở đợt tra mới sau 150 giây (Google dừng ở 360 giây)
+/* Đọc câu trả lời của trang tra cứu cho MỘT số tờ khai (sửa 18/12/2026):
+ * "co" = có tờ khai số này (có bảng kê, hoặc báo "chưa được cấp phép qua khu vực giám sát" / "đã được HQ giám sát xác nhận");
+ * "khong" = "Tờ khai không tồn tại"; "" = không rõ (lỗi mạng, "Thông tin chưa đúng", ngày không khớp, trang lỗi…).
+ * Trước đây mọi câu khác "không tồn tại" đều bị coi là có, nên lô sai MST / trang lỗi bị dò lên tới đuôi 9 và đổi luôn số tờ khai. */
+function tkCo_(r) {
+  if (!r) return "";
+  if (r.ok) return "co";
+  var m = String(r.msg || "");
+  return /không tồn tại/i.test(m) ? "khong" : /chưa được cấp phép|giám sát xác nhận/i.test(m) ? "co" : "";
+}
+/* Dò lần sửa: số tờ khai = 11 số + đuôi lần sửa (0 = gốc). x.mode: dau = tra số đang ghi, len = tra đuôi kế tiếp, lui = tra đuôi thấp hơn.
+ * dau: có → (đến hạn dò) dò lên; không tồn tại → lùi; không rõ → dừng, giữ số.
+ * len: có → nhận đuôi đó, dò tiếp (tối đa 9); không tồn tại hoặc không rõ → dừng, giữ đuôi trước đó.
+ * lui: có → nhận đuôi đó; không tồn tại → lùi tiếp; không rõ hoặc hết đuôi → dừng, giữ số đang ghi. */
+/* có thật là đổi lần sửa không (số 11 chữ số được thêm đuôi 0 cho đủ 12 số thì không ghi Trao đổi) */
+function tkDoiDuoi_(cu, moi) { cu = String(cu || "").replace(/\D/g, ""); moi = String(moi || ""); return cu.length === 12 ? cu !== moi : moi.slice(11) !== "0"; }
+function tkSoTra_(x) { return x.base + (x.mode === "dau" ? x.s : x.mode === "lui" ? x.cur - 1 : x.s + 1); }
+function tkBuoc_(x, r) {
+  var k = tkCo_(r);
+  if (x.mode === "dau") {
+    if (!r) { x.mode = "xong"; return; }
+    x.o = r;
+    if (k === "khong") { x.cur = x.s; x.mode = x.s > 0 ? "lui" : "xong"; }
+    else if (k === "co" && x.probe && x.s < 9) x.mode = "len";
+    else { if (k !== "co") x.probe = false; x.mode = "xong"; } // không rõ: lần sau dò lại
+  } else if (x.mode === "lui") {
+    x.cur--;
+    if (k === "co") { x.s = x.cur; x.o = r; x.mode = "xong"; }
+    else if (k !== "khong" || x.cur <= 0) x.mode = "xong";
+  } else if (x.mode === "len") {
+    if (k === "co") { x.s++; x.o = r; if (x.s >= 9) x.mode = "xong"; } else x.mode = "xong";
+  }
+}
 
 /* 1) Tự theo dõi tờ khai các lô ở bước chờ hải quan (Đã truyền tờ khai / Trình tờ khai cho Hải quan / Kiểm hóa) */
 function theoDoiToKhai() {
   var gio = Number(Utilities.formatDate(new Date(), TZ, "H"));
   if (gio < 7 || gio >= 19) return { ok: true, msg: "Ngoài giờ" };
-  var owner = chuSo(), tv = thanhVien(), kq = [], now = Date.now(), KHONG = /không tồn tại/i, boQua = 0, ket = 0, CD = caiDat_();
+  var owner = chuSo(), tv = thanhVien(), kq = [], now = Date.now(), boQua = 0, ket = 0, CD = caiDat_();
   suKhoe_("tk", { bd: now });
   /* Gom các tờ khai cần tra. Tối ưu (2026-12-02, để tra 15 phút/lần mà vẫn trong hạn 90 phút chạy tự động mỗi ngày):
    * - hỏi song song (UrlFetchApp.fetchAll, 10 tờ khai một đợt) thay vì lần lượt;
@@ -304,24 +337,11 @@ function theoDoiToKhai() {
     var dang = P.filter(function (x) { return x.mode === "dau" || x.mode === "lui" || x.mode === "len"; });
     if (!dang.length) break;
     if (Date.now() - now > TK_HAN) { het = true; break; }
-    var urls = dang.map(function (x) { return url(x, x.base + (x.mode === "dau" ? x.s : x.mode === "lui" ? x.cur - 1 : x.s + 1)); });
+    var urls = dang.map(function (x) { return url(x, tkSoTra_(x)); });
     buoc("đợt " + (vong + 1) + ": tra " + urls.length + " tờ khai");
     var rs = hoi(urls);
     buoc("đợt " + (vong + 1) + ": đã nhận " + rs.filter(function (r) { return r; }).length + "/" + urls.length);
-    dang.forEach(function (x, i) {
-      var r = rs[i];
-      if (x.mode === "dau") {
-        if (!r) { x.mode = "xong"; return; }
-        x.o = r;
-        if (KHONG.test(r.msg || "")) { x.cur = x.s; x.mode = x.s > 0 ? "lui" : "xong"; }
-        else x.mode = x.probe && x.s < 9 ? "len" : "xong";
-      } else if (x.mode === "lui") {
-        x.cur--; x.s = x.cur;
-        if (r && !KHONG.test(r.msg || "")) { x.o = r; x.mode = "xong"; } else if (x.cur <= 0) x.mode = "xong";
-      } else { // "len"
-        if (!r || KHONG.test(r.msg || "")) x.mode = "xong"; else { x.s++; x.o = r; if (x.s >= 9) x.mode = "xong"; }
-      }
-    });
+    dang.forEach(function (x, i) { tkBuoc_(x, rs[i]); });
   }
   // hết giờ giữa chừng: tờ khai đang dò bản sửa mới hơn ("len") vẫn có kết quả đúng của bản đã thấy → ghi; đang lùi ("lui") thì để lượt sau
   P.forEach(function (x) { if (!x.ghi && (x.mode === "xong" || x.mode === "len")) { x.ghi = true; ghiTK(x); } });
@@ -330,9 +350,9 @@ function theoDoiToKhai() {
     if (x.ix >= 0) return ghiTKX(x);
     var j = x.j, tk = x.tk, base = x.base, s = x.s, o = x.o, probe = x.probe;
       var moiNhat = base + s;
-      if (moiNhat !== String(j.tkNo || "") && !KHONG.test(o.msg || "")) { // tự sửa ô Số tờ khai theo bản mới nhất
+      if (moiNhat !== String(j.tkNo || "") && tkCo_(o) === "co") { // tự sửa ô Số tờ khai theo bản mới nhất (chỉ khi đã thấy đúng tờ đó)
         vaFs("jobs/" + j._id, { tkNo: moiNhat });
-        ghiTraoDoi(j, "🔁 Tờ khai đã sửa: số tờ khai cập nhật " + (j.tkNo || "") + " → " + moiNhat + " (lần sửa " + s + ").");
+        if (tkDoiDuoi_(j.tkNo, moiNhat)) ghiTraoDoi(j, "🔁 Tờ khai đã sửa: số tờ khai cập nhật " + (j.tkNo || "") + " → " + moiNhat + " (lần sửa " + s + ").");
         j.tkNo = moiNhat; tk = moiNhat;
       }
       var cu = j.tkCheck || {}, thongQuan = o.ok && RE_TQ.test(o.status || "");
@@ -405,7 +425,7 @@ function theoDoiToKhai() {
   function ghiTKX(x) {
     var j = x.j, t = (j.tks || [])[x.ix], o = x.o; if (!t) return;
     var nTK = tkX_(j).length + 1, so = (x.ix + 2) + "/" + nTK, tk = x.tk, moiNhat = x.base + x.s;
-    if (moiNhat !== String(t.no || "") && !KHONG.test(o.msg || "")) { ghiTraoDoi(j, "🔁 Tờ khai " + so + " đã sửa: số tờ khai cập nhật " + (t.no || "") + " → " + moiNhat + " (lần sửa " + x.s + ")."); t.no = moiNhat; tk = moiNhat; }
+    if (moiNhat !== String(t.no || "") && tkCo_(o) === "co") { if (tkDoiDuoi_(t.no, moiNhat)) ghiTraoDoi(j, "🔁 Tờ khai " + so + " đã sửa: số tờ khai cập nhật " + (t.no || "") + " → " + moiNhat + " (lần sửa " + x.s + ")."); t.no = moiNhat; tk = moiNhat; }
     var cu = t.ck || {}, di = o.ok && RE_TQ.test(o.status || ""), loai = o.ok ? tqKind_(o.status) : "";
     var moi = o.ok ? { at: Date.now(), q: tk, ok: true, mv: !!o.mv, status: o.status || "", lane: o.lane || "", kind: o.kind || "", tkNo: o.tkNo || "", url: o.url || "", auto: true }
                    : { at: Date.now(), q: tk, ok: false, msg: o.msg || "", auto: true };

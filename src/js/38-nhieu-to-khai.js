@@ -67,7 +67,7 @@ async function tkCheckX(id,i,quiet){const j=S.all.find(x=>x.id===id),t=j&&Array.
   if(!tkApi()){if(!quiet)toast("Chưa cài máy chủ kiểm tra tờ khai (Apps Script).");return}
   if(!quiet){TKX_BUSY=id+":"+i;renderAll(true)}
   try{const L=await tkLatest({mst,hq,tk,date:d}),o=L.o;
-    if(L.tk!==t.no){logH(j,{kind:"note",note:`Tờ khai ${i+2} cập nhật theo lần sửa mới nhất: ${t.no||"(trống)"} → ${L.tk}`});t.no=L.tk}
+    if(L.tk!==t.no&&tkCo(o)==="co"){if(tkDoiDuoi(t.no,L.tk))logH(j,{kind:"note",note:`Tờ khai ${i+2} cập nhật theo lần sửa mới nhất: ${t.no||"(trống)"} → ${L.tk}`});t.no=L.tk}
     const cu=t.ck||{},keep={};["laneBao","tqBao","bqBao","probeAt"].forEach(k=>{if(cu[k])keep[k]=cu[k]});
     t.ck=Object.assign({at:Date.now(),q:L.tk},keep,o.ok?{ok:true,mv:!!o.mv,status:o.status||"",lane:o.lane||"",kind:o.kind||"",tkNo:o.tkNo||"",url:o.url||"",since:cu.ok&&cu.status===(o.status||"")&&cu.since?cu.since:Date.now()}:{ok:false,msg:o.msg||""});
     if(o.ok&&LN_W[o.lane]&&!t.lane)t.lane=o.lane;
