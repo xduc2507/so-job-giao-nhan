@@ -18,3 +18,34 @@ html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):n
 /* Đầu cột: "1 trễ" thành viên đỏ nhạt, cùng cỡ với viên "2 lô" */
 html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) .kb>.col:not(.cempty) .col-h .sub:has(.bad){bottom:14px!important}
 html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) .kb>.col .col-h .sub .bad{display:inline-flex!important;align-items:center;height:24px;padding:0 8px!important;border-radius:999px!important;background:rgba(255,59,48,.12)!important;color:#B8001A!important;font-size:12.5px!important;font-weight:700!important;line-height:24px!important}
+
+/* Phiếu lô: dải mục (Tổng quan, Trao đổi, Lô hàng…) dính trên cùng khi cuộn. Trước đây nền trong suốt nên nút hạn,
+   chữ bên dưới lộ qua, chồng chữ lên nhau (chủ sổ báo 19/12). Nay nền trắng đặc: nền kính mờ 90% vẫn để lộ bóng chữ */
+html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) #detail .dnav{background:#fff!important;-webkit-backdrop-filter:blur(24px) saturate(1.8)!important;backdrop-filter:blur(24px) saturate(1.8)!important;box-shadow:0 .5px 0 rgba(0,0,0,.08)!important;z-index:20!important}
+html.sjg.kinh-duc:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) #detail .dnav{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* ===== Rà soát 19/12 (chủ sổ duyệt cả 7 mục) ===== */
+/* 1. Phiếu lô, dòng "Thông tin lô hàng": nút "Sửa thông tin" bị luật nút tiêu đề mục tô nền trắng, chữ trắng của nút chính
+   nên nhìn như ô trống. Trả lại nền xanh chữ trắng như các nút chính khác */
+html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) #detail .sec h3 button.primary{background:#0A64D6!important;background-image:none!important;color:#fff!important;border:0!important}
+html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) #detail .sec h3 button.primary:hover{background:#0858BD!important}
+html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) #detail .sec h3 button.primary :is(.svi,svg){color:#fff!important;stroke:currentColor}
+/* 6. Tên lô lên đầu phiếu, ngay dưới "← Quy trình": chữ to như tiêu đề, không khung; rê chuột / bấm vào mới hiện nền để sửa */
+html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) #detail .d-head input.title{display:block!important;width:calc(100% + 12px)!important;max-width:none!important;height:auto!important;min-height:0!important;margin:8px -6px 2px!important;padding:2px 6px!important;font-size:22px!important;font-weight:700!important;letter-spacing:-.015em!important;line-height:1.3!important;color:#1d1d1f!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:8px!important;text-overflow:ellipsis;transition:background-color .15s}
+html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) #detail .d-head input.title:hover{background:rgba(118,118,128,.08)!important}
+html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) #detail .d-head input.title:focus{background:#fff!important;box-shadow:0 0 0 3px rgba(0,122,255,.28)!important;outline:0!important}
+@media (max-width:1023px){html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) #detail .d-head input.title{font-size:20px!important;margin-top:6px!important}}
+/* 4. Hộp thoại (Tạo job…) trên máy tính: hàng nút Huỷ bỏ / Tạo job dính đáy hộp nhưng nền trong suốt nên nút nổi đè lên ô nhập
+   khi màn thấp (laptop 1366×768). Nay có dải nền đỡ, kéo hết bề ngang hộp, gạch mảnh phía trên */
+@media (min-width:601px){html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) .modal.ask .sheet .mrow{bottom:-23px!important;width:calc(100% + 48px)!important;max-width:none!important;box-sizing:border-box!important;margin:6px -24px -22px!important;padding:12px 24px 16px!important;background:rgba(250,250,253,.97)!important;border-top:.5px solid rgba(0,0,0,.1)!important;border-radius:0 0 26px 26px!important}}
+/* 4. Hộp thoại trên máy tính: hộp bắt đầu ở 80px + 6vh nên trần cao cũ (100vh − 12vh − 16px) đẩy đáy hộp ra ngoài màn hình laptop thấp;
+   tính lại để đáy hộp luôn nằm trong màn hình, cách mép dưới 24px */
+@media (min-width:601px){html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) .modal.ask .sheet{max-height:calc(100vh - 80px - 6vh - 24px)!important}}
+/* 4. Ba nút Dịch vụ (Hải quan · Vận chuyển · HQ + VC): không bẻ chữ; điện thoại bỏ icon để ba nút vừa một hàng (cả ba giao diện) */
+html body:not(#_c7a):not(#_c7b):not(#_c7c) .modal #mj-chips .row1 button{white-space:nowrap!important}
+@media (max-width:600px){html body:not(#_c7a):not(#_c7b):not(#_c7c) .modal #mj-chips .row1 button :is(.svi,.svi2,svg,.fa,.ics){display:none!important}
+  html body:not(#_c7a):not(#_c7b):not(#_c7c) .modal #mj-chips .row1{flex-wrap:wrap!important}}
+/* 7. Trao đổi chưa có tin: dòng gợi ý đặt giữa khung, có icon, khung thấp lại cho đỡ trống (cả ba giao diện) */
+html body:not(#_c7a):not(#_c7b):not(#_c7c) #detail #chatList:has(>.none:only-child){min-height:0!important;height:auto!important;max-height:none!important}
+html body:not(#_c7a):not(#_c7b):not(#_c7c) #detail #chatList>.none:only-child{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:110px;padding:14px 18px!important;text-align:center;color:#6e6e73!important;font-size:13.5px!important;line-height:1.45}
+html body:not(#_c7a):not(#_c7b):not(#_c7c) #detail #chatList>.none:only-child:not(:has(.spin))::before{content:"";width:28px;height:28px;background:currentColor;opacity:.55;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z'/%3E%3C/svg%3E") center/contain no-repeat}

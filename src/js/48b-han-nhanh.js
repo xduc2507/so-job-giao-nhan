@@ -6,7 +6,9 @@
 const QD_WD=["Chủ nhật","Thứ hai","Thứ ba","Thứ tư","Thứ năm","Thứ sáu","Thứ bảy"];
 function qdList(){const t=dOf(TODAY()),at=n=>{const x=new Date(t);x.setDate(x.getDate()+n);return ymd(x)};
   const fri=(5-t.getDay()+7)%7||7,mon=(1-t.getDay()+7)%7||7;
-  return [["Hôm nay",at(0)],["Mai",at(1)],["Thứ 6",at(fri)],["Thứ 2 tuần sau",at(mon)]]}
+  // xếp theo ngày, bỏ nút trùng ngày (thứ Năm: "Thứ 6" là "Mai"; Chủ nhật: "Thứ 2" là "Mai"); thứ Sáu đến Chủ nhật thì Thứ 6 rơi vào tuần sau (19/12)
+  const L=[["Hôm nay",0],["Mai",1],[fri>mon?"Thứ 6 tuần sau":"Thứ 6",fri],["Thứ 2 tuần sau",mon]].sort((a,b)=>a[1]-b[1]),seen=new Set();
+  return L.filter(([,n])=>!seen.has(n)&&seen.add(n)).map(([l,n])=>[l,at(n)])}
 function qdHtml(target){return `<span class="qd" role="group" aria-label="Chọn hạn nhanh">${qdList().map(([l,v])=>`<button type="button" class="qd-b" data-qd="${v}" data-qd-for="${esc(target)}" title="${QD_WD[dOf(v).getDay()]} ${dmShow(v)}">${l}<em>${dmShow(v)}</em></button>`).join("")}</span>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-qd]");if(!b)return;e.preventDefault();
   const scope=b.closest(".modal,#vvSheet,#prof,.sheet")||document,t=scope.querySelector(b.dataset.qdFor)||document.querySelector(b.dataset.qdFor);if(!t)return;

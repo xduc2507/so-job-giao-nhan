@@ -402,3 +402,20 @@ P .modal .sheet div.mrow>label.fld~button{align-self:flex-end!important}
   /* dải "Đang lọc…": nút Bỏ lọc cao vừa tay */
   P .latebar button.sm{min-height:30px!important;padding:0 12px!important}
 }
+
+/* ===== Rà soát 19/12 (chủ sổ duyệt cả 7 mục) ===== */
+/* 6. Tên lô lên đầu phiếu: nằm giữa dải màu của bước (dưới "← Quy trình", trên mã lô), chữ trắng to đậm như biển số container.
+   Rê chuột hiện gạch chân, bấm vào để sửa thì có viền vàng */
+P #detail .d-head input.title:not(#_x):not(#_y){display:block!important;width:calc(100% + 32px)!important;max-width:none!important;height:auto!important;min-height:0!important;margin:-8px -16px 0!important;padding:4px 16px 8px!important;font-size:20px!important;font-weight:800!important;letter-spacing:.005em!important;line-height:1.3!important;color:#fff!important;background:var(--bx-ribs),var(--c,var(--bx-st2))!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-overflow:ellipsis;position:relative;z-index:1}
+P #detail .d-head input.title:not(#_x):not(#_y)::placeholder{color:rgba(255,255,255,.6)!important}
+P #detail .d-head input.title:not(#_x):not(#_y):hover{box-shadow:inset 0 -2px 0 rgba(255,255,255,.3)!important}
+P #detail .d-head input.title:not(#_x):not(#_y):focus{outline:2px solid var(--bx-hz)!important;outline-offset:-5px!important;box-shadow:none!important}
+@media (max-width:780px){P #detail .d-head input.title:not(#_x):not(#_y){font-size:18px!important}}
+/* 4. Hộp thoại trên máy tính: hàng nút Huỷ bỏ / Tạo job có dải nền trắng đỡ, không nổi đè lên ô nhập khi màn thấp */
+@media (min-width:601px){P .modal.ask .sheet div.mrow:not(#_x):not(#_y){bottom:-21px!important;width:calc(100% + 40px)!important;max-width:none!important;box-sizing:border-box!important;margin:0 -20px -20px!important;padding:12px 20px 16px!important;background:#fff!important;border-top:1px solid var(--bx-l)!important;border-radius:0 0 6px 6px!important}}
+/* 2. Điện thoại đang mở hộp thoại: thông báo lên mép trên, không che nút Huỷ bỏ / Tạo job ở đáy hộp */
+@media (max-width:780px){P:has(>.modal:not([hidden])) #toast:not([hidden]){top:calc(12px + env(safe-area-inset-top,0px))!important;bottom:auto!important}}
+/* điện thoại đang mở phiếu lô: thông báo nằm trên thanh nút đáy phiếu (Sang bước…, Bước, Nhắn…), không đè lên */
+@media (max-width:780px){P.has-detail #toast:not([hidden]){bottom:calc(122px + env(safe-area-inset-bottom,0px))!important}}
+/* máy tính đang mở hộp thoại: thông báo dạt sang góc dưới phải, khỏi đè hàng nút giữa đáy hộp */
+@media (min-width:781px){P:has(>.modal:not([hidden])) #toast:not([hidden]){left:auto!important;right:24px!important;transform:none!important}}

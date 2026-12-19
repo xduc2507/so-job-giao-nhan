@@ -106,6 +106,7 @@ function renderDetail(force){
   el.innerHTML=`<div class="d dc${si}">
   <div class="d-head">
     <div class="l1"><button class="back" data-act="close">← ${S.view==="team"?"Chat chung":S.view==="today"?"Hôm nay":S.view==="archive"?"Lưu trữ":"Quy trình"}</button>${isArch(j)?`<span class="pill archpill" title="Mở lại: chuyển lô về một bước đang làm">${svi("arch")}Đã lưu trữ</span>`:""}<span class="acts">${isOpen(j.status)?`<span class="sjg-slot sjg-root" data-sjg="dgo"></span><button class="primary go" data-act="stpop" aria-haspopup="true" aria-expanded="false" aria-controls="stpop">Chuyển tiếp ▾</button>`:`<button class="sm" data-st="${esc(STAGES[0])}">Mở lại</button>`}</span></div>
+    <input class="title" id="f-title" data-f="title" value="${esc(j.title)}" placeholder="Tiêu đề job" aria-label="Tiêu đề job" title="${esc(j.title)}">
     <div class="l2"><span class="mono jcode">${esc(j.code)}${j.example?' <span class="ex">VÍ DỤ</span>':""}</span>${asgSel(j)}<span class="sjg-slot sjg-root" data-sjg="dacts"></span><button class="ghost sm" data-act="remind" title="Hẹn giờ nhắc lô này lên điện thoại">${svi("alarm")}Nhắc tôi</button><button class="ghost sm" data-act="custMsg" title="Chép sẵn tin báo khách theo mốc (truyền tờ khai, thông quan, giao hàng) để dán Zalo">${svi("send")}Báo khách</button><button class="ghost sm urg${j.priority==="Gấp"?" on":""}" data-act="urgent" title="Bật / tắt job gấp">${svi("zap")}Gấp</button>${spaceOn()&&isMine(j)?`<button class="ghost sm shr" data-act="share" title="Đưa job này sang Sổ chung: nhân viên thấy và làm cùng">→ Chuyển sang Sổ chung</button>`:""}</div>
     <div class="d-prog">${stepBar(j)}${msRow(j,true)}</div>
     ${sumBox(j)}
@@ -114,7 +115,6 @@ function renderDetail(force){
     ${lateBox(j)}${tkSugHtml(j)}
     ${j.status===FAIL?`<div class="alert bad">Thất bại: ${esc(j.failReason||"chưa ghi lý do")}${j.failNote?" · "+esc(j.failNote):""}</div>`:""}
     ${j.returnNote&&isOpen(j.status)?`<div class="alert bad">↩ Bị trả về: ${esc(j.returnNote)}</div>`:""}
-    <input class="title" id="f-title" data-f="title" value="${esc(j.title)}" placeholder="Tiêu đề job" aria-label="Tiêu đề job">
     ${isOpen(j.status)?`<label class="fld blk"><span>Vướng mắc (vì sao job đang đứng; để trống nếu không vướng)</span><input id="f-blocker" data-f="blocker" value="${esc(j.blocker||"")}" placeholder="VD: Chờ khách gửi C/O bản sửa"></label>`:""}
     <div class="grid2">
       <label class="fld"><span>FWD / đại lý</span><input id="f-fwd" data-f="fwd" list="names" value="${esc(j.fwd)}"></label>

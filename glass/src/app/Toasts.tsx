@@ -16,12 +16,29 @@ function useBodyClass(name: string) {
   return on
 }
 
+// có hộp thoại (.modal) nào đang mở không: hộp thêm/bớt thẳng vào body, hoặc bật/tắt thuộc tính hidden
+function useModalOpen() {
+  const [on, setOn] = useState(false)
+  useEffect(() => {
+    const read = () => setOn(!!document.querySelector('body > .modal:not([hidden])'))
+    const a = new MutationObserver(read), b = new MutationObserver(read)
+    a.observe(document.body, { childList: true })
+    b.observe(document.body, { attributes: true, attributeFilter: ['hidden'], subtree: true })
+    read()
+    return () => { a.disconnect(); b.disconnect() }
+  }, [])
+  return on
+}
+
 export function Toasts() {
   // máy tính: góc dưới phải. Điện thoại: ở đáy, ngay trên thanh tab (cao 68) hoặc trên thanh nút của phiếu lô (cao 110),
   // để không che nút tìm, chuông, + ở đầu trang (19/12)
   const desk = useMedia('(min-width:1024px)')
   const detail = useBodyClass('has-detail')
-  return <GlassToaster side="bottom" align={desk ? 'end' : 'center'} offset={desk ? 16 : detail ? 120 : 78} aria-label="Thông báo nhỏ" title="Thông báo" labels={{ less: 'Thu gọn', clear: 'Xoá hết' }} />
+  // điện thoại đang mở hộp thoại (Tạo job…): thông báo lên mép trên, không đè nút Huỷ bỏ / Tạo job ở đáy hộp (19/12)
+  const modal = useModalOpen()
+  const top = !desk && modal
+  return <GlassToaster side={top ? 'top' : 'bottom'} align={desk ? 'end' : 'center'} offset={desk ? 16 : top ? 12 : detail ? 120 : 78} aria-label="Thông báo nhỏ" title="Thông báo" labels={{ less: 'Thu gọn', clear: 'Xoá hết' }} />
 }
 
 type Opt = { kind?: string; act?: string; fn?: () => void }

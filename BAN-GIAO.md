@@ -72,7 +72,7 @@ Chuông trên thanh trên mở **bảng Thông báo**, gồm Cần xử lý ngay
 | `99w-tom-tat-lo.css` | Khung Tóm tắt lô ở đầu phiếu (18/12): kiểu hộp, nút chép, nút cam "chưa có …", nhãn tiền; bản ePort phẳng góc vuông; dải nút đáy phiếu điện thoại nằm trên thanh tab |
 | `99x-excel-onedrive.css` | Hộp "Lấy từ Excel OneDrive" (xem trước các dòng sẽ ghi), nút Excel trên dải Hôm nay của Việc riêng, mục link trong Cài đặt (18/12) |
 | `99y-bai.css` | **Toàn bộ giao diện Bãi container** (18/12). File này được sinh ra, xem mục 5 |
-| `99z-kinh-ra-soat.css` | Liquid Glass, rà theo skill impeccable (19/12): ẩn thanh tab kính khi mở hộp thoại trên điện thoại, số tin chưa đọc trên thẻ màu xanh, cột trống chỉ số bước + tên ngắn, viên "1 trễ" ở đầu cột. Chỉ tác dụng khi html có lớp `sjg` |
+| `99z-kinh-ra-soat.css` | Liquid Glass, rà theo skill impeccable (19/12): ẩn thanh tab kính khi mở hộp thoại trên điện thoại, số tin chưa đọc trên thẻ màu xanh, cột trống chỉ số bước + tên ngắn, viên "1 trễ" ở đầu cột. Phần lớn chỉ tác dụng khi html có lớp `sjg`; riêng khối "Rà soát 19/12" dùng tiền tố `G` (mọi giao diện) cho nút Dịch vụ một hàng và khung Trao đổi trống |
 
 **JS (`src/js/*.js`):** chia theo chức năng.
 
@@ -165,7 +165,7 @@ rm -f docs/_full.html
    Các câu cũ kiểu "làm xong tự đẩy lên, không cần hỏi" **không còn hiệu lực**.
 4. **Tính năng lớn:** mô tả kế hoạch trước, chờ đồng ý rồi mới làm.
 5. **Quy trình đẩy:**
-   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-19b"`. Bản kế tiếp trong ngày 19/12 là `2026-12-19c`; sang ngày mới thì `2026-12-20a`.
+   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-19c"`. Bản kế tiếp trong ngày 19/12 là `2026-12-19d`; sang ngày mới thì `2026-12-20a`.
    2. Chạy `python tools/build.py` bản đầy đủ, rồi `rm -f docs/_full.html`.
    3. `git add` **từng file cụ thể**. Không dùng `git add -A`.
    4. Commit message bằng tiếng Việt, mô tả điều người dùng thấy được.
@@ -371,6 +371,15 @@ App có **ba giao diện**, chọn ở **Cài đặt → Giao diện** (ba ô đ
     - Chat chung trên điện thoại: `teamFit` (`50-job-tu-email-may.js`) chừa chỗ thanh tab kính `#sjg-bar`, đo lại khi đầu trang, thanh tab hoặc `#banner` đổi cỡ. Trước đó nó đo trước khi đầu trang kính dựng xong nên ô nhắn nằm dưới thanh tab.
     - Thông báo nhỏ (`glass/src/app/Toasts.tsx`): điện thoại hiện ở đáy, cách đáy 78 px (trên thanh tab cao 68), đang mở phiếu lô thì 120 px (trên thanh nút cao 110). Máy tính vẫn góc dưới phải.
     - `99z-kinh-ra-soat.css`: ẩn thanh tab khi mở hộp thoại, số tin trên thẻ màu xanh, cột trống gập chỉ hiện số bước + tên ngắn (một luật `.nm{font-size:15px}` về sau từng làm tên dài hiện lại), viên "1 trễ".
+  - 19c: rà soát toàn bộ, bảy mục chủ sổ duyệt, cộng dải mục phiếu lô.
+    - Dải mục phiếu lô Liquid Glass (`99z`): nền trắng đặc, không để chữ nút hạn nhanh lộ qua khi cuộn.
+    - Nút "Sửa thông tin" trên máy tính Liquid Glass: nền xanh `#0A64D6` chữ trắng. Trước đó luật `html.ios.mac … #detail .sec h3 button` làm nó trắng trên trắng.
+    - Thông báo nhỏ khi đang mở hộp thoại trên điện thoại: lên mép trên (Liquid Glass qua `useModalOpen()` trong `Toasts.tsx`; ePort `99o-eport.css`; Bãi `tools/bai-goc.css`). ePort/Bãi trong phiếu lô: cách đáy 122 px, trên thanh nút đáy.
+    - ePort có kiểu cho `#toast` (trước đó trong suốt, trên máy tính nằm ngoài màn hình): khung navy, góc dưới phải trên máy tính, giữa đáy trên điện thoại.
+    - Nút hạn nhanh (`qdList` trong `48b-han-nhanh.js`): xếp theo ngày, bỏ nút trùng ngày, thứ Sáu–Chủ nhật ghi "Thứ 6 tuần sau".
+    - Tạo job: nút Dịch vụ thứ ba đổi chữ thành "HQ + VC" (`SVC_LB` trong `25-xem-anh-goc-ngay.js`), ba nút một hàng trên điện thoại. Máy tính: hàng nút Huỷ bỏ / Tạo job có dải nền dính đáy, `bottom` phải bằng −(padding+1) vì sticky đo từ khung đã trừ padding. Hộp Liquid Glass có `max-height` để không tràn đáy màn hình thấp.
+    - Tên lô (`input.title`) chuyển lên ngay sau dòng `.l1` trong `15-luu-tru-job-xong.js`, in to ở cả ba giao diện (Bãi: chữ trắng trên dải màu bước).
+    - Khung Trao đổi khi chưa có tin: dòng "Chưa có trao đổi nào…" (đã có từ trước) đặt giữa, có icon, khung thấp lại.
 
 ### Chưa kiểm chứng
 

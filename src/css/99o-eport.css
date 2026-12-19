@@ -298,3 +298,27 @@ html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #detail .d-head .l2>butto
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #detail .ms.ms-big{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
 html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #detail .ms.ms-big>.ms-i{width:auto!important;margin:0!important;min-height:40px!important;justify-content:flex-start!important}
 }
+
+/* ===== Rà soát 19/12 (chủ sổ duyệt cả 7 mục) ===== */
+/* 5. Thông báo nhỏ (Đã lưu, Chưa lưu được, 5 job trễ…): ePort không mang lớp ios nên khung thông báo mất hết kiểu, chữ trơ trọi,
+   trên máy tính còn nằm ngoài màn hình. Kẻ lại theo kiểu ePort: nền navy đậm, góc 4px, vạch màu bên trái theo loại tin */
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #toast{position:fixed!important;left:50%!important;right:auto!important;top:auto!important;bottom:calc(24px + env(safe-area-inset-bottom,0px))!important;transform:translateX(-50%)!important;z-index:60!important;width:max-content;max-width:min(520px,calc(100% - 32px))!important;padding:11px 16px!important;background:var(--ep-nav2)!important;color:#fff!important;border-radius:4px!important;box-shadow:0 10px 28px rgba(16,40,72,.28),0 2px 6px rgba(16,40,72,.14)!important;font-size:13.5px!important;font-weight:500!important;line-height:1.45!important;text-align:left}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #toast[hidden]{display:none!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #toast.t-warn{box-shadow:inset 4px 0 0 var(--ep-gold),0 10px 28px rgba(16,40,72,.28),0 2px 6px rgba(16,40,72,.14)!important;padding-left:18px!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #toast.t-ok{box-shadow:inset 4px 0 0 #4CAF50,0 10px 28px rgba(16,40,72,.28),0 2px 6px rgba(16,40,72,.14)!important;padding-left:18px!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #toast .tt-a{margin-left:12px!important;height:30px!important;min-height:30px!important;padding:0 12px!important;border:0!important;border-radius:4px!important;background:rgba(255,255,255,.16)!important;color:var(--ep-gold)!important;font-weight:600!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #toast .tt-bar{opacity:.35}
+/* máy tính: góc dưới phải như hai giao diện kia, khỏi đè hàng nút ở đáy hộp thoại; điện thoại: giữa, sát đáy */
+@media (min-width:781px){html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #toast{left:auto!important;right:24px!important;transform:none!important}}
+@media (max-width:780px){html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #toast{bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}}
+/* điện thoại đang mở phiếu lô: thông báo nằm trên thanh nút đáy phiếu (Sang bước…, Bước, Nhắn…), không đè lên */
+@media (max-width:780px){html.th-eport body.has-detail:not(#_a):not(#_b):not(#_c):not(#_d) #toast{bottom:calc(122px + env(safe-area-inset-bottom,0px))!important}}
+/* 2. Điện thoại đang mở hộp thoại: thông báo lên mép trên, không che nút Huỷ bỏ / Tạo job ở đáy hộp */
+@media (max-width:780px){html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d):has(>.modal:not([hidden])) #toast{top:calc(12px + env(safe-area-inset-top,0px))!important;bottom:auto!important}}
+/* 6. Tên lô lên đầu phiếu, ngay dưới "← Quy trình": chữ to đậm màu tiêu đề, không khung; rê chuột / bấm vào mới hiện khung để sửa */
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #detail .d-head input.title{display:block!important;width:calc(100% + 16px)!important;max-width:none!important;height:auto!important;min-height:0!important;margin:8px -8px 4px!important;padding:3px 8px!important;font-size:18px!important;font-weight:700!important;letter-spacing:-.015em!important;line-height:1.35!important;color:var(--ep-h)!important;background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;border-radius:4px!important;text-overflow:ellipsis}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #detail .d-head input.title:hover{border-color:var(--ep-line2)!important}
+html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #detail .d-head input.title:focus{background:#fff!important;border-color:var(--ep-nav)!important;box-shadow:0 0 0 3px rgba(1,81,152,.18)!important;outline:0!important}
+@media (max-width:780px){html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) #detail .d-head input.title{font-size:17px!important}}
+/* 4. Hộp thoại trên máy tính: hàng nút Huỷ bỏ / Tạo job có dải nền trắng đỡ, không nổi đè lên ô nhập khi màn thấp */
+@media (min-width:601px){html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d) .modal.ask .sheet .mrow{bottom:-21px!important;width:calc(100% + 40px)!important;max-width:none!important;box-sizing:border-box!important;margin:0 -20px -20px!important;padding:12px 20px 16px!important;background:#fff!important;border-top:1px solid var(--ep-line)!important;border-radius:0 0 6px 6px!important}}
