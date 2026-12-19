@@ -161,7 +161,7 @@ rm -f docs/_full.html
    Các câu cũ kiểu "làm xong tự đẩy lên, không cần hỏi" **không còn hiệu lực**.
 4. **Tính năng lớn:** mô tả kế hoạch trước, chờ đồng ý rồi mới làm.
 5. **Quy trình đẩy:**
-   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-19e"`. Bản kế tiếp trong ngày 19/12 là `2026-12-19f`; sang ngày mới thì `2026-12-20a`.
+   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-19f"`. Bản kế tiếp trong ngày 19/12 là `2026-12-19g`; sang ngày mới thì `2026-12-20a`.
    2. Chạy `python tools/build.py` bản đầy đủ, rồi `rm -f docs/_full.html`.
    3. `git add` **từng file cụ thể**. Không dùng `git add -A`.
    4. Commit message bằng tiếng Việt, mô tả điều người dùng thấy được.
@@ -238,7 +238,7 @@ App chỉ có **một giao diện: Liquid Glass**. Ngày 19/12/2026 chủ sổ b
   - **Thanh tab đáy điện thoại nổi:** `#sjg-bar` trong suốt, chỉ viên tab có nền kính (trắng 62% + mờ 22px); mép đáy mờ dần bằng `#sjg-bar::before` (mờ 10px, mặt nạ dải chuyển). Bảng Quy trình khoá khung chạy tới đáy màn: `kbLock()` (`10-price-memory.js`) đặt `--kbpad` = chiều cao thanh, cuối danh sách cột chừa đúng khoảng đó. Màn khác vẫn có `padding-bottom` 76px ở `body`.
   - **Số đỏ** `.sjg-dot` là `#D70015` (đỏ tương phản cao của Apple, 5,4:1). **Chữ tab chưa chọn** của mọi `GlassTabs` là `#5F5F64`. Chip số 0 ở dải Hôm nay chữ `#6E6E73`.
 - **Kiểu "Kính sâu"** (17/12/2026, chủ sổ chọn bản mẫu B trong 3 bản A Sáng gọn, B Kính sâu, C Màu bước):
-  - nền cực quang đậm (xanh lam, xanh ngọc, tím, cam đào; Việc riêng: tím, hồng) ở `99n-nen-kinh.css`;
+  - nền cực quang đậm ở `99n-nen-kinh.css`. **Sổ chung theo phong thuỷ hệ Mộc** (19/12/2026, bản 19f, chủ sổ chọn): xanh lá non, xanh lục bảo, xanh mạ, góc trên trái xanh biển (Thủy sinh Mộc), nền `#E4F0EA`; Kính Đục `#EEF5F1`; thanh trên và mép thanh tab ngả xanh lá. Tránh đưa lại tím, cam đào, hồng (Hỏa) hay xám lam (Kim) vào nền Sổ chung. **Việc riêng giữ tím, hồng** để nhìn là biết đang ở sổ riêng;
   - trên máy tính, thanh trên là viên kính nổi bo 24px cách mép; dải Hôm nay, cột Quy trình, phiếu lô, các màn Chat chung, Việc vặt, Email, Báo cáo là tấm kính bo tròn;
   - cột Quy trình là kính trong: đầu cột nhuộm nhẹ màu bước, vạch màu bước trên cùng, số bước màu;
   - đầu cột cao bằng nhau (tên bước tối đa 2 dòng, dòng dưới "2 lô · 1 trễ" và nút +) để thẻ đầu mọi cột thẳng hàng; cột trống thu hẹp giữ kiểu cũ;
@@ -350,6 +350,7 @@ App chỉ có **một giao diện: Liquid Glass**. Ngày 19/12/2026 chủ sổ b
   - 19d: chủ sổ bỏ hai giao diện ePort và Bãi container, chỉ còn Liquid Glass (xem mục 5). Trang nhẹ đi khoảng 125 KB. So ảnh trước / sau 40 màn (Sổ chung, Việc riêng, phiếu lô; Kính Trong, Kính Đục; 1366, 390): Liquid Glass không đổi điểm ảnh nào ngoài mục Giao diện trong Cài đặt. Bộ nguyên tắc dự án lên 2.0.0, rồi 2.1.0 (luật kính theo Apple, kiểm tra tiếp cận).
     - Cùng bản 19d, bảy chỗ chỉnh theo hướng dẫn Liquid Glass của Apple (đọc trực tiếp trang Materials, Color, Tab bars, Toolbars, Sheets của Apple) và công cụ axe-core: thanh tab đáy nổi; kính chỉ cho lớp điều hướng; mỗi màn một nút tô màu; ô bước đang làm trên điện thoại hết bị cắt chữ "3 K" (ô chỉ hiện số, dòng "Bước 3/10 · <tên bước>" hiện ngay dưới dải, `data-cur` ở `.dsteps` trong `39-eport-mau.js`); số đỏ và chữ tab đậm hơn; máy bật Tăng tương phản / Giảm độ trong suốt thì tự sang Kính Đục; dải tên bước điện thoại đổi `role="tablist"` thành `role="group"` (nút dùng `aria-pressed`), các ô cuộn bảng `.qwrap` có `tabindex="0"` để đi tới bằng phím. Xem mục 5.
   - 19e: thẻ lô trễ / quá hạn đỏ đậm hơn (mức A trong 2 mức mẫu; mức B có dải tiêu đề đỏ đặc, chủ sổ không chọn). Bộ thử đầy đủ đạt, axe không lỗi tương phản ở 1366/390, Trong/Đục.
+  - 19f: nền Sổ chung theo phong thuỷ hệ Mộc (mức A trong 2 mức mẫu; mức B đổi luôn Việc riêng sang xanh lam, chủ sổ không chọn). Sửa ở `99n-nen-kinh.css`, `99q-kinh-duc.css`, `glass/src/glass.css` (mép thanh tab), `tools/kinh-sau-goc.css` (thanh trên máy tính). Đỏ cảnh báo, màu bước, nút xanh dương giữ nguyên. Việc riêng không đổi điểm ảnh nào ngoài phần kính WebGL. Bộ thử đầy đủ đạt, axe không lỗi.
 
 ### Chưa kiểm chứng
 

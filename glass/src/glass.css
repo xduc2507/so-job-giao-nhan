@@ -23,7 +23,7 @@
      chỉ còn viên kính nổi; nội dung luồn bên dưới, mép đáy mờ dần (scroll edge effect) để chữ trên thanh tab vẫn rõ */
   #sjg-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:6px 0 calc(8px + env(safe-area-inset-bottom));background:transparent}
   #sjg-bar::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(100% + 22px);z-index:-1;pointer-events:none;
-    background:linear-gradient(to top,rgba(240,243,249,.82),rgba(240,243,249,0));
+    background:linear-gradient(to top,rgba(232,244,237,.82),rgba(232,244,237,0));
     -webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);
     -webkit-mask-image:linear-gradient(to top,#000 50%,transparent);mask-image:linear-gradient(to top,#000 50%,transparent)}
   html.sjg body.space-mine #sjg-bar::before{background:linear-gradient(to top,rgba(246,242,252,.84),rgba(246,242,252,0))}
@@ -69,7 +69,8 @@ html.sjg #main .tdb:has(>.sjg-slot[data-sjg=tdb]:not(:empty))>button,html.sjg #m
 /* Kính Đục (Cài đặt → Kính): tấm kính trắng trong mờ thành trắng đặc (chỉ lớp bg-white/… thật, không đụng dark:bg-white/… của rãnh tab), thanh tab dưới điện thoại không làm mờ phía sau (99q-kinh-duc.css lo phần còn lại) */
 html.kinh-duc .sjg-root :is([class^="bg-white/"],[class*=" bg-white/"]){background-color:#fff!important}
 html.kinh-duc #sjg-bar,html.kinh-duc #sjg-bar *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html.kinh-duc #sjg-bar::before{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:linear-gradient(to top,#F2F2F7 55%,rgba(242,242,247,0))!important}
+html.kinh-duc #sjg-bar::before{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:linear-gradient(to top,#EEF5F1 55%,rgba(238,245,241,0))!important}
+html.kinh-duc body.space-mine #sjg-bar::before{background:linear-gradient(to top,#F2F2F7 55%,rgba(242,242,247,0))!important} /* Sổ chung ngả xanh lá (hệ Mộc), Việc riêng giữ như cũ */
 html.kinh-duc #sjg-bar nav>[data-slot=segmented-control]{background:#fff!important}
 /* chữ tab chưa chọn đậm hơn (#737373 trên rãnh xám nhạt chỉ 4,2:1; #5F5F64 đạt 5,7:1) — cả Kính Trong lẫn Đục */
 .sjg-root [data-slot=segmented-control-item].text-neutral-500:not(:hover){color:#5F5F64!important}

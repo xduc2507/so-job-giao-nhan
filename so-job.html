@@ -3885,13 +3885,16 @@ html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q) .kb .col .kc:not(#_k)
    (cuộn trang không trôi). Sổ chung: xanh trời, xanh ngọc, tím nhạt, chút cam đào. Việc riêng: tím, hồng, xanh lam nhạt.
    Kích thước theo % màn hình nên máy tính lẫn điện thoại đều cân.
    Tối 17/12/2026 (chủ sổ chọn bản mẫu B "Kính sâu"): màu đậm hơn kiểu hình nền iOS 26 để kính khúc xạ rõ; chữ luôn nằm trên tấm trắng
-   (thẻ, phiếu, hộp thoại) nên vẫn đủ tương phản. Ngồi chỗ chói: Cài đặt → Kính → Đục. Các tấm kính xem 99u-kinh-sau.css. */
+   (thẻ, phiếu, hộp thoại) nên vẫn đủ tương phản. Ngồi chỗ chói: Cài đặt → Kính → Đục. Các tấm kính xem 99u-kinh-sau.css.
+   19/12/2026 (bản 19f, chủ sổ chọn mức A "phong thuỷ hệ Mộc"): nền Sổ chung đổi sang xanh lá non, xanh lục bảo, xanh mạ (Mộc)
+   và góc trên trái xanh biển (Thủy sinh Mộc); bỏ quầng tím, cam đào (Hỏa) và nền xám lam (Kim). Màu lấy từ bộ "Logistics xanh".
+   Việc riêng GIỮ tím hồng để nhìn là biết đang ở sổ riêng. */
 html.sjg body:not(#_a):not(#_g):not(#_l):not(#_q){background:
-  radial-gradient(50% 55% at 0% 0%,rgba(80,130,255,.62) 0,rgba(80,130,255,0) 72%),
-  radial-gradient(45% 50% at 100% 0%,rgba(60,205,190,.5) 0,rgba(60,205,190,0) 72%),
-  radial-gradient(55% 55% at 85% 100%,rgba(160,110,255,.5) 0,rgba(160,110,255,0) 72%),
-  radial-gradient(45% 45% at 5% 100%,rgba(255,165,120,.48) 0,rgba(255,165,120,0) 72%),
-  #E6ECF7!important;background-attachment:fixed!important;background-color:#E6ECF7!important}
+  radial-gradient(50% 55% at 0% 0%,rgba(30,136,182,.5) 0,rgba(30,136,182,0) 72%),
+  radial-gradient(45% 50% at 100% 0%,rgba(76,196,120,.52) 0,rgba(76,196,120,0) 72%),
+  radial-gradient(55% 55% at 85% 100%,rgba(11,140,110,.46) 0,rgba(11,140,110,0) 72%),
+  radial-gradient(45% 45% at 5% 100%,rgba(160,215,95,.46) 0,rgba(160,215,95,0) 72%),
+  #E4F0EA!important;background-attachment:fixed!important;background-color:#E4F0EA!important}
 html.sjg body.space-mine:not(#_a):not(#_g):not(#_l):not(#_q){background:
   radial-gradient(50% 55% at 0% 0%,rgba(160,110,255,.6) 0,rgba(160,110,255,0) 72%),
   radial-gradient(45% 50% at 100% 0%,rgba(255,130,200,.46) 0,rgba(255,130,200,0) 72%),
@@ -3899,7 +3902,7 @@ html.sjg body.space-mine:not(#_a):not(#_g):not(#_l):not(#_q){background:
   radial-gradient(45% 45% at 5% 100%,rgba(255,170,150,.42) 0,rgba(255,170,150,0) 72%),
   #EEE8F6!important;background-attachment:fixed!important;background-color:#EEE8F6!important}
 /* thanh đầu trang trong suốt hơn để nền ánh lên (vẫn mờ kính, chữ rõ) */
-html.sjg body:not(#_a):not(#_g):not(#_l):not(#_q) header.top{background:rgba(255,255,255,.55)!important}
+html.sjg body:not(#_a):not(#_g):not(#_l):not(#_q) header.top{background:rgba(248,255,251,.55)!important}
 html.sjg body.space-mine:not(#_a):not(#_g):not(#_l):not(#_q) header.top{background:rgba(250,246,255,.55)!important}
 /* ===== Nút "Sang <bước kế> →" trên thẻ lô (17/12/2026, báo cáo xu hướng giao diện, đề xuất 1): ghi rõ lô sẽ sang bước nào,
    chấm màu của bước đích (cùng màu cột bước đó). Thẻ hẹp thì nút xuống dòng riêng, không cắt chữ. ===== */
@@ -3928,7 +3931,7 @@ html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q) #detail .det-bar:has(.go-
 /* ===== Kính: Trong / Đục (17/12/2026, báo cáo xu hướng giao diện, đề xuất 3). Cài đặt → Kính, nhớ trên từng máy.
    Đục = giữ nguyên bố cục, màu bước, bo góc, ống kính; chỉ bỏ nền loang và cho mọi tấm có chữ thành trắng đặc, không làm mờ phía sau,
    để ngồi gần cửa sổ / màn hình chói vẫn đọc rõ. Máy bật Giảm độ trong suốt / Tăng tương phản mà chưa chọn thì tự Đục. Chỉ áp cho Liquid Glass. ===== */
-html.sjg.kinh-duc body:not(#_a):not(#_g):not(#_l):not(#_q):not(#_d){background:#F1F3F7!important}
+html.sjg.kinh-duc body:not(#_a):not(#_g):not(#_l):not(#_q):not(#_d){background:#EEF5F1!important} /* 19/12/2026 hệ Mộc: trắng ngả lục rất nhẹ */
 html.sjg.kinh-duc body.space-mine:not(#_a):not(#_g):not(#_l):not(#_q):not(#_d){background:#F4F1F9!important}
 html.sjg.kinh-duc body:not(#_a):not(#_g):not(#_l):not(#_q):not(#_d) header.top:not(#_m){background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 1px 0 rgba(0,0,0,.1)!important}
 html.sjg.kinh-duc body.space-mine:not(#_a):not(#_g):not(#_l):not(#_q):not(#_d) header.top:not(#_m){background:#FBF8FF!important}
@@ -4060,7 +4063,7 @@ html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):no
 /* ---------- Kính trong: tấm kính nổi trên nền cực quang ---------- */
 /* thanh trên máy tính: viên kính nổi bo tròn, cách mép */
 @media (min-width:1024px){
-html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) header.top{margin:10px 14px 0!important;border-radius:24px!important;top:10px!important;background:rgba(255,255,255,.42)!important;-webkit-backdrop-filter:blur(26px) saturate(1.9)!important;backdrop-filter:blur(26px) saturate(1.9)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.45),0 10px 30px -12px rgba(30,40,90,.35)!important;border:0!important}
+html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) header.top{margin:10px 14px 0!important;border-radius:24px!important;top:10px!important;background:rgba(248,255,251,.42)!important;-webkit-backdrop-filter:blur(26px) saturate(1.9)!important;backdrop-filter:blur(26px) saturate(1.9)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.45),0 10px 30px -12px rgba(30,40,90,.35)!important;border:0!important}
 html.sjg:not(.kinh-duc):not(#_u1) body.space-mine:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) header.top{background:rgba(252,248,255,.42)!important}
 /* phiếu lô: tấm kính nổi bên phải, cách thanh trên và mép */
 html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) #npanel{top:76px!important;right:14px!important}
@@ -8908,7 +8911,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-19e";
+const APP_VER="2026-12-19f";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)
