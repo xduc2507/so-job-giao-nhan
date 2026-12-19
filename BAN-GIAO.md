@@ -72,6 +72,7 @@ Chuông trên thanh trên mở **bảng Thông báo**, gồm Cần xử lý ngay
 | `99w-tom-tat-lo.css` | Khung Tóm tắt lô ở đầu phiếu (18/12): kiểu hộp, nút chép, nút cam "chưa có …", nhãn tiền; bản ePort phẳng góc vuông; dải nút đáy phiếu điện thoại nằm trên thanh tab |
 | `99x-excel-onedrive.css` | Hộp "Lấy từ Excel OneDrive" (xem trước các dòng sẽ ghi), nút Excel trên dải Hôm nay của Việc riêng, mục link trong Cài đặt (18/12) |
 | `99y-bai.css` | **Toàn bộ giao diện Bãi container** (18/12). File này được sinh ra, xem mục 5 |
+| `99z-kinh-ra-soat.css` | Liquid Glass, rà theo skill impeccable (19/12): ẩn thanh tab kính khi mở hộp thoại trên điện thoại, số tin chưa đọc trên thẻ màu xanh, cột trống chỉ số bước + tên ngắn, viên "1 trễ" ở đầu cột. Chỉ tác dụng khi html có lớp `sjg` |
 
 **JS (`src/js/*.js`):** chia theo chức năng.
 
@@ -164,7 +165,7 @@ rm -f docs/_full.html
    Các câu cũ kiểu "làm xong tự đẩy lên, không cần hỏi" **không còn hiệu lực**.
 4. **Tính năng lớn:** mô tả kế hoạch trước, chờ đồng ý rồi mới làm.
 5. **Quy trình đẩy:**
-   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-19a"`. Bản kế tiếp trong ngày 19/12 là `2026-12-19b`; sang ngày mới thì `2026-12-20a`.
+   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-19b"`. Bản kế tiếp trong ngày 19/12 là `2026-12-19c`; sang ngày mới thì `2026-12-20a`.
    2. Chạy `python tools/build.py` bản đầy đủ, rồi `rm -f docs/_full.html`.
    3. `git add` **từng file cụ thể**. Không dùng `git add -A`.
    4. Commit message bằng tiếng Việt, mô tả điều người dùng thấy được.
@@ -366,6 +367,10 @@ App có **ba giao diện**, chọn ở **Cài đặt → Giao diện** (ba ô đ
     - Thanh tab đáy ẩn bằng visibility, không dùng display:none, vì app còn đo nó để vừa khít bảng và Chat chung.
     - Số đỏ trên nút đổi sổ và góc thẻ không bị cắt.
     - Máy tính: nút đầu trang cao 32, hàng lọc cao 34, dải Hôm nay vừa một hàng ở 1366, nút cạnh ô nhập trong hộp thoại thẳng đáy.
+  - 19b: Liquid Glass, theo bản chấm của skill impeccable (27/40).
+    - Chat chung trên điện thoại: `teamFit` (`50-job-tu-email-may.js`) chừa chỗ thanh tab kính `#sjg-bar`, đo lại khi đầu trang, thanh tab hoặc `#banner` đổi cỡ. Trước đó nó đo trước khi đầu trang kính dựng xong nên ô nhắn nằm dưới thanh tab.
+    - Thông báo nhỏ (`glass/src/app/Toasts.tsx`): điện thoại hiện ở đáy, cách đáy 78 px (trên thanh tab cao 68), đang mở phiếu lô thì 120 px (trên thanh nút cao 110). Máy tính vẫn góc dưới phải.
+    - `99z-kinh-ra-soat.css`: ẩn thanh tab khi mở hộp thoại, số tin trên thẻ màu xanh, cột trống gập chỉ hiện số bước + tên ngắn (một luật `.nm{font-size:15px}` về sau từng làm tên dài hiện lại), viên "1 trễ".
 
 ### Chưa kiểm chứng
 

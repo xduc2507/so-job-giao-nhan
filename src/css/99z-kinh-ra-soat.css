@@ -1,0 +1,20 @@
+/* ===== Liquid Glass: rà theo skill impeccable (19/12/2026) =====
+   Chỉ có tác dụng khi html có lớp sjg (Liquid Glass). ePort và Bãi container không có lớp này. */
+
+/* Điện thoại: đang mở hộp thoại thì ẩn thanh tab kính, khỏi lỡ tay bấm nhảy trang dưới hộp.
+   Ẩn bằng visibility (không display:none): app còn đo thanh này để vừa khít bảng Quy trình và Chat chung */
+@media (max-width:1023px){
+  html.sjg body:has(.modal:not([hidden])) #sjg-bar{visibility:hidden!important;pointer-events:none!important}
+}
+
+/* Số tin chưa đọc trên thẻ lô: xanh, để màu đỏ trên thẻ chỉ còn nghĩa trễ / gấp. Số trên tab Chat chung vẫn đỏ */
+html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) .kb .kc span.cbadge{background:#007AFF!important;color:#fff!important}
+
+/* Cột trống đang gập (Việc riêng): chỉ số bước + tên ngắn, như bản "Đẹp hơn"; tên dài không còn hiện lại vỡ từng chữ */
+html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) .kb>.col.cempty:not(.over):not(.open) .col-h .nm{font-size:0!important;line-height:0!important}
+html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) .kb>.col.cempty:not(.over):not(.open) .col-h .nm::before{font-size:11.5px!important;line-height:normal!important}
+html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) .kb>.col.cempty:not(.over):not(.open) .col-h .nm-s{display:block!important;font-size:12.5px!important;font-weight:600!important;line-height:1.3!important;color:var(--muted,#6E6E73)!important}
+
+/* Đầu cột: "1 trễ" thành viên đỏ nhạt, cùng cỡ với viên "2 lô" */
+html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) .kb>.col:not(.cempty) .col-h .sub:has(.bad){bottom:14px!important}
+html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) .kb>.col .col-h .sub .bad{display:inline-flex!important;align-items:center;height:24px;padding:0 8px!important;border-radius:999px!important;background:rgba(255,59,48,.12)!important;color:#B8001A!important;font-size:12.5px!important;font-weight:700!important;line-height:24px!important}

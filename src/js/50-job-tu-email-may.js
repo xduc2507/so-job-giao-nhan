@@ -139,11 +139,13 @@ function renderTeam(el){
 }
 function teamFit(){const b=document.querySelector(".teamchat");if(!b||S.view!=="team")return;
   const top=b.getBoundingClientRect().top+window.scrollY,vh=window.visualViewport?window.visualViewport.height:window.innerHeight;
-  const tb=document.querySelector(".bar .tabs"),tr=tb&&getComputedStyle(tb).position==="fixed"?tb.getBoundingClientRect():null,bot=tr&&tr.top>vh/2?Math.max(0,vh-tr.top):0; // điện thoại: chừa chỗ thanh tab đáy (màn rộng thanh tab ở bên trái thì không)
-  b.style.height=Math.max(320,Math.round(vh-top-10-bot))+"px"}
+  const gb=document.querySelector("#sjg-bar"),tb=gb&&gb.offsetHeight?gb:document.querySelector(".bar .tabs"),tr=tb&&getComputedStyle(tb).position==="fixed"?tb.getBoundingClientRect():null,bot=tr&&tr.top>vh/2?Math.max(0,vh-tr.top):0; // điện thoại: chừa chỗ thanh tab đáy, thanh tab kính #sjg-bar nếu có (màn rộng thanh tab ở bên trái thì không)
+  b.style.height=Math.max(320,Math.round(vh-top-10-bot))+"px";
+  // đầu trang / thanh tab kính / dải thông báo đổi cỡ sau khi đo (đầu trang kính dựng chậm, thanh tab hiện lại khi đóng phiếu lô) thì đo lại
+  if(!teamFit.ro&&window.ResizeObserver){teamFit.ro=new ResizeObserver(()=>requestAnimationFrame(teamFit));["#sjg-bar","header.top","#banner"].forEach(q=>{const e=document.querySelector(q);if(e)teamFit.ro.observe(e)})}}
 window.addEventListener("resize",()=>teamFit());window.visualViewport?.addEventListener("resize",()=>teamFit());
 function teamPaint(force){
-  teamBadge();teamFit();
+  teamBadge();teamFit();requestAnimationFrame(()=>teamFit());setTimeout(teamFit,350);
   if(S.view!=="team")return;
   const L=$("#tmList");if(!L)return;
   const atBottom=force||L.scrollHeight-L.scrollTop-L.clientHeight<80;
