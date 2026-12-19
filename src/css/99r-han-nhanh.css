@@ -5,15 +5,14 @@ html body:not(#_a):not(#_g):not(#_t) .qd .qd-b em{font-style:normal;font-weight:
 html body:not(#_a):not(#_g):not(#_t) .qd .qd-b:hover{border-color:#0A6FE0;color:#0A6FE0}
 html body:not(#_a):not(#_g):not(#_t) .qd .qd-b.on{background:#0A6FE0;border-color:#0A6FE0;color:#fff}
 html body:not(#_a):not(#_g):not(#_t) .qd .qd-b.on em{color:rgba(255,255,255,.85)}
-html.th-eport body:not(#_a):not(#_g):not(#_t) .qd .qd-b{border-radius:3px;border-color:#d6dde1;box-shadow:none}
-html.th-eport body:not(#_a):not(#_g):not(#_t) .qd .qd-b.on{background:#015198;border-color:#015198}
+
 html body:not(#_a):not(#_g):not(#_t) .dlrow{flex-wrap:wrap}
 html body:not(#_a):not(#_g):not(#_t) .vv-duehint{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 2px;padding:7px 12px;border-radius:12px;background:#EAF3FF;color:#0A4FA8;font-size:14px}
 html body:not(#_a):not(#_g):not(#_t) .vv-duehint[hidden]{display:none}
 html body:not(#_a):not(#_g):not(#_t) .vv-duehint .svi{width:16px;height:16px}
 html body:not(#_a):not(#_g):not(#_t) .vv-duehint button{margin-left:auto}
-html.th-eport body:not(#_a):not(#_g):not(#_t) .vv-duehint{border-radius:3px;background:#e8f0f8;color:#015198}
-/* nút đang chọn: nền xanh chữ trắng — thắng luật nút kính / ePort */
+
+/* nút đang chọn: nền xanh chữ trắng — thắng luật nút kính */
 html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_s):not(#_u) .qd .qd-b.on{background:#0A6FE0!important;border-color:#0A6FE0!important;color:#fff!important;box-shadow:0 2px 8px rgba(10,111,224,.3)!important}
 html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_s):not(#_u) .qd .qd-b.on em{color:rgba(255,255,255,.9)!important}
-html.th-eport body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_s):not(#_u) .qd .qd-b.on{background:#015198!important;border-color:#015198!important;box-shadow:none!important}
+

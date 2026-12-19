@@ -1,6 +1,8 @@
-// Quy trình: thanh công cụ (Lọc, Gọn/Đủ, Việc của tôi / người) và nút + đầu cột bằng kính.
-// Cột, thẻ lô là tấm phẳng (theo hướng dẫn: kính chỉ đặt lên nút điều khiển), vẫn màu theo bước, thẻ trễ đỏ cả thẻ.
-import { GlassButton, GlassTabs } from '@/components/liquid-glass'
+// Quy trình: thanh công cụ (Lọc, Gọn/Đủ, Việc của tôi / người), dải Hôm nay và nút + đầu cột.
+// Cột, thẻ lô là tấm phẳng, vẫn màu theo bước, thẻ trễ đỏ cả thẻ. 19/12/2026: các nút trong bảng thôi dùng kính thật (FlatButton),
+// theo Apple: kính chỉ cho lớp điều hướng; dải tên bước trên điện thoại vẫn là tab kính.
+import { GlassTabs } from '@/components/liquid-glass'
+import { FlatButton, flatClass } from './flat'
 import { useEffect } from 'react'
 import { GlassDropdownMenu, GlassDropdownMenuContent, GlassDropdownMenuItem, GlassDropdownMenuTrigger } from '@/components/liquid-glass/glass-dropdown-menu'
 import { Icon } from './icons'
@@ -18,9 +20,8 @@ function KbTools() {
   if (!s.f) return null
   return (
     <span className="inline-flex items-center gap-2">
-      <GlassButton
+      <FlatButton
         size="sm"
-        material="tinted"
         className={s.n || s.on ? 'bg-[#0A6FE0] text-white' : 'bg-white/80 text-neutral-800'}
         icon={<Icon name="filter" />}
         iconPosition="start"
@@ -28,7 +29,7 @@ function KbTools() {
         onClick={() => q('#content [data-kbf]')?.click()}
       >
         {s.n ? `Lọc (${s.n})` : 'Lọc'}
-      </GlassButton>
+      </FlatButton>
       <GlassTabs
         aria-label="Kiểu thẻ"
         size="sm"
@@ -55,9 +56,8 @@ function Who() {
   if (!s.ok) return null
   return (
     <span className="inline-flex items-center gap-2">
-      <GlassButton
+      <FlatButton
         size="sm"
-        material="tinted"
         className={s.mine ? 'bg-[#0A6FE0] text-white' : 'bg-white/80 text-neutral-800'}
         icon={<Icon name="user" />}
         iconPosition="start"
@@ -65,12 +65,14 @@ function Who() {
         onClick={() => q('#fMine')?.click()}
       >
         {s.mineLabel}
-      </GlassButton>
+      </FlatButton>
       {!s.whoHidden && (
         <GlassDropdownMenu>
-          <GlassDropdownMenuTrigger aria-label="Xem việc của" className="!h-8 !gap-1.5 !px-3.5 !text-[13px]">
-            {s.opts.find((o) => o.value === (s.who || '__all'))?.label ?? 'Mọi người'}
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="size-3.5 opacity-60" aria-hidden><path d="m6 9 6 6 6-6" /></svg>
+          <GlassDropdownMenuTrigger asChild aria-label="Xem việc của">
+            <button type="button" className={flatClass('sm', '!px-3.5')}>
+              {s.opts.find((o) => o.value === (s.who || '__all'))?.label ?? 'Mọi người'}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="size-3.5 opacity-60" aria-hidden><path d="m6 9 6 6 6-6" /></svg>
+            </button>
           </GlassDropdownMenuTrigger>
           <GlassDropdownMenuContent align="end">
             {s.opts.map((o) => (
@@ -91,9 +93,9 @@ function Who() {
 
 function AddCol({ st }: { st: string }) {
   return (
-    <GlassButton
+    <FlatButton
       size="sm"
-      material="tinted"
+     
       className="w-8 !px-0 bg-white/75 text-neutral-700"
       aria-label={`Tạo job ở cột ${st}`}
       title={`Tạo job ở cột “${st}”`}
@@ -133,17 +135,17 @@ function Tdb({ el }: { el: HTMLElement }) {
     <>
       {s.c.map((c) => {
         const red = c.k === 'td:bad' && !c.zero
-        const tone = c.on ? 'bg-[#0A6FE0] text-white' : c.zero ? 'bg-white/50 text-neutral-400' : red ? 'bg-[#E0242E]/10 text-[#C4141C]' : 'bg-white/80 text-neutral-800'
+        const tone = c.on ? 'bg-[#0A6FE0] text-white' : c.zero ? 'bg-white/50 text-[#6E6E73]' : red ? 'bg-[#E0242E]/10 text-[#C4141C]' : 'bg-white/80 text-neutral-800'
         const lead = c.kind === 't' && !sp ? (sp = true, <span key="sp" className="flex-[1_0_4px]" />) : null
-        if (c.kind === 'x') return <GlassButton key={c.k} size="sm" material="tinted" className="sjg-tdb w-8 !px-0 bg-white/80 text-[#0A6FE0]" aria-label="Bỏ lọc" title="Bỏ lọc" onClick={() => press(c.k)}>✕</GlassButton>
+        if (c.kind === 'x') return <FlatButton key={c.k} size="sm" className="sjg-tdb w-8 !px-0 bg-white/80 text-[#0A6FE0]" aria-label="Bỏ lọc" title="Bỏ lọc" onClick={() => press(c.k)}>✕</FlatButton>
         return [lead,
-          <GlassButton key={c.k} size="sm" material="tinted" className={`sjg-tdb shrink-0 !px-2.5 !text-[13px] ${tone}`} title={c.title || undefined} aria-pressed={c.kind === 'c' ? c.on : undefined} onClick={() => press(c.k)}>
+          <FlatButton key={c.k} size="sm" className={`sjg-tdb shrink-0 !px-2.5 !text-[13px] ${tone}`} title={c.title || undefined} aria-pressed={c.kind === 'c' ? c.on : undefined} onClick={() => press(c.k)}>
             <span className="inline-flex items-center gap-1.5">
               <span className={`inline-flex ${c.on ? '' : c.kind === 't' ? 'text-[#0A6FE0]' : red ? 'text-[#D92D20]' : c.k === 'td:done' && !c.zero ? 'text-[#16803C]' : 'opacity-60'}`} dangerouslySetInnerHTML={{ __html: c.ic }} />
               <span>{ph || c.zero ? c.t0 || c.t : c.t}</span>
               {c.n && <b className={`min-w-5 rounded-full px-1.5 text-center text-[12px] leading-5 tabular-nums ${c.on ? 'bg-white/25' : c.zero ? '' : red ? 'bg-[#E0242E] text-white' : c.kind === 't' ? 'bg-[#0A6FE0]/12 text-[#0A6FE0]' : 'bg-black/[0.07]'}`}>{c.n}</b>}
             </span>
-          </GlassButton>]
+          </FlatButton>]
       })}
     </>
   )

@@ -40,12 +40,12 @@ lên". Câu này thay mọi quyền "tự đẩy" trước đó.
 
 Lý do: ngày 06/12 chủ sổ đã gạt 9 ý kiểu doanh nghiệp vì "không có gì tốt lắm".
 
-### IV. Ba giao diện, chăm từng chi tiết
+### IV. Một giao diện Liquid Glass, chăm từng chi tiết
 
-App có ba giao diện chọn ở Cài đặt: **Liquid Glass** (mặc định), **ePort Cảng Đà Nẵng** và
-**Bãi container** (thêm 18/12 theo yêu cầu chủ sổ).
+App chỉ có một giao diện: **Liquid Glass**. Ngày 19/12/2026 chủ sổ bỏ hai giao diện ePort Cảng
+Đà Nẵng và Bãi container ("xoá hết đi chỉ để lại giao diện liquid glass").
 
-- Mọi thay đổi cấu trúc PHẢI được thử ở cả ba giao diện, cả máy tính lẫn điện thoại.
+- Mọi thay đổi cấu trúc PHẢI được thử ở Kính Trong lẫn Kính Đục, cả máy tính lẫn điện thoại.
 - Luật cố định:
   - chỉ có nền sáng;
   - tab nằm ở thanh trên cùng trên laptop;
@@ -54,17 +54,16 @@ App có ba giao diện chọn ở Cài đặt: **Liquid Glass** (mặc định),
   - nút đổi sổ chỉ có icon.
 - Liquid Glass: KHÔNG sửa lõi `glass/src/components/liquid-glass/`. Kính chỉ đặt trên nút
   điều khiển. KHÔNG gỡ kính mờ để máy nhẹ hơn.
-- ePort: chỉ dùng navy #015198 và vàng kim #E9B356, chữ Montserrat, icon Font Awesome 4.7.
-  Sửa `tools/eport-goc.css` rồi sinh lại `src/css/99o-eport.css`, KHÔNG sửa tay file sinh ra.
-- Bãi container: sửa `tools/bai-goc.css` rồi chạy `sh tools/bai-sinh.sh`, KHÔNG sửa tay
-  `src/css/99y-bai.css`.
+- Theo hướng dẫn Liquid Glass của Apple: kính thật (WebGL) CHỈ cho lớp điều hướng (thanh trên,
+  thanh tab, nút nổi, menu); nút nằm trong nội dung dùng nút phẳng (`glass/src/app/flat.tsx`).
+  Mỗi màn CHỈ một nút tô màu. Thanh tab đáy điện thoại nổi, nội dung luồn bên dưới.
 - KHÔNG đề xuất thêm giao diện mới hoặc đưa lại các kiểu đã bỏ (Mây, Gọn, sidebar, Rượu vang,
-  Đất sét, Ngà, Lam, Hoàng kim) trừ khi chủ sổ hỏi.
+  Đất sét, Ngà, Lam, Hoàng kim, ePort, Bãi container) trừ khi chủ sổ hỏi.
 - Trước khi đưa chủ sổ xem, PHẢI rà bằng máy:
   - chữ không bị cắt;
   - số đỏ không đè nút;
   - icon không dính chữ;
-  - đủ độ tương phản.
+  - đủ độ tương phản (chạy `node tools/kiem-tiep-can.mjs`, axe-core, phải không còn lỗi).
 
 Lý do: chủ sổ tự nhận "OCD", phát hiện ngay từng chỗ lệch.
 
@@ -133,7 +132,7 @@ khai "Phiên bản mới", rồi kiểm tra bằng lệnh health.
    - Tính năng lớn: viết spec bằng `/speckit-specify` và kế hoạch bằng `/speckit-plan`,
      chờ chủ sổ đồng ý.
    - Sửa lỗi nhỏ từ ảnh chụp: làm thẳng.
-2. Sửa mã nguồn, dựng nhanh bằng `--no-test`, thử bằng dữ liệu mẫu ở cả ba giao diện, máy tính
+2. Sửa mã nguồn, dựng nhanh bằng `--no-test`, thử bằng dữ liệu mẫu ở Liquid Glass (Kính Trong và Đục), máy tính
    và điện thoại.
 3. Rà bằng máy (chồng lấn, chữ bị cắt, tương phản, lỗi JS), chụp ảnh gửi chủ sổ.
 4. Chờ "Đẩy lên". Tăng `APP_VER`, dựng đầy đủ (đạt hết test), `rm -f docs/_full.html`.
@@ -163,4 +162,4 @@ và tăng phiên bản theo quy ước:
 **Tuân thủ.** Mọi bản kế hoạch (`/speckit-plan`) và phân tích (`/speckit-analyze`) PHẢI kiểm
 tra nguyên tắc I (Việc riêng) và II (duyệt rồi mới đẩy) trước tiên.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-17 | **Last Amended**: 2026-12-18
+**Version**: 2.1.0 | **Ratified**: 2026-12-17 | **Last Amended**: 2026-12-19 (nguyên tắc IV: bỏ ePort và Bãi container theo lời chủ sổ, chỉ còn Liquid Glass; thêm luật kính theo Apple và kiểm tra tiếp cận bằng axe-core)

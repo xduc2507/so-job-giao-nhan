@@ -19,15 +19,26 @@
   #sjg-acts{display:flex;align-items:center;margin-left:auto}
   html.sjg body:not(#_a):not(#_b) .tabs,html.sjg body:not(#_a) .tmore{display:none!important}
   html.sjg body:not(#_a){padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
-  #sjg-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:6px 0 calc(6px + env(safe-area-inset-bottom));background:rgba(246,246,248,.94);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 -.5px 0 rgba(0,0,0,.12)}
-  html.sjg body.space-mine #sjg-bar{background:rgba(246,242,252,.94)}
+  /* 19/12/2026 theo Apple ("A tab bar floats above content… content beneath peeks through"): bỏ dải trắng chạy ngang đáy,
+     chỉ còn viên kính nổi; nội dung luồn bên dưới, mép đáy mờ dần (scroll edge effect) để chữ trên thanh tab vẫn rõ */
+  #sjg-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:6px 0 calc(8px + env(safe-area-inset-bottom));background:transparent}
+  #sjg-bar::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(100% + 22px);z-index:-1;pointer-events:none;
+    background:linear-gradient(to top,rgba(240,243,249,.82),rgba(240,243,249,0));
+    -webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);
+    -webkit-mask-image:linear-gradient(to top,#000 50%,transparent);mask-image:linear-gradient(to top,#000 50%,transparent)}
+  html.sjg body.space-mine #sjg-bar::before{background:linear-gradient(to top,rgba(246,242,252,.84),rgba(246,242,252,0))}
+  #sjg-bar nav>[data-slot=segmented-control]{background:rgba(255,255,255,.62)!important;-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);
+    box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.7),0 8px 28px rgba(20,30,60,.16),0 1px 3px rgba(20,30,60,.08)}
+  /* bảng Quy trình khoá khung: cột chạy tới đáy màn, chừa chỗ cuối danh sách bằng chiều cao thanh tab (--kbpad do kbLock() đặt) */
+  html.sjg.kb-lock .kb .col-b{padding-bottom:calc(var(--kbpad,0px) + 18px)!important}
 }
 @media (min-width:1024px){#sjg-bar{display:none}}
 /* thanh đáy điện thoại: hàng 48 px, mỗi ô gọn để 4 ô + nút Thêm vừa màn 360 px */
 #sjg-bar [data-slot=segmented-control]>[data-slot=segmented-control-item]{height:48px;padding-inline:6px}
 /* thông báo nhỏ cũ: kính đã thay */
 html.sjg #toast{display:none!important}
-.sjg-dot{position:absolute;top:-7px;right:-10px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#FF3B30;color:#fff;font:700 10px/16px system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;box-shadow:0 0 0 2px #fff;pointer-events:none}
+/* số đỏ: đỏ tương phản cao của Apple (#D70015) — chữ trắng 10px đạt 5,4:1 (đỏ #FF3B30 cũ chỉ 3,5:1) */
+.sjg-dot{position:absolute;top:-7px;right:-10px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#D70015;color:#fff;font:700 10px/16px system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;box-shadow:0 0 0 2px #fff;pointer-events:none}
 .sjg-root{color:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 
 /* ===== Quy trình (đợt 2): nút cũ ẩn đi, nút kính bấm hộ ===== */
@@ -58,6 +69,10 @@ html.sjg #main .tdb:has(>.sjg-slot[data-sjg=tdb]:not(:empty))>button,html.sjg #m
 /* Kính Đục (Cài đặt → Kính): tấm kính trắng trong mờ thành trắng đặc (chỉ lớp bg-white/… thật, không đụng dark:bg-white/… của rãnh tab), thanh tab dưới điện thoại không làm mờ phía sau (99q-kinh-duc.css lo phần còn lại) */
 html.kinh-duc .sjg-root :is([class^="bg-white/"],[class*=" bg-white/"]){background-color:#fff!important}
 html.kinh-duc #sjg-bar,html.kinh-duc #sjg-bar *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.kinh-duc #sjg-bar::before{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:linear-gradient(to top,#F2F2F7 55%,rgba(242,242,247,0))!important}
+html.kinh-duc #sjg-bar nav>[data-slot=segmented-control]{background:#fff!important}
+/* chữ tab chưa chọn đậm hơn (#737373 trên rãnh xám nhạt chỉ 4,2:1; #5F5F64 đạt 5,7:1) — cả Kính Trong lẫn Đục */
+.sjg-root [data-slot=segmented-control-item].text-neutral-500:not(:hover){color:#5F5F64!important}
 /* điện thoại: đang mở phiếu lô thì cất thanh tab kính dưới đáy — nhường chỗ dải nút của phiếu (Sang bước kế, Bước, Nhắn, Tệp, Email); về bảng bằng "← Quy trình" */
 @media (max-width:1023px){body.has-detail #sjg-bar{display:none!important}}
 

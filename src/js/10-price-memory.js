@@ -266,7 +266,7 @@ function renderBoard(el){
     <select id="kbSvc" aria-label="Lọc theo loại dịch vụ"><option value="">Mọi dịch vụ</option>${SERVICES.map(s=>`<option value="${s}" ${S.svc===s?"selected":""}>${s} · ${SERVICE_NAME[s]}</option>`).join("")}</select>
     <button type="button" class="sm${S.bulkOn?" on":""}" data-bulk="toggle" title="Chọn nhiều thẻ để chuyển bước / giao việc cùng lúc">${svi("sqchk")}Chọn nhiều</button>
     <span class="kbw" title="Độ rộng chung các cột (kéo thanh). Kéo mép phải một cột để đổi riêng cột đó, bấm đúp mép để trả về độ rộng chung"><button type="button" class="sm ghost" data-kbw="-" aria-label="Thu hẹp cột">−</button><input type="range" id="kbW" min="150" max="360" step="10" value="${kbColW()}" aria-label="Độ rộng cột"><button type="button" class="sm ghost" data-kbw="+" aria-label="Nới rộng cột">+</button><button type="button" class="sm" data-kbw="fit" title="Chia đều cho vừa màn hình">Vừa màn hình</button></span>${nf?`<button type="button" class="sm ghost" data-kbfx>✕ Bỏ lọc</button>`:""}</div></div>${_ph?"":"</div>"}
-    <div class="kb-pg" role="tablist" aria-label="Các bước quy trình"><span class="sjg-slot sjg-root" data-sjg="kbpg" data-keep></span>${shown.map((st,i)=>`<button type="button" role="tab" data-kbpg="${i}">${esc(COLNAME[st]||st)}<i>${all.filter(j=>j.status===st).length}</i></button>`).join("")}</div>
+    <div class="kb-pg" role="group" aria-label="Các bước quy trình"><span class="sjg-slot sjg-root" data-sjg="kbpg" data-keep></span>${shown.map((st,i)=>`<button type="button" data-kbpg="${i}" aria-pressed="false">${esc(COLNAME[st]||st)}<i>${all.filter(j=>j.status===st).length}</i></button>`).join("")}</div>
     <div class="kb" style="--colw:${kbColW()}px">${cols}</div>`;
   if(el.dataset.v==="board"&&el.querySelector(":scope>.kb"))morphHTML(el,_bh);else el.innerHTML=_bh;el.dataset.v="board";tdBoardApply(el);
   kbPager(el);
@@ -277,8 +277,11 @@ function kbLock(){const kb=document.querySelector("#content .kb"),on=S.view==="b
   document.documentElement.classList.toggle("kb-lock",on);if(!kb)return;if(!on){kb.style.height="";return}
   if(scrollY)scrollTo(0,0);
   const gb=document.querySelector("#sjg-bar"),tb=gb&&gb.offsetHeight?gb:document.querySelector(".tabs"),vh=window.visualViewport?visualViewport.height:innerHeight; // thanh tab kính (Liquid Glass) nếu có
-  const bot=tb&&tb.offsetHeight&&getComputedStyle(tb).position==="fixed"?Math.min(vh,tb.getBoundingClientRect().top):vh;
-  const h=Math.max(240,Math.floor(bot-kb.getBoundingClientRect().top-8));if(kb.style.height!==h+"px")kb.style.height=h+"px"}
+  const fx=tb&&tb.offsetHeight&&getComputedStyle(tb).position==="fixed",glass=fx&&tb===gb;
+  /* 19/12/2026: thanh tab kính nổi (Apple) — bảng chạy tới đáy màn, thẻ luồn dưới thanh; cuối danh sách chừa đúng chiều cao thanh (--kbpad) */
+  const bot=glass?vh:fx?Math.min(vh,tb.getBoundingClientRect().top):vh,pad=glass?Math.max(0,Math.round(vh-tb.getBoundingClientRect().top))+"px":"0px";
+  if(kb.style.getPropertyValue("--kbpad")!==pad)kb.style.setProperty("--kbpad",pad);
+  const h=Math.max(240,Math.floor(bot-kb.getBoundingClientRect().top-(glass?0:8)));if(kb.style.height!==h+"px")kb.style.height=h+"px"}
 addEventListener("resize",()=>requestAnimationFrame(kbLock));addEventListener("orientationchange",()=>setTimeout(kbLock,300));
 if(window.visualViewport)visualViewport.addEventListener("resize",()=>requestAnimationFrame(kbLock));
 /* điện thoại: mỗi lần thấy 1 cột, lướt ngang sang bước sau; dải tên bước ở trên để biết đang ở đâu và bấm nhảy cột */
@@ -287,7 +290,7 @@ function kbPager(el){const kb=el.querySelector(".kb"),pg=el.querySelector(".kb-p
   bs.forEach((b,i)=>{const c=cols[i];if(c){const v=getComputedStyle(c).getPropertyValue("--c").trim();if(v)b.style.setProperty("--c",v)}});
   const step=()=>cols.length>1?cols[1].offsetLeft-cols[0].offsetLeft:kb.clientWidth||1;
   const mark=()=>{const x=kb.scrollLeft,o0=cols.length?cols[0].offsetLeft:0;let i=0,d=1e9;cols.forEach((c,k)=>{const e=Math.abs(c.offsetLeft-o0-x);if(e<d){d=e;i=k}}); /* cột rộng khác nhau (cột trống hẹp): lấy cột gần nhất, không chia đều */if(kb.clientWidth)S.kbCol=i;
-    bs.forEach((b,k)=>{const on=k===i;if(b.classList.contains("on")!==on){b.classList.toggle("on",on);b.setAttribute("aria-selected",on);if(on)pg.scrollTo({left:b.offsetLeft-(pg.clientWidth-b.offsetWidth)/2,behavior:"smooth"})}})};
+    bs.forEach((b,k)=>{const on=k===i;if(b.classList.contains("on")!==on){b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);if(on)pg.scrollTo({left:b.offsetLeft-(pg.clientWidth-b.offsetWidth)/2,behavior:"smooth"})}})};
   kb._mark=mark;if(!kb._pg){kb._pg=1;let raf=0;kb.addEventListener("scroll",()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>kb._mark())},{passive:true})}
   pg.onclick=e=>{const b=e.target.closest("[data-kbpg]");if(!b)return;const c=cols[+b.dataset.kbpg];if(c)kb.scrollTo({left:c.offsetLeft-cols[0].offsetLeft,behavior:"smooth"})};
   kbLock();requestAnimationFrame(()=>{kbLock();if(!kb.scrollLeft&&S.kbCol&&getComputedStyle(pg).display!=="none"&&cols[S.kbCol])kb.scrollLeft=cols[S.kbCol].offsetLeft-cols[0].offsetLeft;mark()});

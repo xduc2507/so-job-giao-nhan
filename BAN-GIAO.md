@@ -61,17 +61,15 @@ Chuông trên thanh trên mở **bảng Thông báo**, gồm Cần xử lý ngay
 |---|---|
 | `70-macos.css`, `99d-macos-that.css`, `99e-ios-dien-thoai.css`, `99f-kinh-may-tinh.css`, `99l-kinh-long.css`, `99m-quy-trinh-kinh.css`, `99n-nen-kinh.css` | Các lớp của giao diện kính (Liquid Glass) |
 | `99j-the-do.css` | Thẻ lô trễ hoặc quá hạn tô đỏ cả thẻ, ở mọi giao diện |
-| `99o-eport.css` | **Toàn bộ giao diện ePort.** File này được sinh ra, xem mục 5 |
 | `99p-nut-tiep.css` | Nút "Sang <bước kế>" trên thẻ và ở đáy phiếu lô; chân hộp thoại trên điện thoại |
 | `99q-kinh-duc.css` | Chế độ Kính Đục |
 | `99r-han-nhanh.css` | Nút hạn nhanh: Hôm nay · Mai · Thứ 6 · Thứ 2 tuần sau |
 | `99s-tuong-phan.css` | Sửa độ tương phản chữ |
 | `99t-vung-bam.css` | Vùng bấm đủ lớn (44px trên điện thoại), viền khi đi bằng phím Tab |
 | `99u-kinh-sau.css` | **Liquid Glass "Kính sâu"** (17/12, chủ sổ chọn bản mẫu B): tấm kính nổi, đầu cột cao bằng nhau. File này được sinh ra, xem mục 5 |
-| `99v-viec-nho.css` | Nút Tạo lô giống lô này, Chép tin cho nhà xe, danh sách job thiếu NET trong Báo cáo (18/12, cả hai giao diện) |
-| `99w-tom-tat-lo.css` | Khung Tóm tắt lô ở đầu phiếu (18/12): kiểu hộp, nút chép, nút cam "chưa có …", nhãn tiền; bản ePort phẳng góc vuông; dải nút đáy phiếu điện thoại nằm trên thanh tab |
+| `99v-viec-nho.css` | Nút Tạo lô giống lô này, Chép tin cho nhà xe, danh sách job thiếu NET trong Báo cáo (18/12) |
+| `99w-tom-tat-lo.css` | Khung Tóm tắt lô ở đầu phiếu (18/12): kiểu hộp, nút chép, nút cam "chưa có …", nhãn tiền; dải nút đáy phiếu điện thoại nằm trên thanh tab |
 | `99x-excel-onedrive.css` | Hộp "Lấy từ Excel OneDrive" (xem trước các dòng sẽ ghi), nút Excel trên dải Hôm nay của Việc riêng, mục link trong Cài đặt (18/12) |
-| `99y-bai.css` | **Toàn bộ giao diện Bãi container** (18/12). File này được sinh ra, xem mục 5 |
 | `99z-kinh-ra-soat.css` | Liquid Glass, rà theo skill impeccable (19/12): ẩn thanh tab kính khi mở hộp thoại trên điện thoại, số tin chưa đọc trên thẻ màu xanh, cột trống chỉ số bước + tên ngắn, viên "1 trễ" ở đầu cột. Phần lớn chỉ tác dụng khi html có lớp `sjg`; riêng khối "Rà soát 19/12" dùng tiền tố `G` (mọi giao diện) cho nút Dịch vụ một hàng và khung Trao đổi trống |
 
 **JS (`src/js/*.js`):** chia theo chức năng.
@@ -102,9 +100,7 @@ Chuông trên thanh trên mở **bảng Thông báo**, gồm Cần xử lý ngay
 **Các file khác:**
 - `static-shim.js`: nối Firebase, đăng nhập, vai trò (owner / staff), màn **Cài đặt** (gồm mục Giao diện và mục Kính), nút Đăng xuất `#sj-user`.
 - `glass/`: bộ kính Liquid Glass (React 19 + Tailwind v4, dựng bằng Vite). Xem mục 5.
-- `tools/eport-goc.css`: file gốc của giao diện ePort. Xem mục 5.
 - `tools/kinh-sau-goc.css` và `tools/kinh-sau-sinh.sh`: file gốc của lớp "Kính sâu" và lệnh sinh ra `99u-kinh-sau.css`. Xem mục 5.
-- `tools/bai-goc.css` và `tools/bai-sinh.sh`: file gốc của giao diện Bãi container và lệnh sinh ra `99y-bai.css`. Xem mục 5.
 - `tools/thong-bao-chat.gs`: máy chủ Apps Script.
 - `tests/logic.html`: 40 test logic. `tests/mau-lo.js`: dữ liệu mẫu (lô giả).
 
@@ -121,13 +117,14 @@ rm -f docs/_full.html
 - Lần đầu cần chạy `cd tools && npm install` và `cd glass && npm install`.
 - Lệnh dựng tự dựng bộ kính, chạy 40 test logic và `tools/kiem-tra-man.mjs`. Bước này mở app có dữ liệu mẫu ở 3 cỡ: Edge 1366, Edge 390 giả iPhone, Safari WebKit 390. Nó bấm qua mọi tab và mở phiếu lô; gặp lỗi thì dừng. **Có lỗi thì không được đẩy lên.**
 - Thêm `--no-test` để dựng nhanh khi đang thử. Trước khi đẩy phải chạy bản đầy đủ.
+- Kiểm tra tiếp cận (19/12/2026): `node tools/kiem-tiep-can.mjs` (dùng axe-core trong `tools/`). Nó mở bản vừa dựng ở 1366 và 390, Kính Trong và Đục, đi qua các màn chính và một phiếu lô, rồi in lỗi WCAG 2.2 AA (tương phản, nhãn, vai trò, đi bằng phím). Chỉ in, không chặn đẩy. Bản 19d: không lỗi. Chữ nằm trên kính WebGL thì công cụ không đọc được nền, nên chỗ đó vẫn phải nhìn bằng mắt.
 - Nếu gặp `OSError: [Errno 22] Invalid argument ... so-job.html` thì file đang bị khóa tạm. Chờ vài giây rồi dựng lại.
 
 ### Thử trên máy
 
 **Mở bản thử:**
 - Chạy máy chủ tĩnh ở thư mục gốc: `python -m http.server 8098 --bind 127.0.0.1`.
-- Trang app: `http://127.0.0.1:8098/docs/index.html`. Thêm `?ui=eport`, `?ui=bai` hoặc `?ui=glass` để chọn giao diện.
+- Trang app: `http://127.0.0.1:8098/docs/index.html`.
 
 **Nạp dữ liệu mẫu** (trang chưa đăng nhập vẫn chạy được):
 1. `eval(await (await fetch("/tests/mau-lo.js")).text())`.
@@ -136,8 +133,7 @@ rm -f docs/_full.html
 4. Gọi `renderAll()`.
 
 **Script Playwright** (`tools/node_modules/playwright-core`, `channel:"msedge"`):
-- Chặn mọi request ra ngoài 127.0.0.1. Riêng ePort cần mở thêm `cdnjs.cloudflare.com` (Font Awesome) và `fonts.googleapis.com` / `fonts.gstatic.com` (Montserrat); Bãi container cần `fonts.googleapis.com` / `fonts.gstatic.com` (Be Vietnam Pro, Big Shoulders Stencil Display).
-- Đặt giao diện bằng `localStorage.setItem("sojob.giaodien","eport")` trong `addInitScript`.
+- Chặn mọi request ra ngoài 127.0.0.1.
 - Chụp màn hình ở 1366 cho máy tính và 390 cho iPhone (`isMobile:true, hasTouch:true`).
 - `b.close()` hay bị treo. Gọi `process.exit(0)` thay cho nó.
 - Gọi thẳng `manualJob()` có thể làm sập trình duyệt thử. Đây là lỗi của môi trường thử, có ở mọi bản. Muốn mở Lô mới thì bấm nút `#btnManual`.
@@ -165,7 +161,7 @@ rm -f docs/_full.html
    Các câu cũ kiểu "làm xong tự đẩy lên, không cần hỏi" **không còn hiệu lực**.
 4. **Tính năng lớn:** mô tả kế hoạch trước, chờ đồng ý rồi mới làm.
 5. **Quy trình đẩy:**
-   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-19c"`. Bản kế tiếp trong ngày 19/12 là `2026-12-19d`; sang ngày mới thì `2026-12-20a`.
+   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-19d"`. Bản kế tiếp trong ngày 19/12 là `2026-12-19e`; sang ngày mới thì `2026-12-20a`.
    2. Chạy `python tools/build.py` bản đầy đủ, rồi `rm -f docs/_full.html`.
    3. `git add` **từng file cụ thể**. Không dùng `git add -A`.
    4. Commit message bằng tiếng Việt, mô tả điều người dùng thấy được.
@@ -199,7 +195,7 @@ rm -f docs/_full.html
 - **Việc riêng:** việc làm ăn riêng của chủ sổ. **Chỉ tài khoản chủ sổ được thấy.**
   - Mã lô bắt đầu bằng R.
   - Đối tác riêng lưu ở collection `mypartners`.
-  - Khi đang ở Việc riêng, thanh trên chuyển màu tím (`body.space-mine`); ở Bãi container thì chuyển đen thép.
+  - Khi đang ở Việc riêng, thanh trên chuyển màu tím (`body.space-mine`).
   - Link file Excel tờ khai trên OneDrive (18/12) lưu ở `mypartners/_excel`, nên chỉ chủ sổ đọc được. Mọi nút, hộp và việc tự đọc file đều chặn bằng `xlOn()` (= `spaceOn()&&boss()`). Dòng FWD là FDI, hoặc tờ khai đã có lô ở Sổ chung, thì để nguyên bên Sổ chung, không chép gì sang Việc riêng.
 - **Mọi tính năng mới đều phải lọc bỏ Việc riêng với người không phải chủ sổ.** Áp dụng cho:
   - thông báo, nhắc 8h;
@@ -216,24 +212,31 @@ rm -f docs/_full.html
 
 ## 5. Giao diện
 
-App có **ba giao diện**, chọn ở **Cài đặt → Giao diện** (ba ô đều nhau, ghi kiểu ngay trong `static-shim.js` để giao diện nào cũng xếp giống nhau).
-- Lựa chọn nhớ theo từng máy, ở `localStorage sojob.giaodien` (`glass`, `eport` hoặc `bai`). Đừng dùng khóa `sojob.ui`, vì `45-hen-gio` xoá khóa đó.
-- Thử nhanh bằng `?ui=eport`, `?ui=bai` hoặc `?ui=glass`.
-- **Mọi thay đổi cấu trúc phải thử cả ba giao diện, cả máy tính lẫn điện thoại.**
-- Khi chủ sổ phàn nàn về giao diện, xem ảnh để biết đang nói giao diện nào.
+App chỉ có **một giao diện: Liquid Glass**. Ngày 19/12/2026 chủ sổ bỏ hai giao diện ePort Cảng Đà Nẵng và Bãi container ("xoá hết đi chỉ để lại giao diện liquid glass"), bản 2026-12-19d.
+- Đã xoá: `src/css/99o-eport.css`, `src/css/99y-bai.css`, `tools/eport-goc.css`, `tools/bai-goc.css`, `tools/bai-sinh.sh`, mục Cài đặt → Giao diện, bảng icon Font Awesome `SVI_FA`, các luật `html.th-eport` trong file CSS dùng chung. Muốn xem lại thì lấy từ commit `35d1b44` trở về trước.
+- Máy nào còn nhớ `sojob.giaodien` (`eport` / `bai`) thì lúc mở app khoá này bị xoá và app mở Liquid Glass. `?ui=` không còn tác dụng. `window.SJ_UI` luôn là `"glass"`.
+- Còn sót vài luật `html:not(.th-eport)` trong `40-dien-thoai.css`, `60-ios.css` (icon nét mảnh thay icon Font Awesome). Vô hại, để nguyên cho khỏi đổi độ ưu tiên.
+- `20-eport.css`, `99k-eport-mau.css`, `39-eport-mau.js` **không phải** giao diện ePort đã xoá: đây là lớp gốc và các tính năng học từ ePort (icon mốc trên thẻ, thanh bước mũi tên…) mà Liquid Glass vẫn dùng. Đừng xoá.
+- **Mọi thay đổi cấu trúc phải thử ở Kính Trong lẫn Kính Đục, cả máy tính lẫn điện thoại.**
+- Khi chủ sổ phàn nàn về giao diện, xem ảnh để biết đang nói màn nào.
 
 ### Liquid Glass (mặc định)
 
 - Làm theo bộ linh kiện liquidglass.onemorethink.dev. Thư mục `glass/` (React 19 + Tailwind v4) được dựng ra `glass/dist/` rồi nhúng vào trang.
 - **Không bao giờ sửa** các file lõi trong `glass/src/components/liquid-glass/`. Đây là bản chép nguyên, giấy phép MIT.
 - Phần do mình viết:
-  - `glass/src/app/`: `Header.tsx`, `Board.tsx`, `Detail.tsx`, `Phone.tsx`, `upgrade.tsx`, `slots.tsx`…;
+  - `glass/src/app/`: `Header.tsx`, `Board.tsx`, `Detail.tsx`, `Phone.tsx`, `upgrade.tsx`, `slots.tsx`, `flat.tsx`…;
   - `glass/src/glass.css`.
   
   Nút kính "bấm hộ" nút cũ đang ẩn.
 - `<html>` có các class `sjg`, `ios`, `mac`, `lg`.
 - `build.py` bọc CSS cũ bằng `:not(.sjg-root *)`. Vì vậy luật cho phần tử bên trong `.sjg-root` phải viết trong `glass/src/glass.css`.
 - Kính chỉ đặt trên nút điều khiển và các tấm lớn. **Không đặt kính lên từng thẻ lô**: thẻ là tấm trắng đặc.
+- **Theo hướng dẫn Liquid Glass của Apple (19/12/2026, bản 19d):**
+  - **Kính thật (lớp WebGL) chỉ cho lớp điều hướng:** thanh trên (Tìm · chuông · Cài đặt, Lô mới), thanh tab đáy điện thoại, nút Thêm, Chuyển tiếp, menu và thông báo nổi. Nút nằm trong bảng (dải Hôm nay, Lọc, Việc của tôi, Mọi người, nút + đầu cột, nhóm Nhắc tôi · Báo khách · Gấp) dùng `FlatButton` / `FlatGroup` trong `glass/src/app/flat.tsx`: nền trắng trong mờ, viền mảnh, cùng cỡ nút kính. Bảng Quy trình máy tính từ khoảng 20 khối kính còn 2, điện thoại từ 9 còn 3. Đừng thêm `GlassButton` vào lớp nội dung.
+  - **Mỗi màn một nút tô màu:** điện thoại, phiếu lô đã có nút xanh lá "Sang <bước kế>" ở đáy nên Chuyển tiếp ở trên là kính xám nhạt `#EDEDF0` chữ `#0066D6` (cùng tông "← Quy trình"). Kính trắng chìm mất trên nền phiếu; kính trong thì soi thấy nút + của trang phía sau, nên đừng đổi sang hai loại đó. Máy tính giữ Chuyển tiếp xanh.
+  - **Thanh tab đáy điện thoại nổi:** `#sjg-bar` trong suốt, chỉ viên tab có nền kính (trắng 62% + mờ 22px); mép đáy mờ dần bằng `#sjg-bar::before` (mờ 10px, mặt nạ dải chuyển). Bảng Quy trình khoá khung chạy tới đáy màn: `kbLock()` (`10-price-memory.js`) đặt `--kbpad` = chiều cao thanh, cuối danh sách cột chừa đúng khoảng đó. Màn khác vẫn có `padding-bottom` 76px ở `body`.
+  - **Số đỏ** `.sjg-dot` là `#D70015` (đỏ tương phản cao của Apple, 5,4:1). **Chữ tab chưa chọn** của mọi `GlassTabs` là `#5F5F64`. Chip số 0 ở dải Hôm nay chữ `#6E6E73`.
 - **Kiểu "Kính sâu"** (17/12/2026, chủ sổ chọn bản mẫu B trong 3 bản A Sáng gọn, B Kính sâu, C Màu bước):
   - nền cực quang đậm (xanh lam, xanh ngọc, tím, cam đào; Việc riêng: tím, hồng) ở `99n-nen-kinh.css`;
   - trên máy tính, thanh trên là viên kính nổi bo 24px cách mép; dải Hôm nay, cột Quy trình, phiếu lô, các màn Chat chung, Việc vặt, Email, Báo cáo là tấm kính bo tròn;
@@ -246,47 +249,10 @@ App có **ba giao diện**, chọn ở **Cài đặt → Giao diện** (ba ô đ
   - **Trong**: mặc định.
   - **Đục** (`sojob.kinh`, class `kinh-duc`): nền trắng đặc, dễ đọc khi màn hình chói.
   
-  Máy bật Giảm độ trong suốt thì tự chuyển sang Đục.
+  Máy bật **Tăng tương phản** (iPhone, Mac, Windows) hoặc **Giảm độ trong suốt** (Windows, Mac; Safari iPhone chưa báo cài đặt này) thì **luôn** dùng Đục, kể cả khi đã chọn Trong, và đổi ngay khi bật tắt, không cần tải lại (`SJ_KINH_SYS`, `SJ_KINH_AP` trong script đầu `src/so-job.html`). Cài đặt → Kính hiện một dòng giải thích khi việc này đang xảy ra.
 - Điện thoại: kính mờ, tab kính ở đáy. **Đừng gỡ kính mờ (backdrop-filter) để máy nhẹ hơn.** Chủ sổ nhận ra ngay.
 
-### ePort Cảng Đà Nẵng
-
-- Làm theo nhận diện thật của eport.danangport.com: chữ **Montserrat**, chỉ hai màu **navy #015198** và **vàng kim #E9B356**, Bootstrap 4, icon **Font Awesome 4.7**.
-- `<html>` có class `th-eport` và không gắn `sjg` / `ios` / `mac` / `lg`, nên kính không được dựng.
-- `svi(name)` trả `<i class="svi sfa fa fa-X">` qua bảng `SVI_FA`. Font Awesome 4.7 không có đủ mọi tên icon. Ví dụ `fa-note` không tồn tại, phải thay bằng mã `\f24a`.
-- **Cách sửa CSS ePort:**
-  1. Sửa file gốc `tools/eport-goc.css`. File này viết gọn với tiền tố `P`, ví dụ `P .kb .kc{...}`, `P.space-mine header.top{...}`.
-  2. Sinh lại `src/css/99o-eport.css` bằng lệnh dưới. **Không sửa tay `99o-eport.css`.**
-  ```sh
-  perl -pe 's/(?<![A-Za-z0-9_#-])P\.space-mine/html.th-eport body.space-mine:not(#_a):not(#_b):not(#_c):not(#_d)/g; s/(?<![A-Za-z0-9_#-])P(?=[ {:])/html.th-eport body:not(#_a):not(#_b):not(#_c):not(#_d)/g' tools/eport-goc.css > src/css/99o-eport.css
-  ```
-- **Kiểu dáng:**
-  - Thanh trên navy, có vạch vàng ở đáy.
-  - Nút "Lô mới" vàng kim, chữ navy.
-  - Tab và các mục trong phiếu gạch chân vàng.
-  - Tiêu đề mục chữ navy in hoa, có gạch vàng ngắn.
-  - Nút viền mảnh; chỉ nút chính tô navy.
-  - Hộp thoại có đầu navy, vạch vàng.
-  - Bảng Thông báo và Việc vặt cũng theo kiểu này, không dùng nút viên thuốc kiểu iOS.
-
-### Bãi container (18/12/2026)
-
-- Chủ sổ chọn từ bản mẫu B bản 2 (phong cách bãi cảng, logistics) và dặn "thiết kế lại toàn bộ": mọi màn, không chỉ Quy trình.
-- `<html>` có class `th-bai`, không gắn `sjg` / `ios` / `mac` / `lg`. `glass/src/main.tsx` không dựng kính khi có `th-eport` hoặc `th-bai`. Icon là SVG của lớp gốc (không dùng Font Awesome).
-- Chữ **Be Vietnam Pro**; số bước kiểu chữ sơn khuôn **Big Shoulders Stencil Display** (cả hai nạp từ Google Fonts trong `src/so-job.html`).
-- Màu: nền xám bãi #E6E9ED, thép đen #15181D, vàng cảnh báo #FFC20E, đỏ #C8232A; vạch sọc vàng đen 45° (`--bx-stripe`), vân tôn container (`--bx-ribs`). Màu bước c0–c11 giữ như lớp gốc.
-- **Kiểu dáng:**
-  - Thanh trên trắng, vạch sọc ở đáy; nút Lô mới vàng. Việc riêng: thanh trên đen thép, nút sổ đang chọn vàng.
-  - Dải Hôm nay: số như bảng số lật (số 0 nhạt, số cần chú ý đỏ).
-  - Cột Quy trình: đầu cột vân tôn màu bước, số bước 01, 02… chữ sơn khuôn, số lô trên tấm biển có đinh tán; đầu cột cao bằng nhau trên máy tính. Cột trống không thu hẹp, chỉ có ô "Kéo thẻ vào đây" viền nét đứt màu bước.
-  - Thẻ lô: số cont trên dải tôn đen; mốc hải quan là đường hành trình, mốc đang làm có vòng vàng; nhãn GẤP viền sọc.
-  - Phiếu lô: phần đầu tô màu bước đang làm (lớp `dc<số bước>` trên `#detail .d`, do `15-luu-tru-job-xong.js` gắn).
-  - Hộp thoại, Thông báo: đầu đen, vạch sọc vàng ở đáy đầu. Chân hộp thoại một hàng dồn phải.
-  - Điện thoại: thanh tab nằm ở đáy (icon trên, chữ dưới, tab đang chọn có vạch sọc). Mở phiếu lô (`body.has-detail`) hoặc hộp thoại thì thanh tab ẩn để khỏi đè nút đáy.
-- **Cách sửa CSS:** sửa `tools/bai-goc.css` (tiền tố `P` như ePort; `P.ten-lop` = chỉ khi body có lớp đó, ví dụ `P.space-mine`, `P.has-detail`), rồi chạy `sh tools/bai-sinh.sh` ở thư mục gốc. **Không sửa tay `99y-bai.css`.**
-- Lớp gốc có vài luật độ ưu tiên rất cao (ví dụ `99s-tuong-phan.css` dùng 11 `:not(#id)` cho chữ trên thẻ). Muốn đè thì thêm chuỗi `:not(#_x)` vào luật trong `bai-goc.css`.
-
-### Luật chung cho mọi giao diện
+### Luật chung
 
 - **Chỉ có nền sáng.** Chế độ tối đã bỏ.
 - Trên laptop (14"), **tab nằm ở thanh trên cùng, không dùng thanh bên trái.**
@@ -297,12 +263,13 @@ App có **ba giao diện**, chọn ở **Cài đặt → Giao diện** (ba ô đ
   - Mây, Gọn;
   - sidebar kiểu Linear / Notion;
   - Rượu vang, Đất sét, Ngà, Lam, Hoàng kim;
+  - ePort Cảng Đà Nẵng, Bãi container (bỏ 19/12);
   - bảng màu Navy / Đào / Vàng.
   
   Đừng đề xuất thêm giao diện mới trừ khi chủ sổ hỏi.
 - CSS có độ ưu tiên rất cao, ví dụ `html.ios.mac.lg body:not(#_a):not(#_g) header.top:not(#_m)`. Muốn đè thì thêm `:not(#_x)` và `!important`.
-- **iPhone đời mới làm mờ một dải ngay dưới thanh giờ / pin** (ảnh chủ sổ 18/12, app cài trên màn hình chính). Dải này lấn xuống trang khoảng 20–25pt, nên nút và số đỏ đặt sát mép trên bị mờ. Máy thử Playwright không tạo được dải này. Bãi container chừa `padding-top: calc(16px + env(safe-area-inset-top))` trên điện thoại. Vùng thanh giờ (`body::before`) tô cùng màu đầu trang. Đầu trang phải giữ `position:sticky` như lớp gốc, đừng đổi thành `relative`.
-- `#toast` ở lớp gốc không có `position`, nên nằm tĩnh dưới đáy trang. Giao diện nào muốn tin báo nổi thì tự đặt `position:fixed` (Bãi container đã làm).
+- **iPhone đời mới làm mờ một dải ngay dưới thanh giờ / pin** (ảnh chủ sổ 18/12, app cài trên màn hình chính). Dải này lấn xuống trang khoảng 20–25pt, nên nút và số đỏ đặt sát mép trên bị mờ. Máy thử Playwright không tạo được dải này.
+- `#toast` ở lớp gốc không có `position`, nên nằm tĩnh dưới đáy trang. Liquid Glass dùng GlassToaster (`glass/src/app/Toasts.tsx`) thay cho nó.
 - Hộp thoại dùng footer `.mrow`. Class này trùng tên với dòng mail `.mrow` trong `40-dien-thoai.css`, nên luật cho hộp thoại phải ghi rõ `.modal .sheet .mrow`.
 
 ---
@@ -380,12 +347,13 @@ App có **ba giao diện**, chọn ở **Cài đặt → Giao diện** (ba ô đ
     - Tạo job: nút Dịch vụ thứ ba đổi chữ thành "HQ + VC" (`SVC_LB` trong `25-xem-anh-goc-ngay.js`), ba nút một hàng trên điện thoại. Máy tính: hàng nút Huỷ bỏ / Tạo job có dải nền dính đáy, `bottom` phải bằng −(padding+1) vì sticky đo từ khung đã trừ padding. Hộp Liquid Glass có `max-height` để không tràn đáy màn hình thấp.
     - Tên lô (`input.title`) chuyển lên ngay sau dòng `.l1` trong `15-luu-tru-job-xong.js`, in to ở cả ba giao diện (Bãi: chữ trắng trên dải màu bước).
     - Khung Trao đổi khi chưa có tin: dòng "Chưa có trao đổi nào…" (đã có từ trước) đặt giữa, có icon, khung thấp lại.
+  - 19d: chủ sổ bỏ hai giao diện ePort và Bãi container, chỉ còn Liquid Glass (xem mục 5). Trang nhẹ đi khoảng 125 KB. So ảnh trước / sau 40 màn (Sổ chung, Việc riêng, phiếu lô; Kính Trong, Kính Đục; 1366, 390): Liquid Glass không đổi điểm ảnh nào ngoài mục Giao diện trong Cài đặt. Bộ nguyên tắc dự án lên 2.0.0, rồi 2.1.0 (luật kính theo Apple, kiểm tra tiếp cận).
+    - Cùng bản 19d, bảy chỗ chỉnh theo hướng dẫn Liquid Glass của Apple (đọc trực tiếp trang Materials, Color, Tab bars, Toolbars, Sheets của Apple) và công cụ axe-core: thanh tab đáy nổi; kính chỉ cho lớp điều hướng; mỗi màn một nút tô màu; ô bước đang làm trên điện thoại hết bị cắt chữ "3 K" (ô chỉ hiện số, dòng "Bước 3/10 · <tên bước>" hiện ngay dưới dải, `data-cur` ở `.dsteps` trong `39-eport-mau.js`); số đỏ và chữ tab đậm hơn; máy bật Tăng tương phản / Giảm độ trong suốt thì tự sang Kính Đục; dải tên bước điện thoại đổi `role="tablist"` thành `role="group"` (nút dùng `aria-pressed`), các ô cuộn bảng `.qwrap` có `tabindex="0"` để đi tới bằng phím. Xem mục 5.
 
 ### Chưa kiểm chứng
 
 - Nối Excel (18e) mới thử bằng bản chép file thật (603 dòng, 144 dòng FDI) trên máy, **chưa bấm ghi vào sổ thật**. Lần đầu chủ sổ tự dán link trong Cài đặt.
-- Bãi container (18e) mới thử bằng dữ liệu mẫu (Edge 1366, Edge 390, Safari WebKit 390), chưa xem trên máy thật.
-- Các bản 17u–17x mới thử bằng dữ liệu mẫu, **chưa xem trên máy thật**. Cụ thể: số trên icon app iPhone, nút Đăng xuất trong ePort, Kính Đục tự bật.
+- Các bản 17u–17x mới thử bằng dữ liệu mẫu, **chưa xem trên máy thật**. Cụ thể: số trên icon app iPhone, Kính Đục tự bật.
 - **Lỗi iPhone cũ:** tab Quy trình đôi khi trắng. Chưa tái hiện được. Đang chờ sổ ghi lỗi bắt được (Cài đặt → Lỗi trên máy mọi người).
 - Máy chủ có thể chưa chạy code ngày 16/12 (xem mục 6).
 
@@ -445,7 +413,7 @@ Chỉ nhắc khi chủ sổ hỏi "làm gì tiếp".
 2. Chạy `cd tools && npm install` và `cd glass && npm install`, rồi chạy `python tools/build.py` một lần, xem có đạt hết không.
 3. Hỏi chủ sổ muốn làm gì, hoặc làm theo yêu cầu mới.
 4. Với mỗi thay đổi:
-   1. Thử trên máy ở **cả ba giao diện**, cả máy tính lẫn điện thoại.
+   1. Thử trên máy ở **Kính Trong lẫn Kính Đục**, cả máy tính lẫn điện thoại.
    2. Chụp ảnh gửi chủ sổ và **chờ "Đẩy lên"**.
    3. Dựng đầy đủ, đẩy lên, kiểm tra `APP_VER` trên opsdad.net.
    4. Báo chủ sổ bằng tiếng Việt: đã làm gì, cách dùng, cái gì chưa kiểm chứng.

@@ -195,7 +195,7 @@ function renderReport(el){
       <div class="${r.late?"bad":""}"><b>${r.late}</b><span>job quá hạn trong tháng</span><small>gồm đã ghi lý do</small></div>${SPACE==="mine"?mineRpHtml(S.rpMonth):""}</div>
     ${rpMissHtml(r)}
     ${team()&&SPACE!=="mine"?rpLoad():""}
-    <div class="qwrap"><table class="rp-t"><thead><tr><th>FWD / khách</th><th class="num">Job</th><th class="num">Phí dịch vụ</th><th class="num">Chi hộ</th><th class="num">NET</th><th class="num">Lãi gộp</th><th class="num">Chưa thu</th></tr></thead><tbody>
+    <div class="qwrap" tabindex="0"><table class="rp-t"><thead><tr><th>FWD / khách</th><th class="num">Job</th><th class="num">Phí dịch vụ</th><th class="num">Chi hộ</th><th class="num">NET</th><th class="num">Lãi gộp</th><th class="num">Chưa thu</th></tr></thead><tbody>
       ${r.groups.map(g=>`<tr><td>${esc(g.k)}</td><td class="num">${g.n}</td><td class="num">${v(g.dv)}</td><td class="num">${v(g.ch)}</td><td class="num">${v(g.net)}</td><td class="num"><b>${v(g.lai)}</b></td><td class="num">${g.no?v(g.no):""}</td></tr>`).join("")||`<tr><td colspan="7" class="muted">Tháng này chưa có job.</td></tr>`}
       </tbody>${r.groups.length?`<tfoot><tr><td>Cộng</td><td class="num">${r.n}</td><td class="num">${v(r.dv)}</td><td class="num">${v(r.ch)}</td><td class="num">${v(r.net)}</td><td class="num"><b>${v(r.lai)}</b></td><td class="num"></td></tr></tfoot>`:""}</table></div></div>`;
   el.querySelector("#rpMonth").onchange=e=>{S.rpMonth=e.target.value;renderReport(el)};
@@ -255,7 +255,7 @@ function renderSum(el){
       <div><b>${fmt(t.monthly,"VND")}</b><span>chung tháng</span><small>500k × số cont, LCL tính 1</small></div></div>
     ${G.length?`<div class="sm-fw" role="group" aria-label="Lọc theo FWD"><button class="${S.sumFwd?"":"on"}" data-smf="">Tất cả <b>${all.length}</b></button>${G.map(g=>`<button class="${S.sumFwd===g.k?"on":""}" data-smf="${esc(g.k)}" title="Thu ${fmt(g.thu,"VND")} · chi ${fmt(g.chi,"VND")}">${esc(g.k)} <b>${g.n}</b><small>${fmt(g.thu,"VND")}</small></button>`).join("")}</div>`:""}
     <datalist id="smHq">${hqL.map(h=>`<option value="${esc(h)}">`).join("")}</datalist>
-    <div class="qwrap sm-w"><table class="rp-t sm-t"><thead><tr><th>Ngày</th><th>Công ty</th><th>MST</th><th>Số tờ khai</th><th>FWD</th><th>Loại</th><th class="num">SL</th><th class="num">Thu</th><th class="num">Chi</th><th>HQ</th><th>Tình trạng</th><th>Thực hiện</th><th class="num">Chung tháng</th><th>Ghi chú</th></tr></thead><tbody>
+    <div class="qwrap sm-w" tabindex="0"><table class="rp-t sm-t"><thead><tr><th>Ngày</th><th>Công ty</th><th>MST</th><th>Số tờ khai</th><th>FWD</th><th>Loại</th><th class="num">SL</th><th class="num">Thu</th><th class="num">Chi</th><th>HQ</th><th>Tình trạng</th><th>Thực hiện</th><th class="num">Chung tháng</th><th>Ghi chú</th></tr></thead><tbody>
       ${R.map(r=>`<tr class="${r.huy?"huy":""}${r.first?"":" sub"}">
         <td class="nw">${esc(dmy(r.date))}</td><td class="co" title="${esc(r.company)}"><span class="co-n">${isMine(r.j)?"":'<span class="sm-c" title="Job Sổ chung">Chung</span>'}${esc(r.company)}</span></td><td class="mono nw">${esc(r.mst)}</td>
         <td class="mono nw"><button class="sm-tk ln-${r.lane==="Xanh"?"g":r.lane==="Vàng"?"y":r.lane==="Đỏ"?"r":"0"}" data-smopen="${esc(r.j.id)}" title="Mở job ${esc(r.j.code||"")}${r.lane?" · luồng "+esc(r.lane.toLowerCase()):""}">${esc(r.tk||"(chưa có số)")}</button></td>

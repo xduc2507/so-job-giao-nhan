@@ -1,9 +1,10 @@
-// Phiếu lô: dải mục (Tổng quan, Trao đổi, Lô hàng…), nhóm nút Nhắc tôi / Báo khách / Gấp và nút Chuyển tiếp bằng kính.
-// Thanh bước, mốc, ô nhập vẫn là tấm phẳng; nút kính bấm hộ nút cũ (ẩn) nên mọi việc cũ giữ nguyên.
-import { GlassButton, GlassButtonGroup, GlassButtonGroupItem, GlassTabs } from '@/components/liquid-glass'
+// Phiếu lô: dải mục (Tổng quan, Trao đổi, Lô hàng…) và nút Chuyển tiếp bằng kính; nhóm Nhắc tôi / Báo khách / Gấp là nút phẳng
+// (19/12/2026, theo Apple: không đặt kính trong lớp nội dung). Thanh bước, mốc, ô nhập vẫn là tấm phẳng; nút mới bấm hộ nút cũ (ẩn).
+import { GlassButton, GlassTabs } from '@/components/liquid-glass'
+import { FlatGroup, FlatGroupItem } from './flat'
 import { Icon } from './icons'
 import { defineSlot } from './slots'
-import { useDom } from './legacy'
+import { useDom, useMedia } from './legacy'
 
 function DNav({ host }: { host: HTMLElement }) {
   const nav = host.closest('nav.dnav') as HTMLElement | null
@@ -32,9 +33,9 @@ function DActs({ host }: { host: HTMLElement }) {
   })
   if (!row || !s.length) return null
   return (
-    <GlassButtonGroup aria-label="Thao tác với lô" size="sm">
+    <FlatGroup aria-label="Thao tác với lô">
       {s.map((a) => (
-        <GlassButtonGroupItem
+        <FlatGroupItem
           key={a.act}
           title={a.title}
           aria-pressed={a.act === 'urgent' ? a.on : undefined}
@@ -42,20 +43,24 @@ function DActs({ host }: { host: HTMLElement }) {
           onClick={() => row.querySelector<HTMLButtonElement>(`:scope>button[data-act="${a.act}"]`)?.click()}
         >
           <span className="inline-flex items-center gap-1.5 px-1 text-[13px] font-semibold"><Icon name={ACT_ICON[a.act] ?? 'plus'} />{a.label}</span>
-        </GlassButtonGroupItem>
+        </FlatGroupItem>
       ))}
-    </GlassButtonGroup>
+    </FlatGroup>
   )
 }
 
 function DGo({ host }: { host: HTMLElement }) {
   const btn = () => host.parentElement?.querySelector<HTMLButtonElement>(':scope>button[data-act="stpop"]')
   const open = useDom(() => btn()?.getAttribute('aria-expanded') === 'true')
+  // Điện thoại đã có nút xanh lá "Sang <bước kế> →" dính đáy phiếu: mỗi màn chỉ một nút tô màu (Apple), nên ở đây Chuyển tiếp là kính xám nhạt
+  // chữ xanh #0066D6, cùng tông nút "← Quy trình" bên trái (đạt 4,6:1) (kính trắng chìm mất trên nền phiếu trắng; kính trong lại soi thấy nút + của trang phía sau).
+  const ph = useMedia('(max-width: 780px)')
   return (
     <GlassButton
+      key={ph ? 'ph' : 'pc'}
       size="md"
       material="tinted"
-      className="bg-[#0A6FE0] text-white"
+      className={ph ? 'bg-[#EDEDF0] text-[#0066D6]' : 'bg-[#0A6FE0] text-white'}
       aria-haspopup="true"
       aria-expanded={open}
       icon={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden style={{ transform: open ? 'rotate(180deg)' : undefined, transition: 'transform .2s' }}><path d="m6 9 6 6 6-6" /></svg>}

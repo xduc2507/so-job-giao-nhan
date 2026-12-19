@@ -1,5 +1,5 @@
 /* ===== Liquid Glass: rà theo skill impeccable (19/12/2026) =====
-   Chỉ có tác dụng khi html có lớp sjg (Liquid Glass). ePort và Bãi container không có lớp này. */
+   Chỉ có tác dụng khi html có lớp sjg (Liquid Glass). */
 
 /* Điện thoại: đang mở hộp thoại thì ẩn thanh tab kính, khỏi lỡ tay bấm nhảy trang dưới hộp.
    Ẩn bằng visibility (không display:none): app còn đo thanh này để vừa khít bảng Quy trình và Chat chung */

@@ -1,5 +1,5 @@
 /* ===== Rà soát theo UI UX Pro Max (17/12/2026): vùng bấm, ô nhập, viền khi dùng phím =====
-   Áp cho cả Liquid Glass lẫn ePort. Tiền tố 9 id để thắng mọi lớp giao diện trước đó.
+   Áp cho Liquid Glass. Tiền tố 9 id để thắng mọi lớp giao diện trước đó.
    - Máy tính: mọi chỗ bấm tối thiểu 24px (WCAG 2.2), nút chữ nhỏ trong bảng Thông báo / Báo cáo đủ cao.
    - Điện thoại: nút và ô nhập tối thiểu 44px (Apple HIG), ô nhập chữ 16px để iPhone không tự phóng to. */
 
@@ -10,13 +10,8 @@ html:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r
 /* --- nút chữ nhỏ (Đánh dấu đã xem, Bật, Thử, tên người trong Báo cáo): đủ cao để bấm --- */
 html:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) :is(.npanel .np-lnk,button.sumlink){min-height:28px!important;display:inline-flex!important;align-items:center;padding-block:4px!important}
 
-/* --- ePort trên máy tính: nút thanh trên và nhóm khách trong Chat chung quá dẹt (22px) --- */
-html.th-eport:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) header.top :is(#btnFind,#btnManual,#btnSettings,#sj-user,#space button){min-height:32px!important}
-html.th-eport:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) aside button.g{min-height:30px!important}
-
 /* --- viền khi đi bằng phím Tab: luôn thấy đang đứng ở đâu --- */
 html:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) :is(button,a[href],[role=tab],select,input,textarea,summary):focus-visible{outline:2px solid #0066D6!important;outline-offset:2px!important}
-html.th-eport:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) :is(button,a[href],[role=tab],select,input,textarea,summary):focus-visible{outline-color:#E9B356!important}
 
 /* --- điện thoại --- */
 @media (max-width:780px){
@@ -33,13 +28,10 @@ html.th-eport:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k
     #sj-logout,#sj-mysave,.modal .sheet .mrow>button,button.sumlink){min-height:44px!important}
   html:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) :is(.npanel .np-x,.mb-tools button.sm){min-width:44px!important}
   html:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) .vv-nf .vv-ok{min-width:44px!important}
-  /* ePort: nút thanh trên và nút đổi sổ (Tìm kiếm trước chỉ cao 15px) */
-  html.th-eport:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) header.top :is(#btnFind,#btnManual,#nbell,#btnSettings){min-width:44px!important;min-height:44px!important;height:44px!important;display:inline-flex!important;align-items:center;justify-content:center}
-  html.th-eport:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) header.top #space button{min-width:44px!important;min-height:40px!important}
-  html.th-eport:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) .col-h .add,html.th-eport:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) .nr .add{min-width:44px!important;min-height:44px!important}
+
   /* thẻ lô: nút "Sang bước kế" cao 44px */
   html:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) .kc .kn{min-height:44px!important;height:auto!important}
   html:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) .kb-bar .kst-late{height:auto!important}
-  html.th-eport:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) aside button.g{min-height:44px!important}
+
   html:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) .npanel .np-lnk{padding-inline:8px!important}
 }

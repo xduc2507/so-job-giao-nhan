@@ -26,13 +26,7 @@ html body:not(#_a):not(#_g) #detail .ts-mt{color:#5F6672;font-weight:500;font-st
   html body:not(#_a):not(#_g) #detail .ts-sum .cpb::after,html body:not(#_a):not(#_g) #detail .ts-sum .ts-miss::after{content:"";position:absolute;inset:-7px}
   html body:not(#_a):not(#_g) #detail .ts-sum .ts-miss{position:relative!important;min-height:30px!important}
 }
-/* ePort: hộp phẳng, góc vuông, màu navy */
-html.th-eport body:not(#_a):not(#_g) #detail .ts-sum{border-radius:4px;background:#F6F8FB;border:1px solid #D3DBE6;box-shadow:none}
-html.th-eport body:not(#_a):not(#_g) #detail .ts-sum dt{color:#4E5E73}
-html.th-eport body:not(#_a):not(#_g) #detail .ts-sum dd{color:#0B2545}
-html.th-eport body:not(#_a):not(#_g) #detail .ts-sum .cpb{border-radius:3px!important;background:#E4ECF6!important;color:#015198!important}
-html.th-eport body:not(#_a):not(#_g) #detail .ts-sum .ts-miss{border-radius:3px!important}
-html.th-eport body:not(#_a):not(#_g) #detail .ts-chip{border-radius:3px}
+
 /* Thanh tab trong phiếu (.dnav, z 7) và dải nút đáy (.det-bar, z 6) cùng dính: khi phần đầu phiếu dài (có khung tóm tắt),
    thanh tab nằm ngay chỗ dải nút đáy và đè lên nó. Cho dải nút đáy luôn nằm trên. */
 html body:not(#_a):not(#_g) #detail .det-bar{z-index:8}

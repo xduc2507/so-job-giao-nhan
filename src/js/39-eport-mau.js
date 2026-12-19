@@ -25,7 +25,7 @@ function msRow(j,big){return `<span class="ms${big?" ms-big":""}" role="list" ar
 
 /* ---------- 2. thanh bước hình mũi tên ---------- */
 function stepBar(j){const [r,i]=jStepIdx(j),bad=j.status===FAIL;
-  return `<div class="dsteps${bad?" bad":""}" role="list" aria-label="Các bước của lô: đang ở bước ${i+1} trên ${r.length}">${r.map((s,k)=>{const c=k<i?"past":k===i?"cur":"";
+  return `<div class="dsteps${bad?" bad":""}" role="list" aria-label="Các bước của lô: đang ở bước ${i+1} trên ${r.length}"${i>=0&&r[i]?` data-cur="Bước ${i+1}/${r.length} · ${esc(r[i])}"`:""}>${r.map((s,k)=>{const c=k<i?"past":k===i?"cur":"";
     return `<span class="dst ${c}" role="listitem" title="Bước ${k+1}: ${esc(s)}${k===i?" (đang làm)":k<i?" (đã qua)":""}"${k===i?' aria-current="step"':""}><b>${k<i?"✓":k+1}</b>${k===i?`<em>${esc(SHORT[s]||s)}</em>`:""}</span>`}).join("")}</div>`}
 
 /* ---------- 5. báo lỗi ngay dưới ô ---------- */
@@ -56,17 +56,3 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-rpref]");i
   const tr=e.target.closest("table.rp-stt tbody tr");if(!tr||e.target.closest("button,a,input,select"))return;
   const was=tr.classList.contains("sel");tr.closest("table").querySelectorAll("tr.sel").forEach(x=>x.classList.remove("sel"));if(!was)tr.classList.add("sel")});
 try{new MutationObserver(()=>requestAnimationFrame(()=>rpEnhance(document.getElementById("content")))).observe(document.getElementById("content"),{childList:true,subtree:true})}catch(e){}
-
-/* Giao diện ePort (Cài đặt → Giao diện): đổi nốt icon nét mảnh viết sẵn trong khung trang sang Font Awesome */
-if(window.SJ_UI==="eport")[["#btnFind svg.svi","search"],["#fMine svg.svi","user"],["#btnSettings svg.svi","gear"]].forEach(([s,n])=>{const e=document.querySelector(s);if(e)e.outerHTML=svi(n)});
-
-// ePort: icon Font Awesome đứng ngay trước chữ trần (vd. <i> Nhắc tôi) — CSS không phân biệt được với nút chỉ có icon,
-// nên đánh dấu .sfa-t cho icon có chữ theo sau để chừa khoảng (luật trong tools/eport-goc.css).
-(function(){
-  if(!document.documentElement.classList.contains("th-eport")||typeof MutationObserver!=="function")return;
-  let q=0;
-  const pass=()=>{q=0;for(const i of document.querySelectorAll("i.sfa:not(.sfa-t):not(.sfa-n)")){let n=i.nextSibling;while(n&&n.nodeType===3&&!n.textContent.trim())n=n.nextSibling;
-    i.classList.add(n&&(n.nodeType===3||n.nodeType===1&&n.tagName!=="I")&&(n.textContent||"").trim()?"sfa-t":"sfa-n")}};
-  new MutationObserver(()=>{if(!q)q=requestAnimationFrame(pass)}).observe(document.documentElement,{childList:true,subtree:true});
-  pass();
-})();
