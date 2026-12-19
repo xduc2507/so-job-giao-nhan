@@ -161,7 +161,7 @@ rm -f docs/_full.html
    Các câu cũ kiểu "làm xong tự đẩy lên, không cần hỏi" **không còn hiệu lực**.
 4. **Tính năng lớn:** mô tả kế hoạch trước, chờ đồng ý rồi mới làm.
 5. **Quy trình đẩy:**
-   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-19d"`. Bản kế tiếp trong ngày 19/12 là `2026-12-19e`; sang ngày mới thì `2026-12-20a`.
+   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-19e"`. Bản kế tiếp trong ngày 19/12 là `2026-12-19f`; sang ngày mới thì `2026-12-20a`.
    2. Chạy `python tools/build.py` bản đầy đủ, rồi `rm -f docs/_full.html`.
    3. `git add` **từng file cụ thể**. Không dùng `git add -A`.
    4. Commit message bằng tiếng Việt, mô tả điều người dùng thấy được.
@@ -257,7 +257,7 @@ App chỉ có **một giao diện: Liquid Glass**. Ngày 19/12/2026 chủ sổ b
 - **Chỉ có nền sáng.** Chế độ tối đã bỏ.
 - Trên laptop (14"), **tab nằm ở thanh trên cùng, không dùng thanh bên trái.**
 - **Cột Quy trình luôn có màu riêng từng bước.** Chủ sổ phàn nàn ngay khi cột bị làm xám.
-- **Thẻ lô trễ hoặc quá hạn tô đỏ cả thẻ**, không chỉ một vạch.
+- **Thẻ lô trễ hoặc quá hạn tô đỏ cả thẻ**, không chỉ một vạch. Từ 19/12/2026 (bản 19e, chủ sổ chọn mức A vì bản cũ "không đủ để cảnh báo"): nền hồng đậm `#FFDADA`→`#FFC6C6`, viền đỏ 2px `#E5484D`, bóng đỏ, tên lô `#7A1010`. Sửa ở `99m-quy-trinh-kinh.css` (Kính Đục) **và** `tools/kinh-sau-goc.css` (Kính Trong, có luật rê chuột và đang chọn riêng vì luật này mạnh hơn 99m). Đừng làm nhạt lại.
 - Thẻ lô có nút "Sang <bước kế> →" kèm chấm màu của bước đích. Trên điện thoại, đáy phiếu lô có nút to "Sang <bước kế>".
 - **Các kiểu đã bỏ hẳn, đừng đề xuất lại:**
   - Mây, Gọn;
@@ -349,6 +349,7 @@ App chỉ có **một giao diện: Liquid Glass**. Ngày 19/12/2026 chủ sổ b
     - Khung Trao đổi khi chưa có tin: dòng "Chưa có trao đổi nào…" (đã có từ trước) đặt giữa, có icon, khung thấp lại.
   - 19d: chủ sổ bỏ hai giao diện ePort và Bãi container, chỉ còn Liquid Glass (xem mục 5). Trang nhẹ đi khoảng 125 KB. So ảnh trước / sau 40 màn (Sổ chung, Việc riêng, phiếu lô; Kính Trong, Kính Đục; 1366, 390): Liquid Glass không đổi điểm ảnh nào ngoài mục Giao diện trong Cài đặt. Bộ nguyên tắc dự án lên 2.0.0, rồi 2.1.0 (luật kính theo Apple, kiểm tra tiếp cận).
     - Cùng bản 19d, bảy chỗ chỉnh theo hướng dẫn Liquid Glass của Apple (đọc trực tiếp trang Materials, Color, Tab bars, Toolbars, Sheets của Apple) và công cụ axe-core: thanh tab đáy nổi; kính chỉ cho lớp điều hướng; mỗi màn một nút tô màu; ô bước đang làm trên điện thoại hết bị cắt chữ "3 K" (ô chỉ hiện số, dòng "Bước 3/10 · <tên bước>" hiện ngay dưới dải, `data-cur` ở `.dsteps` trong `39-eport-mau.js`); số đỏ và chữ tab đậm hơn; máy bật Tăng tương phản / Giảm độ trong suốt thì tự sang Kính Đục; dải tên bước điện thoại đổi `role="tablist"` thành `role="group"` (nút dùng `aria-pressed`), các ô cuộn bảng `.qwrap` có `tabindex="0"` để đi tới bằng phím. Xem mục 5.
+  - 19e: thẻ lô trễ / quá hạn đỏ đậm hơn (mức A trong 2 mức mẫu; mức B có dải tiêu đề đỏ đặc, chủ sổ không chọn). Bộ thử đầy đủ đạt, axe không lỗi tương phản ở 1366/390, Trong/Đục.
 
 ### Chưa kiểm chứng
 
