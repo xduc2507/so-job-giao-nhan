@@ -33,6 +33,10 @@
 /* 19/12/2026: điện thoại không đủ chỗ cho tên bước trong ô (bị cắt còn "3 K") — ô chỉ hiện số, tên bước đầy đủ hiện ngay dưới dải */
 /* 21/12/2026: bỏ flex-wrap (quy trình 12 bước bị rớt "11 12" xuống dòng riêng); dải cuộn ngang một hàng, dòng tên bước là thẻ .dst-cap riêng */
 .dst-cap{display:none}
+/* 21/12/2026 (PC): ô đang làm không đủ chỗ cho tên bước (dstScroll gắn .dst-chat) — ô chỉ còn số, tên đầy đủ ở dòng dưới */
+.dsteps.dst-chat .dst.cur em{display:none}
+.dsteps.dst-chat+.dst-cap{display:block;margin-top:6px;padding:0 2px;font-size:13px;font-weight:650;line-height:1.3;color:#0A6FE0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dsteps.dst-chat+.dst-cap.bad{color:#C4141C}
 @media (max-width:780px){.dsteps{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.dsteps::-webkit-scrollbar{display:none}
   .dsteps[data-cur] .dst.cur{flex:1 0 auto}.dsteps[data-cur] .dst.cur em{display:none}
   .dst-cap{display:block;margin-top:-2px;padding:0 2px;font-size:13px;font-weight:650;line-height:1.3;color:#0A6FE0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

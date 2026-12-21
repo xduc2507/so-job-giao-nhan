@@ -29,6 +29,17 @@ html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):no
 html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb .col-h [data-sjg=addcol] button{width:30px!important;height:30px!important;background:transparent!important;box-shadow:none!important;border:1.5px solid rgba(0,0,0,.14)!important;color:#3a3a3c!important}
 html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb .col-h [data-sjg=addcol] button:hover{background:#fff!important}
 @media (max-width:780px){html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb .col-h [data-sjg=addcol] button{width:40px!important;height:40px!important}}
+/* 21/12/2026 (PC, chủ sổ duyệt mục 5): đầu cột gọn — số lô, số trễ chạy liền sau tên bước thay vì một hàng riêng, nút + lên góc phải.
+   Chiều cao đầu cột bằng nhau giữa các cột (--kbh do kbPcTune trong 10-price-memory.js đo cột cao nhất). */
+@media (min-width:1024px){
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb>.col:not(.cempty) .col-h{min-height:var(--kbh,62px)!important;padding:15px 50px 10px 50px!important}
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb>.col:not(.cempty) .col-h .nm{display:inline!important;-webkit-line-clamp:none!important;overflow:visible!important;padding:0!important;min-height:0!important;line-height:21px!important}
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb>.col:not(.cempty) .col-h .nm::before{left:14px!important;top:12px!important}
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb>.col:not(.cempty) .col-h .nr{position:static!important;display:inline-flex!important;vertical-align:1px!important;margin:0 0 0 6px!important;gap:0!important}
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb>.col:not(.cempty) .col-h .nr .n{height:22px!important;padding:0 8px!important;font-size:12.5px!important}
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb>.col:not(.cempty) .col-h .nr .sjg-slot{position:absolute!important;top:10px!important;right:10px!important;margin:0!important}
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb>.col:not(.cempty) .col-h .sub:not(:empty){position:static!important;display:inline!important;margin-left:5px!important;vertical-align:1px!important}
+}
 /* thẻ: số tin chưa đọc nằm gọn góc dưới trong thẻ thay vì lòi ra góc trên */
 html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb .kc .cbadge.corner{top:auto!important;bottom:12px!important;right:12px!important;box-shadow:0 0 0 2px #fff!important}
 html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb .kc:has(>.cbadge.corner)>.kg-3{padding-right:28px!important}

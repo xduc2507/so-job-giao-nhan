@@ -226,7 +226,7 @@
   let settingsOpen = false;
   function openSettings(reason) {
     if (settingsOpen) return; settingsOpen = true;
-    const d = overlay(`<h2>Cài đặt</h2>
+    const d = overlay(`<h2>Cài đặt</h2><button type="button" class="sj-x" id="sj-x" aria-label="Đóng" title="Đóng (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       ${reason === "nokey" ? `<div class="banner">AI chưa dùng được ở đây. Bấm <b>Đóng</b>, rồi bấm <b>Tạo job trống</b> hoặc <b>+ Tạo job</b> để gõ tay.</div>` : ""}
       ${FB ? `<p class="note" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span>Đang đăng nhập <b>${esc(fuser && fuser.email || "")}</b>${ROLE === "owner" ? " (chủ sổ)" : " (nhân viên)"}.</span><button class="ghost sm" id="sj-logout" style="margin-left:auto">Đăng xuất</button></p>${ROLE === "owner" ? `
       <div class="mrow" style="justify-content:flex-start;align-items:flex-end;flex-wrap:wrap"><label class="fld" style="flex:1;min-width:160px;margin:0"><span>Tên hiển thị của bạn (cả nhóm thấy)</span><input id="sj-myn" autocomplete="off" value="${esc(window.SOJOB_USER || "")}" placeholder="VD: Đức"></label><button class="primary" id="sj-mysave">Lưu tên</button></div>` : ""}`
@@ -258,8 +258,13 @@
       </div>`}
       <div class="mrow"><span id="sj-msg" class="note"></span><button id="sj-close">Đóng</button></div>`);
     const msg = (t, err) => { const n = $("#sj-msg", d); n.textContent = t; n.className = "note" + (err ? " err" : ""); };
-    const close = () => { d.remove(); settingsOpen = false; };
-    $("#sj-close", d).onclick = close;
+    /* 21/12/2026 (PC): đóng được bằng Esc, nút ✕ ở góc trên, hoặc bấm ra ngoài hộp (chỉ khi nhấn chuột cũng ở ngoài, để kéo chọn chữ không lỡ đóng) */
+    const escK = e => { if (e.key !== "Escape") return; if (!d.isConnected) { document.removeEventListener("keydown", escK, true); return; } e.stopPropagation(); close(); };
+    const close = () => { d.remove(); settingsOpen = false; document.removeEventListener("keydown", escK, true); };
+    d.classList.add("sj-cfg");
+    $("#sj-close", d).onclick = close; $("#sj-x", d).onclick = close;
+    document.addEventListener("keydown", escK, true);
+    let downOut = false; d.addEventListener("mousedown", e => { downOut = e.target === d; }); d.addEventListener("click", e => { if (e.target === d && downOut) close(); });
     d.querySelectorAll("[data-kinh-set]").forEach(b => b.onclick = () => { const v = b.dataset.kinhSet; try { localStorage.setItem("sojob.kinh", v); } catch (e) { } window.SJ_KINH = v; if (window.SJ_KINH_AP) window.SJ_KINH_AP(); else document.documentElement.classList.toggle("kinh-duc", v === "duc"); d.querySelectorAll("[data-kinh-set]").forEach(x => { const on = x.dataset.kinhSet === v; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); });
     d.querySelectorAll("[data-big-set]").forEach(b => b.onclick = () => { const v = window.sojobBig ? window.sojobBig(b.dataset.bigSet === "1") : false; d.querySelectorAll("[data-big-set]").forEach(x => { const on = (x.dataset.bigSet === "1") === v; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); });
     { const mt = $("#sj-msgtpl", d); if (mt) { if (window.sojobMsgTpl) window.sojobMsgTpl(mt); else mt.textContent = "Mở sổ xong mới sửa được."; } }

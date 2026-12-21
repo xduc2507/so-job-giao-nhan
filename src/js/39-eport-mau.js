@@ -30,8 +30,12 @@ function stepBar(j){const [r,i]=jStepIdx(j),bad=j.status===FAIL;
   /* 21/12/2026: điện thoại, quy trình dài (11–15 bước) không vừa một hàng: dải bước cuộn ngang, tự cuộn tới ô đang làm */
   if(typeof requestAnimationFrame==="function")requestAnimationFrame(dstScroll);
   return h}
-function dstScroll(){const d=document.querySelector("#detail .dsteps"),c=d&&d.querySelector(".dst.cur"),cuon=!!d&&d.scrollWidth>d.clientWidth+1;if(d)d.classList.toggle("dst-cuon",cuon);if(!c||!cuon)return;
+function dstScroll(){const d=document.querySelector("#detail .dsteps"),c=d&&d.querySelector(".dst.cur");if(!d)return;
+  /* 21/12/2026 (PC): tên bước trong ô đang làm bị cắt ("4 Đang …") thì ô chỉ còn số, tên đầy đủ hiện ở dòng .dst-cap bên dưới như điện thoại */
+  d.classList.remove("dst-chat");const em=c&&c.querySelector("em");if(em&&em.clientWidth&&em.scrollWidth>em.clientWidth+1)d.classList.add("dst-chat");
+  const cuon=d.scrollWidth>d.clientWidth+1;d.classList.toggle("dst-cuon",cuon);if(!c||!cuon)return;
   d.scrollLeft+=c.getBoundingClientRect().left-d.getBoundingClientRect().left-(d.clientWidth-c.offsetWidth)/2}
+addEventListener("resize",()=>requestAnimationFrame(dstScroll));
 
 /* ---------- 5. báo lỗi ngay dưới ô ---------- */
 function fErr(inp,msg){if(!inp)return;const lb=inp.closest(".fld")||inp.parentElement;if(!lb)return;let s=lb.querySelector(".fld-err");

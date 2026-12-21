@@ -273,7 +273,31 @@ function renderBoard(el){
 }
 /* điện thoại: Quy trình cố định như app thật — phần đầu đứng yên, bảng vừa khít tới thanh tab dưới, trang không cuộn, chỉ danh sách thẻ trong cột cuộn dọc */
 const kbMob=()=>innerWidth<=780;
-function kbLock(){const kb=document.querySelector("#content .kb"),on=S.view==="board"&&kbMob()&&!!kb;
+/* 21/12/2026 (PC, chấm bằng UI Design Review): bảng vừa khít phần còn lại của màn hình nên thanh cuộn ngang luôn trong tầm mắt,
+   kể cả khi có dải thông báo ở trên; hai nút ‹ › ở mép bảng để chuột thường cũng sang được các bước bị khuất; đầu cột cao bằng nhau */
+function kbLock(){kbLock1();try{kbPcTune()}catch(e){}}
+const kbPc=()=>S.view==="board"&&innerWidth>=1024;
+function kbPcTune(){const kb=document.querySelector("#content .kb"),pc=!!kb&&kbPc();
+  if(pc){const hs=[...kb.querySelectorAll(":scope>.col:not(.cempty)>.col-h")];kb.style.setProperty("--kbh","0px");let m=0;hs.forEach(h=>{m=Math.max(m,h.offsetHeight)});if(m)kb.style.setProperty("--kbh",m+"px");else kb.style.removeProperty("--kbh");
+    const c=document.querySelector("#content"),r=kb.getBoundingClientRect(),cr=c?c.getBoundingClientRect():r,gap=Math.max(0,cr.bottom-r.bottom)+(c?parseFloat(getComputedStyle(c).marginBottom)||0:0)+4;
+    const h=Math.max(360,Math.floor(innerHeight-(r.top+scrollY)-gap));if(kb.style.height!==h+"px")kb.style.height=h+"px"}
+  kbArr(pc?kb:null)}
+let KBA=null;
+function kbVisW(k){const r=k.getBoundingClientRect(),d=document.querySelector("#detail");let right=r.right;if(d&&S.sel){const dr=d.getBoundingClientRect();if(dr.width&&dr.left>r.left&&dr.left<right)right=dr.left}return right-r.left}
+function kbArr(kb){
+  if(!KBA){if(!kb)return;KBA=["l","r"].map(s=>{const b=document.createElement("button"),t=s==="l"?"Xem các bước trước":"Xem các bước sau";b.type="button";b.className="kb-arr kb-arr-"+s;b.title=t;b.setAttribute("aria-label",t);b.hidden=true;
+      b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${s==="l"?"M14.5 5.5 8 12l6.5 6.5":"M9.5 5.5 16 12l-6.5 6.5"}"/></svg>`;
+      b.onclick=()=>{const k=document.querySelector("#content .kb");if(!k)return;const c=k.querySelector(":scope>.col:not(.cempty)"),cw=c?c.offsetWidth+12:240,v=kbVisW(k);
+        k.scrollBy({left:(s==="l"?-1:1)*Math.max(cw,v-cw),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
+      document.body.appendChild(b);return b});
+    addEventListener("scroll",kbArrPos,{passive:true});new MutationObserver(kbArrPos).observe(document.body,{attributes:true,attributeFilter:["class","hidden"],subtree:false})}
+  if(kb&&!kb._arr){kb._arr=1;kb.addEventListener("scroll",kbArrPos,{passive:true})}
+  kbArrPos()}
+function kbArrPos(){if(!KBA)return;const k=document.querySelector("#content .kb"),on=!!k&&kbPc()&&!document.querySelector("body>.modal:not([hidden])");
+  if(!on){KBA.forEach(b=>{b.hidden=true});return}
+  const r=k.getBoundingClientRect(),v=kbVisW(k),y=Math.round((Math.max(r.top,0)+Math.min(r.bottom,innerHeight))/2-20),x=k.scrollLeft,max=k.scrollWidth-k.clientWidth;
+  const [L,R]=KBA;L.hidden=!(x>4);R.hidden=!(max-x>4);L.style.top=R.style.top=y+"px";L.style.left=Math.round(r.left+10)+"px";R.style.left=Math.round(r.left+v-50)+"px"}
+function kbLock1(){const kb=document.querySelector("#content .kb"),on=S.view==="board"&&kbMob()&&!!kb;
   document.documentElement.classList.toggle("kb-lock",on);if(!kb)return;if(!on){kb.style.height="";return}
   if(scrollY)scrollTo(0,0);
   const gb=document.querySelector("#sjg-bar"),tb=gb&&gb.offsetHeight?gb:document.querySelector(".tabs"),vh=window.visualViewport?visualViewport.height:innerHeight; // thanh tab kính (Liquid Glass) nếu có

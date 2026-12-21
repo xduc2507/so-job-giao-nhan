@@ -3774,6 +3774,10 @@ html body:not(#_a):not(#_g):not(#_t) .kb .kc.kg:not(#_k):not(#_r) .due-l.bad{pad
 /* 19/12/2026: điện thoại không đủ chỗ cho tên bước trong ô (bị cắt còn "3 K") — ô chỉ hiện số, tên bước đầy đủ hiện ngay dưới dải */
 /* 21/12/2026: bỏ flex-wrap (quy trình 12 bước bị rớt "11 12" xuống dòng riêng); dải cuộn ngang một hàng, dòng tên bước là thẻ .dst-cap riêng */
 .dst-cap{display:none}
+/* 21/12/2026 (PC): ô đang làm không đủ chỗ cho tên bước (dstScroll gắn .dst-chat) — ô chỉ còn số, tên đầy đủ ở dòng dưới */
+.dsteps.dst-chat .dst.cur em{display:none}
+.dsteps.dst-chat+.dst-cap{display:block;margin-top:6px;padding:0 2px;font-size:13px;font-weight:650;line-height:1.3;color:#0A6FE0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dsteps.dst-chat+.dst-cap.bad{color:#C4141C}
 @media (max-width:780px){.dsteps{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.dsteps::-webkit-scrollbar{display:none}
   .dsteps[data-cur] .dst.cur{flex:1 0 auto}.dsteps[data-cur] .dst.cur em{display:none}
   .dst-cap{display:block;margin-top:-2px;padding:0 2px;font-size:13px;font-weight:650;line-height:1.3;color:#0A6FE0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -3884,6 +3888,18 @@ html.sjg body.view-board:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q) .kb>.col.c
 html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q) .kb .col .kc:not(#_k):not(#_r):not(#_z):not(.rd):not(.over){background:linear-gradient(155deg,color-mix(in srgb,var(--c,#0A6FE0) 16%,#fff) 0%,color-mix(in srgb,var(--c,#0A6FE0) 5%,#fff) 50%,rgba(255,255,255,.96) 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 0 0 1px rgba(255,255,255,.7),0 0 0 .5px color-mix(in srgb,var(--c,#000) 22%,rgba(0,0,0,.06)),0 1px 2px rgba(0,0,0,.04),0 8px 20px -10px color-mix(in srgb,var(--c,#14182a) 45%,rgba(20,24,40,.2))!important}
 html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q) .kb .col .kc:not(#_k):not(#_r):not(#_z):not(.rd):not(.over):hover{box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.7),0 0 0 .5px color-mix(in srgb,var(--c,#000) 30%,rgba(0,0,0,.08)),0 2px 4px rgba(0,0,0,.05),0 16px 32px -12px color-mix(in srgb,var(--c,#14182a) 55%,rgba(20,24,40,.25))!important}
 html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q) .kb .col .kc:not(#_k):not(#_r):not(#_z):not(.rd):not(.over).on{box-shadow:inset 0 1px 0 #fff,0 0 0 2.5px #0A6FE0,0 10px 24px -10px rgba(10,111,224,.45)!important}
+
+/* 21/12/2026 (PC): nút ‹ › ở mép bảng Quy trình (10-price-memory.js kbArr) — chỉ hiện khi còn bước khuất phía đó.
+   Tiền tố id để thắng kiểu nút chung của các lớp giao diện cũ */
+html body:not(#_a):not(#_g):not(#_t) button.kb-arr{position:fixed!important;z-index:25!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;padding:0!important;margin:0!important;border:0!important;border-radius:50%!important;display:grid!important;place-items:center!important;cursor:pointer;color:#1D1D1F!important;
+  background:rgba(255,255,255,.9)!important;-webkit-backdrop-filter:blur(14px) saturate(1.6)!important;backdrop-filter:blur(14px) saturate(1.6)!important;
+  box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 8px 22px -6px rgba(0,0,0,.4)!important;transition:background-color .15s ease,transform .15s ease!important}
+html body:not(#_a):not(#_g):not(#_t) button.kb-arr[hidden]{display:none!important}
+html body:not(#_a):not(#_g):not(#_t) button.kb-arr:hover{background:#fff!important}
+html body:not(#_a):not(#_g):not(#_t) button.kb-arr:active{transform:scale(.94)!important}
+html body:not(#_a):not(#_g):not(#_t) button.kb-arr:focus-visible{outline:2px solid #0066D6!important;outline-offset:2px!important}
+html body:not(#_a):not(#_g):not(#_t) button.kb-arr svg{width:20px!important;height:20px!important;fill:none!important;stroke:currentColor!important;stroke-width:2.4!important;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){html body:not(#_a):not(#_g):not(#_t) button.kb-arr{transition:none!important}html body:not(#_a):not(#_g):not(#_t) button.kb-arr:active{transform:none!important}}
 /* ===== Nền kiểu Liquid Glass (17/12/2026, chủ sổ: "làm thêm background cho phù hợp") =====
    Kính chỉ đẹp khi có màu phía sau để khúc xạ: nền là vài quầng màu pastel loang nhẹ trên nền sáng, cố định theo màn hình
    (cuộn trang không trôi). Sổ chung: xanh trời, xanh ngọc, tím nhạt, chút cam đào. Việc riêng: tím, hồng, xanh lam nhạt.
@@ -4057,6 +4073,17 @@ html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):no
 html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb .col-h [data-sjg=addcol] button{width:30px!important;height:30px!important;background:transparent!important;box-shadow:none!important;border:1.5px solid rgba(0,0,0,.14)!important;color:#3a3a3c!important}
 html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb .col-h [data-sjg=addcol] button:hover{background:#fff!important}
 @media (max-width:780px){html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb .col-h [data-sjg=addcol] button{width:40px!important;height:40px!important}}
+/* 21/12/2026 (PC, chủ sổ duyệt mục 5): đầu cột gọn — số lô, số trễ chạy liền sau tên bước thay vì một hàng riêng, nút + lên góc phải.
+   Chiều cao đầu cột bằng nhau giữa các cột (--kbh do kbPcTune trong 10-price-memory.js đo cột cao nhất). */
+@media (min-width:1024px){
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb>.col:not(.cempty) .col-h{min-height:var(--kbh,62px)!important;padding:15px 50px 10px 50px!important}
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb>.col:not(.cempty) .col-h .nm{display:inline!important;-webkit-line-clamp:none!important;overflow:visible!important;padding:0!important;min-height:0!important;line-height:21px!important}
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb>.col:not(.cempty) .col-h .nm::before{left:14px!important;top:12px!important}
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb>.col:not(.cempty) .col-h .nr{position:static!important;display:inline-flex!important;vertical-align:1px!important;margin:0 0 0 6px!important;gap:0!important}
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb>.col:not(.cempty) .col-h .nr .n{height:22px!important;padding:0 8px!important;font-size:12.5px!important}
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb>.col:not(.cempty) .col-h .nr .sjg-slot{position:absolute!important;top:10px!important;right:10px!important;margin:0!important}
+html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb>.col:not(.cempty) .col-h .sub:not(:empty){position:static!important;display:inline!important;margin-left:5px!important;vertical-align:1px!important}
+}
 /* thẻ: số tin chưa đọc nằm gọn góc dưới trong thẻ thay vì lòi ra góc trên */
 html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb .kc .cbadge.corner{top:auto!important;bottom:12px!important;right:12px!important;box-shadow:0 0 0 2px #fff!important}
 html.sjg:not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .kb .kc:has(>.cbadge.corner)>.kg-3{padding-right:28px!important}
@@ -4143,13 +4170,10 @@ html body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet div.mrow{border-bott
   html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet div.mrow>.sjg-host{flex:0 0 auto;display:flex!important;min-width:0}
   html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet div.mrow>.sjg-host>button{min-width:96px;min-height:44px!important}
   /* 21/12/2026 (chấm bằng UI Design Review): hộp Tạo job trên điện thoại — hai nút phụ chia đôi một hàng, nút chính rộng hết hàng
-     ở dưới cùng (tầm ngón cái); "Đóng" thành nút ✕ tròn 44×44 ở góc trên như trang tính của iPhone (chữ "Đóng" vẫn còn cho máy đọc màn hình) */
-  html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) #modal .sheet{position:relative}
-  html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) #modal .sheet #mTitle{padding-right:52px}
+     ở dưới cùng (tầm ngón cái). Nút ✕ ở góc: xem khối ngay dưới (dùng cho mọi cỡ màn) */
   html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) #modal .sheet div.mrow{justify-content:stretch!important}
   html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) #modal .sheet div.mrow>.sjg-host{flex:1 1 40%}
   html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) #modal .sheet div.mrow>.sjg-host:has(+#btnAnalyze){flex:1 0 100%;order:9}
-  html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) #modal .sheet div.mrow>.sjg-host:has(+#btnClose){position:absolute;top:12px;right:12px;flex:none;width:44px;z-index:2}
 }
 
 /* Cài đặt → App trên máy này (18/12): dòng "Đã cài" màu xanh lá có dấu tích */
@@ -4158,6 +4182,24 @@ html body:not(#_a) .sj-app .ca-ok>span{min-width:0}
 html body:not(#_a) .sj-app .ca-ok .svi{width:16px;height:16px;flex:none;margin-top:2px}
 html body:not(#_a) .sj-app .ca-n{margin:8px 0 0}
 @media (min-width:781px){html body:not(#_a):not(#_g) .sj-app [data-caiapp]{min-height:34px;padding-left:16px;padding-right:16px}}
+
+/* 21/12/2026 (PC): Cài đặt có nút ✕ ở góc trên (static-shim.js) */
+html body:not(#_a):not(#_g):not(#_t):not(#_l) .modal.sj-cfg .sheet{position:relative}
+html body:not(#_a):not(#_g):not(#_t):not(#_l) .modal.sj-cfg .sheet>h2:first-child{padding-right:48px}
+html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q) .modal.sj-cfg button.sj-x{position:absolute!important;top:14px!important;right:14px!important;width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;padding:0!important;margin:0!important;border:0!important;border-radius:50%!important;display:grid!important;place-items:center!important;cursor:pointer!important;color:#1D1D1F!important;background:rgba(0,0,0,.06)!important;box-shadow:none!important}
+html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q) .modal.sj-cfg button.sj-x:hover{background:rgba(0,0,0,.1)!important}
+html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q) .modal.sj-cfg button.sj-x:focus-visible{outline:2px solid #0066D6!important;outline-offset:2px!important}
+html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q) .modal.sj-cfg button.sj-x svg{width:16px!important;height:16px!important;fill:none!important;stroke:currentColor!important;stroke-width:2.4!important;stroke-linecap:round!important}
+@media (max-width:780px){html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q) .modal.sj-cfg button.sj-x{width:44px!important;height:44px!important;top:10px!important;right:10px!important}}
+
+/* hộp Tạo job, mọi cỡ màn (21/12/2026): "Đóng" thành nút ✕ tròn ở góc trên (chữ "Đóng" vẫn còn cho máy đọc màn hình);
+   PC: các nút còn lại một hàng — nút phụ bên trái, "Đọc ảnh & tạo job" bên phải. Phần bên trong nút kính ở glass.css */
+html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) #modal .sheet{position:relative}
+html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) #modal .sheet #mTitle{padding-right:52px}
+html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) #modal .sheet div.mrow>.sjg-host:has(+#btnClose){position:absolute;top:12px;right:12px;flex:none;width:44px;z-index:2}
+@media (min-width:781px){html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) #modal .sheet div.mrow>#mNote:empty{display:none}
+  html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) #modal .sheet div.mrow>.sjg-host:has(+#btnAnalyze){margin-left:auto}
+  html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) #modal .sheet div.mrow>.sjg-host:has(+#btnClose){top:14px;right:14px;width:36px}}
 /* Khung "Tóm tắt lô" ở đầu phiếu (18/12). Nhãn bên trái, giá trị bên phải, một cột; chữ dài thì xuống dòng, không cắt. */
 html body:not(#_a):not(#_g) #detail .ts-sum{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:6px 10px;margin:10px 0 6px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.82);border:1px solid rgba(0,0,0,.07);box-shadow:0 1px 2px rgba(0,0,0,.04)}
 html body:not(#_a):not(#_g) #detail .ts-sum dt{margin:0;font-size:12px;font-weight:600;color:#5F6672;line-height:1.3}
@@ -4994,7 +5036,31 @@ function renderBoard(el){
 }
 /* điện thoại: Quy trình cố định như app thật — phần đầu đứng yên, bảng vừa khít tới thanh tab dưới, trang không cuộn, chỉ danh sách thẻ trong cột cuộn dọc */
 const kbMob=()=>innerWidth<=780;
-function kbLock(){const kb=document.querySelector("#content .kb"),on=S.view==="board"&&kbMob()&&!!kb;
+/* 21/12/2026 (PC, chấm bằng UI Design Review): bảng vừa khít phần còn lại của màn hình nên thanh cuộn ngang luôn trong tầm mắt,
+   kể cả khi có dải thông báo ở trên; hai nút ‹ › ở mép bảng để chuột thường cũng sang được các bước bị khuất; đầu cột cao bằng nhau */
+function kbLock(){kbLock1();try{kbPcTune()}catch(e){}}
+const kbPc=()=>S.view==="board"&&innerWidth>=1024;
+function kbPcTune(){const kb=document.querySelector("#content .kb"),pc=!!kb&&kbPc();
+  if(pc){const hs=[...kb.querySelectorAll(":scope>.col:not(.cempty)>.col-h")];kb.style.setProperty("--kbh","0px");let m=0;hs.forEach(h=>{m=Math.max(m,h.offsetHeight)});if(m)kb.style.setProperty("--kbh",m+"px");else kb.style.removeProperty("--kbh");
+    const c=document.querySelector("#content"),r=kb.getBoundingClientRect(),cr=c?c.getBoundingClientRect():r,gap=Math.max(0,cr.bottom-r.bottom)+(c?parseFloat(getComputedStyle(c).marginBottom)||0:0)+4;
+    const h=Math.max(360,Math.floor(innerHeight-(r.top+scrollY)-gap));if(kb.style.height!==h+"px")kb.style.height=h+"px"}
+  kbArr(pc?kb:null)}
+let KBA=null;
+function kbVisW(k){const r=k.getBoundingClientRect(),d=document.querySelector("#detail");let right=r.right;if(d&&S.sel){const dr=d.getBoundingClientRect();if(dr.width&&dr.left>r.left&&dr.left<right)right=dr.left}return right-r.left}
+function kbArr(kb){
+  if(!KBA){if(!kb)return;KBA=["l","r"].map(s=>{const b=document.createElement("button"),t=s==="l"?"Xem các bước trước":"Xem các bước sau";b.type="button";b.className="kb-arr kb-arr-"+s;b.title=t;b.setAttribute("aria-label",t);b.hidden=true;
+      b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${s==="l"?"M14.5 5.5 8 12l6.5 6.5":"M9.5 5.5 16 12l-6.5 6.5"}"/></svg>`;
+      b.onclick=()=>{const k=document.querySelector("#content .kb");if(!k)return;const c=k.querySelector(":scope>.col:not(.cempty)"),cw=c?c.offsetWidth+12:240,v=kbVisW(k);
+        k.scrollBy({left:(s==="l"?-1:1)*Math.max(cw,v-cw),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
+      document.body.appendChild(b);return b});
+    addEventListener("scroll",kbArrPos,{passive:true});new MutationObserver(kbArrPos).observe(document.body,{attributes:true,attributeFilter:["class","hidden"],subtree:false})}
+  if(kb&&!kb._arr){kb._arr=1;kb.addEventListener("scroll",kbArrPos,{passive:true})}
+  kbArrPos()}
+function kbArrPos(){if(!KBA)return;const k=document.querySelector("#content .kb"),on=!!k&&kbPc()&&!document.querySelector("body>.modal:not([hidden])");
+  if(!on){KBA.forEach(b=>{b.hidden=true});return}
+  const r=k.getBoundingClientRect(),v=kbVisW(k),y=Math.round((Math.max(r.top,0)+Math.min(r.bottom,innerHeight))/2-20),x=k.scrollLeft,max=k.scrollWidth-k.clientWidth;
+  const [L,R]=KBA;L.hidden=!(x>4);R.hidden=!(max-x>4);L.style.top=R.style.top=y+"px";L.style.left=Math.round(r.left+10)+"px";R.style.left=Math.round(r.left+v-50)+"px"}
+function kbLock1(){const kb=document.querySelector("#content .kb"),on=S.view==="board"&&kbMob()&&!!kb;
   document.documentElement.classList.toggle("kb-lock",on);if(!kb)return;if(!on){kb.style.height="";return}
   if(scrollY)scrollTo(0,0);
   const gb=document.querySelector("#sjg-bar"),tb=gb&&gb.offsetHeight?gb:document.querySelector(".tabs"),vh=window.visualViewport?visualViewport.height:innerHeight; // thanh tab kính (Liquid Glass) nếu có
@@ -7043,8 +7109,12 @@ function stepBar(j){const [r,i]=jStepIdx(j),bad=j.status===FAIL;
   /* 21/12/2026: điện thoại, quy trình dài (11–15 bước) không vừa một hàng: dải bước cuộn ngang, tự cuộn tới ô đang làm */
   if(typeof requestAnimationFrame==="function")requestAnimationFrame(dstScroll);
   return h}
-function dstScroll(){const d=document.querySelector("#detail .dsteps"),c=d&&d.querySelector(".dst.cur"),cuon=!!d&&d.scrollWidth>d.clientWidth+1;if(d)d.classList.toggle("dst-cuon",cuon);if(!c||!cuon)return;
+function dstScroll(){const d=document.querySelector("#detail .dsteps"),c=d&&d.querySelector(".dst.cur");if(!d)return;
+  /* 21/12/2026 (PC): tên bước trong ô đang làm bị cắt ("4 Đang …") thì ô chỉ còn số, tên đầy đủ hiện ở dòng .dst-cap bên dưới như điện thoại */
+  d.classList.remove("dst-chat");const em=c&&c.querySelector("em");if(em&&em.clientWidth&&em.scrollWidth>em.clientWidth+1)d.classList.add("dst-chat");
+  const cuon=d.scrollWidth>d.clientWidth+1;d.classList.toggle("dst-cuon",cuon);if(!c||!cuon)return;
   d.scrollLeft+=c.getBoundingClientRect().left-d.getBoundingClientRect().left-(d.clientWidth-c.offsetWidth)/2}
+addEventListener("resize",()=>requestAnimationFrame(dstScroll));
 
 /* ---------- 5. báo lỗi ngay dưới ô ---------- */
 function fErr(inp,msg){if(!inp)return;const lb=inp.closest(".fld")||inp.parentElement;if(!lb)return;let s=lb.querySelector(".fld-err");
@@ -8933,7 +9003,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-21a";
+const APP_VER="2026-12-21b";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)

@@ -87,8 +87,12 @@ html.kinh-duc #sjg-bar nav>[data-slot=segmented-control]{background:#fff!importa
   .sjg-root [aria-label="Chọn sổ"] [data-slot=segmented-control-item]{min-height:44px;min-width:44px}
   /* hộp Tạo job (21/12/2026): phần bên trong nút kính; khung ngoài và chỗ đặt nút nằm ở 99v-viec-nho.css */
   #modal .mrow>.sjg-host>*{width:100%;min-width:0}
-  #modal .mrow>.sjg-host:has(+#btnClose)>*{width:44px;height:44px;min-width:44px;padding:0!important;border-radius:999px}
-  #modal .mrow>.sjg-host:has(+#btnClose) .sjg-up>span{font-size:0!important}
-  #modal .mrow>.sjg-host:has(+#btnClose) .sjg-up>span::before{content:"✕";font-size:17px;font-weight:600}
+  #modal .mrow>.sjg-host:has(+#btnClose)>*{width:44px;height:44px;min-width:44px}
 }
 @media (max-width:780px){.sjg-root button.shrink-0:not([data-slot=segmented-control-item]){min-width:44px}}
+
+/* hộp Tạo job, mọi cỡ màn (21/12/2026): "Đóng" thành nút ✕ tròn ở góc (PC 36px, điện thoại 44px ở khối trên); chỗ đặt nút ở 99v-viec-nho.css */
+#modal .mrow>.sjg-host:has(+#btnClose)>*{width:36px;height:36px;min-width:36px;padding:0!important;border-radius:999px}
+#modal .mrow>.sjg-host:has(+#btnClose) .sjg-up>span{font-size:0!important}
+#modal .mrow>.sjg-host:has(+#btnClose) .sjg-up>span::before{content:"✕";font-size:15px;font-weight:600}
+@media (max-width:780px){#modal .mrow>.sjg-host:has(+#btnClose)>*{width:44px;height:44px;min-width:44px}#modal .mrow>.sjg-host:has(+#btnClose) .sjg-up>span::before{font-size:17px}}

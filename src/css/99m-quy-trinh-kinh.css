@@ -65,3 +65,15 @@ html.sjg body.view-board:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q) .kb>.col.c
 html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q) .kb .col .kc:not(#_k):not(#_r):not(#_z):not(.rd):not(.over){background:linear-gradient(155deg,color-mix(in srgb,var(--c,#0A6FE0) 16%,#fff) 0%,color-mix(in srgb,var(--c,#0A6FE0) 5%,#fff) 50%,rgba(255,255,255,.96) 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 0 0 1px rgba(255,255,255,.7),0 0 0 .5px color-mix(in srgb,var(--c,#000) 22%,rgba(0,0,0,.06)),0 1px 2px rgba(0,0,0,.04),0 8px 20px -10px color-mix(in srgb,var(--c,#14182a) 45%,rgba(20,24,40,.2))!important}
 html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q) .kb .col .kc:not(#_k):not(#_r):not(#_z):not(.rd):not(.over):hover{box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.7),0 0 0 .5px color-mix(in srgb,var(--c,#000) 30%,rgba(0,0,0,.08)),0 2px 4px rgba(0,0,0,.05),0 16px 32px -12px color-mix(in srgb,var(--c,#14182a) 55%,rgba(20,24,40,.25))!important}
 html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q) .kb .col .kc:not(#_k):not(#_r):not(#_z):not(.rd):not(.over).on{box-shadow:inset 0 1px 0 #fff,0 0 0 2.5px #0A6FE0,0 10px 24px -10px rgba(10,111,224,.45)!important}
+
+/* 21/12/2026 (PC): nút ‹ › ở mép bảng Quy trình (10-price-memory.js kbArr) — chỉ hiện khi còn bước khuất phía đó.
+   Tiền tố id để thắng kiểu nút chung của các lớp giao diện cũ */
+html body:not(#_a):not(#_g):not(#_t) button.kb-arr{position:fixed!important;z-index:25!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;padding:0!important;margin:0!important;border:0!important;border-radius:50%!important;display:grid!important;place-items:center!important;cursor:pointer;color:#1D1D1F!important;
+  background:rgba(255,255,255,.9)!important;-webkit-backdrop-filter:blur(14px) saturate(1.6)!important;backdrop-filter:blur(14px) saturate(1.6)!important;
+  box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 8px 22px -6px rgba(0,0,0,.4)!important;transition:background-color .15s ease,transform .15s ease!important}
+html body:not(#_a):not(#_g):not(#_t) button.kb-arr[hidden]{display:none!important}
+html body:not(#_a):not(#_g):not(#_t) button.kb-arr:hover{background:#fff!important}
+html body:not(#_a):not(#_g):not(#_t) button.kb-arr:active{transform:scale(.94)!important}
+html body:not(#_a):not(#_g):not(#_t) button.kb-arr:focus-visible{outline:2px solid #0066D6!important;outline-offset:2px!important}
+html body:not(#_a):not(#_g):not(#_t) button.kb-arr svg{width:20px!important;height:20px!important;fill:none!important;stroke:currentColor!important;stroke-width:2.4!important;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){html body:not(#_a):not(#_g):not(#_t) button.kb-arr{transition:none!important}html body:not(#_a):not(#_g):not(#_t) button.kb-arr:active{transform:none!important}}

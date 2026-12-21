@@ -20,13 +20,10 @@ html body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet div.mrow{border-bott
   html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet div.mrow>.sjg-host{flex:0 0 auto;display:flex!important;min-width:0}
   html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet div.mrow>.sjg-host>button{min-width:96px;min-height:44px!important}
   /* 21/12/2026 (chấm bằng UI Design Review): hộp Tạo job trên điện thoại — hai nút phụ chia đôi một hàng, nút chính rộng hết hàng
-     ở dưới cùng (tầm ngón cái); "Đóng" thành nút ✕ tròn 44×44 ở góc trên như trang tính của iPhone (chữ "Đóng" vẫn còn cho máy đọc màn hình) */
-  html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) #modal .sheet{position:relative}
-  html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) #modal .sheet #mTitle{padding-right:52px}
+     ở dưới cùng (tầm ngón cái). Nút ✕ ở góc: xem khối ngay dưới (dùng cho mọi cỡ màn) */
   html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) #modal .sheet div.mrow{justify-content:stretch!important}
   html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) #modal .sheet div.mrow>.sjg-host{flex:1 1 40%}
   html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) #modal .sheet div.mrow>.sjg-host:has(+#btnAnalyze){flex:1 0 100%;order:9}
-  html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) #modal .sheet div.mrow>.sjg-host:has(+#btnClose){position:absolute;top:12px;right:12px;flex:none;width:44px;z-index:2}
 }
 
 /* Cài đặt → App trên máy này (18/12): dòng "Đã cài" màu xanh lá có dấu tích */
@@ -35,3 +32,21 @@ html body:not(#_a) .sj-app .ca-ok>span{min-width:0}
 html body:not(#_a) .sj-app .ca-ok .svi{width:16px;height:16px;flex:none;margin-top:2px}
 html body:not(#_a) .sj-app .ca-n{margin:8px 0 0}
 @media (min-width:781px){html body:not(#_a):not(#_g) .sj-app [data-caiapp]{min-height:34px;padding-left:16px;padding-right:16px}}
+
+/* 21/12/2026 (PC): Cài đặt có nút ✕ ở góc trên (static-shim.js) */
+html body:not(#_a):not(#_g):not(#_t):not(#_l) .modal.sj-cfg .sheet{position:relative}
+html body:not(#_a):not(#_g):not(#_t):not(#_l) .modal.sj-cfg .sheet>h2:first-child{padding-right:48px}
+html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q) .modal.sj-cfg button.sj-x{position:absolute!important;top:14px!important;right:14px!important;width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;padding:0!important;margin:0!important;border:0!important;border-radius:50%!important;display:grid!important;place-items:center!important;cursor:pointer!important;color:#1D1D1F!important;background:rgba(0,0,0,.06)!important;box-shadow:none!important}
+html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q) .modal.sj-cfg button.sj-x:hover{background:rgba(0,0,0,.1)!important}
+html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q) .modal.sj-cfg button.sj-x:focus-visible{outline:2px solid #0066D6!important;outline-offset:2px!important}
+html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q) .modal.sj-cfg button.sj-x svg{width:16px!important;height:16px!important;fill:none!important;stroke:currentColor!important;stroke-width:2.4!important;stroke-linecap:round!important}
+@media (max-width:780px){html body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q) .modal.sj-cfg button.sj-x{width:44px!important;height:44px!important;top:10px!important;right:10px!important}}
+
+/* hộp Tạo job, mọi cỡ màn (21/12/2026): "Đóng" thành nút ✕ tròn ở góc trên (chữ "Đóng" vẫn còn cho máy đọc màn hình);
+   PC: các nút còn lại một hàng — nút phụ bên trái, "Đọc ảnh & tạo job" bên phải. Phần bên trong nút kính ở glass.css */
+html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) #modal .sheet{position:relative}
+html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) #modal .sheet #mTitle{padding-right:52px}
+html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) #modal .sheet div.mrow>.sjg-host:has(+#btnClose){position:absolute;top:12px;right:12px;flex:none;width:44px;z-index:2}
+@media (min-width:781px){html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) #modal .sheet div.mrow>#mNote:empty{display:none}
+  html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) #modal .sheet div.mrow>.sjg-host:has(+#btnAnalyze){margin-left:auto}
+  html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) #modal .sheet div.mrow>.sjg-host:has(+#btnClose){top:14px;right:14px;width:36px}}
