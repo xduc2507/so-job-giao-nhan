@@ -38,6 +38,9 @@ export function Toasts() {
   // điện thoại đang mở hộp thoại (Tạo job…): thông báo lên mép trên, không đè nút Huỷ bỏ / Tạo job ở đáy hộp (19/12)
   const modal = useModalOpen()
   const top = !desk && modal
+  // 21/12/2026 (chấm bằng UI Design Review): mở hộp thoại trên điện thoại thì cất các thông báo cũ đang hiện,
+  // để chúng không đè lên đầu hộp; thông báo mới phát sinh trong lúc dùng hộp vẫn hiện như thường
+  useEffect(() => { if (top) glassToast.dismiss() }, [top])
   return <GlassToaster side={top ? 'top' : 'bottom'} align={desk ? 'end' : 'center'} offset={desk ? 16 : top ? 12 : detail ? 120 : 78} aria-label="Thông báo nhỏ" title="Thông báo" labels={{ less: 'Thu gọn', clear: 'Xoá hết' }} />
 }
 

@@ -83,5 +83,12 @@ html.kinh-duc #sjg-bar nav>[data-slot=segmented-control]{background:#fff!importa
   .sjg-root :is(button,[role=tab]):not([data-slot=segmented-control-item]):not(.absolute){min-height:44px}
   .sjg-root :is(button,[role=tab]).absolute{min-width:32px;min-height:32px}
   .sjg-root [data-slot=segmented-control-item]{min-height:40px}
+  /* 21/12/2026: nút đổi sổ ở đầu trang điện thoại đủ 44×44 (trước 38×40, người lớn tuổi bấm trượt) */
+  .sjg-root [aria-label="Chọn sổ"] [data-slot=segmented-control-item]{min-height:44px;min-width:44px}
+  /* hộp Tạo job (21/12/2026): phần bên trong nút kính; khung ngoài và chỗ đặt nút nằm ở 99v-viec-nho.css */
+  #modal .mrow>.sjg-host>*{width:100%;min-width:0}
+  #modal .mrow>.sjg-host:has(+#btnClose)>*{width:44px;height:44px;min-width:44px;padding:0!important;border-radius:999px}
+  #modal .mrow>.sjg-host:has(+#btnClose) .sjg-up>span{font-size:0!important}
+  #modal .mrow>.sjg-host:has(+#btnClose) .sjg-up>span::before{content:"✕";font-size:17px;font-weight:600}
 }
 @media (max-width:780px){.sjg-root button.shrink-0:not([data-slot=segmented-control-item]){min-width:44px}}

@@ -25,8 +25,13 @@ function msRow(j,big){return `<span class="ms${big?" ms-big":""}" role="list" ar
 
 /* ---------- 2. thanh bước hình mũi tên ---------- */
 function stepBar(j){const [r,i]=jStepIdx(j),bad=j.status===FAIL;
-  return `<div class="dsteps${bad?" bad":""}" role="list" aria-label="Các bước của lô: đang ở bước ${i+1} trên ${r.length}"${i>=0&&r[i]?` data-cur="Bước ${i+1}/${r.length} · ${esc(r[i])}"`:""}>${r.map((s,k)=>{const c=k<i?"past":k===i?"cur":"";
-    return `<span class="dst ${c}" role="listitem" title="Bước ${k+1}: ${esc(s)}${k===i?" (đang làm)":k<i?" (đã qua)":""}"${k===i?' aria-current="step"':""}><b>${k<i?"✓":k+1}</b>${k===i?`<em>${esc(SHORT[s]||s)}</em>`:""}</span>`}).join("")}</div>`}
+  const h=`<div class="dsteps${bad?" bad":""}" role="list" aria-label="Các bước của lô: đang ở bước ${i+1} trên ${r.length}"${i>=0&&r[i]?` data-cur="Bước ${i+1}/${r.length} · ${esc(r[i])}"`:""}>${r.map((s,k)=>{const c=k<i?"past":k===i?"cur":"";
+    return `<span class="dst ${c}" role="listitem" title="Bước ${k+1}: ${esc(s)}${k===i?" (đang làm)":k<i?" (đã qua)":""}"${k===i?' aria-current="step"':""}><b>${k<i?"✓":k+1}</b>${k===i?`<em>${esc(SHORT[s]||s)}</em>`:""}</span>`}).join("")}</div>${i>=0&&r[i]?`<div class="dst-cap${bad?" bad":""}" aria-hidden="true">Bước ${i+1}/${r.length} · ${esc(r[i])}</div>`:""}`;
+  /* 21/12/2026: điện thoại, quy trình dài (11–15 bước) không vừa một hàng: dải bước cuộn ngang, tự cuộn tới ô đang làm */
+  if(typeof requestAnimationFrame==="function")requestAnimationFrame(dstScroll);
+  return h}
+function dstScroll(){const d=document.querySelector("#detail .dsteps"),c=d&&d.querySelector(".dst.cur"),cuon=!!d&&d.scrollWidth>d.clientWidth+1;if(d)d.classList.toggle("dst-cuon",cuon);if(!c||!cuon)return;
+  d.scrollLeft+=c.getBoundingClientRect().left-d.getBoundingClientRect().left-(d.clientWidth-c.offsetWidth)/2}
 
 /* ---------- 5. báo lỗi ngay dưới ô ---------- */
 function fErr(inp,msg){if(!inp)return;const lb=inp.closest(".fld")||inp.parentElement;if(!lb)return;let s=lb.querySelector(".fld-err");

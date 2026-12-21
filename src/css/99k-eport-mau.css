@@ -31,9 +31,13 @@
 .dsteps.bad .dst.cur{background:#D92D20}
 @media (max-width:780px){.dst{height:32px;min-width:28px;padding:0 9px 0 15px;font-size:12px}.dst:first-child{padding-left:10px}}
 /* 19/12/2026: điện thoại không đủ chỗ cho tên bước trong ô (bị cắt còn "3 K") — ô chỉ hiện số, tên bước đầy đủ hiện ngay dưới dải */
-@media (max-width:780px){.dsteps[data-cur]{flex-wrap:wrap}.dsteps[data-cur] .dst.cur em{display:none}
-  .dsteps[data-cur]::after{content:attr(data-cur);flex:0 0 100%;order:9;margin-top:6px;padding:0 2px;font-size:13px;font-weight:650;line-height:1.3;color:#0A6FE0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .dsteps.bad[data-cur]::after{color:#C4141C}}
+/* 21/12/2026: bỏ flex-wrap (quy trình 12 bước bị rớt "11 12" xuống dòng riêng); dải cuộn ngang một hàng, dòng tên bước là thẻ .dst-cap riêng */
+.dst-cap{display:none}
+@media (max-width:780px){.dsteps{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.dsteps::-webkit-scrollbar{display:none}
+  .dsteps[data-cur] .dst.cur{flex:1 0 auto}.dsteps[data-cur] .dst.cur em{display:none}
+  .dst-cap{display:block;margin-top:-2px;padding:0 2px;font-size:13px;font-weight:650;line-height:1.3;color:#0A6FE0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dst-cap.bad{color:#C4141C}
+  .dsteps.dst-cuon{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 12px,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(to right,transparent 0,#000 12px,#000 calc(100% - 16px),transparent)}}
 
 /* 3. icon trên nút tô màu theo nghĩa: thêm / làm mới = xanh lá, sửa = cam, xoá = đỏ, gửi / in / email / đính kèm / sao chép = xanh dương */
 button:not(.primary) svg.si-plus,button:not(.primary) svg.si-refresh,button:not(.primary) svg.si-ok,button:not(.primary) svg.si-okc,button:not(.primary) svg.si-sqchk{color:#1E9E58!important}

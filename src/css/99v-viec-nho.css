@@ -19,6 +19,14 @@ html body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet div.mrow{border-bott
   html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet div.mrow>.note:not(:empty){flex:1 1 100%;margin:0 0 2px!important}
   html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet div.mrow>.sjg-host{flex:0 0 auto;display:flex!important;min-width:0}
   html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) .modal .sheet div.mrow>.sjg-host>button{min-width:96px;min-height:44px!important}
+  /* 21/12/2026 (chấm bằng UI Design Review): hộp Tạo job trên điện thoại — hai nút phụ chia đôi một hàng, nút chính rộng hết hàng
+     ở dưới cùng (tầm ngón cái); "Đóng" thành nút ✕ tròn 44×44 ở góc trên như trang tính của iPhone (chữ "Đóng" vẫn còn cho máy đọc màn hình) */
+  html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) #modal .sheet{position:relative}
+  html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) #modal .sheet #mTitle{padding-right:52px}
+  html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) #modal .sheet div.mrow{justify-content:stretch!important}
+  html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) #modal .sheet div.mrow>.sjg-host{flex:1 1 40%}
+  html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) #modal .sheet div.mrow>.sjg-host:has(+#btnAnalyze){flex:1 0 100%;order:9}
+  html.sjg body:not(#_a):not(#_g):not(#_t):not(#_l) #modal .sheet div.mrow>.sjg-host:has(+#btnClose){position:absolute;top:12px;right:12px;flex:none;width:44px;z-index:2}
 }
 
 /* Cài đặt → App trên máy này (18/12): dòng "Đã cài" màu xanh lá có dấu tích */

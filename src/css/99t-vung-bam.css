@@ -35,3 +35,8 @@ html:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r
 
   html:not(#_z) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y) .npanel .np-lnk{padding-inline:8px!important}
 }
+/* 21/12/2026 (chấm bằng UI Design Review): hộp Tạo job nói theo loại máy — máy cảm ứng không có Ctrl+V / kéo thả */
+.drop-dt{display:none}
+@media (pointer:coarse){.drop-pc{display:none}.drop-dt{display:inline}#drop{cursor:pointer}}
+/* nút ⋯ trên thẻ lô cao 30px: nới vùng bấm lên 44px, hình giữ nguyên */
+@media (max-width:780px){.kb .kc>button.mn::before{content:"";position:absolute;left:0;right:0;top:-7px;bottom:-7px}}

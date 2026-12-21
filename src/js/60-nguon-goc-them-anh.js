@@ -58,6 +58,8 @@ function note(t,err){const n=$("#mNote");n.innerHTML=t;n.className="note"+(err?"
 $("#pthumbs").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;URL.revokeObjectURL(pending[+b.dataset.rm].url);pending.splice(+b.dataset.rm,1);renderPending()});
 $("#btnNew").addEventListener("click",openModal);
 $("#btnClose").addEventListener("click",closeModal);
+/* 21/12/2026: máy cảm ứng không có Ctrl+V / kéo thả, chạm vào cả khung là mở chọn ảnh */
+$("#drop").addEventListener("click",e=>{if(e.target.closest("label,input"))return;if(matchMedia("(pointer:coarse)").matches)$("#file").click()});
 M.addEventListener("click",e=>{if(e.target===M)closeModal()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!M.hidden)closeModal()});
 $("#file").addEventListener("change",e=>{addFiles(e.target.files);e.target.value=""});

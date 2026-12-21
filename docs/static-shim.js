@@ -479,7 +479,8 @@
         res(fdb);
       });
     });
-  })().catch(e => { onReady(() => { const b = $("#banner"); if (b) b.innerHTML = `<div class="banner">Không kết nối được kho online: ${esc(e.message || e)}</div>`; }); return null; });
+  })().catch(e => { onReady(() => { const b = $("#banner"); if (!b) return; const m = String(e && e.message || e); /* 21/12/2026: không tải được thư viện = mất mạng, nói bằng lời thường; chi tiết kỹ thuật để trong title */
+    b.innerHTML = /^Không tải được/.test(m) ? `<div class="banner" title="${esc(m)}">Mất kết nối máy chủ. Kiểm tra mạng rồi tải lại trang.</div>` : `<div class="banner">Không kết nối được kho online: ${esc(m)}</div>`; }); return null; });
 
   const caps = { db, sample, assets };
   window.claude = Object.freeze({ use: async name => {
