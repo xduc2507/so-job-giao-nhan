@@ -44,6 +44,7 @@ function xeText(j){
     else if(j.yard)L.push("Hạ rỗng: "+j.yard)}
   if(j.contact)L.push("Liên hệ: "+j.contact);
   if(j.truck)L.push("Xe đã báo: "+j.truck);
+  pinList(j).forEach(p=>L.push("Lưu ý: "+p.text));
   return L.join("\n")}
 function xeOpen(j){if(!j)return;const d=document.createElement("div");d.className="modal ask bk";
   const miss=[!j.pickAt&&"giờ lấy",!j.pol&&"nơi lấy",!j.pod&&"nơi giao"].filter(Boolean);

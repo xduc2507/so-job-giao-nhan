@@ -13,7 +13,7 @@ function tdBoardSets(){const H=calHot(),T=TODAY(),ids=a=>new Set(a.map(j=>j.id))
     ["now","Cần làm",ids(todo),"sqchk","Lô có việc phải làm hôm nay: quá hạn, sắp hết lưu bãi, luồng đỏ/vàng, chờ chuyển bước, xe hôm nay"],
     ["xe","Xe hôm nay",ids(xe),"vc","Lô có xe lấy / giao hàng hôm nay"],
     ["hq","Chờ hải quan",ids(hq),"hq","Lô đang chờ hải quan"],
-    ["kh","Chờ khách",ids(kh),"chat","Lô đang chờ khách trả lời"],
+    ["kh","Chờ khách",ids(kh),"chat","Lô đang chờ khách: còn thiếu chứng từ, chờ duyệt báo giá hoặc đang vướng"],
     ["done","Xong hôm nay",ids(bdDone().filter(x=>x.k==="job").map(x=>x.j)),"okc","Lô đã tiến bước trong hôm nay"],
     ["vv","Việc vặt",vv,"vv","Việc vặt quá hạn hoặc đến hạn hôm nay (mở tab Việc vặt)"]].concat(treo?[["treo","Hạn treo",treo,"file","Nợ C/O, thuế bảo lãnh sắp hết hạn, kể cả lô đã xong (mở Lịch)"]]:[])}
 function tdBoardStrip(inBar){if(!S.loaded)return "";const L=tdBoardSets(),nTk=calTkCols().reduce((a,c)=>a+c[3].length,0);

@@ -193,8 +193,8 @@ function tdWaitG(){const G=[],since=j=>(tkC(j)&&tkC(j).since)||Number(j.stageAt)
   if(hq.length)G.push({ic:"hq",t:"Chờ hải quan",rows:hq.map(j=>{const s=since(j),c=tkC(j)||{},ln=laneOfJ(j);
     return {j,d:(ln?"Luồng "+ln.toLowerCase()+" · ":"")+(c.ok&&c.status?c.status:SHORT[j.status]||j.status),s:s?tdAgo(s):"",late:s&&Date.now()-s>864e5}})});
   const blkAt=j=>{const h=(j.history||[]).filter(h=>h.kind==="blocker").pop();return h?h.at:0};
-  const ck=calPool().filter(j=>isOpen(j.status)&&(j.blocker||j.status==="Báo giá"));
-  if(ck.length)G.push({ic:"chat",t:"Chờ khách / đang vướng",rows:ck.map(j=>{const s=j.blocker?blkAt(j):since(j);return {j,d:j.blocker?"Vướng: "+j.blocker:"Chờ khách duyệt báo giá",s:s?tdAgo(s):"",late:s&&Date.now()-s>2*864e5,o:s||Date.now()}}).sort((a,b)=>a.o-b.o)});
+  const ck=calPool().filter(j=>isOpen(j.status)&&(j.blocker||j.status==="Báo giá"||ctHas(j)));
+  if(ck.length)G.push({ic:"chat",t:"Chờ khách / đang vướng",rows:ck.map(j=>{const c=ctHas(j),s=c?ctSince(j):j.blocker?blkAt(j):since(j);return {j,d:c?ctWaitText(j)+(j.blocker?" · Vướng: "+j.blocker:""):j.blocker?"Vướng: "+j.blocker:"Chờ khách duyệt báo giá",s:s?tdAgo(s):"",late:s&&Date.now()-s>2*864e5,o:s||Date.now()}}).sort((a,b)=>a.o-b.o)});
   if(boss()){const P=S.jobs.filter(j=>j.debitDate&&!j.paidDate).sort((a,b)=>String(a.debitDate).localeCompare(String(b.debitDate)));
     if(P.length){const tot=P.reduce((a,j)=>a+num(j.debitAmount),0),dd=j=>Math.max(0,Math.round((Date.parse(TODAY())-Date.parse(j.debitDate))/864e5));
       G.push({ic:"wallet",t:"Chờ thu tiền",pay:1,sum:`Tổng <b>${esc(fmt(tot,"VND"))}</b> đ · lâu nhất <b>${dd(P[0])}</b> ngày`,rows:P.map(j=>({j,d:(num(j.debitAmount)?fmt(j.debitAmount,j.debitCurrency||"VND")+" "+(j.debitCurrency||"đ"):"chưa ghi số tiền"),s:dd(j)+" ngày",late:dd(j)>30}))})}}

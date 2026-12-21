@@ -19,6 +19,8 @@ function briefText(j){
   const L=[`[${j.code}] ${j.title}`,`FWD/Cty: ${[j.fwd,j.company].filter(Boolean).join(" / ")||"—"}`,`Dịch vụ: ${svcOf(j)} · Giai đoạn: ${j.status}${j.blocker?" (vướng: "+j.blocker+")":""}`,`Loại: ${j.type}${j.mode?" · "+j.mode:""}${j.pol||j.pod?` · ${j.pol||"?"} → ${j.pod||"?"}`:""}`];
   if(j.cargo)L.push("Hàng: "+j.cargo);const ids=[j.mst&&"MST "+j.mst,j.bl&&"B/L "+j.bl,j.cont&&"Cont "+j.cont,j.tkNo&&"TK "+j.tkNo,j.lane&&"Luồng "+j.lane,j.carrier&&"Nhà xe "+j.carrier,j.truck&&"BKS "+j.truck,j.yard&&"Bãi hạ "+j.yard,j.cbm&&j.cbm+" m³"].filter(Boolean);if(ids.length)L.push(ids.join(" · "));if(j.refs)L.push("Số tham chiếu: "+j.refs);if(j.deadline)L.push("Hạn: "+j.deadline.split("-").reverse().join("/"));
   if(j.summary)L.push("Yêu cầu: "+j.summary);
+  pinList(j).forEach(p=>L.push("Lưu ý: "+p.text));
+  if(ctHas(j))L.push("Khách còn thiếu chứng từ: "+ctNames(j).join(", ")+(j.ctAsk&&j.ctAsk.at?" (đã xin lúc "+ctWhen(j.ctAsk.at)+")":" (chưa xin)"));
   if((j.tasks||[]).length){L.push("Việc cần làm:");j.tasks.forEach(t=>L.push(`${t.done?"[x]":"[ ]"} ${t.text}`))}
   if(j.questions)L.push("Cần hỏi lại: "+j.questions);
   return L.join("\n");

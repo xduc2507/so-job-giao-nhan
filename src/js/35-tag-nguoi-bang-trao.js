@@ -95,10 +95,10 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-mimg]");if
   const id=b.dataset.mimg,m=(S.team||[]).find(x=>x.id===id)||Object.values(S.chat||{}).flat().find(x=>x&&x.id===id);if(m)imgBox(m.imgs||[],+b.dataset.i||0)},true);
 function msgReply(m){const r=m.reply;if(!r)return "";
   return `<button type="button" class="mreply" data-mgo="${esc(r.id||"")}" title="Xem tin gốc"><b>${svi("back","in")}${esc(r.by===me()?"Bạn":nmClean(r.byName||""))}</b><span>${emoIc(esc(r.text||""))}</span></button>`}
-function msgActs(m){if(!m.id||String(m.id).startsWith("tmp"))return "";
+function msgActs(m,ctx){if(!m.id||String(m.id).startsWith("tmp"))return "";
   const mine=m.by===me()&&Date.now()-(m.at||0)<MSG_EDIT_MS;
   const lk=(m.likes||[]).includes(me());
-  return `${likeBadge(m)}<span class="macts"><button type="button" class="ghost sm${lk?" liked":""}" data-mact="like">${svi("like")}${lk?"Bỏ thích":"Thích"}</button><button type="button" class="ghost sm" data-mact="reply">↩ Trả lời</button>${mine?`<button type="button" class="ghost sm" data-mact="edit">Sửa</button>`:""}${boss()||mine?`<button type="button" class="ghost sm danger" data-mact="del">Xoá</button>`:""}</span>`}
+  return `${likeBadge(m)}<span class="macts"><button type="button" class="ghost sm${lk?" liked":""}" data-mact="like">${svi("like")}${lk?"Bỏ thích":"Thích"}</button><button type="button" class="ghost sm" data-mact="reply">↩ Trả lời</button>${ctx==="job"?msgActsJob(m):""}${mine?`<button type="button" class="ghost sm" data-mact="edit">Sửa</button>`:""}${boss()||mine?`<button type="button" class="ghost sm danger" data-mact="del">Xoá</button>`:""}</span>`}
 const MSG_EDIT_MS=5*60*1000;
 /* 👍 Thích tin nhắn: mỗi tin giữ danh sách email người thích; bấm lại để bỏ */
 function likeBadge(m){const L=m.likes||[];if(!L.length)return "";
@@ -151,7 +151,9 @@ document.addEventListener("click",e=>{
     if(a.dataset.mact==="reply"){S.reply={ctx,id:m.id,by:m.by,byName:m.byName||m.by,text:String(m.text||"").slice(0,120)};replyBar();document.querySelector(ctx==="job"?"#chatTxt":"#tmTxt")?.focus();return}
     if(a.dataset.mact==="del"){msgDelete(ctx,m);return}
     if(a.dataset.mact==="edit"){msgEdit(ctx,m);return}
-    if(a.dataset.mact==="like"){msgLike(ctx,m);return}}
+    if(a.dataset.mact==="like"){msgLike(ctx,m);return}
+    if(ctx==="job"&&a.dataset.mact==="rem"){msgRem(m);return}
+    if(ctx==="job"&&a.dataset.mact==="pin"){pinMsg(m);return}}
   const g=e.target.closest("[data-mgo]");
   if(g){const t=g.closest(".chat")?.querySelector(`[data-mid="${CSS.escape(g.dataset.mgo)}"]`);if(t){t.scrollIntoView({block:"center",behavior:"smooth"});t.classList.add("flash");setTimeout(()=>t.classList.remove("flash"),1400)}else toast("Tin gốc đã bị xoá hoặc nằm ở trang cũ.");return}
   const bub=e.target.closest(".chat .m[data-mid]");
