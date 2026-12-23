@@ -3,10 +3,17 @@
 html body:not(#_a):not(#_g) #detail .pin-box{display:grid;gap:6px;margin:10px 0 0}
 html body:not(#_a):not(#_g) #detail .pin-r{display:flex;align-items:flex-start;gap:8px;padding:8px 8px 8px 12px;border-radius:12px;background:#FFF8DB;border:1px solid #EACB6E;color:#3B2D00;font-size:14px;font-weight:600;line-height:1.4}
 html body:not(#_a):not(#_g) #detail .pin-r>.svi{flex:none;width:15px;height:15px;margin-top:2px;color:#A87100}
-html body:not(#_a):not(#_g) #detail .pin-t{flex:1;min-width:0;overflow-wrap:anywhere;white-space:pre-line}
-html body:not(#_a):not(#_g) #detail .pin-t small{display:block;margin-top:1px;font-size:12px;font-weight:500;color:#6B5718;white-space:normal}
-html body:not(#_a):not(#_g) #detail .pin-a{flex:none;display:flex;align-items:center;gap:2px;margin:-2px 0}
-html body:not(#_a):not(#_g):not(#_t) #detail button.pin-go{min-height:28px!important;height:auto!important;margin:0!important;padding:3px 8px!important;border:0!important;border-radius:8px!important;background:transparent!important;color:#0A5FC7!important;font-size:12.5px!important;font-weight:600!important;box-shadow:none!important}
+html body:not(#_a):not(#_g) #detail .pin-t{flex:1;min-width:0}
+/* chữ thu còn 2 dòng, bấm Xem hết mới mở (22/12) */
+html body:not(#_a):not(#_g) #detail .pin-tx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;white-space:pre-line}
+html body:not(#_a):not(#_g) #detail .pin-r.full .pin-tx{display:block;-webkit-line-clamp:none;overflow:visible}
+html body:not(#_a):not(#_g) #detail .pin-m{display:flex;align-items:center;flex-wrap:wrap;gap:0 4px;min-height:22px}
+html body:not(#_a):not(#_g) #detail .pin-m small{margin-right:4px;font-size:12px;font-weight:500;color:#6B5718}
+html body:not(#_a):not(#_g) #detail .pin-m .pin-go:first-child{margin-left:-6px!important}
+html body:not(#_a):not(#_g):not(#_t) #detail button.pin-go[hidden]{display:none!important}
+html body:not(#_a):not(#_g) #detail .pin-m:not(:has(small,.pin-go:not([hidden]))){display:none}
+html body:not(#_a):not(#_g) #detail .pin-r:not(:has(small,.pin-go:not([hidden]))){align-items:center;padding-bottom:8px}
+html body:not(#_a):not(#_g):not(#_t) #detail button.pin-go{min-height:24px!important;height:auto!important;margin:0!important;padding:2px 6px!important;border:0!important;border-radius:8px!important;background:transparent!important;color:#0A5FC7!important;font-size:12.5px!important;font-weight:600!important;box-shadow:none!important}
 html body:not(#_a):not(#_g):not(#_t) #detail button.pin-go:hover{background:rgba(10,95,199,.08)!important}
 html body:not(#_a):not(#_g):not(#_t) #detail button.pin-x{position:relative!important;width:28px!important;height:28px!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:rgba(80,60,0,.08)!important;color:#5A4500!important;font-size:12px!important;line-height:1!important;box-shadow:none!important}
 html body:not(#_a):not(#_g):not(#_t) #detail button.pin-x:hover{background:rgba(80,60,0,.16)!important}
@@ -27,7 +34,11 @@ html body:not(#_a):not(#_g):not(#_t) #detail button.ct-c.on{background:#FFEFD0!i
 html body:not(#_a):not(#_g):not(#_t) #detail button.ct-c.on:hover{background:#FFE6B8!important}
 html body:not(#_a):not(#_g):not(#_t) #detail button.ct-c .svi{width:13px;height:13px;margin:0;color:#B26A00!important}
 html body:not(#_a):not(#_g):not(#_t) #detail button.ct-c.ct-add{border-style:dashed!important;color:#0A5FC7!important;background:transparent!important}
-html body:not(#_a):not(#_g):not(#_t) #detail button.ct-c:disabled{cursor:default;opacity:1}
+/* quyền Chỉ xem: nhãn đọc, không phải nút */
+html body:not(#_a):not(#_g) #detail span.ct-c{display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:3px 10px;border:1px solid #DC9A2E;border-radius:999px;background:#FFEFD0;color:#6B4100;font-size:13px;font-weight:600;line-height:1.2}
+html body:not(#_a):not(#_g) #detail span.ct-c .svi{width:13px;height:13px;margin:0;color:#B26A00}
+html body:not(#_a):not(#_g) #detail .ct-w{font-size:12.5px;font-weight:600;color:#8A5300}
+html body:not(#_a):not(#_g) #detail .ct-as{display:flex;flex-wrap:wrap;gap:2px 12px}
 html body:not(#_a):not(#_g) #detail .ct-f{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px}
 html body:not(#_a):not(#_g) #detail .ct-ask{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:#146C2E}
 html body:not(#_a):not(#_g) #detail .ct-ask .svi{width:14px;height:14px}
@@ -38,6 +49,7 @@ html body:not(#_a):not(#_g):not(#_t) #detail button.ct-cp .svi{width:14px;height
 
 /* --- thẻ lô: dòng "Thiếu C/O, D/O" màu cam (không đỏ: đang chờ khách, chưa phải trễ) --- */
 html .kb .kc.kg .kg-ct{display:flex;align-items:center;gap:4px;min-width:0;font-size:13px;font-weight:600;color:#8A5300;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html .kb .kc.kg .kg-ct>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 html .kb .kc.kg .kg-ct .svi{flex:none;width:13px;height:13px;color:#B26A00}
 
 /* --- nút trong tin: thêm Nhắc tôi, Ghim nên cho xuống dòng khi bong bóng hẹp --- */
@@ -49,5 +61,20 @@ html .kb .kc.kg .kg-ct .svi{flex:none;width:13px;height:13px;color:#B26A00}
   html body:not(#_a):not(#_g):not(#_t) #detail button.ct-cp{min-height:40px!important}
   html body:not(#_a):not(#_g):not(#_t) #detail button.pin-x{width:32px!important;height:32px!important}
   html body:not(#_a):not(#_g):not(#_t) #detail button.pin-x::after,html body:not(#_a):not(#_g):not(#_t) #detail button.pin-go::after{content:"";position:absolute;inset:-6px}
-  html body:not(#_a):not(#_g):not(#_t) #detail button.pin-go{position:relative!important;min-height:32px!important}
+  html body:not(#_a):not(#_g):not(#_t) #detail button.pin-go{position:relative!important;min-height:30px!important}
+  html body:not(#_a):not(#_g):not(#_t) #detail button.pin-go::after{inset:-7px 0!important}
+  html body:not(#_a):not(#_g) #detail .pin-r:has(small,.pin-go:not([hidden])){padding-bottom:4px}
 }
+
+/* --- hộp thoại chép tin (22/12): chọn tin ghim kèm theo, báo chưa chép được --- */
+.modal.bk .xe-pins{display:grid;gap:2px;margin:10px 0 0;padding:10px 12px 8px;border-radius:12px;background:#FFF8DB;border:1px solid #EACB6E;color:#3B2D00}
+.modal.bk .xe-pins b{font-size:13px;font-weight:650}
+.modal.bk .xe-pins label{display:flex;align-items:flex-start;gap:9px;padding:4px 0;font-size:14px;line-height:1.4;cursor:pointer}
+.modal.bk .xe-pins input{flex:none;width:18px;height:18px;margin:1px 0 0}
+.modal.bk .xe-pins span{min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.modal.bk .bk-err{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:#FFECEA;color:#9B1C13;font-size:13.5px;font-weight:600;line-height:1.4}
+@media (max-width:780px){.modal.bk .xe-pins label{padding:11px 0}}
+
+/* --- đi trong danh sách tin bằng bàn phím --- */
+.chat>.m[data-mid]:focus{outline:none}
+.chat>.m[data-mid]:focus-visible{outline:2px solid #0A5FC7;outline-offset:1px}

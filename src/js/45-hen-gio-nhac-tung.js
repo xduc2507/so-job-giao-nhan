@@ -5,6 +5,7 @@ function remAt(o,custom){const d=new Date(),h=(x,m=0)=>{const t=new Date();t.set
   if(o===REM_OPT[3]){const t=h(14);return t>d?+t:+t+864e5}if(o===REM_OPT[4]){const t=h(8);t.setDate(t.getDate()+1);return +t}
   const c=custom?new Date(custom):null;return c&&!isNaN(c)?+c:0}
 async function remAdd(j,note){
+  if(!canEdit()){viewWarn();return} // Chỉ xem: không lưu được nên không cho đặt (trước đây vẫn báo "Đã đặt nhắc")
   if(!remOn(j))return toast(j.status==="Mới nhận"?"Job còn ở Mới nhận nên Sổ chưa nhắc. Chuyển sang bước sau rồi đặt nhắc.":"Job đã xong nên không đặt nhắc nữa.");
   const v=await ask({title:"⏰ Nhắc tôi – "+j.code,text:"Đến giờ, điện thoại sẽ báo kèm ghi chú (app đang mở thì hiện ngay trên màn hình).",ok:"Đặt nhắc",
     fields:[{id:"o",label:"Khi nào",type:"select",options:REM_OPT,value:REM_OPT[1]},{id:"c",label:"Giờ cụ thể (nếu chọn “Chọn giờ…”)",type:"datetime-local"},{id:"n",label:"Nhắc việc gì",value:note||"",list:["Gọi hãng tàu lấy D/O","Hỏi khách chứng từ còn thiếu","Kiểm tra tờ khai đã thông quan chưa","Đặt xe","Gửi debit cho khách","Gọi khách thanh toán"]}]});

@@ -28,5 +28,5 @@ html body:not(#_a):not(#_g) #detail .ts-mt{color:#5F6672;font-weight:500;font-st
 }
 
 /* Thanh tab trong phiếu (.dnav, z 7) và dải nút đáy (.det-bar, z 6) cùng dính: khi phần đầu phiếu dài (có khung tóm tắt),
-   thanh tab nằm ngay chỗ dải nút đáy và đè lên nó. Cho dải nút đáy luôn nằm trên. */
-html body:not(#_a):not(#_g) #detail .det-bar{z-index:8}
+   thanh tab nằm ngay chỗ dải nút đáy và đè lên nó. Cho dải nút đáy luôn nằm trên (thanh tab đã lên z 20 từ 19/12 nên dải đáy phải là 21). */
+html body:not(#_a):not(#_g) #detail .det-bar{z-index:21}

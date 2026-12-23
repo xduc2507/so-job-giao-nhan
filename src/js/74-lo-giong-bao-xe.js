@@ -1,7 +1,8 @@
 /* ===== Việc nhỏ hằng ngày (18/12/2026, chủ sổ: "Làm cả 7 mục" sau bản chấm điểm 18/12) =====
    ★4 Tạo lô giống lô này: khách quen, hàng lặp lại. Chép khách, MST, FWD, loại hình, dịch vụ, cảng, hàng, nhà xe;
       bỏ trống mọi thứ của riêng chuyến đó (tờ khai, B/L, cont, ngày, hạn cont, tiền, ảnh, trao đổi).
-   ★5 Chép tin cho nhà xe: một tin gọn dán Zalo tài xế / nhà xe (giờ lấy, nơi lấy, nơi giao, cont, hạn). Không có giá.
+   ★5 Chép tin cho nhà xe: một tin gọn dán Zalo tài xế / nhà xe (giờ lấy, nơi lấy, nơi giao, cont, hạn). Không có giá,
+      không có mã lô Việc riêng. Tin ghim là lưu ý nội bộ: chỉ đi kèm khi người gửi tự tick (22/12).
    ★6 Báo cáo tháng: bấm "N job chưa nhập đủ NET" (hoặc "chưa có tiền debit" ở Việc riêng) ra danh sách, bấm dòng mở phiếu.
    ★7 Gửi tin có vẻ chứa mật khẩu / mã OTP / số CCCD: hỏi lại trước khi gửi. Không chặn số điện thoại, số tài khoản. */
 
@@ -29,7 +30,7 @@ function xeText(j){
   const xk=j.type==="Khai HQ xuất",truck=isTruck(j),L=[];
   let cn={size:"",nums:[]};try{cn=cnGet(j)}catch(e){}
   const nums=(cn.nums||[]).filter(Boolean),size=String(cn.size||"").trim();
-  L.push(`Lô ${j.code}${custShort(j)?" · "+custShort(j):""}`);
+  L.push(`Lô ${codeOut(j)||"hàng"}${custShort(j)?" · "+custShort(j):""}`);
   if(j.pickAt)L.push("Lấy hàng: "+xeWhen(j.pickAt));
   if(j.pol)L.push("Nơi lấy: "+j.pol);
   if(j.pod)L.push("Nơi giao: "+j.pod);
@@ -44,18 +45,22 @@ function xeText(j){
     else if(j.yard)L.push("Hạ rỗng: "+j.yard)}
   if(j.contact)L.push("Liên hệ: "+j.contact);
   if(j.truck)L.push("Xe đã báo: "+j.truck);
-  pinList(j).forEach(p=>L.push("Lưu ý: "+p.text));
   return L.join("\n")}
+const xePin=p=>"\nLưu ý: "+String(p.text||"").trim();
 function xeOpen(j){if(!j)return;const d=document.createElement("div");d.className="modal ask bk";
-  const miss=[!j.pickAt&&"giờ lấy",!j.pol&&"nơi lấy",!j.pod&&"nơi giao"].filter(Boolean);
+  const miss=[!j.pickAt&&"giờ lấy",!j.pol&&"nơi lấy",!j.pod&&"nơi giao"].filter(Boolean),P=pinList(j);
   d.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="Tin cho nhà xe" style="max-width:520px;margin-top:10vh"><h2>Tin cho nhà xe · ${esc(j.code)}</h2>
-    <label class="fld"><span>Sửa lại nếu cần rồi bấm Chép</span><textarea id="xeTx" rows="${Math.min(13,xeText(j).split("\n").length+1)}">${esc(xeText(j))}</textarea></label>
-    <p class="muted bk-n">${miss.length?`Lô chưa có ${miss.join(", ")}: gõ thêm vào tin hoặc điền ở mục Vận chuyển. `:""}Tin không có giá. App không tự gửi: chép rồi dán vào Zalo nhà xe.</p>
+    <label class="fld"><span>Sửa lại nếu cần rồi bấm Chép</span><textarea id="xeTx" rows="${Math.min(13,xeText(j).split("\n").length+(P.length||1))}">${esc(xeText(j))}</textarea></label>
+    ${P.length?`<div class="xe-pins" role="group" aria-label="Thêm tin ghim vào tin nhà xe"><b>Thêm tin ghim (nhà xe sẽ đọc được)</b>${P.map((p,i)=>`<label><input type="checkbox" data-xep="${i}"><span>${esc(p.text)}</span></label>`).join("")}</div>`:""}
+    <p class="muted bk-n">${miss.length?`Lô chưa có ${miss.join(", ")}: gõ thêm vào tin hoặc điền ở mục Vận chuyển. `:""}App không điền giá vào tin và không tự gửi: đọc lại, chép rồi dán vào Zalo nhà xe.</p>
     <div class="mrow"><span style="flex:1"></span><button type="button" data-xex>Đóng</button><button type="button" class="primary" data-xecp>${svi("copy")}Chép</button></div></div>`;
   document.body.appendChild(d);
   const esck=e=>{if(e.key==="Escape"){e.stopPropagation();close()}};const close=()=>{d.remove();document.removeEventListener("keydown",esck,true)};document.addEventListener("keydown",esck,true);
+  d.addEventListener("change",e=>{const c=e.target.closest("[data-xep]");if(!c)return;const t=d.querySelector("#xeTx"),s=xePin(P[+c.dataset.xep]);
+    if(c.checked)t.value=t.value.replace(/\s+$/,"")+s;else{const i=t.value.lastIndexOf(s);if(i>=0)t.value=t.value.slice(0,i)+t.value.slice(i+s.length)}
+    t.scrollTop=t.scrollHeight});
   d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-xex]"))return close();
-    if(e.target.closest("[data-xecp]")){copy(d.querySelector("#xeTx").value);if(canEdit()){logH(j,{kind:"note",note:"Chép tin cho nhà xe"});queueSave(j)}close()}});
+    if(e.target.closest("[data-xecp]"))copyDlg(d.querySelector("#xeTx"),()=>{if(canEdit()){logH(j,{kind:"note",note:"Chép tin cho nhà xe"});queueSave(j)}close()})});
   setTimeout(()=>d.querySelector("[data-xecp]").focus(),20)}
 const xeOn=j=>!!j&&j.kind!=="vv"&&svcOf(j)!=="HQ";
 function xeBtn(j){return xeOn(j)?`<div class="acts xe-acts"><button type="button" class="ghost sm" data-act="xeMsg" title="Chép sẵn tin cho tài xế / nhà xe: giờ lấy, nơi lấy, nơi giao, cont, hạn. Dán Zalo">${svi("send")}Chép tin cho nhà xe</button></div>`:""}

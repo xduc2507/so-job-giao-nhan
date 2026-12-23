@@ -153,7 +153,7 @@ document.addEventListener("click",e=>{
     if(a.dataset.mact==="edit"){msgEdit(ctx,m);return}
     if(a.dataset.mact==="like"){msgLike(ctx,m);return}
     if(ctx==="job"&&a.dataset.mact==="rem"){msgRem(m);return}
-    if(ctx==="job"&&a.dataset.mact==="pin"){pinMsg(m);return}}
+    if(ctx==="job"&&a.dataset.mact==="pin"){pinMsg(m);msgBack(m.id,"pin");return}}
   const g=e.target.closest("[data-mgo]");
   if(g){const t=g.closest(".chat")?.querySelector(`[data-mid="${CSS.escape(g.dataset.mgo)}"]`);if(t){t.scrollIntoView({block:"center",behavior:"smooth"});t.classList.add("flash");setTimeout(()=>t.classList.remove("flash"),1400)}else toast("Tin gốc đã bị xoá hoặc nằm ở trang cũ.");return}
   const bub=e.target.closest(".chat .m[data-mid]");

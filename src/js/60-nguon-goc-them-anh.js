@@ -213,7 +213,7 @@ function showDocCheck(j,m){
   m=m||aiModal("Kết quả đối chiếu – "+j.code);const c=j.docCheck;if(!c){m.close();return}
   m.body.innerHTML=docCheckHtml(c);
   const fill=Object.entries(c.fields||{}).filter(([k,v])=>DOCF[k]&&v&&String(v).trim()&&!String(j[k]||"").trim());
-  const text=()=>[`Đối chiếu chứng từ ${j.code}: ${c.verdict}`,...c.issues.map((x,i)=>`${i+1}. [${x.level}] ${x.field}: ${x.detail}`),...(c.missing.length?["Còn thiếu: "+c.missing.join(", ")]:[]),...(c.notes?["Lưu ý: "+c.notes]:[])].join("\n");
+  const text=()=>[`Đối chiếu chứng từ ${codeOut(j)||custShort(j)||"lô hàng"}: ${c.verdict}`,...c.issues.map((x,i)=>`${i+1}. [${x.level}] ${x.field}: ${x.detail}`),...(c.missing.length?["Còn thiếu: "+c.missing.join(", ")]:[]),...(c.notes?["Lưu ý: "+c.notes]:[])].join("\n");
   m.setActs([...(fill.length?[{label:`Điền ${fill.length} ô còn trống vào job`,primary:true,fn:b=>{fill.forEach(([k,v])=>j[k]=String(v).trim());queueSave(j);renderAll(true);b.disabled=true;b.textContent="Đã điền: "+fill.map(([k])=>DOCF[k]).join(", ")}}]:[]),
     {label:"Copy kết quả",fn:()=>copy(text())},{label:"Đối chiếu lại",fn:()=>{m.close();aiDocs(j)}}]);
 }
@@ -267,8 +267,8 @@ async function aiRemind(j){
   const pay=v.k===KINDS[0],key=groupKey(j),test=pay?owing:depositPending;
   const list=S.jobs.filter(x=>groupKey(x)===key&&(x.id===j.id||test(x)));
   const days=d=>d?Math.max(0,Math.round((Date.now()-new Date(d).getTime())/864e5)):"";
-  const rows=list.map(x=>pay?`- ${x.code} | ${x.title} | ${[x.bl&&"B/L "+x.bl,x.cont&&"Cont "+x.cont,x.tkNo&&"TK "+x.tkNo].filter(Boolean).join(", ")} | debit ${num(x.debitAmount)?vnd(x.debitAmount,x.debitCurrency):"chưa ghi số tiền"} | gửi debit ${x.debitDate||"?"}${x.debitDate?" ("+days(x.debitDate)+" ngày trước)":""}`
-    :`- ${x.code} | ${x.title} | ${[x.cont&&"Cont "+x.cont,x.bl&&"B/L "+x.bl,x.yard&&"bãi hạ "+x.yard].filter(Boolean).join(", ")} | trạng thái cược: ${x.deposit||"chưa hoàn"} | đang ở bước "${x.status}" ${stageDays(x)} ngày`).join("\n");
+  const rows=list.map(x=>pay?`- ${codeOut(x)?codeOut(x)+" | ":""}${x.title} | ${[x.bl&&"B/L "+x.bl,x.cont&&"Cont "+x.cont,x.tkNo&&"TK "+x.tkNo].filter(Boolean).join(", ")} | debit ${num(x.debitAmount)?vnd(x.debitAmount,x.debitCurrency):"chưa ghi số tiền"} | gửi debit ${x.debitDate||"?"}${x.debitDate?" ("+days(x.debitDate)+" ngày trước)":""}`
+    :`- ${codeOut(x)?codeOut(x)+" | ":""}${x.title} | ${[x.cont&&"Cont "+x.cont,x.bl&&"B/L "+x.bl,x.yard&&"bãi hạ "+x.yard].filter(Boolean).join(", ")} | trạng thái cược: ${x.deposit||"chưa hoàn"} | đang ở bước "${x.status}" ${stageDays(x)} ngày`).join("\n");
   const m=aiModal(v.k+" – "+key);m.busy(`Claude đang soạn tin cho ${list.length} lô…`);
   const p=`Soạn MỘT tin nhắn (dán Zalo hoặc email) của nhân viên giao nhận gửi ${key}${pay?" để nhắc thanh toán các khoản debit dưới đây":" để nhắc trả rỗng container và làm thủ tục hoàn cược cont cho các lô dưới đây"}.
 Ngôn ngữ: ${v.l}. Giọng: ${v.t}.

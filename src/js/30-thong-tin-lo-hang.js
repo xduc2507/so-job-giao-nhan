@@ -196,7 +196,7 @@ function chatSec(j){
 function chatPaint(id){
   const el=$("#chatList");if(!el||cur()?.id!==id)return;
   const atB=!el.childElementCount||el.scrollHeight-el.scrollTop-el.clientHeight<80;
-  el.innerHTML=chatMsgs(id);if(atB)el.scrollTop=el.scrollHeight;if(S.reply&&S.reply.ctx==="job"&&!document.querySelector(".rbar"))replyBar();
+  msgKeep(el,()=>{el.innerHTML=chatMsgs(id)});if(atB)el.scrollTop=el.scrollHeight;if(S.reply&&S.reply.ctx==="job"&&!document.querySelector(".rbar"))replyBar();
   const h=el.closest(".sec")?.querySelector("h3 .mono");if(h)h.textContent=(S.chat[id]||[]).length||"";
 }
 function chatMarkSeen(j){if(j){const ms=S.chat[j.id];if(ms&&ms.length)seenPush(j.id,ms[ms.length-1].at||0)}if(!j||!chatSeen)return;if(seenN[j.id]!==(j.chatN||0)){seenN[j.id]=j.chatN||0;seenNSave()}const t=Math.max(j.chatAt||0,Date.now());if((chatSeen[j.id]||0)<t){chatSeen[j.id]=t;chatSeenSave()}}

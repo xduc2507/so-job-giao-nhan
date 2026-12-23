@@ -99,6 +99,19 @@ app.addEventListener("load",async()=>{
   t("ckActs: \"0417 tiếp\" → có lệnh chuyển bước",()=>{S.jobs=[J({id:"m"})];return ckActs("0417 tiếp").some(a=>a.t==="act")});
   S.jobs=oldJobs;S.loaded=oldLoaded;S.people=oldPeople;
 
+  /* ---------- Tin gửi ra ngoài: không lộ mã lô Việc riêng, không kèm tin ghim (22/12) ---------- */
+  const RJ=x=>J(Object.assign({code:"R-0099",company:"CÔNG TY TNHH AN",title:"Máy ép",shared:false,createdBy:"",service:"HQ+VC",pins:[{id:"p",text:"Giá xe 4.500.000 báo khách 5.200.000"}],ctMiss:[{k:"C/O",at:now-DAY}]},x)),rò=s=>/R-?0099/.test(s);
+  t("Tin nhà xe: lô riêng không có mã R",()=>!rò(E("xeText")(RJ())));
+  t("Tin nhà xe: lô chung vẫn có mã lô",()=>E("xeText")(J()).includes("FDI-0417"));
+  t("Tin nhà xe: tin ghim không tự đi kèm",()=>!/4\.500\.000/.test(E("xeText")(RJ())));
+  t("Tin báo khách: cả 5 mốc không có mã R khi chưa có B/L",()=>E("BK_STEPS").every(b=>!rò(E("bkFill")(RJ(),b[0]))));
+  t("Tin xin chứng từ, copy tóm tắt, tin nhắc việc vặt: không có mã R",()=>!rò(E("ctText")(RJ()))&&!rò(E("briefText")(RJ()))&&!rò(E("vvNudgeText")({title:"Hỏi giá",refCode:"R-0099"})));
+  /* ---------- Chứng từ còn thiếu: đã xin / chưa xin ---------- */
+  t("Chứng từ: chưa xin lần nào → chưa xin khách",()=>E("ctAskTxt")(RJ())==="chưa xin khách");
+  t("Chứng từ: xin sau khi đánh dấu → đã xin, không báo chưa xin",()=>/^đã xin/.test(E("ctAskTxt")(RJ({ctAsk:{at:now}})))&&E("ctNew")(RJ({ctAsk:{at:now}})).length===0);
+  t("Chứng từ: thêm MSDS sau lần xin → báo chưa xin MSDS",()=>E("ctNew")(RJ({ctAsk:{at:now-1000},ctMiss:[{k:"C/O",at:now-DAY},{k:"MSDS",at:now}]})).join()==="MSDS");
+  t("Chứng từ: đã chờ tính theo ngày lâu nhất",()=>E("ctDays")(RJ({ctMiss:[{k:"C/O",at:now-4*DAY},{k:"D/O",at:now}]}))===4);
+
   const n=R.filter(Boolean).length,s=document.getElementById("sum");
   s.textContent=n===R.length?`Đạt ${n}/${R.length}`:`HỎNG ${R.length-n}/${R.length}`;s.className="sum "+(n===R.length?"ok":"bad");
   document.title=s.textContent;window.RESULT={pass:n,total:R.length};

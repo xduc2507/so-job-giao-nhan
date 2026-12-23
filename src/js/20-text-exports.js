@@ -15,12 +15,14 @@ function quoteText(j){
   if(j.quoteNote)L.push("","Ghi chú: "+j.quoteNote);
   return L.join("\n").replace(/\n{3,}/g,"\n\n").trim();
 }
+/* Mã lô cho tin gửi ra ngoài: lô Việc riêng (mã R) không bao giờ ghi mã */
+const codeOut=j=>{const c=String((j&&j.code)||"").trim();return !c||/^R[-\s]?\d/i.test(c)||isMine(j)?"":c};
 function briefText(j){
-  const L=[`[${j.code}] ${j.title}`,`FWD/Cty: ${[j.fwd,j.company].filter(Boolean).join(" / ")||"—"}`,`Dịch vụ: ${svcOf(j)} · Giai đoạn: ${j.status}${j.blocker?" (vướng: "+j.blocker+")":""}`,`Loại: ${j.type}${j.mode?" · "+j.mode:""}${j.pol||j.pod?` · ${j.pol||"?"} → ${j.pod||"?"}`:""}`];
+  const L=[`${codeOut(j)?`[${codeOut(j)}] `:""}${j.title}`,`FWD/Cty: ${[j.fwd,j.company].filter(Boolean).join(" / ")||"—"}`,`Dịch vụ: ${svcOf(j)} · Giai đoạn: ${j.status}${j.blocker?" (vướng: "+j.blocker+")":""}`,`Loại: ${j.type}${j.mode?" · "+j.mode:""}${j.pol||j.pod?` · ${j.pol||"?"} → ${j.pod||"?"}`:""}`];
   if(j.cargo)L.push("Hàng: "+j.cargo);const ids=[j.mst&&"MST "+j.mst,j.bl&&"B/L "+j.bl,j.cont&&"Cont "+j.cont,j.tkNo&&"TK "+j.tkNo,j.lane&&"Luồng "+j.lane,j.carrier&&"Nhà xe "+j.carrier,j.truck&&"BKS "+j.truck,j.yard&&"Bãi hạ "+j.yard,j.cbm&&j.cbm+" m³"].filter(Boolean);if(ids.length)L.push(ids.join(" · "));if(j.refs)L.push("Số tham chiếu: "+j.refs);if(j.deadline)L.push("Hạn: "+j.deadline.split("-").reverse().join("/"));
   if(j.summary)L.push("Yêu cầu: "+j.summary);
   pinList(j).forEach(p=>L.push("Lưu ý: "+p.text));
-  if(ctHas(j))L.push("Khách còn thiếu chứng từ: "+ctNames(j).join(", ")+(j.ctAsk&&j.ctAsk.at?" (đã xin lúc "+ctWhen(j.ctAsk.at)+")":" (chưa xin)"));
+  if(ctHas(j))L.push("Khách còn thiếu chứng từ: "+ctNames(j).join(", ")+" ("+ctAskTxt(j)+")");
   if((j.tasks||[]).length){L.push("Việc cần làm:");j.tasks.forEach(t=>L.push(`${t.done?"[x]":"[ ]"} ${t.text}`))}
   if(j.questions)L.push("Cần hỏi lại: "+j.questions);
   return L.join("\n");
@@ -28,6 +30,20 @@ function briefText(j){
 async function copy(text){
   try{await navigator.clipboard.writeText(text);toast("Đã copy, dán vào Zalo hoặc email.");const cf=$("#copyFallback");if(cf)cf.innerHTML=""}
   catch(e){$("#copyFallback").innerHTML=`<textarea class="copybox" id="copybox" readonly>${esc(text)}</textarea>`;const b=$("#copybox");b.focus();b.select();toast("Trình xem chặn copy tự động: đã bôi đen sẵn, nhấn Ctrl+C.")}
+}
+/* Chép từ ô chữ trong hộp thoại (tin nhà xe, báo khách, xin chứng từ). done chỉ chạy khi chữ đã thật sự được chép:
+   máy chặn chép tự động thì hộp vẫn mở, chữ bôi đen sẵn, người dùng tự chép xong mới tính (22/12). */
+async function copyDlg(ta,done){
+  let xong=false;const ok=()=>{if(xong)return;xong=true;toast("Đã chép, dán vào Zalo hoặc email.",{kind:"ok"});done()};
+  try{await navigator.clipboard.writeText(ta.value);return ok()}catch(e){}
+  if(!ta.isConnected)return;
+  ta.focus();ta.select();let r=false;try{r=document.execCommand("copy")}catch(e){}
+  if(r)return ok();
+  ta.setSelectionRange(0,ta.value.length);
+  const f=ta.closest(".fld")||ta;let p=f.parentElement.querySelector(".bk-err");
+  if(!p){p=document.createElement("p");p.className="bk-err";p.setAttribute("role","alert");f.after(p)}
+  p.textContent="Chưa chép được: máy chặn chép tự động. Chữ đã bôi đen sẵn, "+(matchMedia("(pointer:coarse)").matches?"giữ ngón tay lên chữ rồi chọn Sao chép.":"bấm Ctrl+C để chép.");
+  if(!ta._cp){ta._cp=1;ta.addEventListener("copy",()=>setTimeout(ok,60))}
 }
 
 /* ---------- events: main ---------- */

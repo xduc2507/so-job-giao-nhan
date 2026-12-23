@@ -104,7 +104,7 @@ const vvWaitDays=j=>j.vvWaitAt?Math.max(0,Math.round((dOf(TODAY())-dOf(ymd(new D
 const vvWaitWho=j=>j.vvWait==="FWD"?"FWD":String(j.vvWait||"").toLowerCase();
 function vvWaitChip(j){const n=vvWaitDays(j);
   return `<span class="vv-wait${n>=2?" old":""}"${n>=2?` title="Chờ ${n} ngày rồi, nên hỏi lại"`:""}>Chờ ${esc(vvWaitWho(j))}${n?` · ${n} ngày`:""}${j.vvNudge?` · đã nhắc ${j.vvNudge}`:""}</span>`}
-function vvNudgeText(j){const what=[j.title,j.vvTk&&!String(j.title).includes(j.vvTk)?"TK "+j.vvTk:"",j.refCode?"lô "+j.refCode:""].filter(Boolean).join(" · ");
+function vvNudgeText(j){const what=[j.title,j.vvTk&&!String(j.title).includes(j.vvTk)?"TK "+j.vvTk:"",j.refCode&&codeOut({code:j.refCode,shared:true})?"lô "+j.refCode:""].filter(Boolean).join(" · ");
   return ["Chào anh/chị,","Bên em vẫn đang chờ phản hồi về việc: "+what+(j.vvWaitAt?" (từ ngày "+dmShow(ymd(new Date(j.vvWaitAt)))+")":"")+".","Anh/chị xem giúp em và báo lại sớm nhé. Em cảm ơn!"].join(String.fromCharCode(10))}
 function vvNudge(j){if(!canEdit()){viewWarn();return}vvCopy(vvNudgeText(j),"Đã chép tin nhắc lại, dán vào Zalo hoặc email.");
   j.vvNudge=(j.vvNudge||0)+1;j.vvNudgeAt=Date.now();logH(j,{kind:"note",note:"Nhắc lại "+vvWaitWho(j)+" lần "+j.vvNudge});vvSave(j);vvRe()}

@@ -4230,8 +4230,8 @@ html body:not(#_a):not(#_g) #detail .ts-mt{color:#5F6672;font-weight:500;font-st
 }
 
 /* Thanh tab trong phiếu (.dnav, z 7) và dải nút đáy (.det-bar, z 6) cùng dính: khi phần đầu phiếu dài (có khung tóm tắt),
-   thanh tab nằm ngay chỗ dải nút đáy và đè lên nó. Cho dải nút đáy luôn nằm trên. */
-html body:not(#_a):not(#_g) #detail .det-bar{z-index:8}
+   thanh tab nằm ngay chỗ dải nút đáy và đè lên nó. Cho dải nút đáy luôn nằm trên (thanh tab đã lên z 20 từ 19/12 nên dải đáy phải là 21). */
+html body:not(#_a):not(#_g) #detail .det-bar{z-index:21}
 /* Hộp "Lấy từ Excel OneDrive" của Việc riêng (18/12) và nút Excel trên dải Hôm nay */
 /* hộp sát mép trên (không chừa chỗ thanh trên như hộp thường) để bảng dài vẫn thấy hàng nút; max-height 100% = cao màn hình trừ lề hộp */
 html body .modal.xl-box{padding-top:16px!important;padding-bottom:16px!important}
@@ -4292,10 +4292,17 @@ html body .modal.xl-box{padding-top:16px!important;padding-bottom:16px!important
 html body:not(#_a):not(#_g) #detail .pin-box{display:grid;gap:6px;margin:10px 0 0}
 html body:not(#_a):not(#_g) #detail .pin-r{display:flex;align-items:flex-start;gap:8px;padding:8px 8px 8px 12px;border-radius:12px;background:#FFF8DB;border:1px solid #EACB6E;color:#3B2D00;font-size:14px;font-weight:600;line-height:1.4}
 html body:not(#_a):not(#_g) #detail .pin-r>.svi{flex:none;width:15px;height:15px;margin-top:2px;color:#A87100}
-html body:not(#_a):not(#_g) #detail .pin-t{flex:1;min-width:0;overflow-wrap:anywhere;white-space:pre-line}
-html body:not(#_a):not(#_g) #detail .pin-t small{display:block;margin-top:1px;font-size:12px;font-weight:500;color:#6B5718;white-space:normal}
-html body:not(#_a):not(#_g) #detail .pin-a{flex:none;display:flex;align-items:center;gap:2px;margin:-2px 0}
-html body:not(#_a):not(#_g):not(#_t) #detail button.pin-go{min-height:28px!important;height:auto!important;margin:0!important;padding:3px 8px!important;border:0!important;border-radius:8px!important;background:transparent!important;color:#0A5FC7!important;font-size:12.5px!important;font-weight:600!important;box-shadow:none!important}
+html body:not(#_a):not(#_g) #detail .pin-t{flex:1;min-width:0}
+/* chữ thu còn 2 dòng, bấm Xem hết mới mở (22/12) */
+html body:not(#_a):not(#_g) #detail .pin-tx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;white-space:pre-line}
+html body:not(#_a):not(#_g) #detail .pin-r.full .pin-tx{display:block;-webkit-line-clamp:none;overflow:visible}
+html body:not(#_a):not(#_g) #detail .pin-m{display:flex;align-items:center;flex-wrap:wrap;gap:0 4px;min-height:22px}
+html body:not(#_a):not(#_g) #detail .pin-m small{margin-right:4px;font-size:12px;font-weight:500;color:#6B5718}
+html body:not(#_a):not(#_g) #detail .pin-m .pin-go:first-child{margin-left:-6px!important}
+html body:not(#_a):not(#_g):not(#_t) #detail button.pin-go[hidden]{display:none!important}
+html body:not(#_a):not(#_g) #detail .pin-m:not(:has(small,.pin-go:not([hidden]))){display:none}
+html body:not(#_a):not(#_g) #detail .pin-r:not(:has(small,.pin-go:not([hidden]))){align-items:center;padding-bottom:8px}
+html body:not(#_a):not(#_g):not(#_t) #detail button.pin-go{min-height:24px!important;height:auto!important;margin:0!important;padding:2px 6px!important;border:0!important;border-radius:8px!important;background:transparent!important;color:#0A5FC7!important;font-size:12.5px!important;font-weight:600!important;box-shadow:none!important}
 html body:not(#_a):not(#_g):not(#_t) #detail button.pin-go:hover{background:rgba(10,95,199,.08)!important}
 html body:not(#_a):not(#_g):not(#_t) #detail button.pin-x{position:relative!important;width:28px!important;height:28px!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:rgba(80,60,0,.08)!important;color:#5A4500!important;font-size:12px!important;line-height:1!important;box-shadow:none!important}
 html body:not(#_a):not(#_g):not(#_t) #detail button.pin-x:hover{background:rgba(80,60,0,.16)!important}
@@ -4316,7 +4323,11 @@ html body:not(#_a):not(#_g):not(#_t) #detail button.ct-c.on{background:#FFEFD0!i
 html body:not(#_a):not(#_g):not(#_t) #detail button.ct-c.on:hover{background:#FFE6B8!important}
 html body:not(#_a):not(#_g):not(#_t) #detail button.ct-c .svi{width:13px;height:13px;margin:0;color:#B26A00!important}
 html body:not(#_a):not(#_g):not(#_t) #detail button.ct-c.ct-add{border-style:dashed!important;color:#0A5FC7!important;background:transparent!important}
-html body:not(#_a):not(#_g):not(#_t) #detail button.ct-c:disabled{cursor:default;opacity:1}
+/* quyền Chỉ xem: nhãn đọc, không phải nút */
+html body:not(#_a):not(#_g) #detail span.ct-c{display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:3px 10px;border:1px solid #DC9A2E;border-radius:999px;background:#FFEFD0;color:#6B4100;font-size:13px;font-weight:600;line-height:1.2}
+html body:not(#_a):not(#_g) #detail span.ct-c .svi{width:13px;height:13px;margin:0;color:#B26A00}
+html body:not(#_a):not(#_g) #detail .ct-w{font-size:12.5px;font-weight:600;color:#8A5300}
+html body:not(#_a):not(#_g) #detail .ct-as{display:flex;flex-wrap:wrap;gap:2px 12px}
 html body:not(#_a):not(#_g) #detail .ct-f{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px}
 html body:not(#_a):not(#_g) #detail .ct-ask{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:#146C2E}
 html body:not(#_a):not(#_g) #detail .ct-ask .svi{width:14px;height:14px}
@@ -4327,6 +4338,7 @@ html body:not(#_a):not(#_g):not(#_t) #detail button.ct-cp .svi{width:14px;height
 
 /* --- thẻ lô: dòng "Thiếu C/O, D/O" màu cam (không đỏ: đang chờ khách, chưa phải trễ) --- */
 html .kb .kc.kg .kg-ct{display:flex;align-items:center;gap:4px;min-width:0;font-size:13px;font-weight:600;color:#8A5300;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html .kb .kc.kg .kg-ct>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 html .kb .kc.kg .kg-ct .svi{flex:none;width:13px;height:13px;color:#B26A00}
 
 /* --- nút trong tin: thêm Nhắc tôi, Ghim nên cho xuống dòng khi bong bóng hẹp --- */
@@ -4338,8 +4350,23 @@ html .kb .kc.kg .kg-ct .svi{flex:none;width:13px;height:13px;color:#B26A00}
   html body:not(#_a):not(#_g):not(#_t) #detail button.ct-cp{min-height:40px!important}
   html body:not(#_a):not(#_g):not(#_t) #detail button.pin-x{width:32px!important;height:32px!important}
   html body:not(#_a):not(#_g):not(#_t) #detail button.pin-x::after,html body:not(#_a):not(#_g):not(#_t) #detail button.pin-go::after{content:"";position:absolute;inset:-6px}
-  html body:not(#_a):not(#_g):not(#_t) #detail button.pin-go{position:relative!important;min-height:32px!important}
+  html body:not(#_a):not(#_g):not(#_t) #detail button.pin-go{position:relative!important;min-height:30px!important}
+  html body:not(#_a):not(#_g):not(#_t) #detail button.pin-go::after{inset:-7px 0!important}
+  html body:not(#_a):not(#_g) #detail .pin-r:has(small,.pin-go:not([hidden])){padding-bottom:4px}
 }
+
+/* --- hộp thoại chép tin (22/12): chọn tin ghim kèm theo, báo chưa chép được --- */
+.modal.bk .xe-pins{display:grid;gap:2px;margin:10px 0 0;padding:10px 12px 8px;border-radius:12px;background:#FFF8DB;border:1px solid #EACB6E;color:#3B2D00}
+.modal.bk .xe-pins b{font-size:13px;font-weight:650}
+.modal.bk .xe-pins label{display:flex;align-items:flex-start;gap:9px;padding:4px 0;font-size:14px;line-height:1.4;cursor:pointer}
+.modal.bk .xe-pins input{flex:none;width:18px;height:18px;margin:1px 0 0}
+.modal.bk .xe-pins span{min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.modal.bk .bk-err{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:#FFECEA;color:#9B1C13;font-size:13.5px;font-weight:600;line-height:1.4}
+@media (max-width:780px){.modal.bk .xe-pins label{padding:11px 0}}
+
+/* --- đi trong danh sách tin bằng bàn phím --- */
+.chat>.m[data-mid]:focus{outline:none}
+.chat>.m[data-mid]:focus-visible{outline:2px solid #0A5FC7;outline-offset:1px}
 /* ===== Liquid Glass: rà theo skill impeccable (19/12/2026) =====
    Chỉ có tác dụng khi html có lớp sjg (Liquid Glass). */
 
@@ -4391,6 +4418,30 @@ html body:not(#_c7a):not(#_c7b):not(#_c7c) .modal #mj-chips .row1 button{white-s
 html body:not(#_c7a):not(#_c7b):not(#_c7c) #detail #chatList:has(>.none:only-child){min-height:0!important;height:auto!important;max-height:none!important}
 html body:not(#_c7a):not(#_c7b):not(#_c7c) #detail #chatList>.none:only-child{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:110px;padding:14px 18px!important;text-align:center;color:#6e6e73!important;font-size:13.5px!important;line-height:1.45}
 html body:not(#_c7a):not(#_c7b):not(#_c7c) #detail #chatList>.none:only-child:not(:has(.spin))::before{content:"";width:28px;height:28px;background:currentColor;opacity:.55;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* ===== Rà soát 22/12 (chủ sổ: "Sửa cả 9 mục") ===== */
+/* 3. Thẻ kiểu Đủ của lô trễ: dòng vướng mắc còn chữ trắng từ thời thẻ nền đỏ đặc, nhãn GẤP bị luật chữ đậm đè thành chữ tối trên nền đỏ */
+html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) .kb .kc.over :is(.note-b,.note-r){background:rgba(255,255,255,.8)!important;color:#7A1010!important;font-weight:600!important}
+html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) .kb .kc.over :is(.note-b,.note-r) .svi{color:#C4141C!important}
+html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) .kb .kc.over .tg .u{color:#fff!important}
+html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) .kb .kc.over .tg :is(.w,.ln-y){color:#8F3A00!important}
+/* 8. Hộp thoại có thanh cuộn thừa: bóng đổ của nút kính (khung vẽ rộng hơn nút) tràn quá đáy hộp 9–25px nên trình duyệt tưởng còn nội dung.
+   Cắt theo chiều dọc ở mép hàng nút; hộp dài thật vẫn cuộn bình thường */
+html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) .modal .sheet .mrow{overflow-x:visible!important;overflow-y:clip!important}
+@media (max-width:600px){html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) .modal.ask .sheet .mrow{margin-bottom:-14px!important;bottom:-15px!important;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))!important}}
+/* màn thấp (laptop 768): trần cao ở trên tính theo khoảng đầu 6vh, hộp nào đặt 10–12vh mà dài thì hàng nút lọt khỏi đáy màn; cho về 6vh */
+@media (min-width:601px) and (max-height:820px){html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) .modal.ask .sheet{margin-top:6vh!important}}
+/* iPad dọc (601–780): hộp lề 20px chứ không phải 24/22 như máy tính */
+@media (min-width:601px) and (max-width:780px){html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) .modal.ask .sheet .mrow{width:calc(100% + 40px)!important;margin:6px -20px -20px!important;padding:12px 20px 16px!important;bottom:-21px!important}}
+/* 6. Đầu cột trên PC: dòng đầu chừa chỗ nút +, dòng hai chạy tới gần mép nên tên dài + "1 lô" + "1 trễ" vừa trong hai dòng */
+@media (min-width:1024px){
+html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) .kb>.col:not(.cempty) .col-h{padding-left:47px!important;padding-right:30px!important}
+html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) .kb>.col:not(.cempty) .col-h::before{content:"";float:right;width:20px;height:21px}
+html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) .kb>.col:not(.cempty) .col-h .nr .n{padding:0 7px!important}
+html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) .kb>.col:not(.cempty) .col-h .nr{margin-left:1px!important}
+html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) .kb>.col:not(.cempty) .col-h .sub:not(:empty){margin-left:0!important}
+html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) .kb>.col:not(.cempty) .col-h .sub .bad{height:22px!important;line-height:22px!important;padding:0 7px!important}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgf" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="b"/><feDisplacementMap in="SourceGraphic" in2="b" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -4998,7 +5049,7 @@ function kanbanCardG(j){
     <span class="t" title="${esc(j.title||"")}">${j.priority==="Gấp"?'<em class="kg-u">GẤP</em> ':""}${esc(j.title||"(chưa có tiêu đề)")}</span>
     ${l2?`<span class="kg-2">${l2}</span>`:""}
     ${warn?`<span class="kg-wr" title="${esc(warn)}">${svi("warn")}${esc(warn)}</span>`:""}
-    ${ctHas(j)?`<span class="kg-ct" title="Khách còn thiếu: ${esc(ctNames(j).join(", "))}">${svi("file")}${esc(ctShort(j))}</span>`:""}
+    ${ctHas(j)?`<span class="kg-ct" title="Khách còn thiếu: ${esc(ctNames(j).join(", "))}${ctDays(j)?`, đã chờ ${ctDays(j)} ngày`:""}">${svi("file")}<span>${esc(ctShort(j))}${ctDays(j)?` · ${ctDays(j)} ngày`:""}</span></span>`:""}
     <span class="kg-ms">${msRow(j)}${jStepper(j)}</span>
     <span class="ft"><span class="av" style="background:${avColor(who)}" aria-hidden="true">${esc(initials(who))}</span><span class="who" title="${esc([j.fwd,j.company].filter(Boolean).join(" · ")||who)}">${esc(who)}${coS?`<i class="co"> · ${esc(coS)}</i>`:""}</span></span>
     <span class="kg-3">${asgChip(j,true)}${tt}${dn?`<span class="due-l ${dn.cls}" title="${dn.k==="ktcn"?"":"Hạn cont gần nhất: "}${esc(dn.text)}${dn.fee?" · ước "+feeShort(dn.fee)+" phí lưu ("+contN(j)+" cont × "+fmt(num(j.demRate),"VND")+" đ/ngày)":""}">${svi("alarm")}${esc(dn.short.replace(/^(Lưu bãi|Trả rỗng|Cut-off) /,(m,a)=>({"Lưu bãi":"LB ","Trả rỗng":"TR ","Cut-off":"CO "})[a]))}${dn.fee?` <b class="due-fee">≈${esc(feeShort(dn.fee).replace(" triệu","tr").replace(" nghìn","k"))}</b>`:""}</span>`:""}${nx?`<button type="button" class="kn" data-knext="${esc(j.id)}" title="Chuyển sang ${esc(nx)}" aria-label="Chuyển ${esc(j.code)} sang bước ${esc(nx)}"><i class="kn-d kd${stIdx(nx)}" aria-hidden="true"></i>Sang ${esc(SHORT[nx]||nx)} ${svi("right")}</button>`:""}</span>
@@ -5070,7 +5121,7 @@ function renderBoard(el){
     const sub=!isOpen(st)?(n>arr.length?`${arr.length} gần nhất / ${n}`:`${n} job`):(lt?`<span class="bad">${lt} trễ</span>`:"");
     const cwn=kbColWs()[st];
     const thin=!n&&isOpen(st)?(S.kbOpen&&S.kbOpen.has(st)?" cempty open":" cempty"):"";
-    return `<div class="col c${ci}${cwn?" cw-own":""}${thin}" data-col="${esc(st)}"${thin?` title="${esc(COLNAME[st]||st)}: chưa có job · bấm để mở"`:""}${cwn?` style="--cw:${cwn}px"`:""}><div class="col-h"${lim&&isOpen(st)?` title="${n} job · quá ${lim} ngày ở bước này là trễ"`:""}><span class="nm">${esc(COLNAME[st]||st)}<span class="nm-s">${esc(SHORT[st]||st)}</span><span class="nr">${isOpen(st)?`<span class="sjg-slot sjg-root" data-sjg="addcol" data-st="${esc(st)}" data-keep></span><button class="add" data-addcol="${esc(st)}" title="Tạo job ở cột “${esc(st)}”" aria-label="Tạo job ở cột ${esc(st)}">+</button>`:""}<span class="n">${n}</span></span></span>${sub?`<span class="sub">${sub}</span>`:""}${st===DONE?archBtn():""}</div>
+    return `<div class="col c${ci}${cwn?" cw-own":""}${thin}" data-col="${esc(st)}"${thin?` title="${esc(COLNAME[st]||st)}: chưa có job · bấm để mở"`:""}${cwn?` style="--cw:${cwn}px"`:""}><div class="col-h"${lim&&isOpen(st)?` title="${n} job · quá ${lim} ngày ở bước này là trễ"`:""}><span class="nm">${esc(COLNAME[st]||st)}<span class="nm-s">${esc(SHORT[st]||st)}</span> <span class="nr">${isOpen(st)?`<span class="sjg-slot sjg-root" data-sjg="addcol" data-st="${esc(st)}" data-keep></span><button class="add" data-addcol="${esc(st)}" title="Tạo job ở cột “${esc(st)}”" aria-label="Tạo job ở cột ${esc(st)}">+</button>`:""}<span class="n">${n}</span></span></span>${sub?` <span class="sub">${sub}</span>`:""}${st===DONE?archBtn():""}</div>
       <div class="col-b">${arr.map(kanbanCard).join("")||'<span class="none">Kéo thẻ vào đây</span>'}</div><span class="col-rz" title="Kéo để đổi độ rộng riêng cột này · bấm đúp: về độ rộng chung" aria-hidden="true"></span></div>`;
   }).join("");
   const nf=(S.group!=="__all"?1:0)+(S.svc?1:0);
@@ -5488,7 +5539,7 @@ function renderDetail(force){
     ${j.raw?`<textarea id="f-raw" data-f="raw" rows="3">${esc(j.raw)}</textarea>`:""}${sizeBar(j)}</div>
   <div class="sec"><div class="acts" style="justify-content:space-between"><span style="color:var(--muted);font-size:12px">Tạo ${new Date(j.createdAt||Date.now()).toLocaleString("vi-VN")}${j.createdByName?" · bởi "+esc(j.createdByName):""}</span><span class="end-acts">${canEdit()&&j.kind!=="vv"?`<button type="button" class="ghost" data-act="cloneJob" title="Lô mới cùng khách, MST, FWD, loại hình, cảng, hàng, nhà xe; để trống tờ khai, cont, ngày, tiền">${svi("plus")}Tạo lô giống lô này</button>`:""}${boss()?`<button class="danger" data-act="del">${ic("del")}Xoá job</button>`:""}</span></div></div>
   </div>`;
-  renderTotals(j);secFold(el,j);lotMark(el,j);dnavBuild(el);viewLock(el);odFill(el,j);detBar(el,j);
+  renderTotals(j);secFold(el,j);lotMark(el,j);dnavBuild(el);viewLock(el);odFill(el,j);detBar(el,j);pinTune();msgKb(el.querySelector("#chatList"));
 }
 /* Mục lục dính trong phiếu job: bấm để nhảy tới mục, mục đang xem được tô sáng */
 const DNAV=[[/^Trao đổi/,"Trao đổi"],[/^Thông tin lô hàng/,"Lô hàng"],[/^Báo giá/,"Báo giá"],[/^(Checklist|Việc cần làm|Các bước)/,"Việc cần làm"],[/^Lịch sử/,"Lịch sử"],[/^Nguồn gốc/,"Tài liệu"],[/^Thư mục OneDrive/,"OneDrive"]];
@@ -5509,7 +5560,7 @@ function dnavBuild(el){const d=el.querySelector(":scope>.d");if(!d)return;d.quer
 const VIEW_OK=["close","copyQuote","copyBrief","chatSend","aiSum","mailJob","xeMsg"];
 function viewLock(el){document.body.classList.toggle("perm-view",!canEdit());if(canEdit())return;
   el.querySelectorAll("input,select,textarea").forEach(x=>{if(x.id!=="chatTxt")x.disabled=true});
-  el.querySelectorAll("button").forEach(b=>{if(b.closest(".dnav,.chatin,.chat,.mreply")||VIEW_OK.includes(b.dataset.act)||b.dataset.mact)return;b.disabled=true});
+  el.querySelectorAll("button").forEach(b=>{if(b.closest(".dnav,.chatin,.chat,.mreply,.pin-m")||VIEW_OK.includes(b.dataset.act)||b.dataset.mact)return;b.disabled=true});
   const d=el.querySelector(":scope>.d");if(d&&!d.querySelector(".viewban"))d.insertAdjacentHTML("afterbegin",`<div class="viewban">${svi("lock")}Quyền <b>Chỉ xem</b>: xem và nhắn tin, không sửa được.</div>`)}
 function renderTotals(j){
   const t=totals(j),vat=vatRate(j),el=$("#qtot");if(!el)return;
@@ -5618,12 +5669,14 @@ function quoteText(j){
   if(j.quoteNote)L.push("","Ghi chú: "+j.quoteNote);
   return L.join("\n").replace(/\n{3,}/g,"\n\n").trim();
 }
+/* Mã lô cho tin gửi ra ngoài: lô Việc riêng (mã R) không bao giờ ghi mã */
+const codeOut=j=>{const c=String((j&&j.code)||"").trim();return !c||/^R[-\s]?\d/i.test(c)||isMine(j)?"":c};
 function briefText(j){
-  const L=[`[${j.code}] ${j.title}`,`FWD/Cty: ${[j.fwd,j.company].filter(Boolean).join(" / ")||"—"}`,`Dịch vụ: ${svcOf(j)} · Giai đoạn: ${j.status}${j.blocker?" (vướng: "+j.blocker+")":""}`,`Loại: ${j.type}${j.mode?" · "+j.mode:""}${j.pol||j.pod?` · ${j.pol||"?"} → ${j.pod||"?"}`:""}`];
+  const L=[`${codeOut(j)?`[${codeOut(j)}] `:""}${j.title}`,`FWD/Cty: ${[j.fwd,j.company].filter(Boolean).join(" / ")||"—"}`,`Dịch vụ: ${svcOf(j)} · Giai đoạn: ${j.status}${j.blocker?" (vướng: "+j.blocker+")":""}`,`Loại: ${j.type}${j.mode?" · "+j.mode:""}${j.pol||j.pod?` · ${j.pol||"?"} → ${j.pod||"?"}`:""}`];
   if(j.cargo)L.push("Hàng: "+j.cargo);const ids=[j.mst&&"MST "+j.mst,j.bl&&"B/L "+j.bl,j.cont&&"Cont "+j.cont,j.tkNo&&"TK "+j.tkNo,j.lane&&"Luồng "+j.lane,j.carrier&&"Nhà xe "+j.carrier,j.truck&&"BKS "+j.truck,j.yard&&"Bãi hạ "+j.yard,j.cbm&&j.cbm+" m³"].filter(Boolean);if(ids.length)L.push(ids.join(" · "));if(j.refs)L.push("Số tham chiếu: "+j.refs);if(j.deadline)L.push("Hạn: "+j.deadline.split("-").reverse().join("/"));
   if(j.summary)L.push("Yêu cầu: "+j.summary);
   pinList(j).forEach(p=>L.push("Lưu ý: "+p.text));
-  if(ctHas(j))L.push("Khách còn thiếu chứng từ: "+ctNames(j).join(", ")+(j.ctAsk&&j.ctAsk.at?" (đã xin lúc "+ctWhen(j.ctAsk.at)+")":" (chưa xin)"));
+  if(ctHas(j))L.push("Khách còn thiếu chứng từ: "+ctNames(j).join(", ")+" ("+ctAskTxt(j)+")");
   if((j.tasks||[]).length){L.push("Việc cần làm:");j.tasks.forEach(t=>L.push(`${t.done?"[x]":"[ ]"} ${t.text}`))}
   if(j.questions)L.push("Cần hỏi lại: "+j.questions);
   return L.join("\n");
@@ -5631,6 +5684,20 @@ function briefText(j){
 async function copy(text){
   try{await navigator.clipboard.writeText(text);toast("Đã copy, dán vào Zalo hoặc email.");const cf=$("#copyFallback");if(cf)cf.innerHTML=""}
   catch(e){$("#copyFallback").innerHTML=`<textarea class="copybox" id="copybox" readonly>${esc(text)}</textarea>`;const b=$("#copybox");b.focus();b.select();toast("Trình xem chặn copy tự động: đã bôi đen sẵn, nhấn Ctrl+C.")}
+}
+/* Chép từ ô chữ trong hộp thoại (tin nhà xe, báo khách, xin chứng từ). done chỉ chạy khi chữ đã thật sự được chép:
+   máy chặn chép tự động thì hộp vẫn mở, chữ bôi đen sẵn, người dùng tự chép xong mới tính (22/12). */
+async function copyDlg(ta,done){
+  let xong=false;const ok=()=>{if(xong)return;xong=true;toast("Đã chép, dán vào Zalo hoặc email.",{kind:"ok"});done()};
+  try{await navigator.clipboard.writeText(ta.value);return ok()}catch(e){}
+  if(!ta.isConnected)return;
+  ta.focus();ta.select();let r=false;try{r=document.execCommand("copy")}catch(e){}
+  if(r)return ok();
+  ta.setSelectionRange(0,ta.value.length);
+  const f=ta.closest(".fld")||ta;let p=f.parentElement.querySelector(".bk-err");
+  if(!p){p=document.createElement("p");p.className="bk-err";p.setAttribute("role","alert");f.after(p)}
+  p.textContent="Chưa chép được: máy chặn chép tự động. Chữ đã bôi đen sẵn, "+(matchMedia("(pointer:coarse)").matches?"giữ ngón tay lên chữ rồi chọn Sao chép.":"bấm Ctrl+C để chép.");
+  if(!ta._cp){ta._cp=1;ta.addEventListener("copy",()=>setTimeout(ok,60))}
 }
 
 /* ---------- events: main ---------- */
@@ -6405,7 +6472,7 @@ function chatSec(j){
 function chatPaint(id){
   const el=$("#chatList");if(!el||cur()?.id!==id)return;
   const atB=!el.childElementCount||el.scrollHeight-el.scrollTop-el.clientHeight<80;
-  el.innerHTML=chatMsgs(id);if(atB)el.scrollTop=el.scrollHeight;if(S.reply&&S.reply.ctx==="job"&&!document.querySelector(".rbar"))replyBar();
+  msgKeep(el,()=>{el.innerHTML=chatMsgs(id)});if(atB)el.scrollTop=el.scrollHeight;if(S.reply&&S.reply.ctx==="job"&&!document.querySelector(".rbar"))replyBar();
   const h=el.closest(".sec")?.querySelector("h3 .mono");if(h)h.textContent=(S.chat[id]||[]).length||"";
 }
 function chatMarkSeen(j){if(j){const ms=S.chat[j.id];if(ms&&ms.length)seenPush(j.id,ms[ms.length-1].at||0)}if(!j||!chatSeen)return;if(seenN[j.id]!==(j.chatN||0)){seenN[j.id]=j.chatN||0;seenNSave()}const t=Math.max(j.chatAt||0,Date.now());if((chatSeen[j.id]||0)<t){chatSeen[j.id]=t;chatSeenSave()}}
@@ -6865,7 +6932,7 @@ document.addEventListener("click",e=>{
     if(a.dataset.mact==="edit"){msgEdit(ctx,m);return}
     if(a.dataset.mact==="like"){msgLike(ctx,m);return}
     if(ctx==="job"&&a.dataset.mact==="rem"){msgRem(m);return}
-    if(ctx==="job"&&a.dataset.mact==="pin"){pinMsg(m);return}}
+    if(ctx==="job"&&a.dataset.mact==="pin"){pinMsg(m);msgBack(m.id,"pin");return}}
   const g=e.target.closest("[data-mgo]");
   if(g){const t=g.closest(".chat")?.querySelector(`[data-mid="${CSS.escape(g.dataset.mgo)}"]`);if(t){t.scrollIntoView({block:"center",behavior:"smooth"});t.classList.add("flash");setTimeout(()=>t.classList.remove("flash"),1400)}else toast("Tin gốc đã bị xoá hoặc nằm ở trang cũ.");return}
   const bub=e.target.closest(".chat .m[data-mid]");
@@ -7474,6 +7541,7 @@ function remAt(o,custom){const d=new Date(),h=(x,m=0)=>{const t=new Date();t.set
   if(o===REM_OPT[3]){const t=h(14);return t>d?+t:+t+864e5}if(o===REM_OPT[4]){const t=h(8);t.setDate(t.getDate()+1);return +t}
   const c=custom?new Date(custom):null;return c&&!isNaN(c)?+c:0}
 async function remAdd(j,note){
+  if(!canEdit()){viewWarn();return} // Chỉ xem: không lưu được nên không cho đặt (trước đây vẫn báo "Đã đặt nhắc")
   if(!remOn(j))return toast(j.status==="Mới nhận"?"Job còn ở Mới nhận nên Sổ chưa nhắc. Chuyển sang bước sau rồi đặt nhắc.":"Job đã xong nên không đặt nhắc nữa.");
   const v=await ask({title:"⏰ Nhắc tôi – "+j.code,text:"Đến giờ, điện thoại sẽ báo kèm ghi chú (app đang mở thì hiện ngay trên màn hình).",ok:"Đặt nhắc",
     fields:[{id:"o",label:"Khi nào",type:"select",options:REM_OPT,value:REM_OPT[1]},{id:"c",label:"Giờ cụ thể (nếu chọn “Chọn giờ…”)",type:"datetime-local"},{id:"n",label:"Nhắc việc gì",value:note||"",list:["Gọi hãng tàu lấy D/O","Hỏi khách chứng từ còn thiếu","Kiểm tra tờ khai đã thông quan chưa","Đặt xe","Gửi debit cho khách","Gọi khách thanh toán"]}]});
@@ -8257,7 +8325,7 @@ const vvWaitDays=j=>j.vvWaitAt?Math.max(0,Math.round((dOf(TODAY())-dOf(ymd(new D
 const vvWaitWho=j=>j.vvWait==="FWD"?"FWD":String(j.vvWait||"").toLowerCase();
 function vvWaitChip(j){const n=vvWaitDays(j);
   return `<span class="vv-wait${n>=2?" old":""}"${n>=2?` title="Chờ ${n} ngày rồi, nên hỏi lại"`:""}>Chờ ${esc(vvWaitWho(j))}${n?` · ${n} ngày`:""}${j.vvNudge?` · đã nhắc ${j.vvNudge}`:""}</span>`}
-function vvNudgeText(j){const what=[j.title,j.vvTk&&!String(j.title).includes(j.vvTk)?"TK "+j.vvTk:"",j.refCode?"lô "+j.refCode:""].filter(Boolean).join(" · ");
+function vvNudgeText(j){const what=[j.title,j.vvTk&&!String(j.title).includes(j.vvTk)?"TK "+j.vvTk:"",j.refCode&&codeOut({code:j.refCode,shared:true})?"lô "+j.refCode:""].filter(Boolean).join(" · ");
   return ["Chào anh/chị,","Bên em vẫn đang chờ phản hồi về việc: "+what+(j.vvWaitAt?" (từ ngày "+dmShow(ymd(new Date(j.vvWaitAt)))+")":"")+".","Anh/chị xem giúp em và báo lại sớm nhé. Em cảm ơn!"].join(String.fromCharCode(10))}
 function vvNudge(j){if(!canEdit()){viewWarn();return}vvCopy(vvNudgeText(j),"Đã chép tin nhắc lại, dán vào Zalo hoặc email.");
   j.vvNudge=(j.vvNudge||0)+1;j.vvNudgeAt=Date.now();logH(j,{kind:"note",note:"Nhắc lại "+vvWaitWho(j)+" lần "+j.vvNudge});vvSave(j);vvRe()}
@@ -8790,7 +8858,7 @@ function teamPaint(force){
   if(S.view!=="team")return;
   const L=$("#tmList");if(!L)return;
   const atBottom=force||L.scrollHeight-L.scrollTop-L.clientHeight<80;
-  L.innerHTML=teamMsgs();
+  msgKeep(L,()=>{L.innerHTML=teamMsgs()});
   const jb=$("#tmJob");if(jb){const j=S.teamJob&&S.all.find(x=>x.id===S.teamJob);jb.innerHTML=j?`<span class="jchip on">${svi("folder")}<span>${esc(j.code)} · ${esc(jobLabel(j))}</span><button data-tm="unjob" aria-label="Bỏ gắn job">✕</button></span><span class="muted"> Tin này sẽ lưu cả vào Trao đổi của job.</span>`:""}
   tmImgsPaint();
   const nw=force&&!S.teamNewShown&&$("#tmNew"); /* mở Chat chung: cuộn tới vạch "Tin mới" (chỗ đọc dở), không nhảy xuống đáy */
@@ -9061,7 +9129,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-21c";
+const APP_VER="2026-12-22a";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)
@@ -9594,7 +9662,7 @@ function showDocCheck(j,m){
   m=m||aiModal("Kết quả đối chiếu – "+j.code);const c=j.docCheck;if(!c){m.close();return}
   m.body.innerHTML=docCheckHtml(c);
   const fill=Object.entries(c.fields||{}).filter(([k,v])=>DOCF[k]&&v&&String(v).trim()&&!String(j[k]||"").trim());
-  const text=()=>[`Đối chiếu chứng từ ${j.code}: ${c.verdict}`,...c.issues.map((x,i)=>`${i+1}. [${x.level}] ${x.field}: ${x.detail}`),...(c.missing.length?["Còn thiếu: "+c.missing.join(", ")]:[]),...(c.notes?["Lưu ý: "+c.notes]:[])].join("\n");
+  const text=()=>[`Đối chiếu chứng từ ${codeOut(j)||custShort(j)||"lô hàng"}: ${c.verdict}`,...c.issues.map((x,i)=>`${i+1}. [${x.level}] ${x.field}: ${x.detail}`),...(c.missing.length?["Còn thiếu: "+c.missing.join(", ")]:[]),...(c.notes?["Lưu ý: "+c.notes]:[])].join("\n");
   m.setActs([...(fill.length?[{label:`Điền ${fill.length} ô còn trống vào job`,primary:true,fn:b=>{fill.forEach(([k,v])=>j[k]=String(v).trim());queueSave(j);renderAll(true);b.disabled=true;b.textContent="Đã điền: "+fill.map(([k])=>DOCF[k]).join(", ")}}]:[]),
     {label:"Copy kết quả",fn:()=>copy(text())},{label:"Đối chiếu lại",fn:()=>{m.close();aiDocs(j)}}]);
 }
@@ -9648,8 +9716,8 @@ async function aiRemind(j){
   const pay=v.k===KINDS[0],key=groupKey(j),test=pay?owing:depositPending;
   const list=S.jobs.filter(x=>groupKey(x)===key&&(x.id===j.id||test(x)));
   const days=d=>d?Math.max(0,Math.round((Date.now()-new Date(d).getTime())/864e5)):"";
-  const rows=list.map(x=>pay?`- ${x.code} | ${x.title} | ${[x.bl&&"B/L "+x.bl,x.cont&&"Cont "+x.cont,x.tkNo&&"TK "+x.tkNo].filter(Boolean).join(", ")} | debit ${num(x.debitAmount)?vnd(x.debitAmount,x.debitCurrency):"chưa ghi số tiền"} | gửi debit ${x.debitDate||"?"}${x.debitDate?" ("+days(x.debitDate)+" ngày trước)":""}`
-    :`- ${x.code} | ${x.title} | ${[x.cont&&"Cont "+x.cont,x.bl&&"B/L "+x.bl,x.yard&&"bãi hạ "+x.yard].filter(Boolean).join(", ")} | trạng thái cược: ${x.deposit||"chưa hoàn"} | đang ở bước "${x.status}" ${stageDays(x)} ngày`).join("\n");
+  const rows=list.map(x=>pay?`- ${codeOut(x)?codeOut(x)+" | ":""}${x.title} | ${[x.bl&&"B/L "+x.bl,x.cont&&"Cont "+x.cont,x.tkNo&&"TK "+x.tkNo].filter(Boolean).join(", ")} | debit ${num(x.debitAmount)?vnd(x.debitAmount,x.debitCurrency):"chưa ghi số tiền"} | gửi debit ${x.debitDate||"?"}${x.debitDate?" ("+days(x.debitDate)+" ngày trước)":""}`
+    :`- ${codeOut(x)?codeOut(x)+" | ":""}${x.title} | ${[x.cont&&"Cont "+x.cont,x.bl&&"B/L "+x.bl,x.yard&&"bãi hạ "+x.yard].filter(Boolean).join(", ")} | trạng thái cược: ${x.deposit||"chưa hoàn"} | đang ở bước "${x.status}" ${stageDays(x)} ngày`).join("\n");
   const m=aiModal(v.k+" – "+key);m.busy(`Claude đang soạn tin cho ${list.length} lô…`);
   const p=`Soạn MỘT tin nhắn (dán Zalo hoặc email) của nhân viên giao nhận gửi ${key}${pay?" để nhắc thanh toán các khoản debit dưới đây":" để nhắc trả rỗng container và làm thủ tục hoàn cược cont cho các lô dưới đây"}.
 Ngôn ngữ: ${v.l}. Giọng: ${v.t}.
@@ -10439,7 +10507,7 @@ function bkStep(j){const c=tkC(j),k=c&&c.ok?tqKind(c.status):"",si=stIdx(j.statu
   if(j.status==="Đang vận chuyển")return "xe";
   return hq?"tq":"tk"}
 function bkFill(j,k){const ln=(tkC(j)&&tkC(j).ok&&tkC(j).lane)||j.lane||"",d=String(j.tkDate||"");
-  const V={khach:custShort(j)?"anh/chị bên "+custShort(j):"anh/chị",ma:j.code||"",bl:j.bl||j.code||"",tk:j.tkNo||"",ngaytk:isYmd(d)?d.slice(8,10)+"/"+d.slice(5,7)+"/"+d.slice(0,4):d,
+  const V={khach:custShort(j)?"anh/chị bên "+custShort(j):"anh/chị",ma:codeOut(j),bl:j.bl||codeOut(j)||"hàng",tk:j.tkNo||"",ngaytk:isYmd(d)?d.slice(8,10)+"/"+d.slice(5,7)+"/"+d.slice(0,4):d,
     luong:ln?", luồng "+ln.toLowerCase():"",cont:String(j.cont||"").split(/\n/)[0].trim(),hang:j.cargo||"",xe:j.truck||"",giao:j.pod||"kho",giaoxong:j.pod?" tại "+j.pod:"",hanktcn:ktcnDue(j)?"trước "+dmy(ktcnDue(j)):"đúng hạn"};
   return bkTpl(k).replace(/\{(\w+)\}/g,(m,a)=>a in V?V[a]:m).replace(/\(\s*\)/g,"").replace(/\s+([,.)])/g,"$1").replace(/[ \t]{2,}/g," ").trim()}
 function bkOpen(j){const d=document.createElement("div");d.className="modal ask bk";let k=bkStep(j);
@@ -10452,7 +10520,7 @@ function bkOpen(j){const d=document.createElement("div");d.className="modal ask 
   const esck=e=>{if(e.key==="Escape"){e.stopPropagation();close()}};const close=()=>{d.remove();document.removeEventListener("keydown",esck,true)};document.addEventListener("keydown",esck,true);
   d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-bkx]"))return close();
     const s=e.target.closest("[data-bks]");if(s){k=s.dataset.bks;draw();return}
-    if(e.target.closest("[data-bkcp]")){const t=d.querySelector("#bkTx").value;copy(t);logH(j,{kind:"note",note:"Chép tin báo khách: "+(BK_STEPS.find(x=>x[0]===k)||[])[1]});queueSave(j);close()}});
+    if(e.target.closest("[data-bkcp]"))copyDlg(d.querySelector("#bkTx"),()=>{logH(j,{kind:"note",note:"Chép tin báo khách: "+(BK_STEPS.find(x=>x[0]===k)||[])[1]});queueSave(j);close()})});
   setTimeout(()=>d.querySelector("[data-bkcp]").focus(),20)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act=\"custMsg\"]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();const j=cur();if(j)bkOpen(j)},true);
 /* Cài đặt → Mẫu tin báo khách (chủ sổ) */
@@ -10466,7 +10534,8 @@ window.sojobMsgTpl=el=>{if(!boss()||!S.loaded){el.textContent="Chỉ chủ sổ 
 /* ===== Việc nhỏ hằng ngày (18/12/2026, chủ sổ: "Làm cả 7 mục" sau bản chấm điểm 18/12) =====
    ★4 Tạo lô giống lô này: khách quen, hàng lặp lại. Chép khách, MST, FWD, loại hình, dịch vụ, cảng, hàng, nhà xe;
       bỏ trống mọi thứ của riêng chuyến đó (tờ khai, B/L, cont, ngày, hạn cont, tiền, ảnh, trao đổi).
-   ★5 Chép tin cho nhà xe: một tin gọn dán Zalo tài xế / nhà xe (giờ lấy, nơi lấy, nơi giao, cont, hạn). Không có giá.
+   ★5 Chép tin cho nhà xe: một tin gọn dán Zalo tài xế / nhà xe (giờ lấy, nơi lấy, nơi giao, cont, hạn). Không có giá,
+      không có mã lô Việc riêng. Tin ghim là lưu ý nội bộ: chỉ đi kèm khi người gửi tự tick (22/12).
    ★6 Báo cáo tháng: bấm "N job chưa nhập đủ NET" (hoặc "chưa có tiền debit" ở Việc riêng) ra danh sách, bấm dòng mở phiếu.
    ★7 Gửi tin có vẻ chứa mật khẩu / mã OTP / số CCCD: hỏi lại trước khi gửi. Không chặn số điện thoại, số tài khoản. */
 
@@ -10494,7 +10563,7 @@ function xeText(j){
   const xk=j.type==="Khai HQ xuất",truck=isTruck(j),L=[];
   let cn={size:"",nums:[]};try{cn=cnGet(j)}catch(e){}
   const nums=(cn.nums||[]).filter(Boolean),size=String(cn.size||"").trim();
-  L.push(`Lô ${j.code}${custShort(j)?" · "+custShort(j):""}`);
+  L.push(`Lô ${codeOut(j)||"hàng"}${custShort(j)?" · "+custShort(j):""}`);
   if(j.pickAt)L.push("Lấy hàng: "+xeWhen(j.pickAt));
   if(j.pol)L.push("Nơi lấy: "+j.pol);
   if(j.pod)L.push("Nơi giao: "+j.pod);
@@ -10509,18 +10578,22 @@ function xeText(j){
     else if(j.yard)L.push("Hạ rỗng: "+j.yard)}
   if(j.contact)L.push("Liên hệ: "+j.contact);
   if(j.truck)L.push("Xe đã báo: "+j.truck);
-  pinList(j).forEach(p=>L.push("Lưu ý: "+p.text));
   return L.join("\n")}
+const xePin=p=>"\nLưu ý: "+String(p.text||"").trim();
 function xeOpen(j){if(!j)return;const d=document.createElement("div");d.className="modal ask bk";
-  const miss=[!j.pickAt&&"giờ lấy",!j.pol&&"nơi lấy",!j.pod&&"nơi giao"].filter(Boolean);
+  const miss=[!j.pickAt&&"giờ lấy",!j.pol&&"nơi lấy",!j.pod&&"nơi giao"].filter(Boolean),P=pinList(j);
   d.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="Tin cho nhà xe" style="max-width:520px;margin-top:10vh"><h2>Tin cho nhà xe · ${esc(j.code)}</h2>
-    <label class="fld"><span>Sửa lại nếu cần rồi bấm Chép</span><textarea id="xeTx" rows="${Math.min(13,xeText(j).split("\n").length+1)}">${esc(xeText(j))}</textarea></label>
-    <p class="muted bk-n">${miss.length?`Lô chưa có ${miss.join(", ")}: gõ thêm vào tin hoặc điền ở mục Vận chuyển. `:""}Tin không có giá. App không tự gửi: chép rồi dán vào Zalo nhà xe.</p>
+    <label class="fld"><span>Sửa lại nếu cần rồi bấm Chép</span><textarea id="xeTx" rows="${Math.min(13,xeText(j).split("\n").length+(P.length||1))}">${esc(xeText(j))}</textarea></label>
+    ${P.length?`<div class="xe-pins" role="group" aria-label="Thêm tin ghim vào tin nhà xe"><b>Thêm tin ghim (nhà xe sẽ đọc được)</b>${P.map((p,i)=>`<label><input type="checkbox" data-xep="${i}"><span>${esc(p.text)}</span></label>`).join("")}</div>`:""}
+    <p class="muted bk-n">${miss.length?`Lô chưa có ${miss.join(", ")}: gõ thêm vào tin hoặc điền ở mục Vận chuyển. `:""}App không điền giá vào tin và không tự gửi: đọc lại, chép rồi dán vào Zalo nhà xe.</p>
     <div class="mrow"><span style="flex:1"></span><button type="button" data-xex>Đóng</button><button type="button" class="primary" data-xecp>${svi("copy")}Chép</button></div></div>`;
   document.body.appendChild(d);
   const esck=e=>{if(e.key==="Escape"){e.stopPropagation();close()}};const close=()=>{d.remove();document.removeEventListener("keydown",esck,true)};document.addEventListener("keydown",esck,true);
+  d.addEventListener("change",e=>{const c=e.target.closest("[data-xep]");if(!c)return;const t=d.querySelector("#xeTx"),s=xePin(P[+c.dataset.xep]);
+    if(c.checked)t.value=t.value.replace(/\s+$/,"")+s;else{const i=t.value.lastIndexOf(s);if(i>=0)t.value=t.value.slice(0,i)+t.value.slice(i+s.length)}
+    t.scrollTop=t.scrollHeight});
   d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-xex]"))return close();
-    if(e.target.closest("[data-xecp]")){copy(d.querySelector("#xeTx").value);if(canEdit()){logH(j,{kind:"note",note:"Chép tin cho nhà xe"});queueSave(j)}close()}});
+    if(e.target.closest("[data-xecp]"))copyDlg(d.querySelector("#xeTx"),()=>{if(canEdit()){logH(j,{kind:"note",note:"Chép tin cho nhà xe"});queueSave(j)}close()})});
   setTimeout(()=>d.querySelector("[data-xecp]").focus(),20)}
 const xeOn=j=>!!j&&j.kind!=="vv"&&svcOf(j)!=="HQ";
 function xeBtn(j){return xeOn(j)?`<div class="acts xe-acts"><button type="button" class="ghost sm" data-act="xeMsg" title="Chép sẵn tin cho tài xế / nhà xe: giờ lấy, nơi lấy, nơi giao, cont, hạn. Dán Zalo">${svi("send")}Chép tin cho nhà xe</button></div>`:""}
@@ -10637,7 +10710,9 @@ function caiAppVe(el){
    ★2 Nhắc tôi từ một tin trong Trao đổi của lô: nội dung tin điền sẵn, chỉ chọn giờ (dùng remAdd sẵn có).
    ★3 Ghim tin lên đầu phiếu (tối đa 3 dòng): ai mở phiếu cũng thấy; có trong Copy tóm tắt và tin cho nhà xe.
    Dữ liệu nằm trong lô: j.ctMiss=[{k,at,by}], j.ctAsk={at,by,byName}, j.pins=[{id,text,from,mid,by,byName,at}].
-   Lô Việc riêng: tin xin chứng từ không ghi mã lô (mã R), chỉ ghi số B/L / booking. */
+   Lô Việc riêng: tin xin chứng từ không ghi mã lô (mã R), chỉ ghi số B/L / booking.
+   Sửa 22/12 (chủ sổ: "Sửa cả 9 mục"): chỉ ghi "Đã xin" khi chép được thật; chứng từ thêm sau lần xin thì báo "Chưa xin";
+   hiện đã chờ mấy ngày; quyền Chỉ xem chỉ thấy chứng từ đang thiếu; tin ghim dài thu còn 2 dòng; đi bằng bàn phím được. */
 
 /* ---------- ★1 Chứng từ còn thiếu ---------- */
 const CT_LIST=[["Invoice","Hoá đơn thương mại"],["P/L","Phiếu đóng gói (packing list)"],["B/L","Vận đơn"],["C/O","Giấy chứng nhận xuất xứ"],["D/O","Lệnh giao hàng"],["Hợp đồng","Hợp đồng mua bán"],["KTCN","Giấy phép / hồ sơ kiểm tra chuyên ngành"]];
@@ -10648,62 +10723,89 @@ const ctHas=j=>ctOn(j)&&ctMiss(j).length>0;
 const ctNames=j=>ctMiss(j).map(x=>x.k);
 const ctSince=j=>{const a=ctMiss(j).map(x=>Number(x.at)||0).filter(Boolean);return a.length?Math.min(...a):0};
 const ctShort=j=>{const n=ctNames(j);return n.length<=2?"Thiếu "+n.join(", "):"Thiếu "+n.length+" chứng từ"};
+/* đã chờ mấy ngày (tính từ chứng từ thiếu lâu nhất); hôm nay mới đánh dấu thì không ghi */
+const ctDays=j=>{const t=ctSince(j);return t?Math.max(0,Math.round((new Date().setHours(0,0,0,0)-new Date(t).setHours(0,0,0,0))/864e5)):0};
+/* chứng từ đánh dấu thiếu sau lần xin gần nhất = chưa xin */
+const ctAskAt=j=>Number(j&&j.ctAsk&&j.ctAsk.at)||0;
+const ctNew=j=>ctMiss(j).filter(x=>(Number(x.at)||0)>ctAskAt(j)).map(x=>x.k);
+const ctNewTxt=j=>{const n=ctNew(j);return !ctAskAt(j)?"chưa xin khách":!n.length?"":"chưa xin "+(n.length<=2?n.join(", "):n.length+" chứng từ thêm sau")};
+const ctAskTxt=j=>[ctAskAt(j)?"đã xin "+ctWhen(ctAskAt(j)).replace(" hôm nay",""):"",ctNewTxt(j)].filter(Boolean).join(", ");
 /* giờ ngắn: hôm nay thì "14:20 hôm nay", ngày khác thì "14:20 20/12" */
 const ctWhen=t=>{const d=new Date(t),hm=d.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"});
   return d.toDateString()===new Date().toDateString()?hm+" hôm nay":hm+" "+String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")};
 /* ô trống chỉ hiện tới bước Chờ điều xe; đã đánh dấu thiếu thì hiện ở mọi bước đang làm */
-const ctShow=j=>ctOn(j)&&(ctHas(j)||stIdx(j.status)<=stIdx("Chờ điều xe"));
+const ctShow=j=>ctOn(j)&&(ctHas(j)||(canEdit()&&stIdx(j.status)<=stIdx("Chờ điều xe")));
 function ctBox(j){if(!ctShow(j))return "";
   const L=ctMiss(j),on=new Set(L.map(x=>x.k)),ed=canEdit();
   const chip=(k,t)=>{const o=on.has(k);
-    return `<button type="button" class="ct-c${o?" on":""}" data-ct="${esc(k)}" aria-pressed="${o}" title="${esc(t)}: ${o?"khách còn thiếu, bấm khi đã nhận":"bấm nếu khách chưa gửi"}"${ed?"":" disabled"}>${o?svi("warn"):""}${esc(k)}</button>`};
+    if(!ed)return o?`<span class="ct-c on" title="${esc(t)}: khách còn thiếu">${svi("warn")}${esc(k)}</span>`:""; // Chỉ xem: chỉ hiện thứ đang thiếu, đủ đậm để đọc
+    return `<button type="button" class="ct-c${o?" on":""}" data-ct="${esc(k)}" aria-pressed="${o}" title="${esc(t)}: ${o?"khách còn thiếu, bấm khi đã nhận":"bấm nếu khách chưa gửi"}">${o?svi("warn"):""}${esc(k)}</button>`};
   const extra=L.filter(x=>!CT_LIST.some(c=>c[0]===x.k));
-  const asked=L.length&&j.ctAsk&&j.ctAsk.at?`<span class="ct-ask">${svi("okc")}Đã xin lúc ${esc(ctWhen(j.ctAsk.at))}${j.ctAsk.by&&j.ctAsk.by!==me()?" · "+esc(nmClean(j.ctAsk.byName||j.ctAsk.by)):""}</span>`
-    :L.length?`<span class="ct-ask no">Chưa xin khách</span>`:"";
+  const neu=L.length?ctNewTxt(j):"",dn=ctDays(j);
+  const asked=(L.length>ctNew(j).length?`<span class="ct-ask">${svi("okc")}Đã xin lúc ${esc(ctWhen(j.ctAsk.at))}${j.ctAsk.by&&j.ctAsk.by!==me()?" · "+esc(nmClean(j.ctAsk.byName||j.ctAsk.by)):""}</span>`:"")
+    +(neu?`<span class="ct-ask no">${esc(neu[0].toUpperCase()+neu.slice(1))}</span>`:"");
   return `<div class="ct-box${L.length?" has":""}" role="group" aria-label="Chứng từ khách còn thiếu">
-    <div class="ct-h">${svi("file")}<b>Chứng từ còn thiếu</b>${L.length?`<span class="ct-n">${L.length}</span>`:`<span class="ct-hint">Bấm vào chứng từ khách chưa gửi</span>`}</div>
+    <div class="ct-h">${svi("file")}<b>Chứng từ còn thiếu</b>${L.length?`<span class="ct-n">${L.length}</span>${dn?`<span class="ct-w" title="Tính từ chứng từ thiếu lâu nhất">đã chờ ${dn} ngày</span>`:""}`:`<span class="ct-hint">Bấm vào chứng từ khách chưa gửi</span>`}</div>
     <div class="ct-cs">${CT_LIST.map(([k,t])=>chip(k,t)).join("")}${extra.map(x=>chip(x.k,x.k)).join("")}${ed?`<button type="button" class="ct-c ct-add" data-ct="+" title="Thêm chứng từ khác khách còn thiếu">+ Khác</button>`:""}</div>
-    ${L.length?`<div class="ct-f">${asked}<button type="button" class="ghost sm ct-cp" data-ctcp title="Chép sẵn tin nhờ khách gửi bổ sung, dán Zalo hoặc email">${svi("copy")}Chép tin xin bổ sung</button></div>`:""}
+    ${L.length?`<div class="ct-f"><span class="ct-as">${asked}</span>${ed?`<button type="button" class="ghost sm ct-cp" data-ctcp title="Chép sẵn tin nhờ khách gửi bổ sung, dán Zalo hoặc email">${svi("copy")}Chép tin xin bổ sung</button>`:""}</div>`:""}
   </div>`}
 async function ctToggle(j,k){
   if(!canEdit()){viewWarn();return}
   if(k==="+"){const v=await ask({title:"Chứng từ khác khách còn thiếu",ok:"Thêm",fields:[{id:"t",label:"Tên chứng từ",value:"",list:CT_MORE}]});
-    if(!v)return;k=String(v.t||"").replace(/\s+/g," ").trim().slice(0,40);if(!k)return;
+    if(!v)return kbBack('#detail [data-ct="+"]');k=String(v.t||"").replace(/\s+/g," ").trim().slice(0,40);if(!k)return;
     if(ctNames(j).includes(k)){toast("Đã có "+k+" trong danh sách thiếu.");return}}
   const L=ctMiss(j).map(x=>Object.assign({},x)),i=L.findIndex(x=>x.k===k);
   if(i>=0){L.splice(i,1);logH(j,{kind:"note",note:"Đã nhận "+k});if(!L.length)delete j.ctAsk}
   else{L.push({k,at:Date.now(),by:me()});logH(j,{kind:"note",note:"Khách còn thiếu "+k})}
-  j.ctMiss=L;queueSave(j);renderAll(true);
+  j.ctMiss=L;queueSave(j);renderAll(true);kbBack(`#detail [data-ct="${CSS.escape(k)}"]`,'#detail [data-ct="+"]');
   if(i>=0&&!L.length)toast("Đã nhận đủ chứng từ.")}
 function ctText(j){const n=ctNames(j),c=custShort(j),xk=j.type==="Khai HQ xuất";
-  const ref=j.bl?(xk?"booking ":"B/L ")+j.bl:j.cargo?String(j.cargo).slice(0,60):isMine(j)?"":j.code||"";
+  const ref=j.bl?(xk?"booking ":"B/L ")+j.bl:j.cargo?String(j.cargo).slice(0,60):codeOut(j);
   return `Dạ em nhờ ${c?"anh/chị bên "+c:"anh/chị"} gửi bổ sung chứng từ ${ref?"lô "+ref:"lô hàng"}: ${n.join(", ")} ạ. Em cảm ơn.`}
-function ctCopy(j){if(!ctHas(j))return;const d=document.createElement("div");d.className="modal ask bk";
+function ctCopy(j){if(!ctHas(j))return;
+  const t0=Math.max(Date.now(),...ctMiss(j).map(x=>Number(x.at)||0)),K=ctNames(j).join(", "),d=document.createElement("div");d.className="modal ask bk";
   d.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="Tin xin bổ sung chứng từ" style="max-width:520px;margin-top:10vh"><h2>Tin xin bổ sung chứng từ</h2>
     <label class="fld"><span>Sửa lại nếu cần rồi bấm Chép</span><textarea id="ctTx" rows="4">${esc(ctText(j))}</textarea></label>
-    <p class="muted bk-n">App không tự gửi cho khách. Chép rồi dán vào Zalo hoặc email. Bấm Chép là phiếu ghi lại giờ đã xin.</p>
+    <p class="muted bk-n">App không tự gửi cho khách. Chép rồi dán vào Zalo hoặc email. Chép xong là phiếu ghi lại giờ đã xin.</p>
     <div class="mrow"><span style="flex:1"></span><button type="button" data-ctx>Đóng</button><button type="button" class="primary" data-ctok>${svi("copy")}Chép</button></div></div>`;
   document.body.appendChild(d);
   const esck=e=>{if(e.key==="Escape"){e.stopPropagation();close()}};const close=()=>{d.remove();document.removeEventListener("keydown",esck,true)};document.addEventListener("keydown",esck,true);
   d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-ctx]"))return close();
-    if(e.target.closest("[data-ctok]")){copy(d.querySelector("#ctTx").value);
-      if(canEdit()){j.ctAsk={at:Date.now(),by:me(),byName:window.SOJOB_USER||me()};logH(j,{kind:"note",note:"Chép tin xin bổ sung: "+ctNames(j).join(", ")});queueSave(j);renderAll(true)}
-      close()}});
+    if(e.target.closest("[data-ctok]"))copyDlg(d.querySelector("#ctTx"),()=>{close();const x=S.all.find(o=>o.id===j.id)||j;
+      if(canEdit()){x.ctAsk={at:t0,by:me(),byName:window.SOJOB_USER||me()};logH(x,{kind:"note",note:"Chép tin xin bổ sung: "+K});queueSave(x);renderAll(true)}
+      kbBack("#detail [data-ctcp]")})});
   setTimeout(()=>d.querySelector("[data-ctok]").focus(),20)}
 /* dòng cho Hôm nay (nhóm Chờ khách / đang vướng) */
-const ctWaitText=j=>ctShort(j)+(j.ctAsk&&j.ctAsk.at?" · đã xin "+ctWhen(j.ctAsk.at).replace(" hôm nay",""):" · chưa xin khách");
+const ctWaitText=j=>ctShort(j)+" · "+ctAskTxt(j)+(ctDays(j)?" · chờ "+ctDays(j)+" ngày":"");
 
 /* ---------- ★2 Nhắc tôi từ một tin trong Trao đổi ---------- */
 function msgNote(m){const t=String(m.text||"").replace(/\s+/g," ").trim()||(Array.isArray(m.imgs)&&m.imgs.length?"(ảnh trong Trao đổi)":"");
   return ((m.by&&m.by!==me()?nmClean(m.byName||m.by)+": ":"")+t).slice(0,200)}
-function msgRem(m){const j=cur();if(!j)return;remAdd(j,msgNote(m))}
+async function msgRem(m){const j=cur();if(!j)return;await remAdd(j,msgNote(m));msgBack(m.id,"rem")}
+/* về lại đúng nút của tin: nút chỉ hiện khi tin đang được chọn nên phải đứng vào tin trước */
+function msgFocus(x,act){if(!x)return;x.focus({preventScroll:true});const b=act&&x.querySelector(`.macts [data-mact="${act}"]`);if(b)b.focus({preventScroll:true})}
+function msgBack(id,act){if(!KB_NOW||!MSG_KB)return;const go=()=>{const a=document.activeElement;if(document.querySelector(".modal.ask")||(a&&a!==document.body&&a.isConnected))return;msgFocus(document.querySelector(`#chatList [data-mid="${CSS.escape(id||"")}"]`),act)};go();requestAnimationFrame(go)}
 
 /* ---------- ★3 Ghim tin lên đầu phiếu ---------- */
 const PIN_MAX=3;
 const pinList=j=>j&&Array.isArray(j.pins)?j.pins.filter(p=>p&&p.text):[];
 const pinOf=(j,m)=>pinList(j).find(p=>p.mid&&p.mid===m.id);
 function pinBox(j){const P=pinList(j);if(!P.length||!j||j.kind==="vv")return "";const ed=canEdit();
-  return `<div class="pin-box" role="note" aria-label="Lưu ý đã ghim">${P.map(p=>`<div class="pin-r">${svi("pin")}<span class="pin-t">${esc(p.text)}${p.from?`<small>${esc(nmClean(p.from))}</small>`:""}</span><span class="pin-a">${p.mid?`<button type="button" class="pin-go" data-pinto="${esc(p.mid)}" title="Xem tin gốc trong Trao đổi">Xem tin</button>`:""}${ed?`<button type="button" class="pin-x" data-pinx="${esc(p.id)}" aria-label="Bỏ ghim" title="Bỏ ghim">✕</button>`:""}</span></div>`).join("")}</div>`}
+  return `<div class="pin-box" role="note" aria-label="Lưu ý đã ghim">${P.map(p=>{const o=pinOpen.has(p.id);return `<div class="pin-r${o?" full":""}">${svi("pin")}<div class="pin-t"><div class="pin-tx" id="pin-${esc(p.id)}">${esc(p.text)}</div><div class="pin-m">${p.from?`<small>${esc(nmClean(p.from))}</small>`:""}<button type="button" class="pin-go" data-pinfull="${esc(p.id)}" aria-expanded="${o}" aria-controls="pin-${esc(p.id)}"${o?"":" hidden"}>${o?"Thu gọn":"Xem hết"}</button>${p.mid?`<button type="button" class="pin-go" data-pinto="${esc(p.mid)}" title="Xem tin gốc trong Trao đổi">Xem tin gốc</button>`:""}</div></div>${ed?`<button type="button" class="pin-x" data-pinx="${esc(p.id)}" aria-label="Bỏ ghim" title="Bỏ ghim">✕</button>`:""}</div>`}).join("")}</div>`}
+/* tin dài thu còn 2 dòng; nút Xem hết chỉ hiện khi chữ thật sự bị cắt */
+const pinOpen=new Set();
+function pinTune(){document.querySelectorAll("#detail .pin-r:not(.full)").forEach(r=>{const t=r.querySelector(".pin-tx"),b=r.querySelector("[data-pinfull]");if(t&&b)b.hidden=t.scrollHeight<=t.clientHeight+2})}
+window.addEventListener("resize",()=>requestAnimationFrame(pinTune));
+function pinFull(b){const id=b.dataset.pinfull,r=b.closest(".pin-r"),o=!pinOpen.has(id);if(o)pinOpen.add(id);else pinOpen.delete(id);
+  r.classList.toggle("full",o);b.setAttribute("aria-expanded",String(o));b.textContent=o?"Thu gọn":"Xem hết"}
+/* phiếu vẽ lại làm mất chỗ đang đứng của bàn phím: trả tiêu điểm về đúng nút vừa bấm (nút mất rồi thì về nút kế).
+   Chỉ khi đang dùng bàn phím: bấm chuột mà giữ tiêu điểm trong phiếu thì renderDetail hoãn cập nhật từ máy khác. */
+let KB_NOW=false;
+document.addEventListener("keydown",e=>{if(!["Shift","Control","Alt","Meta"].includes(e.key))KB_NOW=true},true);
+document.addEventListener("pointerdown",()=>{KB_NOW=false},true);
+function kbBack(...qs){if(!KB_NOW)return;const go=()=>{const a=document.activeElement;if(a&&a!==document.body&&a.isConnected)return;if(document.querySelector(".modal.ask"))return;
+    for(const q of qs){const x=document.querySelector(q);if(x&&x.offsetParent!==null){x.focus({preventScroll:true});return}}};
+  go();requestAnimationFrame(go)}
 function pinMsg(m){const j=cur();if(!j)return;if(!canEdit()){viewWarn();return}
   const old=pinOf(j,m);if(old)return pinDel(j,old.id);
   const t=String(m.text||"").replace(/[ \t]+/g," ").trim();if(!t){toast("Tin này không có chữ để ghim.");return}
@@ -10711,22 +10813,46 @@ function pinMsg(m){const j=cur();if(!j)return;if(!canEdit()){viewWarn();return}
   P.push({id:"p"+Date.now().toString(36),text:t.slice(0,300),from:m.by&&m.by!==me()?(m.byName||m.by):"",mid:m.id||"",by:me(),byName:window.SOJOB_USER||me(),at:Date.now()});
   j.pins=P;logH(j,{kind:"note",note:"Ghim lên đầu phiếu: "+t.slice(0,80)});queueSave(j);renderAll(true);toast("Đã ghim lên đầu phiếu.")}
 function pinDel(j,id){if(!canEdit()){viewWarn();return}const p=pinList(j).find(x=>x.id===id);if(!p)return;
-  j.pins=pinList(j).filter(x=>x.id!==id);logH(j,{kind:"note",note:"Bỏ ghim: "+String(p.text).slice(0,80)});queueSave(j);renderAll(true)}
+  j.pins=pinList(j).filter(x=>x.id!==id);logH(j,{kind:"note",note:"Bỏ ghim: "+String(p.text).slice(0,80)});pinOpen.delete(id);queueSave(j);renderAll(true)}
 function pinGo(mid){const t=document.querySelector(`#chatList [data-mid="${CSS.escape(mid)}"]`);
   if(!t){toast("Tin gốc đã bị xoá hoặc chưa tải xong.");return}
   t.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});t.classList.add("flash");setTimeout(()=>t.classList.remove("flash"),1400)}
 /* nút trong tin Trao đổi của lô (msgActs gọi) */
 function msgActsJob(m){const j=cur();if(!j||j.kind==="vv")return "";
   const pin=pinOf(j,m);
-  return `${remOn(j)?`<button type="button" class="ghost sm" data-mact="rem" title="Đặt nhắc kèm nội dung tin này">${svi("alarm")}Nhắc tôi</button>`:""}${canEdit()&&(pin||String(m.text||"").trim())?`<button type="button" class="ghost sm" data-mact="pin" title="${pin?"Bỏ ghim tin này khỏi đầu phiếu":"Ghim tin này lên đầu phiếu cho cả nhóm thấy"}">${svi("pin")}${pin?"Bỏ ghim":"Ghim"}</button>`:""}`}
+  return `${canEdit()&&remOn(j)?`<button type="button" class="ghost sm" data-mact="rem" title="Đặt nhắc kèm nội dung tin này">${svi("alarm")}Nhắc tôi</button>`:""}${canEdit()&&(pin||String(m.text||"").trim())?`<button type="button" class="ghost sm" data-mact="pin" title="${pin?"Bỏ ghim tin này khỏi đầu phiếu":"Ghim tin này lên đầu phiếu cho cả nhóm thấy"}">${svi("pin")}${pin?"Bỏ ghim":"Ghim"}</button>`:""}`}
 
 /* nút trong phiếu (bắt trước bộ bắt chung) */
-document.addEventListener("click",e=>{const b=e.target.closest("[data-ct],[data-ctcp],[data-pinx],[data-pinto]");if(!b||!b.closest("#detail"))return;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ct],[data-ctcp],[data-pinx],[data-pinto],[data-pinfull]");if(!b||!b.closest("#detail"))return;
   e.preventDefault();e.stopImmediatePropagation();const j=cur();if(!j)return;
   if(b.hasAttribute("data-ctcp"))return ctCopy(j);
   if(b.dataset.ct)return ctToggle(j,b.dataset.ct);
-  if(b.dataset.pinx)return pinDel(j,b.dataset.pinx);
+  if(b.dataset.pinfull)return pinFull(b);
+  if(b.dataset.pinx){pinDel(j,b.dataset.pinx);return kbBack("#detail [data-pinx]","#detail [data-ct]")}
   if(b.dataset.pinto)return pinGo(b.dataset.pinto)},true);
+
+/* ---------- Đi trong Trao đổi / Chat chung bằng bàn phím (máy có chuột) ----------
+   Tab vào danh sách tin là đứng ở tin cuối; ↑ ↓ Home End đổi tin; Tab tiếp vào các nút của tin đó (Thích, Trả lời, Nhắc tôi, Ghim…); Esc về lại tin.
+   Mỗi danh sách chỉ một tin nhận Tab nên không phải bấm Tab qua hàng trăm tin. Điện thoại không gắn để chạm vào tin không làm tắt bàn phím ảo. */
+const MSG_KB=!matchMedia("(pointer:coarse)").matches;
+function msgKb(L){if(!L||!MSG_KB)return;const M=[...L.querySelectorAll(":scope>.m[data-mid]")];if(!M.length)return;
+  const on=M.find(x=>x.dataset.mid&&x.dataset.mid===L._mid)||M[M.length-1];
+  M.forEach(x=>{x.tabIndex=x===on?0:-1;x.setAttribute("role","article");x.setAttribute("aria-label","Tin nhắn. Mũi tên lên xuống để đổi tin, Tab để tới các nút.")})}
+/* bấm chuột vào tin thì như cũ: không giữ tiêu điểm (phiếu vẫn nhận cập nhật từ máy khác), bôi chữ để chép bình thường */
+document.addEventListener("pointerdown",e=>{const m=MSG_KB&&e.target.closest&&e.target.closest(".chat>.m[tabindex]");if(!m)return;const v=m.tabIndex;m.removeAttribute("tabindex");
+  const tra=()=>{removeEventListener("pointerup",tra,true);removeEventListener("pointercancel",tra,true);setTimeout(()=>{if(!m.hasAttribute("tabindex"))m.tabIndex=v},0)};
+  addEventListener("pointerup",tra,true);addEventListener("pointercancel",tra,true)},true);
+/* vẽ lại danh sách mà không mất chỗ đang đứng */
+function msgKeep(L,paint){const a=document.activeElement,m=L&&L.contains(a)?a.closest(".m[data-mid]"):null,id=m&&m.dataset.mid,act=a&&a.dataset?a.dataset.mact:"";
+  paint();msgKb(L);if(!id)return;const x=L.querySelector(`[data-mid="${CSS.escape(id)}"]`);msgFocus(x,act)}
+document.addEventListener("focusin",e=>{const m=e.target.closest&&e.target.closest(".chat>.m[data-mid]");if(!m||!MSG_KB)return;
+  const L=m.parentElement;
+  if(L._mid!==m.dataset.mid){L._mid=m.dataset.mid;L.querySelectorAll(":scope>.m[tabindex]").forEach(x=>x.tabIndex=x===m?0:-1)}});
+document.addEventListener("keydown",e=>{const m=e.target.closest&&e.target.closest(".chat>.m[data-mid]");if(!m||!MSG_KB||e.ctrlKey||e.altKey||e.metaKey)return;
+  if(e.key==="Escape"&&e.target!==m){e.preventDefault();e.stopPropagation();m.focus({preventScroll:true});return}
+  if(e.target!==m||!["ArrowUp","ArrowDown","Home","End"].includes(e.key))return;
+  const M=[...m.parentElement.querySelectorAll(":scope>.m[data-mid]")],i=M.indexOf(m),n=e.key==="Home"?0:e.key==="End"?M.length-1:i+(e.key==="ArrowUp"?-1:1);
+  e.preventDefault();if(M[n]){M[n].focus({preventScroll:true});M[n].scrollIntoView({block:"nearest"})}},true);
 /* ---------- boot ---------- */
 const OLDST={"Chờ thu tiền":"Nhập Ksmart","Mới":"Mới nhận","Huỷ":DONE,"Đã thu":DONE,"Chờ thông quan":"Đã truyền tờ khai","Chờ trả rỗng":"Bảng kê / debit",[FAIL]:DONE}; // 2026-11-25: đổi/bỏ bước
 function fixJob(j){

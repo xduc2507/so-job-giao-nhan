@@ -77,7 +77,7 @@ function bkStep(j){const c=tkC(j),k=c&&c.ok?tqKind(c.status):"",si=stIdx(j.statu
   if(j.status==="Đang vận chuyển")return "xe";
   return hq?"tq":"tk"}
 function bkFill(j,k){const ln=(tkC(j)&&tkC(j).ok&&tkC(j).lane)||j.lane||"",d=String(j.tkDate||"");
-  const V={khach:custShort(j)?"anh/chị bên "+custShort(j):"anh/chị",ma:j.code||"",bl:j.bl||j.code||"",tk:j.tkNo||"",ngaytk:isYmd(d)?d.slice(8,10)+"/"+d.slice(5,7)+"/"+d.slice(0,4):d,
+  const V={khach:custShort(j)?"anh/chị bên "+custShort(j):"anh/chị",ma:codeOut(j),bl:j.bl||codeOut(j)||"hàng",tk:j.tkNo||"",ngaytk:isYmd(d)?d.slice(8,10)+"/"+d.slice(5,7)+"/"+d.slice(0,4):d,
     luong:ln?", luồng "+ln.toLowerCase():"",cont:String(j.cont||"").split(/\n/)[0].trim(),hang:j.cargo||"",xe:j.truck||"",giao:j.pod||"kho",giaoxong:j.pod?" tại "+j.pod:"",hanktcn:ktcnDue(j)?"trước "+dmy(ktcnDue(j)):"đúng hạn"};
   return bkTpl(k).replace(/\{(\w+)\}/g,(m,a)=>a in V?V[a]:m).replace(/\(\s*\)/g,"").replace(/\s+([,.)])/g,"$1").replace(/[ \t]{2,}/g," ").trim()}
 function bkOpen(j){const d=document.createElement("div");d.className="modal ask bk";let k=bkStep(j);
@@ -90,7 +90,7 @@ function bkOpen(j){const d=document.createElement("div");d.className="modal ask 
   const esck=e=>{if(e.key==="Escape"){e.stopPropagation();close()}};const close=()=>{d.remove();document.removeEventListener("keydown",esck,true)};document.addEventListener("keydown",esck,true);
   d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-bkx]"))return close();
     const s=e.target.closest("[data-bks]");if(s){k=s.dataset.bks;draw();return}
-    if(e.target.closest("[data-bkcp]")){const t=d.querySelector("#bkTx").value;copy(t);logH(j,{kind:"note",note:"Chép tin báo khách: "+(BK_STEPS.find(x=>x[0]===k)||[])[1]});queueSave(j);close()}});
+    if(e.target.closest("[data-bkcp]"))copyDlg(d.querySelector("#bkTx"),()=>{logH(j,{kind:"note",note:"Chép tin báo khách: "+(BK_STEPS.find(x=>x[0]===k)||[])[1]});queueSave(j);close()})});
   setTimeout(()=>d.querySelector("[data-bkcp]").focus(),20)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act=\"custMsg\"]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();const j=cur();if(j)bkOpen(j)},true);
 /* Cài đặt → Mẫu tin báo khách (chủ sổ) */
