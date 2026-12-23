@@ -1,0 +1,231 @@
+/* ===== Chat chung kiểu mới (23/12/2026) =====
+   SỬA Ở tools/chat-chung-goc.css rồi chạy: python tools/chat-chung-sinh.py (T = .teamchat kèm 14 id giả để thắng mọi lớp giao diện cũ).
+   Bong bóng không viền: người khác nền trắng, mình nền xanh biển (Thuỷ sinh Mộc, cùng xanh với nút chính), nhắc tên nền vàng nhạt. */
+
+/* --- khung: danh sách tin + ô nhập nổi; đủ rộng thì thêm cột Lô đang bàn --- */
+T{container:chat/inline-size;position:relative;display:block!important;max-width:none!important;margin-inline:0!important;padding:0!important;background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important}
+T .tm-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;white-space:nowrap}
+T .tm-main{position:relative;height:100%;min-width:0}
+T .tm-side{display:none}
+T .tm-list{position:absolute;inset:0;display:block;max-height:none;min-height:0;margin:0;padding:0 20px calc(var(--tmh,56px) + 28px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable both-edges;-webkit-mask-image:var(--tmk);mask-image:var(--tmk);--tmk:linear-gradient(#000 calc(100% - var(--tmh,56px) - 6px),transparent calc(100% - 24px))}
+T .tg{display:flex;flex-direction:column;max-width:860px;margin-inline:auto}
+
+/* --- ngày: nhãn ngày cũ nằm lại ở mép trên khi cuộn nên giờ của từng tin không cần ghi ngày; không thấy nhãn nào ở mép trên là hôm nay --- */
+T .tday{position:sticky;top:8px;z-index:3;align-self:center;margin:16px 0 10px;padding:0;background:none;pointer-events:none}
+T .tday span{display:block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);box-shadow:0 0 0 .5px rgba(20,60,45,.12),0 2px 8px rgba(20,60,45,.08);color:#45554D;font-size:12px;font-weight:600;line-height:16px}
+T .tg.now .tday{position:static}
+T .tnew{margin:12px 0 4px;gap:12px;color:#B3140F;font-size:12px;font-weight:700}
+T .tnew::before,T .tnew::after{height:1px;opacity:.3}
+T .tm-old{display:block;margin:14px auto 0}
+
+/* --- một tin --- */
+T .m{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:8px;align-self:stretch;max-width:none!important;margin:14px 0 0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#1C1C1E;font-size:15px;line-height:1.45;white-space:normal;outline:none!important}
+T .m.cont{margin-top:3px!important}
+T .m.cont:has(.tl){margin-top:9px!important}
+T .m:is(.tnew + .m){margin-top:8px!important}
+T .m>.av{grid-column:1;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:hsl(var(--h,210) 48% 42%);color:#fff;font-style:normal;font-size:13.5px;font-weight:700;align-self:start;margin-top:1px}
+T .m.bot>.av{background:#4A5A53}
+T .m>.av .svi{width:17px;height:17px;margin:0}
+T .m>.mb{grid-column:2;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+T .m.me>.mb{align-items:flex-end}
+T .mn{display:flex;align-items:baseline;gap:7px;margin:0 0 3px 12px;font-size:12.5px;line-height:1.3;color:#4F5E57}
+T .m.me .mn{margin:0 12px 3px 0}
+T .mn b{font-weight:650;color:hsl(var(--h,210) 55% 30%)}
+T .m.bot .mn b{color:#3E4D46}
+T .mn .tagme-l{color:#7A4D00;font-weight:650}
+T .mr{display:flex;align-items:flex-end;gap:7px;max-width:100%;min-width:0}
+T .m.me .mr{flex-direction:row-reverse}
+T .mc{position:relative;min-width:0;max-width:min(560px,74cqi);display:flex;flex-direction:column;align-items:flex-start}
+T .m.me .mc{align-items:flex-end}
+T .bb{max-width:100%;padding:8px 13px;border-radius:18px;background:#fff;box-shadow:0 0 0 .5px rgba(20,60,45,.07),0 1px 2px rgba(20,60,45,.07);white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
+T .m:not(.me):not(.end) .bb{border-bottom-left-radius:6px}
+T .m:not(.me).cont .bb{border-top-left-radius:6px}
+T .m.me:not(.end) .bb{border-bottom-right-radius:6px}
+T .m.me.cont .bb{border-top-right-radius:6px}
+T .m.me .bb{background:#0A66D6;color:#fff;box-shadow:none}
+T .m.tagme .bb{background:#FFF1C2;box-shadow:0 0 0 .5px rgba(140,95,0,.22)}
+T .mt{flex:none;display:flex;flex-direction:column;align-items:flex-start;padding-bottom:3px;font-size:11.5px;line-height:1.25;color:#55635C;font-variant-numeric:tabular-nums;white-space:nowrap}
+T .m.me .mt{align-items:flex-end}
+T .mr:has(.mlike) .mt{padding-bottom:20px}
+
+/* chữ trong bong bóng */
+T .m .bb .mtag{font-weight:650;color:#0A5FC7;background:none;padding:0}
+T .m.tagme .bb .mtag{color:#7A4D00}
+T .m .bb a.mlink{color:#0A5FC7;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2.5px}
+T .m.me .bb :is(.mtag,a.mlink){color:#fff}
+T .m.me .bb .mtag{text-decoration:underline;text-decoration-color:rgba(255,255,255,.55);text-underline-offset:3px}
+
+/* tin được trả lời: khung nhạt trong bong bóng, bấm để tới tin gốc */
+T .m .mreply{display:flex;flex-direction:column;align-items:flex-start;width:100%;min-height:0!important;margin:1px 0 6px!important;padding:6px 10px!important;border:0!important;border-radius:10px!important;background:rgba(20,60,45,.06)!important;box-shadow:none!important;color:#1C1C1E!important;font-weight:400;text-align:left;white-space:normal}
+T .m .mreply b{display:flex;align-items:center;gap:4px;font-size:12.5px;font-weight:650;color:#0A5FC7}
+T .m .mreply b .svi{width:13px;height:13px;margin:0;color:inherit!important;stroke:currentColor}
+T .m .mreply span{font-size:13px;color:#4F5E57;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+T .m.me .mreply{background:rgba(0,24,70,.24)!important}
+T .m.me .mreply :is(b,span){color:#fff}
+T .m .mreply:hover{background:rgba(20,60,45,.1)!important}
+T .m.me .mreply:hover{background:rgba(0,24,70,.36)!important}
+
+/* ảnh: đứng riêng, không nằm trong khung */
+T .m .mimgs{display:grid;gap:4px;margin:0;max-width:340px}
+T .m .mimgs.n1{max-width:260px}
+T .m .mimgs+.bb{margin-top:4px;align-self:stretch}
+T .m .mimg{border-radius:16px!important;box-shadow:0 0 0 .5px rgba(20,60,45,.14)!important}
+T .m .mimg img{max-height:320px}
+
+/* lượt thích: gài vào mép dưới bong bóng */
+T .m .mlike{position:relative;z-index:1;align-self:flex-start;display:inline-flex;align-items:center;gap:4px;width:auto;min-height:24px!important;margin:-7px 0 0 10px!important;padding:0 9px 0 7px!important;border:0!important;border-radius:999px!important;background:#fff!important;box-shadow:0 0 0 .5px rgba(20,60,45,.16),0 1px 4px rgba(20,60,45,.14)!important;color:#3E4D46!important;font-size:12px!important;font-weight:600;line-height:1}
+T .m.me .mlike{align-self:flex-end;margin:-7px 10px 0 0!important}
+T .m .mlike.on{color:#0A5FC7!important;background:#fff!important}
+T .m .mlike .svi{width:13px;height:13px;margin:0}
+
+/* --- dòng lô: chấm màu bước · mã · khách, rồi tên bước --- */
+T .tl{display:flex;align-items:center;gap:7px;max-width:100%;min-height:28px!important;margin:0 0 4px!important;padding:3px 8px 3px 11px!important;border:0!important;border-radius:999px!important;background:rgba(255,255,255,.62)!important;box-shadow:0 0 0 .5px rgba(20,60,45,.14)!important;color:#3E4D46!important;font-size:12.5px!important;font-weight:500!important;line-height:1.3;cursor:pointer;text-align:left}
+T .tl:hover{background:#fff!important}
+T .tl-n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+T .tl-n b{font-weight:650;color:#1C2A23}
+T .tl-s{flex:none;color:#55635C}
+T .tl-s::before{content:"";display:inline-block;width:1px;height:11px;margin-right:7px;vertical-align:-1px;background:rgba(20,60,45,.22)}
+T .tl .svi{flex:none;width:13px;height:13px;margin:0 0 0 -3px;color:#6B7A73}
+T .kd{flex:none;width:9px;height:9px;border-radius:50%;background:#8E8E93}
+T .kd0{background:#0066D6}T .kd1{background:#FF9500}T .kd2{background:#32ADE6}T .kd3{background:#AF52DE}T .kd4{background:#5856D6}T .kd5{background:#FF2D55}T .kd6{background:#FF6B22}T .kd7{background:#E6B800}T .kd8{background:#00C7BE}T .kd9{background:#A2845E}T .kd10{background:#8E8E93}T .kd11{background:#34C759}
+
+/* --- nút của tin (máy có chuột): dải nổi cạnh giờ, không đẩy bố cục --- */
+T .m .macts{display:flex;gap:1px;margin:0;padding:3px;border-radius:999px;background:rgba(255,255,255,.96);box-shadow:0 0 0 .5px rgba(20,60,45,.14),0 4px 14px rgba(20,60,45,.16);flex-wrap:nowrap;align-self:center;order:3;visibility:hidden;opacity:0;transition:opacity .12s ease-out}
+T .m .macts button{display:grid;place-items:center;width:30px;height:30px;min-width:0!important;min-height:30px!important;padding:0!important;border:0!important;border-radius:50%!important;background:none!important;box-shadow:none!important;color:#45554D!important;font-size:12.5px!important}
+T .m .macts button span{display:none}
+T .m .macts button .svi{width:17px;height:17px;margin:0}
+T .m .macts button:hover{background:rgba(20,60,45,.08)!important;color:#1C2A23!important}
+T .m .macts button.liked{color:#0A5FC7!important}
+T .m .macts button.danger{color:#B3261E!important}
+@media (hover:hover){T .m:is(:hover,:focus-within) .macts{visibility:visible;opacity:1}}
+
+/* --- đã xem --- */
+T .seen{align-self:flex-end;display:flex;align-items:center;gap:3px;margin:5px 0 0;padding:0;font-size:11.5px;color:#55635C;max-width:100%}
+T .seen .av{width:17px;height:17px;border-radius:50%;background:hsl(var(--h,210) 48% 42%);font-size:9.5px;box-shadow:0 0 0 1.5px #F1F8F4}
+T .seen .av+.av{margin-left:-6px}
+T .seen .seen-l{color:#55635C!important;margin-left:4px}
+
+/* --- nút xuống cuối --- */
+T #tmDown{position:absolute;z-index:4;left:50%;bottom:calc(var(--tmh,56px) + 26px);margin:0 0 0 -20px;display:grid;place-items:center;width:40px;height:40px;min-height:40px!important;padding:0!important;border:0!important;border-radius:50%!important;background:rgba(255,255,255,.88)!important;-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);box-shadow:0 0 0 .5px rgba(20,60,45,.16),0 6px 18px rgba(20,60,45,.18)!important;color:#23332B!important;cursor:pointer}
+T #tmDown[hidden]{display:none}
+T #tmDown .svi{width:19px;height:19px;margin:0}
+T #tmDown em{position:absolute;top:-6px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#D70015;color:#fff;font:700 11.5px/20px inherit;font-style:normal;text-align:center}
+T #tmDown em[hidden]{display:none}
+
+/* --- ô nhập: một viên kính, ảnh / lô / tin đang trả lời nằm gọn bên trong --- */
+T .tm-in{position:absolute;z-index:5;left:32px;right:32px;bottom:14px;max-width:860px;margin-inline:auto;padding:5px;border-radius:25px;background:rgba(255,255,255,.93);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);box-shadow:inset 0 .5px 0 rgba(255,255,255,.95),0 0 0 .5px rgba(20,60,45,.16),0 8px 26px rgba(20,60,45,.14);transition:box-shadow .15s ease-out}
+T .tm-in:focus-within{box-shadow:inset 0 .5px 0 rgba(255,255,255,.95),0 0 0 1.5px rgba(10,102,214,.55),0 8px 26px rgba(20,60,45,.16)}
+T .chatin{position:static!important;display:flex;align-items:flex-end;gap:2px;margin:0;padding:0!important;background:none!important;box-shadow:none!important;border:0!important}
+T .chatin textarea{flex:1;min-width:0;height:40px;min-height:40px!important;max-height:150px;margin:0;padding:9px 8px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;outline:none!important;resize:none;overflow:hidden;color:#1C1C1E;font-size:15px!important;line-height:22px!important}
+T .chatin textarea::placeholder{color:#5C6963;opacity:1}
+T .tm-b{flex:none;display:grid!important;place-items:center;width:40px;height:40px;min-width:40px!important;min-height:40px!important;padding:0!important;border:0!important;border-radius:50%!important;background:none!important;box-shadow:none!important;color:#33443B!important}
+T .tm-b:hover{background:rgba(20,60,45,.07)!important}
+T .tm-b .svi{width:21px;height:21px;margin:0!important}
+T #tmSend{flex:none;display:grid!important;place-items:center;width:40px;height:40px;min-width:40px!important;min-height:40px!important;margin:0;padding:0!important;border:0!important;border-radius:50%!important;background:#0A66D6!important;box-shadow:none!important;color:#fff!important;transition:background-color .15s ease-out,color .15s ease-out,transform .12s ease-out}
+T #tmSend:hover{background:#0858BA!important}
+T #tmSend:active{transform:scale(.94)}
+T #tmSend .svi{width:20px;height:20px;margin:0;stroke-width:2.3}
+T .tm-in:has(#tmTxt:placeholder-shown):not(:has(.ti)) #tmSend{background:rgba(20,60,45,.1)!important;color:#5C6963!important}
+T #tmJob{display:flex;align-items:center;gap:7px;margin:2px 3px 5px;padding:5px 5px 5px 13px;border-radius:19px;background:rgba(20,60,45,.06);font-size:13px;color:#3E4D46;min-width:0}
+T #tmJob[hidden]{display:none}
+T #tmJob .tj-n{flex:1;min-width:0;color:#55635C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+T :is(#tmJob,.rbar) button{flex:none;display:grid;place-items:center;width:28px;height:28px;min-width:0!important;min-height:28px!important;padding:0!important;border:0!important;border-radius:50%!important;background:none!important;box-shadow:none!important;color:#45554D!important;font-size:13px!important}
+T :is(#tmJob,.rbar) button:hover{background:rgba(20,60,45,.1)!important}
+T :is(#tmJob,.rbar) button .svi{width:16px;height:16px;margin:0}
+T .rbar{margin:2px 3px 5px;padding:6px 5px 6px 13px;border:0;border-radius:16px;background:rgba(20,60,45,.06)}
+T .rbar b{font-size:12.5px;font-weight:650;color:#0A5FC7}
+T .rbar>span>span{font-size:13px;color:#4F5E57}
+T .tm-imgs{display:flex;gap:8px;margin:3px 5px 7px}
+T .tm-imgs[hidden]{display:none}
+T .tm-imgs .ti{border-radius:14px}
+T .tm-imgs .ti button .svi{width:13px;height:13px;margin:0}
+
+/* bảng chọn lô (#) và chọn người (@) */
+T :is(.tm-sug,.mn-sug){position:absolute;left:0;right:0;bottom:calc(100% + 8px);z-index:60;max-height:min(330px,46vh);overflow:auto;padding:6px!important;border:0!important;border-radius:18px!important;background:#fff!important;box-shadow:0 0 0 .5px rgba(20,60,45,.16),0 14px 40px rgba(20,60,45,.2)!important}
+T .tm-sug[hidden]{display:none}
+T .tm-sug input{margin:0 0 4px;padding:0 13px!important;min-height:40px!important;border:0!important;border-radius:12px!important;background:rgba(20,60,45,.07)!important;box-shadow:none!important}
+T .tm-sug button{display:flex;align-items:center;gap:8px;width:100%;min-height:40px!important;padding:6px 11px!important;border:0!important;border-radius:12px!important;background:none!important;box-shadow:none!important;color:#1C1C1E!important;font-size:14px!important;font-weight:400!important;text-align:left;justify-content:flex-start}
+T .tm-sug button b{font-weight:650;white-space:nowrap}
+T .tm-sug button .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+T .tm-sug button .muted{flex:none;font-size:12.5px;color:#55635C}
+T .tm-sug button:hover{background:rgba(20,60,45,.07)!important}
+T .mn-sug button{border-radius:12px!important;background:none!important;box-shadow:none!important}
+T .mn-sug button b{color:#1C1C1E}
+T .mn-sug button small{color:#55635C}
+T .mn-sug button:is(.on,:hover){background:rgba(10,102,214,.1)!important}
+
+/* chưa có tin */
+T .none{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18vh 20px 0;color:#4F5E57;font-size:14px;text-align:center}
+T .none .svi{width:34px;height:34px;margin:0 0 6px;color:#6B7A73;stroke-width:1.5}
+T .none b{font-size:16px;color:#1C2A23}
+
+/* đang đứng bằng phím, vừa nhảy tới tin gốc */
+T .m:focus-visible .bb,T .m:focus-visible .mimgs{outline:2px solid #0A5FC7;outline-offset:2px}
+T .m.flash{outline:none}
+T .m.flash :is(.bb,.mimgs){animation:tm-flash 1.3s ease-out}
+@keyframes tm-flash{0%,45%{box-shadow:0 0 0 4px rgba(10,102,214,.4)}100%{box-shadow:0 0 0 4px rgba(10,102,214,0)}}
+@media (prefers-reduced-motion:reduce){T .m.flash :is(.bb,.mimgs){animation:none;box-shadow:0 0 0 4px rgba(10,102,214,.4)}T #tmSend:active{transform:none}}
+
+/* --- đủ rộng: cột Lô đang bàn --- */
+@container chat (min-width:1080px){
+T:not(.nolot) .tm-main{margin-right:320px}
+T:not(.nolot) .tm-side{display:flex;flex-direction:column;position:absolute;top:0;right:0;bottom:0;width:320px;padding:0 12px 14px 20px;box-shadow:inset .5px 0 0 rgba(20,60,45,.14)}
+T .tm-side h3{margin:0;padding:18px 10px 8px;font-size:13px;font-weight:650;color:#3E4D46}
+T #tmLots{display:flex;flex-direction:column;gap:2px;min-height:0;overflow:auto;scrollbar-width:thin}
+T .tlc{display:flex;flex-direction:column;align-items:stretch;gap:3px;width:100%;min-height:0!important;flex:none;padding:9px 10px!important;border:0!important;border-radius:14px!important;background:none!important;box-shadow:none!important;color:#1C1C1E!important;font-weight:400!important;text-align:left;cursor:pointer}
+T .tlc:hover{background:rgba(255,255,255,.75)!important}
+T .tlc .r1{display:flex;align-items:baseline;gap:8px}
+T .tlc .r1 b{flex:1;min-width:0;font-size:14px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+T .tlc time{flex:none;font-size:11.5px;color:#55635C;font-variant-numeric:tabular-nums}
+T .tlc .r2{display:flex;align-items:center;flex-wrap:wrap;gap:2px 9px;font-size:12px;color:#45554D}
+T .tlc .r2 .mono{font-size:12px;color:#45554D}
+T .tlc .r2 .s{display:inline-flex;align-items:center;gap:5px}
+T .tlc .r2 .late{color:#B3140F;font-weight:650}
+T .tlc .r3{font-size:12.5px;color:#4F5E57;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+/* hẹp (cạnh phiếu lô đang mở, iPad, điện thoại): dải nút nổi trên mép bong bóng thay vì cạnh bên */
+@container chat (max-width:620px){
+T .mc{max-width:78cqi}
+T .m .macts{position:absolute;z-index:4;top:-20px;left:44px}
+T .m.me .macts{left:auto;right:4px}
+}
+@media (hover:none){
+T .mr{flex-wrap:wrap}
+T .m .macts{display:none;position:static;order:9;flex-basis:100%;justify-content:flex-start;visibility:visible;opacity:1;padding:0;gap:6px;margin-top:6px;background:none;box-shadow:none}
+T .m.me .macts{justify-content:flex-end}
+T .m.act .macts{display:flex}
+T .tm-main:has(.m.act) #tmDown{display:none}
+T .m .macts button{display:inline-flex;align-items:center;gap:5px;width:auto;height:40px;min-height:40px!important;padding:0 12px!important;border-radius:999px!important;background:#fff!important;box-shadow:0 0 0 .5px rgba(20,60,45,.16)!important;font-size:13.5px!important;font-weight:600!important}
+T .m .macts button span{display:inline}
+}
+
+/* --- điện thoại, iPad dọc: tràn hết bề ngang, tin nằm thẳng trên nền --- */
+@media (max-width:780px){
+T{width:auto!important;margin-inline:-16px!important}
+B:not(.has-detail)::after{content:"";position:fixed;inset:0;z-index:-1;background:rgba(255,255,255,.52);pointer-events:none}
+B:not(.has-detail) .app{padding-top:0!important}
+B:not(.has-detail) #main{padding-top:0!important;gap:0!important}
+B:not(.has-detail) #banner:not(:empty){margin:10px 0}
+T .tm-list{padding:0 12px calc(var(--tmh,52px) + 20px);scrollbar-width:none;scrollbar-gutter:auto;--tmk:linear-gradient(#000 calc(100% - var(--tmh,52px) + 6px),transparent)}
+T .mc{max-width:min(560px,calc(100cqi - 108px))}
+T .tm-list::-webkit-scrollbar{display:none}
+T .m{grid-template-columns:30px minmax(0,1fr);column-gap:7px;font-size:16px;line-height:1.4}
+T .m>.av{width:30px;height:30px;font-size:13px}
+T .bb{padding:8px 12px}
+T .tl{min-height:36px!important;padding:5px 9px 5px 12px!important;font-size:13px!important}
+T .tm-in{left:12px;right:12px;bottom:0;padding:4px}
+T .chatin textarea{min-height:44px!important;height:44px;padding:11px 6px!important;font-size:16px!important}
+T :is(.tm-b,#tmSend){width:44px;height:44px;min-width:44px!important;min-height:44px!important}
+T #tmSend{width:40px;height:40px;min-width:40px!important;min-height:40px!important;margin:2px}
+T :is(#tmJob,.rbar) button{width:36px;height:36px;min-height:36px!important}
+T :is(.tm-sug,.mn-sug) button{min-height:44px!important}
+T #tmDown{margin-left:-22px;width:44px;height:44px;min-height:44px!important;bottom:calc(var(--tmh,52px) + 12px)}
+}
+
+/* --- trang ngoài: ở Chat chung không để cả trang cuộn thêm, điện thoại bỏ tấm kính trắng phía sau --- */
+B:not(.has-detail) .app{padding-bottom:0!important}
+@media (max-width:780px){B #content{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;border-radius:0!important}}
+/* mở phiếu lô bên cạnh: chat ngang hàng với phiếu và đứng yên khi cuộn phiếu (teamFit trong 50-job-tu-email-may.js đo theo việc này) */
+@media (min-width:1181px){B.has-detail #main{position:sticky!important;top:82px;align-self:start;padding-top:0!important}}
+/* Kính Đục (Cài đặt → Kính, hoặc máy bật Giảm độ trong suốt): mọi tấm trắng đặc, không làm mờ */
+html.kinh-duc T :is(.tm-in,#tmDown,.tday span,.tl){background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}

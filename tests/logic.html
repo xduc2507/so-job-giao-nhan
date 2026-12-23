@@ -112,6 +112,18 @@ app.addEventListener("load",async()=>{
   t("Chứng từ: thêm MSDS sau lần xin → báo chưa xin MSDS",()=>E("ctNew")(RJ({ctAsk:{at:now-1000},ctMiss:[{k:"C/O",at:now-DAY},{k:"MSDS",at:now}]})).join()==="MSDS");
   t("Chứng từ: đã chờ tính theo ngày lâu nhất",()=>E("ctDays")(RJ({ctMiss:[{k:"C/O",at:now-4*DAY},{k:"D/O",at:now}]}))===4);
 
+  /* ---------- Chat chung kiểu mới (23/12) ---------- */
+  const oldAll=S.all,oldTeam=S.team,hm0=new Date();hm0.setHours(9,0,0,0);
+  S.all=[J({id:"L1",code:"FDI-0417",company:"CÔNG TY TNHH AN PHÁT"}),J({id:"L2",code:"R-0099",company:"CÔNG TY TNHH AN",shared:false,createdBy:"boss@x.vn",status:"Kiểm hóa"})];
+  const M=(id,by,at,x)=>Object.assign({id,by,byName:by[0].toUpperCase(),at:hm0.getTime()+at*6e4,text:"tin "+id},x),html=T0=>{S.team=T0;const d=document.createElement("div");d.innerHTML=E("teamMsgs")();return d};
+  t("Chat chung: dòng lô có mã, tên ngắn, bước",()=>{const l=E("tmLot")({id:"L1",code:"FDI-0417",label:"x"});return l.name==="AN PHÁT"&&l.st==="Đang khai báo"&&l.ci===3});
+  t("Chat chung: lô đã sang Việc riêng → không lộ bước, chỉ dùng chữ trong tin",()=>{const l=E("tmLot")({id:"L2",code:"FDI-0400",label:"Khách A"});return l.code==="FDI-0400"&&l.name==="Khách A"&&l.st===""&&l.ci===-1&&l.late===0});
+  t("Chat chung: tin liền nhau cùng người, cùng lô → một tên, một dòng lô, đủ giờ",()=>{const d=html([M("a","lan@x.vn",0,{job:{id:"L1",code:"FDI-0417"}}),M("b","lan@x.vn",1,{job:{id:"L1",code:"FDI-0417"}})]);return d.querySelectorAll(".mn b").length===1&&d.querySelectorAll(".tl").length===1&&d.querySelectorAll(".mt").length===2});
+  t("Chat chung: người khác nhắn cùng lô → hiện lại dòng lô",()=>html([M("a","lan@x.vn",0,{job:{id:"L1",code:"FDI-0417"}}),M("b","hoa@x.vn",1,{job:{id:"L1",code:"FDI-0417"}})]).querySelectorAll(".tl").length===2);
+  t("Chat chung: tin hai ngày → hai nhãn ngày, nhãn sau là hôm nay",()=>{const d=html([M("a","lan@x.vn",-1440),M("b","lan@x.vn",0)]),n=[...d.querySelectorAll(".tday")].map(x=>x.textContent);return n.length===2&&/^Hôm qua/.test(n[0])&&/^Hôm nay/.test(n[1])});
+  t("Chat chung: chữ trong tin không chạy thành mã",()=>!html([M("a","lan@x.vn",0,{text:"<img src=x onerror=1>",job:{id:"zz",code:"<b>x</b>",label:"<i>y</i>"}})]).querySelector("img,.tl i,.tl b b"));
+  S.all=oldAll;S.team=oldTeam;
+
   const n=R.filter(Boolean).length,s=document.getElementById("sum");
   s.textContent=n===R.length?`Đạt ${n}/${R.length}`:`HỎNG ${R.length-n}/${R.length}`;s.className="sum "+(n===R.length?"ok":"bad");
   document.title=s.textContent;window.RESULT={pass:n,total:R.length};

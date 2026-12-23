@@ -129,21 +129,21 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-ct],[data-
    Tab vào danh sách tin là đứng ở tin cuối; ↑ ↓ Home End đổi tin; Tab tiếp vào các nút của tin đó (Thích, Trả lời, Nhắc tôi, Ghim…); Esc về lại tin.
    Mỗi danh sách chỉ một tin nhận Tab nên không phải bấm Tab qua hàng trăm tin. Điện thoại không gắn để chạm vào tin không làm tắt bàn phím ảo. */
 const MSG_KB=!matchMedia("(pointer:coarse)").matches;
-function msgKb(L){if(!L||!MSG_KB)return;const M=[...L.querySelectorAll(":scope>.m[data-mid]")];if(!M.length)return;
+function msgKb(L){if(!L||!MSG_KB)return;const M=[...L.querySelectorAll(".m[data-mid]")];if(!M.length)return;
   const on=M.find(x=>x.dataset.mid&&x.dataset.mid===L._mid)||M[M.length-1];
   M.forEach(x=>{x.tabIndex=x===on?0:-1;x.setAttribute("role","article");x.setAttribute("aria-label","Tin nhắn. Mũi tên lên xuống để đổi tin, Tab để tới các nút.")})}
 /* bấm chuột vào tin thì như cũ: không giữ tiêu điểm (phiếu vẫn nhận cập nhật từ máy khác), bôi chữ để chép bình thường */
-document.addEventListener("pointerdown",e=>{const m=MSG_KB&&e.target.closest&&e.target.closest(".chat>.m[tabindex]");if(!m)return;const v=m.tabIndex;m.removeAttribute("tabindex");
-  const tra=()=>{removeEventListener("pointerup",tra,true);removeEventListener("pointercancel",tra,true);setTimeout(()=>{if(!m.hasAttribute("tabindex"))m.tabIndex=v},0)};
+document.addEventListener("pointerdown",e=>{const m=MSG_KB&&e.target.closest&&e.target.closest(".chat .m[tabindex]");if(!m)return;const v=m.tabIndex;m.removeAttribute("tabindex");
+  const tra=()=>{removeEventListener("pointerup",tra,true);removeEventListener("pointercancel",tra,true);setTimeout(()=>{if(!m.hasAttribute("tabindex"))m.tabIndex=m.closest(".chat")?._mid===m.dataset.mid?0:v},0)}; /* bấm nút trong tin thì tin đó thành tin nhận Tab */
   addEventListener("pointerup",tra,true);addEventListener("pointercancel",tra,true)},true);
 /* vẽ lại danh sách mà không mất chỗ đang đứng */
 function msgKeep(L,paint){const a=document.activeElement,m=L&&L.contains(a)?a.closest(".m[data-mid]"):null,id=m&&m.dataset.mid,act=a&&a.dataset?a.dataset.mact:"";
   paint();msgKb(L);if(!id)return;const x=L.querySelector(`[data-mid="${CSS.escape(id)}"]`);msgFocus(x,act)}
-document.addEventListener("focusin",e=>{const m=e.target.closest&&e.target.closest(".chat>.m[data-mid]");if(!m||!MSG_KB)return;
-  const L=m.parentElement;
-  if(L._mid!==m.dataset.mid){L._mid=m.dataset.mid;L.querySelectorAll(":scope>.m[tabindex]").forEach(x=>x.tabIndex=x===m?0:-1)}});
-document.addEventListener("keydown",e=>{const m=e.target.closest&&e.target.closest(".chat>.m[data-mid]");if(!m||!MSG_KB||e.ctrlKey||e.altKey||e.metaKey)return;
+document.addEventListener("focusin",e=>{const m=e.target.closest&&e.target.closest(".chat .m[data-mid]");if(!m||!MSG_KB)return;
+  const L=m.closest(".chat"); /* Chat chung gom tin theo ngày nên tin không nằm ngay dưới .chat */
+  if(L._mid!==m.dataset.mid){L._mid=m.dataset.mid;L.querySelectorAll(".m[tabindex]").forEach(x=>x.tabIndex=x===m?0:-1)}});
+document.addEventListener("keydown",e=>{const m=e.target.closest&&e.target.closest(".chat .m[data-mid]");if(!m||!MSG_KB||e.ctrlKey||e.altKey||e.metaKey)return;
   if(e.key==="Escape"&&e.target!==m){e.preventDefault();e.stopPropagation();m.focus({preventScroll:true});return}
   if(e.target!==m||!["ArrowUp","ArrowDown","Home","End"].includes(e.key))return;
-  const M=[...m.parentElement.querySelectorAll(":scope>.m[data-mid]")],i=M.indexOf(m),n=e.key==="Home"?0:e.key==="End"?M.length-1:i+(e.key==="ArrowUp"?-1:1);
+  const M=[...m.closest(".chat").querySelectorAll(".m[data-mid]")],i=M.indexOf(m),n=e.key==="Home"?0:e.key==="End"?M.length-1:i+(e.key==="ArrowUp"?-1:1);
   e.preventDefault();if(M[n]){M[n].focus({preventScroll:true});M[n].scrollIntoView({block:"nearest"})}},true);

@@ -97,7 +97,7 @@ function teamWatch(){
     teamSub=db.collection("teamchat").orderBy("at","desc").limit(teamN).onSnapshot(snap=>{
       const list=snap.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(a.at||0)-(b.at||0));
       const fresh=list.filter(m=>(m.at||0)>teamPopFrom&&m.by!==me()&&!m.job);
-      S.team=list;teamPopFrom=Math.max(teamPopFrom,...list.map(m=>m.at||0));
+      S.team=list;S.teamOk=true;teamPopFrom=Math.max(teamPopFrom,...list.map(m=>m.at||0));
       if(fresh.length&&!(S.view==="team"&&!document.hidden)&&!mineOn())teamPop(fresh[fresh.length-1],fresh.length);
       teamPaint();
     },e=>{S.teamErr=e?.message||e?.code||"lỗi";teamPaint()});
@@ -118,27 +118,31 @@ function teamBadge(){try{nbellPaint()}catch(e){}const b=$("#teamBadge"),t=docume
 const tmTime=at=>{const d=new Date(at||0),t=new Date();const hm=d.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"});return d.toDateString()===t.toDateString()?hm:hm+" "+d.toLocaleDateString("vi-VN",{day:"2-digit",month:"2-digit"})};
 function teamMsgs(){
   if(S.teamErr&&!S.team.length)return `<div class="none">Chưa đọc được Chat chung: ${esc(S.teamErr)}</div>`;
-  if(!S.team.length)return `<div class="none">Chưa có tin nào. Nhắn cho cả nhóm ở ô bên dưới, bấm nút Job hoặc gõ # để gắn job.</div>`;
-  let day="",nw=false;const sm=seenMap("team",S.team),T=S.team;
-  return (S.team.length>=teamN?`<button class="ghost sm tmore" data-tm="more">Tải thêm tin cũ</button>`:"")+S.team.map((m,i)=>{
-    const d=new Date(m.at||0).toLocaleDateString("vi-VN",{weekday:"long",day:"2-digit",month:"2-digit"});const sep=d!==day?`<div class="tday">${esc(d)}</div>`:"";day=d;
-    const j=m.job&&S.all.find(x=>x.id===m.job.id);
-    const chip=m.job?`<button class="jchip" data-tmjob="${esc(m.job.id)}" title="Mở job">${svi("folder")}<span>${esc(m.job.code||"")}${m.job.label?" · "+esc(m.job.label):""}${m.from==="job"?" · trong job":""}</span></button>`:"";
-    const nl=!nw&&S.teamNewFrom!=null&&m.by!==me()&&(m.at||0)>S.teamNewFrom?(nw=true,`<div class="tnew" id="tmNew"><span>Tin mới</span></div>`):"";
-    return sep+nl+`<div class="m${m.by===me()?" me":""}${mnMine(m)?" tagme":""}${msgRun(T,i)||sep?"":" cont"}" data-mid="${esc(m.id||"")}">${msgReply(m)}${msgHead(m,tmTime(m.at),msgRun(T,i)||!!sep)}${chip}${msgImgs(m)}${mnText(m)}${msgActs(m)}</div>`+seenRow(sm,m,i===S.team.length-1)}).join("");
+  if(!S.team.length)return db&&teamSub&&!S.teamOk?`<div class="none"><span class="spin"></span>Đang tải tin…</div>`:`<div class="none">${svi("chat")}<b>Chưa có tin nào</b><span>Nhắn cho cả nhóm ở ô bên dưới. Gõ # để gắn lô, gõ @ để nhắc tên.</span></div>`;
+  let day="",nw=false,h="";const sm=seenMap("team",S.team),T=S.team;
+  T.forEach((m,i)=>{
+    const d=new Date(m.at||0).toDateString(),sep=d!==day;
+    if(sep){h+=(day?"</section>":"")+`<section class="tg${d===new Date().toDateString()?" now":""}"><div class="tday"><span>${esc(tmDay(m.at))}</span></div>`;day=d}
+    const nl=!nw&&S.teamNewFrom!=null&&m.by!==me()&&(m.at||0)>S.teamNewFrom;
+    if(nl){nw=true;h+=`<div class="tnew" id="tmNew"><span>Tin mới</span></div>`}
+    h+=tmMsg(T,i,sep||nl)+seenRow(sm,m,i===T.length-1)});
+  return (T.length>=teamN?`<button class="ghost sm tm-old" data-tm="more">Tải thêm tin cũ</button>`:"")+h+"</section>";
 }
 function renderTeam(el){
   if(el.dataset.v!=="team"||!$("#tmList")){
     el.dataset.v="team";S.teamNewFrom=teamBase();S.teamNewShown=false;
-    el.innerHTML=`<div class="teamchat"><div class="tm-h"><b>${svi("chat")}Chat chung</b><span class="muted tm-note">Cả nhóm trao đổi. Tin nhắn trong job ở Sổ chung cũng hiện ở đây, bấm mã job để mở job.</span></div>
+    el.innerHTML=`<div class="teamchat"><h2 class="tm-vh">Chat chung</h2><div class="tm-main">
       <div class="chat tm-list" id="tmList"></div>
+      <button type="button" id="tmDown" hidden>${svi("down")}<em hidden></em></button>
       <div class="tm-in"><div id="tmJob"></div><div id="tmImgs" class="tm-imgs"></div><div id="tmSug" class="tm-sug" hidden></div>
-        <div class="chatin"><button class="ghost" id="tmPick" title="Gắn job vào tin nhắn (hoặc gõ #)">${svi("folder")}<span>Job</span></button><button class="ghost" id="tmImg" title="Gửi ảnh: chụp hoặc chọn ảnh (dán ảnh vào ô nhập cũng được)">${svi("cam")}<span>Ảnh</span></button><textarea id="tmTxt" rows="2" placeholder="Nhắn cả nhóm…">${esc(S.teamDraft)}</textarea><button class="primary" id="tmSend">${ic("send")}Gửi</button></div></div></div>`;
+        <div class="chatin"><button type="button" class="tm-b" id="tmPick" title="Gắn lô vào tin (hoặc gõ #)" aria-label="Gắn lô vào tin">${svi("folder")}</button><button type="button" class="tm-b" id="tmImg" title="Gửi ảnh: chụp hoặc chọn ảnh (dán ảnh vào ô nhập cũng được)" aria-label="Gửi ảnh">${svi("cam")}</button><textarea id="tmTxt" rows="1" aria-label="Nhắn cả nhóm" placeholder="${matchMedia("(min-width:1024px)").matches?"Nhắn cả nhóm, gõ # để gắn lô, @ để nhắc tên":"Nhắn cả nhóm…"}">${esc(S.teamDraft)}</textarea><button type="button" id="tmSend" title="Gửi (phím Enter)" aria-label="Gửi">${svi("up")}</button></div></div></div>
+      <aside class="tm-side" aria-label="Lô đang bàn"><h3>Lô đang bàn</h3><div id="tmLots"></div></aside></div>`;
+    tmWire();
   }
   teamPaint(true);
 }
 function teamFit(){const b=document.querySelector(".teamchat");if(!b||S.view!=="team")return;
-  const top=b.getBoundingClientRect().top+window.scrollY,vh=window.visualViewport?window.visualViewport.height:window.innerHeight;
+  const mn=document.querySelector("#main"),top=b.getBoundingClientRect().top+(mn&&getComputedStyle(mn).position==="sticky"?0:window.scrollY),vh=window.visualViewport?window.visualViewport.height:window.innerHeight;
   const gb=document.querySelector("#sjg-bar"),tb=gb&&gb.offsetHeight?gb:document.querySelector(".bar .tabs"),tr=tb&&getComputedStyle(tb).position==="fixed"?tb.getBoundingClientRect():null,bot=tr&&tr.top>vh/2?Math.max(0,vh-tr.top):0; // điện thoại: chừa chỗ thanh tab đáy, thanh tab kính #sjg-bar nếu có (màn rộng thanh tab ở bên trái thì không)
   b.style.height=Math.max(320,Math.round(vh-top-10-bot))+"px";
   // đầu trang / thanh tab kính / dải thông báo đổi cỡ sau khi đo (đầu trang kính dựng chậm, thanh tab hiện lại khi đóng phiếu lô) thì đo lại
@@ -149,11 +153,13 @@ function teamPaint(force){
   if(S.view!=="team")return;
   const L=$("#tmList");if(!L)return;
   const atBottom=force||L.scrollHeight-L.scrollTop-L.clientHeight<80;
+  const y0=L.getBoundingClientRect().top,an=atBottom?null:[...L.querySelectorAll(".m[data-mid]")].find(x=>x.getBoundingClientRect().bottom>y0+40),an0=an?[an.dataset.mid,an.getBoundingClientRect().top]:null; /* đang đọc giữa chừng: vẽ lại hay tải thêm tin cũ vẫn đứng đúng tin đó */
   msgKeep(L,()=>{L.innerHTML=teamMsgs()});
-  const jb=$("#tmJob");if(jb){const j=S.teamJob&&S.all.find(x=>x.id===S.teamJob);jb.innerHTML=j?`<span class="jchip on">${svi("folder")}<span>${esc(j.code)} · ${esc(jobLabel(j))}</span><button data-tm="unjob" aria-label="Bỏ gắn job">✕</button></span><span class="muted"> Tin này sẽ lưu cả vào Trao đổi của job.</span>`:""}
-  tmImgsPaint();
+  if(an0){const x=L.querySelector(`.m[data-mid="${CSS.escape(an0[0])}"]`);if(x)L.scrollTop+=x.getBoundingClientRect().top-an0[1]}
+  const jb=$("#tmJob");if(jb){const j=S.teamJob&&S.all.find(x=>x.id===S.teamJob);const l=j&&tmLot(j);jb.hidden=!j;jb.innerHTML=j?`${tmDot(l)}<span class="tl-n"><b>${esc(l.code)}</b>${l.name?" · "+esc(l.name):""}</span><span class="tj-n">Lưu cả vào phiếu lô</span><button type="button" data-tm="unjob" aria-label="Bỏ gắn lô" title="Bỏ gắn lô">${svi("x")}</button>`:""}
+  tmImgsPaint();tmSide();
   const nw=force&&!S.teamNewShown&&$("#tmNew"); /* mở Chat chung: cuộn tới vạch "Tin mới" (chỗ đọc dở), không nhảy xuống đáy */
-  if(nw){S.teamNewShown=true;L.scrollTop=Math.max(0,nw.offsetTop-L.offsetTop-60)}else if(atBottom)L.scrollTop=L.scrollHeight; /* cuộn sau khi ô nhập đổi cao (gắn job, Trả lời) */
+  if(nw){S.teamNewShown=true;L.scrollTop=Math.max(0,L.scrollTop+nw.getBoundingClientRect().top-L.getBoundingClientRect().top-56)}else if(atBottom)L.scrollTop=L.scrollHeight;tmDownPaint(); /* cuộn sau khi ô nhập đổi cao (gắn job, Trả lời) */
   if(!document.hidden&&S.team.length){const last=Math.max(...S.team.map(m=>m.at||0));seenPush("team",last);if(last>teamSeen){teamSeen=last;teamSeenSave();teamBadge()}}
 }
 /* ảnh chờ gửi: chọn / chụp / dán, nén ngay, xem trước có nút bỏ */
@@ -167,7 +173,7 @@ async function tmImgsAdd(fs){fs=fs.filter(f=>/^image\//.test(f.type));if(!fs.len
   try{for(const f of fs.slice(0,room)){try{const r=await assets.upload(f);const u=String(r.url||r.id),tot=S.teamImgs.reduce((x,y)=>x+y.length,0)+u.length;if(/^data:image\//.test(u)&&u.length<330000&&tot<880000)S.teamImgs.push(u);else toast(tot>=880000&&u.length<330000?"Ảnh trong một tin đã gần 1 MB: gửi tin này trước rồi gửi tiếp.":"Ảnh quá lớn, không nén được: "+(f.name||"ảnh"))}catch(e){toast("Không đọc được ảnh "+(f.name||""))}}}
   finally{S.teamImgBusy=false;tmImgsPaint();$("#tmTxt")?.focus()}}
 function tmImgsPaint(){const box=$("#tmImgs");if(!box)return;
-  box.innerHTML=S.teamImgs.map((u,i)=>`<span class="ti"><img src="${esc(u)}" alt="Ảnh ${i+1}"><button type="button" data-tm="unimg" data-i="${i}" aria-label="Bỏ ảnh ${i+1}">✕</button></span>`).join("")+(S.teamImgBusy?`<span class="ti busy"><span class="spin"></span></span>`:"");
+  box.innerHTML=S.teamImgs.map((u,i)=>`<span class="ti"><img src="${esc(u)}" alt="Ảnh ${i+1}"><button type="button" data-tm="unimg" data-i="${i}" aria-label="Bỏ ảnh ${i+1}">${svi("x")}</button></span>`).join("")+(S.teamImgBusy?`<span class="ti busy"><span class="spin"></span></span>`:"");
   box.hidden=!S.teamImgs.length&&!S.teamImgBusy;
   const L=$("#tmList");if(L&&L.scrollHeight-L.scrollTop-L.clientHeight<140)L.scrollTop=L.scrollHeight}
 function tmImgsToJob(j,imgs){let n=0;for(const u of imgs){if((j.images||[]).length>=12||jobBytes(j)+u.length+200>JOB_MAX)break;(j.images=j.images||[]).push(u);n++}
@@ -177,7 +183,7 @@ function teamSug(q){
   if(q===null){box.hidden=true;return}
   const k=q.toLowerCase();const list=teamPickable().filter(j=>!k||[j.code,j.company,j.title,j.fwd,j.tkNo,j.bl].join(" ").toLowerCase().includes(k)).slice(0,8);
   box.hidden=false;
-  box.innerHTML=`<input id="tmSugQ" placeholder="Tìm job: mã, công ty, số TK, B/L…" value="${esc(q)}">`+(list.map(j=>`<button data-tmpick="${esc(j.id)}"><b class="mono">${esc(j.code)}</b> ${esc(jobLabel(j))} <span class="muted">${esc(j.status)}</span></button>`).join("")||`<div class="muted" style="padding:6px">Không có job nào khớp (chỉ gắn được job ở Sổ chung đang mở).</div>`);
+  box.innerHTML=`<input id="tmSugQ" placeholder="Tìm lô: mã, khách, số tờ khai, B/L…" aria-label="Tìm lô để gắn" value="${esc(q)}">`+(list.map(j=>{const l=tmLot(j);return `<button type="button" data-tmpick="${esc(j.id)}">${tmDot(l)}<b>${esc(l.code)}</b><span class="nm">${esc(l.name)}</span><span class="muted">${esc(l.st)}</span></button>`}).join("")||`<div class="muted" style="padding:6px">Không có lô nào khớp (chỉ gắn được lô đang làm ở Sổ chung).</div>`);
 }
 async function teamSend(){
   const t=$("#tmTxt");const text=(t?.value||"").trim(),imgs=S.teamImgs.slice();if(!text&&!imgs.length)return;
@@ -188,8 +194,8 @@ async function teamSend(){
   S.teamNewFrom=null;
   const msg=Object.assign({text,by:me(),byName:window.SOJOB_USER||me(),at:Date.now()},imgs.length?{imgs}:{},mnTags("tmTxt",text),replyTake("team"));mnClose();
   const doc=j?Object.assign({job:{id:j.id,code:j.code,label:jobLabel(j)}},msg):msg;
-  t.value="";S.teamDraft="";S.teamJob=null;S.teamImgs=[];teamSug(null);tmImgsPaint();
-  try{await db.collection("teamchat").add(doc)}catch(e){toast("Chưa gửi được: "+(e?.message||e?.code));t.value=text;S.teamImgs=imgs;tmImgsPaint();return}
+  t.value="";tmGrow();S.teamDraft="";S.teamJob=null;S.teamImgs=[];teamSug(null);tmImgsPaint();
+  try{await db.collection("teamchat").add(doc)}catch(e){toast("Chưa gửi được: "+(e?.message||e?.code));t.value=text;tmGrow();S.teamImgs=imgs;tmImgsPaint();return}
   if(j){
     try{await db.collection("jobs/"+j.id+"/chat").add(Object.assign({fromTeam:true},msg));
       if(imgs.length)tmImgsToJob(j,imgs); /* tin gắn job: ảnh lưu luôn vào "Nguồn gốc & tài liệu" của job */
@@ -208,7 +214,7 @@ function teamMirror(j,msg){ // tin nhắn trong job ở Sổ chung → hiện �
 document.addEventListener("click",async e=>{
   if(S.view!=="team")return;
   const c=e.target.closest("[data-tmjob]");if(c){e.preventDefault();openJobAny(c.dataset.tmjob);return}
-  const p=e.target.closest("[data-tmpick]");if(p){e.preventDefault();S.teamJob=p.dataset.tmpick;const t=$("#tmTxt");if(t){t.value=t.value.replace(/#\S*$/,"").trimEnd();S.teamDraft=t.value;t.focus()}teamSug(null);teamPaint();return}
+  const p=e.target.closest("[data-tmpick]");if(p){e.preventDefault();S.teamJob=p.dataset.tmpick;const t=$("#tmTxt");if(t){t.value=t.value.replace(/#\S*$/,"").trimEnd();S.teamDraft=t.value;tmGrow();t.focus()}teamSug(null);teamPaint();return}
   const b=e.target.closest("#tmSend,#tmPick,#tmImg,[data-tm]");if(!b)return;e.preventDefault();
   if(b.id==="tmSend")return teamSend();
   if(b.id==="tmImg"){tmImgIn.click();return}

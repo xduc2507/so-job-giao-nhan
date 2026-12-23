@@ -72,6 +72,7 @@ Chuông trên thanh trên mở **bảng Thông báo**, gồm Cần xử lý ngay
 | `99x-excel-onedrive.css` | Hộp "Lấy từ Excel OneDrive" (xem trước các dòng sẽ ghi), nút Excel trên dải Hôm nay của Việc riêng, mục link trong Cài đặt (18/12) |
 | `99y-chung-tu-ghim.css` | (21/12) Khung Chứng từ còn thiếu, dải ghim vàng nhạt đầu phiếu, dòng cam "Thiếu C/O, D/O" trên thẻ, nút trong tin được xuống dòng |
 | `99z-kinh-ra-soat.css` | Liquid Glass, rà theo skill impeccable (19/12): ẩn thanh tab kính khi mở hộp thoại trên điện thoại, số tin chưa đọc trên thẻ màu xanh, cột trống chỉ số bước + tên ngắn, viên "1 trễ" ở đầu cột. Phần lớn chỉ tác dụng khi html có lớp `sjg`; riêng khối "Rà soát 19/12" dùng tiền tố `G` (mọi giao diện) cho nút Dịch vụ một hàng và khung Trao đổi trống |
+| `99zb-chat-chung.css` | (23/12) Tab Chat chung kiểu mới. File này được sinh ra từ `tools/chat-chung-goc.css`, **không sửa tay** |
 
 **JS (`src/js/*.js`):** chia theo chức năng.
 
@@ -97,12 +98,14 @@ Chuông trên thanh trên mở **bảng Thông báo**, gồm Cần xử lý ngay
 | `74t-tom-tat-lo.js` | (18/12) `sumBox(j)`: khung Tóm tắt lô ngay dưới thanh bước trong phiếu (khách, hạn gần nhất, tờ khai + luồng, B/L, cont / xe tải, xe, lấy hàng, tiền + debit). Chỉ hiện với lô đang làm, không hiện với việc vặt và lô đã xong; dùng chung nút chép `[data-copyv]` và nút mở ô thiếu `[data-lotneed]` của phần Lô hàng |
 | `74c-cai-app.js` | (18/12) Cài đặt → **App trên máy này**: giữ sự kiện `beforeinstallprompt` (không chặn gợi ý cài của trình duyệt), nút "Cài app vào máy tính / điện thoại"; báo "Đang mở bằng app đã cài" khi chạy dạng app; iPhone chưa thêm vào màn hình chính thì hướng dẫn. Mục do `static-shim.js` vẽ qua `window.sojobAppOn` / `window.sojobApp` |
 | `74g-chung-tu-ghim.js` | (21/12) `ctBox` chứng từ còn thiếu (`j.ctMiss`, `j.ctAsk`, tin xin bổ sung không ghi mã R), `msgActsJob` thêm Nhắc tôi / Ghim vào tin Trao đổi của lô, `pinBox` dải ghim (`j.pins`, tối đa 3) |
+| `74h-chat-chung.js` | (23/12) Phần hiện của Chat chung: `tmMsg` một tin, `tmLot` dòng lô (lô Việc riêng chỉ dùng chữ đã lưu trong tin), `tmSide` cột Lô đang bàn, `tmGrow` ô nhập tự cao, `tmDownPaint` nút xuống cuối, `tmWire` gắn sự kiện |
 | `75-boot.js` | Khởi chạy |
 
 **Các file khác:**
 - `static-shim.js`: nối Firebase, đăng nhập, vai trò (owner / staff), màn **Cài đặt** (gồm mục Giao diện và mục Kính), nút Đăng xuất `#sj-user`.
 - `glass/`: bộ kính Liquid Glass (React 19 + Tailwind v4, dựng bằng Vite). Xem mục 5.
 - `tools/kinh-sau-goc.css` và `tools/kinh-sau-sinh.sh`: file gốc của lớp "Kính sâu" và lệnh sinh ra `99u-kinh-sau.css`. Xem mục 5.
+- `tools/chat-chung-goc.css` và `tools/chat-chung-sinh.py`: file gốc của Chat chung (`T` = `.teamchat`, `B` = `body.view-team`). Sửa xong chạy `python tools/chat-chung-sinh.py` rồi mới dựng.
 - `tools/thong-bao-chat.gs`: máy chủ Apps Script.
 - `tests/logic.html`: 40 test logic. `tests/mau-lo.js`: dữ liệu mẫu (lô giả).
 
@@ -163,7 +166,7 @@ rm -f docs/_full.html
    Các câu cũ kiểu "làm xong tự đẩy lên, không cần hỏi" **không còn hiệu lực**.
 4. **Tính năng lớn:** mô tả kế hoạch trước, chờ đồng ý rồi mới làm.
 5. **Quy trình đẩy:**
-   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-22a"`. Bản kế tiếp trong ngày 23/12 là `2026-12-23a`; sang ngày mới thì đổi ngày và bắt đầu lại từ `a`.
+   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-23a"`. Bản kế tiếp trong ngày 23/12 là `2026-12-23b`; sang ngày mới thì đổi ngày và bắt đầu lại từ `a`.
    2. Chạy `python tools/build.py` bản đầy đủ, rồi `rm -f docs/_full.html`.
    3. `git add` **từng file cụ thể**. Không dùng `git add -A`.
    4. Commit message bằng tiếng Việt, mô tả điều người dùng thấy được.
@@ -362,12 +365,18 @@ App chỉ có **một giao diện: Liquid Glass**. Ngày 19/12/2026 chủ sổ b
     - Chỉ xem: `ctBox` chỉ hiện chứng từ đang thiếu; `remAdd` chặn theo `canEdit()`; `viewLock` chừa nút trong `.pin-m`.
     - Bàn phím: `kbBack` trả tiêu điểm sau khi phiếu vẽ lại, chỉ khi đang dùng bàn phím; `msgKb`/`msgKeep` cho danh sách tin (máy có chuột). Đừng cho tin giữ tiêu điểm khi bấm chuột: vừa mất bôi chữ, vừa làm `renderDetail` hoãn cập nhật từ máy khác.
     - `.det-bar` z 21 phải luôn cao hơn `.dnav` z 20. Hàng nút hộp thoại `.mrow` có `overflow-y:clip` vì khung vẽ nút kính rộng hơn nút, gây thanh cuộn thừa. Đầu cột PC cao 69px, từ 10 lô trở lên và có lô trễ ở bước 3 thì vẫn 3 dòng.
+  - 23a (chủ sổ: "thiết kế tab Chat chung lại cho hiện đại đi", duyệt ảnh rồi mới đẩy):
+    - Bong bóng không viền, tên và giờ nằm ngoài, tin gắn lô có dòng mã · tên ngắn · bước; ô nhập một thanh; cột **Lô đang bàn** khi khung chat rộng từ 1080px; nút xuống cuối có đếm tin mới. Điện thoại và iPad dọc trải hết bề ngang.
+    - Nút "Tải thêm tin cũ" trước đây bị ẩn vì trùng lớp `.tmore` với nút Thêm của thanh tab, nay là `.tm-old`. `teamPaint` giữ đúng tin đang đọc khi vẽ lại (`an0`).
+    - `<html data-tmh>` là chiều cao ô nhập, `glass/src/app/Toasts.tsx` đọc để thông báo trên điện thoại nằm phía trên ô nhập.
+    - Mở phiếu lô cạnh chat (từ 1181px): `#main` là `sticky`, `teamFit` đo theo việc này.
 
 ### Chưa kiểm chứng
 
 - Nối Excel (18e) mới thử bằng bản chép file thật (603 dòng, 144 dòng FDI) trên máy, **chưa bấm ghi vào sổ thật**. Lần đầu chủ sổ tự dán link trong Cài đặt.
 - Các bản 17u–17x mới thử bằng dữ liệu mẫu, **chưa xem trên máy thật**. Cụ thể: số trên icon app iPhone, Kính Đục tự bật.
 - **Lỗi iPhone cũ:** tab Quy trình đôi khi trắng. Chưa tái hiện được. Đang chờ sổ ghi lỗi bắt được (Cài đặt → Lỗi trên máy mọi người).
+- **Việc vặt trên Safari:** trên WebKit của máy thử (Playwright, Windows), chạm tab Quy trình hoặc Email rồi chạm Việc vặt thì trang sập, có từ 22a trở về trước. Tắt `document.startViewTransition` thì hết, nên nghi hiệu ứng chuyển cảnh trong `iosGo` (`10-price-memory.js`). Chưa biết iPhone thật có bị không, chưa sửa. Có thể liên quan tới lỗi trắng tab Quy trình ở dòng trên.
 - Máy chủ có thể chưa chạy code ngày 16/12 (xem mục 6).
 
 ### Việc đang mở

@@ -4442,6 +4442,237 @@ html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):n
 html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) .kb>.col:not(.cempty) .col-h .sub:not(:empty){margin-left:0!important}
 html.sjg:not(#_z1):not(#_z2) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2):not(#_z3) .kb>.col:not(.cempty) .col-h .sub .bad{height:22px!important;line-height:22px!important;padding:0 7px!important}
 }
+/* ===== Chat chung kiểu mới (23/12/2026) =====
+   SỬA Ở tools/chat-chung-goc.css rồi chạy: python tools/chat-chung-sinh.py (T = .teamchat kèm 14 id giả để thắng mọi lớp giao diện cũ).
+   Bong bóng không viền: người khác nền trắng, mình nền xanh biển (Thuỷ sinh Mộc, cùng xanh với nút chính), nhắc tên nền vàng nhạt. */
+
+/* --- khung: danh sách tin + ô nhập nổi; đủ rộng thì thêm cột Lô đang bàn --- */
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n){container:chat/inline-size;position:relative;display:block!important;max-width:none!important;margin-inline:0!important;padding:0!important;background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tm-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;white-space:nowrap}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tm-main{position:relative;height:100%;min-width:0}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tm-side{display:none}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tm-list{position:absolute;inset:0;display:block;max-height:none;min-height:0;margin:0;padding:0 20px calc(var(--tmh,56px) + 28px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable both-edges;-webkit-mask-image:var(--tmk);mask-image:var(--tmk);--tmk:linear-gradient(#000 calc(100% - var(--tmh,56px) - 6px),transparent calc(100% - 24px))}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tg{display:flex;flex-direction:column;max-width:860px;margin-inline:auto}
+
+/* --- ngày: nhãn ngày cũ nằm lại ở mép trên khi cuộn nên giờ của từng tin không cần ghi ngày; không thấy nhãn nào ở mép trên là hôm nay --- */
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tday{position:sticky;top:8px;z-index:3;align-self:center;margin:16px 0 10px;padding:0;background:none;pointer-events:none}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tday span{display:block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);box-shadow:0 0 0 .5px rgba(20,60,45,.12),0 2px 8px rgba(20,60,45,.08);color:#45554D;font-size:12px;font-weight:600;line-height:16px}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tg.now .tday{position:static}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tnew{margin:12px 0 4px;gap:12px;color:#B3140F;font-size:12px;font-weight:700}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tnew::before,.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tnew::after{height:1px;opacity:.3}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tm-old{display:block;margin:14px auto 0}
+
+/* --- một tin --- */
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:8px;align-self:stretch;max-width:none!important;margin:14px 0 0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#1C1C1E;font-size:15px;line-height:1.45;white-space:normal;outline:none!important}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m.cont{margin-top:3px!important}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m.cont:has(.tl){margin-top:9px!important}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m:is(.tnew + .m){margin-top:8px!important}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m>.av{grid-column:1;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:hsl(var(--h,210) 48% 42%);color:#fff;font-style:normal;font-size:13.5px;font-weight:700;align-self:start;margin-top:1px}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m.bot>.av{background:#4A5A53}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m>.av .svi{width:17px;height:17px;margin:0}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m>.mb{grid-column:2;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m.me>.mb{align-items:flex-end}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .mn{display:flex;align-items:baseline;gap:7px;margin:0 0 3px 12px;font-size:12.5px;line-height:1.3;color:#4F5E57}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m.me .mn{margin:0 12px 3px 0}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .mn b{font-weight:650;color:hsl(var(--h,210) 55% 30%)}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m.bot .mn b{color:#3E4D46}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .mn .tagme-l{color:#7A4D00;font-weight:650}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .mr{display:flex;align-items:flex-end;gap:7px;max-width:100%;min-width:0}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m.me .mr{flex-direction:row-reverse}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .mc{position:relative;min-width:0;max-width:min(560px,74cqi);display:flex;flex-direction:column;align-items:flex-start}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m.me .mc{align-items:flex-end}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .bb{max-width:100%;padding:8px 13px;border-radius:18px;background:#fff;box-shadow:0 0 0 .5px rgba(20,60,45,.07),0 1px 2px rgba(20,60,45,.07);white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m:not(.me):not(.end) .bb{border-bottom-left-radius:6px}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m:not(.me).cont .bb{border-top-left-radius:6px}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m.me:not(.end) .bb{border-bottom-right-radius:6px}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m.me.cont .bb{border-top-right-radius:6px}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m.me .bb{background:#0A66D6;color:#fff;box-shadow:none}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m.tagme .bb{background:#FFF1C2;box-shadow:0 0 0 .5px rgba(140,95,0,.22)}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .mt{flex:none;display:flex;flex-direction:column;align-items:flex-start;padding-bottom:3px;font-size:11.5px;line-height:1.25;color:#55635C;font-variant-numeric:tabular-nums;white-space:nowrap}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m.me .mt{align-items:flex-end}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .mr:has(.mlike) .mt{padding-bottom:20px}
+
+/* chữ trong bong bóng */
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m .bb .mtag{font-weight:650;color:#0A5FC7;background:none;padding:0}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m.tagme .bb .mtag{color:#7A4D00}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m .bb a.mlink{color:#0A5FC7;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2.5px}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m.me .bb :is(.mtag,a.mlink){color:#fff}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m.me .bb .mtag{text-decoration:underline;text-decoration-color:rgba(255,255,255,.55);text-underline-offset:3px}
+
+/* tin được trả lời: khung nhạt trong bong bóng, bấm để tới tin gốc */
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m .mreply{display:flex;flex-direction:column;align-items:flex-start;width:100%;min-height:0!important;margin:1px 0 6px!important;padding:6px 10px!important;border:0!important;border-radius:10px!important;background:rgba(20,60,45,.06)!important;box-shadow:none!important;color:#1C1C1E!important;font-weight:400;text-align:left;white-space:normal}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m .mreply b{display:flex;align-items:center;gap:4px;font-size:12.5px;font-weight:650;color:#0A5FC7}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m .mreply b .svi{width:13px;height:13px;margin:0;color:inherit!important;stroke:currentColor}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m .mreply span{font-size:13px;color:#4F5E57;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m.me .mreply{background:rgba(0,24,70,.24)!important}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m.me .mreply :is(b,span){color:#fff}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m .mreply:hover{background:rgba(20,60,45,.1)!important}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m.me .mreply:hover{background:rgba(0,24,70,.36)!important}
+
+/* ảnh: đứng riêng, không nằm trong khung */
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m .mimgs{display:grid;gap:4px;margin:0;max-width:340px}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m .mimgs.n1{max-width:260px}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m .mimgs+.bb{margin-top:4px;align-self:stretch}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m .mimg{border-radius:16px!important;box-shadow:0 0 0 .5px rgba(20,60,45,.14)!important}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m .mimg img{max-height:320px}
+
+/* lượt thích: gài vào mép dưới bong bóng */
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m .mlike{position:relative;z-index:1;align-self:flex-start;display:inline-flex;align-items:center;gap:4px;width:auto;min-height:24px!important;margin:-7px 0 0 10px!important;padding:0 9px 0 7px!important;border:0!important;border-radius:999px!important;background:#fff!important;box-shadow:0 0 0 .5px rgba(20,60,45,.16),0 1px 4px rgba(20,60,45,.14)!important;color:#3E4D46!important;font-size:12px!important;font-weight:600;line-height:1}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m.me .mlike{align-self:flex-end;margin:-7px 10px 0 0!important}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m .mlike.on{color:#0A5FC7!important;background:#fff!important}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m .mlike .svi{width:13px;height:13px;margin:0}
+
+/* --- dòng lô: chấm màu bước · mã · khách, rồi tên bước --- */
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tl{display:flex;align-items:center;gap:7px;max-width:100%;min-height:28px!important;margin:0 0 4px!important;padding:3px 8px 3px 11px!important;border:0!important;border-radius:999px!important;background:rgba(255,255,255,.62)!important;box-shadow:0 0 0 .5px rgba(20,60,45,.14)!important;color:#3E4D46!important;font-size:12.5px!important;font-weight:500!important;line-height:1.3;cursor:pointer;text-align:left}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tl:hover{background:#fff!important}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tl-n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tl-n b{font-weight:650;color:#1C2A23}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tl-s{flex:none;color:#55635C}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tl-s::before{content:"";display:inline-block;width:1px;height:11px;margin-right:7px;vertical-align:-1px;background:rgba(20,60,45,.22)}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tl .svi{flex:none;width:13px;height:13px;margin:0 0 0 -3px;color:#6B7A73}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kd{flex:none;width:9px;height:9px;border-radius:50%;background:#8E8E93}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kd0{background:#0066D6}.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kd1{background:#FF9500}.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kd2{background:#32ADE6}.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kd3{background:#AF52DE}.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kd4{background:#5856D6}.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kd5{background:#FF2D55}.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kd6{background:#FF6B22}.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kd7{background:#E6B800}.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kd8{background:#00C7BE}.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kd9{background:#A2845E}.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kd10{background:#8E8E93}.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kd11{background:#34C759}
+
+/* --- nút của tin (máy có chuột): dải nổi cạnh giờ, không đẩy bố cục --- */
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m .macts{display:flex;gap:1px;margin:0;padding:3px;border-radius:999px;background:rgba(255,255,255,.96);box-shadow:0 0 0 .5px rgba(20,60,45,.14),0 4px 14px rgba(20,60,45,.16);flex-wrap:nowrap;align-self:center;order:3;visibility:hidden;opacity:0;transition:opacity .12s ease-out}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m .macts button{display:grid;place-items:center;width:30px;height:30px;min-width:0!important;min-height:30px!important;padding:0!important;border:0!important;border-radius:50%!important;background:none!important;box-shadow:none!important;color:#45554D!important;font-size:12.5px!important}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m .macts button span{display:none}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m .macts button .svi{width:17px;height:17px;margin:0}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m .macts button:hover{background:rgba(20,60,45,.08)!important;color:#1C2A23!important}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m .macts button.liked{color:#0A5FC7!important}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m .macts button.danger{color:#B3261E!important}
+@media (hover:hover){.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m:is(:hover,:focus-within) .macts{visibility:visible;opacity:1}}
+
+/* --- đã xem --- */
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .seen{align-self:flex-end;display:flex;align-items:center;gap:3px;margin:5px 0 0;padding:0;font-size:11.5px;color:#55635C;max-width:100%}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .seen .av{width:17px;height:17px;border-radius:50%;background:hsl(var(--h,210) 48% 42%);font-size:9.5px;box-shadow:0 0 0 1.5px #F1F8F4}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .seen .av+.av{margin-left:-6px}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .seen .seen-l{color:#55635C!important;margin-left:4px}
+
+/* --- nút xuống cuối --- */
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) #tmDown{position:absolute;z-index:4;left:50%;bottom:calc(var(--tmh,56px) + 26px);margin:0 0 0 -20px;display:grid;place-items:center;width:40px;height:40px;min-height:40px!important;padding:0!important;border:0!important;border-radius:50%!important;background:rgba(255,255,255,.88)!important;-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);box-shadow:0 0 0 .5px rgba(20,60,45,.16),0 6px 18px rgba(20,60,45,.18)!important;color:#23332B!important;cursor:pointer}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) #tmDown[hidden]{display:none}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) #tmDown .svi{width:19px;height:19px;margin:0}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) #tmDown em{position:absolute;top:-6px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#D70015;color:#fff;font:700 11.5px/20px inherit;font-style:normal;text-align:center}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) #tmDown em[hidden]{display:none}
+
+/* --- ô nhập: một viên kính, ảnh / lô / tin đang trả lời nằm gọn bên trong --- */
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tm-in{position:absolute;z-index:5;left:32px;right:32px;bottom:14px;max-width:860px;margin-inline:auto;padding:5px;border-radius:25px;background:rgba(255,255,255,.93);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);box-shadow:inset 0 .5px 0 rgba(255,255,255,.95),0 0 0 .5px rgba(20,60,45,.16),0 8px 26px rgba(20,60,45,.14);transition:box-shadow .15s ease-out}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tm-in:focus-within{box-shadow:inset 0 .5px 0 rgba(255,255,255,.95),0 0 0 1.5px rgba(10,102,214,.55),0 8px 26px rgba(20,60,45,.16)}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .chatin{position:static!important;display:flex;align-items:flex-end;gap:2px;margin:0;padding:0!important;background:none!important;box-shadow:none!important;border:0!important}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .chatin textarea{flex:1;min-width:0;height:40px;min-height:40px!important;max-height:150px;margin:0;padding:9px 8px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;outline:none!important;resize:none;overflow:hidden;color:#1C1C1E;font-size:15px!important;line-height:22px!important}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .chatin textarea::placeholder{color:#5C6963;opacity:1}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tm-b{flex:none;display:grid!important;place-items:center;width:40px;height:40px;min-width:40px!important;min-height:40px!important;padding:0!important;border:0!important;border-radius:50%!important;background:none!important;box-shadow:none!important;color:#33443B!important}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tm-b:hover{background:rgba(20,60,45,.07)!important}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tm-b .svi{width:21px;height:21px;margin:0!important}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) #tmSend{flex:none;display:grid!important;place-items:center;width:40px;height:40px;min-width:40px!important;min-height:40px!important;margin:0;padding:0!important;border:0!important;border-radius:50%!important;background:#0A66D6!important;box-shadow:none!important;color:#fff!important;transition:background-color .15s ease-out,color .15s ease-out,transform .12s ease-out}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) #tmSend:hover{background:#0858BA!important}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) #tmSend:active{transform:scale(.94)}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) #tmSend .svi{width:20px;height:20px;margin:0;stroke-width:2.3}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tm-in:has(#tmTxt:placeholder-shown):not(:has(.ti)) #tmSend{background:rgba(20,60,45,.1)!important;color:#5C6963!important}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) #tmJob{display:flex;align-items:center;gap:7px;margin:2px 3px 5px;padding:5px 5px 5px 13px;border-radius:19px;background:rgba(20,60,45,.06);font-size:13px;color:#3E4D46;min-width:0}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) #tmJob[hidden]{display:none}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) #tmJob .tj-n{flex:1;min-width:0;color:#55635C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) :is(#tmJob,.rbar) button{flex:none;display:grid;place-items:center;width:28px;height:28px;min-width:0!important;min-height:28px!important;padding:0!important;border:0!important;border-radius:50%!important;background:none!important;box-shadow:none!important;color:#45554D!important;font-size:13px!important}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) :is(#tmJob,.rbar) button:hover{background:rgba(20,60,45,.1)!important}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) :is(#tmJob,.rbar) button .svi{width:16px;height:16px;margin:0}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .rbar{margin:2px 3px 5px;padding:6px 5px 6px 13px;border:0;border-radius:16px;background:rgba(20,60,45,.06)}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .rbar b{font-size:12.5px;font-weight:650;color:#0A5FC7}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .rbar>span>span{font-size:13px;color:#4F5E57}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tm-imgs{display:flex;gap:8px;margin:3px 5px 7px}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tm-imgs[hidden]{display:none}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tm-imgs .ti{border-radius:14px}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tm-imgs .ti button .svi{width:13px;height:13px;margin:0}
+
+/* bảng chọn lô (#) và chọn người (@) */
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) :is(.tm-sug,.mn-sug){position:absolute;left:0;right:0;bottom:calc(100% + 8px);z-index:60;max-height:min(330px,46vh);overflow:auto;padding:6px!important;border:0!important;border-radius:18px!important;background:#fff!important;box-shadow:0 0 0 .5px rgba(20,60,45,.16),0 14px 40px rgba(20,60,45,.2)!important}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tm-sug[hidden]{display:none}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tm-sug input{margin:0 0 4px;padding:0 13px!important;min-height:40px!important;border:0!important;border-radius:12px!important;background:rgba(20,60,45,.07)!important;box-shadow:none!important}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tm-sug button{display:flex;align-items:center;gap:8px;width:100%;min-height:40px!important;padding:6px 11px!important;border:0!important;border-radius:12px!important;background:none!important;box-shadow:none!important;color:#1C1C1E!important;font-size:14px!important;font-weight:400!important;text-align:left;justify-content:flex-start}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tm-sug button b{font-weight:650;white-space:nowrap}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tm-sug button .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tm-sug button .muted{flex:none;font-size:12.5px;color:#55635C}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tm-sug button:hover{background:rgba(20,60,45,.07)!important}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .mn-sug button{border-radius:12px!important;background:none!important;box-shadow:none!important}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .mn-sug button b{color:#1C1C1E}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .mn-sug button small{color:#55635C}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .mn-sug button:is(.on,:hover){background:rgba(10,102,214,.1)!important}
+
+/* chưa có tin */
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .none{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18vh 20px 0;color:#4F5E57;font-size:14px;text-align:center}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .none .svi{width:34px;height:34px;margin:0 0 6px;color:#6B7A73;stroke-width:1.5}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .none b{font-size:16px;color:#1C2A23}
+
+/* đang đứng bằng phím, vừa nhảy tới tin gốc */
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m:focus-visible .bb,.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m:focus-visible .mimgs{outline:2px solid #0A5FC7;outline-offset:2px}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m.flash{outline:none}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m.flash :is(.bb,.mimgs){animation:tm-flash 1.3s ease-out}
+@keyframes tm-flash{0%,45%{box-shadow:0 0 0 4px rgba(10,102,214,.4)}100%{box-shadow:0 0 0 4px rgba(10,102,214,0)}}
+@media (prefers-reduced-motion:reduce){.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m.flash :is(.bb,.mimgs){animation:none;box-shadow:0 0 0 4px rgba(10,102,214,.4)}.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) #tmSend:active{transform:none}}
+
+/* --- đủ rộng: cột Lô đang bàn --- */
+@container chat (min-width:1080px){
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n):not(.nolot) .tm-main{margin-right:320px}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n):not(.nolot) .tm-side{display:flex;flex-direction:column;position:absolute;top:0;right:0;bottom:0;width:320px;padding:0 12px 14px 20px;box-shadow:inset .5px 0 0 rgba(20,60,45,.14)}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tm-side h3{margin:0;padding:18px 10px 8px;font-size:13px;font-weight:650;color:#3E4D46}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) #tmLots{display:flex;flex-direction:column;gap:2px;min-height:0;overflow:auto;scrollbar-width:thin}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tlc{display:flex;flex-direction:column;align-items:stretch;gap:3px;width:100%;min-height:0!important;flex:none;padding:9px 10px!important;border:0!important;border-radius:14px!important;background:none!important;box-shadow:none!important;color:#1C1C1E!important;font-weight:400!important;text-align:left;cursor:pointer}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tlc:hover{background:rgba(255,255,255,.75)!important}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tlc .r1{display:flex;align-items:baseline;gap:8px}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tlc .r1 b{flex:1;min-width:0;font-size:14px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tlc time{flex:none;font-size:11.5px;color:#55635C;font-variant-numeric:tabular-nums}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tlc .r2{display:flex;align-items:center;flex-wrap:wrap;gap:2px 9px;font-size:12px;color:#45554D}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tlc .r2 .mono{font-size:12px;color:#45554D}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tlc .r2 .s{display:inline-flex;align-items:center;gap:5px}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tlc .r2 .late{color:#B3140F;font-weight:650}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tlc .r3{font-size:12.5px;color:#4F5E57;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+/* hẹp (cạnh phiếu lô đang mở, iPad, điện thoại): dải nút nổi trên mép bong bóng thay vì cạnh bên */
+@container chat (max-width:620px){
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .mc{max-width:78cqi}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m .macts{position:absolute;z-index:4;top:-20px;left:44px}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m.me .macts{left:auto;right:4px}
+}
+@media (hover:none){
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .mr{flex-wrap:wrap}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m .macts{display:none;position:static;order:9;flex-basis:100%;justify-content:flex-start;visibility:visible;opacity:1;padding:0;gap:6px;margin-top:6px;background:none;box-shadow:none}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m.me .macts{justify-content:flex-end}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m.act .macts{display:flex}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tm-main:has(.m.act) #tmDown{display:none}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m .macts button{display:inline-flex;align-items:center;gap:5px;width:auto;height:40px;min-height:40px!important;padding:0 12px!important;border-radius:999px!important;background:#fff!important;box-shadow:0 0 0 .5px rgba(20,60,45,.16)!important;font-size:13.5px!important;font-weight:600!important}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m .macts button span{display:inline}
+}
+
+/* --- điện thoại, iPad dọc: tràn hết bề ngang, tin nằm thẳng trên nền --- */
+@media (max-width:780px){
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n){width:auto!important;margin-inline:-16px!important}
+body.view-team:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n):not(.has-detail)::after{content:"";position:fixed;inset:0;z-index:-1;background:rgba(255,255,255,.52);pointer-events:none}
+body.view-team:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n):not(.has-detail) .app{padding-top:0!important}
+body.view-team:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n):not(.has-detail) #main{padding-top:0!important;gap:0!important}
+body.view-team:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n):not(.has-detail) #banner:not(:empty){margin:10px 0}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tm-list{padding:0 12px calc(var(--tmh,52px) + 20px);scrollbar-width:none;scrollbar-gutter:auto;--tmk:linear-gradient(#000 calc(100% - var(--tmh,52px) + 6px),transparent)}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .mc{max-width:min(560px,calc(100cqi - 108px))}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tm-list::-webkit-scrollbar{display:none}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m{grid-template-columns:30px minmax(0,1fr);column-gap:7px;font-size:16px;line-height:1.4}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .m>.av{width:30px;height:30px;font-size:13px}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .bb{padding:8px 12px}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tl{min-height:36px!important;padding:5px 9px 5px 12px!important;font-size:13px!important}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .tm-in{left:12px;right:12px;bottom:0;padding:4px}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .chatin textarea{min-height:44px!important;height:44px;padding:11px 6px!important;font-size:16px!important}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) :is(.tm-b,#tmSend){width:44px;height:44px;min-width:44px!important;min-height:44px!important}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) #tmSend{width:40px;height:40px;min-width:40px!important;min-height:40px!important;margin:2px}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) :is(#tmJob,.rbar) button{width:36px;height:36px;min-height:36px!important}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) :is(.tm-sug,.mn-sug) button{min-height:44px!important}
+.teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) #tmDown{margin-left:-22px;width:44px;height:44px;min-height:44px!important;bottom:calc(var(--tmh,52px) + 12px)}
+}
+
+/* --- trang ngoài: ở Chat chung không để cả trang cuộn thêm, điện thoại bỏ tấm kính trắng phía sau --- */
+body.view-team:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n):not(.has-detail) .app{padding-bottom:0!important}
+@media (max-width:780px){body.view-team:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) #content{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;border-radius:0!important}}
+/* mở phiếu lô bên cạnh: chat ngang hàng với phiếu và đứng yên khi cuộn phiếu (teamFit trong 50-job-tu-email-may.js đo theo việc này) */
+@media (min-width:1181px){body.view-team:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n).has-detail #main{position:sticky!important;top:82px;align-self:start;padding-top:0!important}}
+/* Kính Đục (Cài đặt → Kính, hoặc máy bật Giảm độ trong suốt): mọi tấm trắng đặc, không làm mờ */
+html.kinh-duc .teamchat:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) :is(.tm-in,#tmDown,.tday span,.tl){background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgf" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="b"/><feDisplacementMap in="SourceGraphic" in2="b" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -8806,7 +9037,7 @@ function teamWatch(){
     teamSub=db.collection("teamchat").orderBy("at","desc").limit(teamN).onSnapshot(snap=>{
       const list=snap.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(a.at||0)-(b.at||0));
       const fresh=list.filter(m=>(m.at||0)>teamPopFrom&&m.by!==me()&&!m.job);
-      S.team=list;teamPopFrom=Math.max(teamPopFrom,...list.map(m=>m.at||0));
+      S.team=list;S.teamOk=true;teamPopFrom=Math.max(teamPopFrom,...list.map(m=>m.at||0));
       if(fresh.length&&!(S.view==="team"&&!document.hidden)&&!mineOn())teamPop(fresh[fresh.length-1],fresh.length);
       teamPaint();
     },e=>{S.teamErr=e?.message||e?.code||"lỗi";teamPaint()});
@@ -8827,27 +9058,31 @@ function teamBadge(){try{nbellPaint()}catch(e){}const b=$("#teamBadge"),t=docume
 const tmTime=at=>{const d=new Date(at||0),t=new Date();const hm=d.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"});return d.toDateString()===t.toDateString()?hm:hm+" "+d.toLocaleDateString("vi-VN",{day:"2-digit",month:"2-digit"})};
 function teamMsgs(){
   if(S.teamErr&&!S.team.length)return `<div class="none">Chưa đọc được Chat chung: ${esc(S.teamErr)}</div>`;
-  if(!S.team.length)return `<div class="none">Chưa có tin nào. Nhắn cho cả nhóm ở ô bên dưới, bấm nút Job hoặc gõ # để gắn job.</div>`;
-  let day="",nw=false;const sm=seenMap("team",S.team),T=S.team;
-  return (S.team.length>=teamN?`<button class="ghost sm tmore" data-tm="more">Tải thêm tin cũ</button>`:"")+S.team.map((m,i)=>{
-    const d=new Date(m.at||0).toLocaleDateString("vi-VN",{weekday:"long",day:"2-digit",month:"2-digit"});const sep=d!==day?`<div class="tday">${esc(d)}</div>`:"";day=d;
-    const j=m.job&&S.all.find(x=>x.id===m.job.id);
-    const chip=m.job?`<button class="jchip" data-tmjob="${esc(m.job.id)}" title="Mở job">${svi("folder")}<span>${esc(m.job.code||"")}${m.job.label?" · "+esc(m.job.label):""}${m.from==="job"?" · trong job":""}</span></button>`:"";
-    const nl=!nw&&S.teamNewFrom!=null&&m.by!==me()&&(m.at||0)>S.teamNewFrom?(nw=true,`<div class="tnew" id="tmNew"><span>Tin mới</span></div>`):"";
-    return sep+nl+`<div class="m${m.by===me()?" me":""}${mnMine(m)?" tagme":""}${msgRun(T,i)||sep?"":" cont"}" data-mid="${esc(m.id||"")}">${msgReply(m)}${msgHead(m,tmTime(m.at),msgRun(T,i)||!!sep)}${chip}${msgImgs(m)}${mnText(m)}${msgActs(m)}</div>`+seenRow(sm,m,i===S.team.length-1)}).join("");
+  if(!S.team.length)return db&&teamSub&&!S.teamOk?`<div class="none"><span class="spin"></span>Đang tải tin…</div>`:`<div class="none">${svi("chat")}<b>Chưa có tin nào</b><span>Nhắn cho cả nhóm ở ô bên dưới. Gõ # để gắn lô, gõ @ để nhắc tên.</span></div>`;
+  let day="",nw=false,h="";const sm=seenMap("team",S.team),T=S.team;
+  T.forEach((m,i)=>{
+    const d=new Date(m.at||0).toDateString(),sep=d!==day;
+    if(sep){h+=(day?"</section>":"")+`<section class="tg${d===new Date().toDateString()?" now":""}"><div class="tday"><span>${esc(tmDay(m.at))}</span></div>`;day=d}
+    const nl=!nw&&S.teamNewFrom!=null&&m.by!==me()&&(m.at||0)>S.teamNewFrom;
+    if(nl){nw=true;h+=`<div class="tnew" id="tmNew"><span>Tin mới</span></div>`}
+    h+=tmMsg(T,i,sep||nl)+seenRow(sm,m,i===T.length-1)});
+  return (T.length>=teamN?`<button class="ghost sm tm-old" data-tm="more">Tải thêm tin cũ</button>`:"")+h+"</section>";
 }
 function renderTeam(el){
   if(el.dataset.v!=="team"||!$("#tmList")){
     el.dataset.v="team";S.teamNewFrom=teamBase();S.teamNewShown=false;
-    el.innerHTML=`<div class="teamchat"><div class="tm-h"><b>${svi("chat")}Chat chung</b><span class="muted tm-note">Cả nhóm trao đổi. Tin nhắn trong job ở Sổ chung cũng hiện ở đây, bấm mã job để mở job.</span></div>
+    el.innerHTML=`<div class="teamchat"><h2 class="tm-vh">Chat chung</h2><div class="tm-main">
       <div class="chat tm-list" id="tmList"></div>
+      <button type="button" id="tmDown" hidden>${svi("down")}<em hidden></em></button>
       <div class="tm-in"><div id="tmJob"></div><div id="tmImgs" class="tm-imgs"></div><div id="tmSug" class="tm-sug" hidden></div>
-        <div class="chatin"><button class="ghost" id="tmPick" title="Gắn job vào tin nhắn (hoặc gõ #)">${svi("folder")}<span>Job</span></button><button class="ghost" id="tmImg" title="Gửi ảnh: chụp hoặc chọn ảnh (dán ảnh vào ô nhập cũng được)">${svi("cam")}<span>Ảnh</span></button><textarea id="tmTxt" rows="2" placeholder="Nhắn cả nhóm…">${esc(S.teamDraft)}</textarea><button class="primary" id="tmSend">${ic("send")}Gửi</button></div></div></div>`;
+        <div class="chatin"><button type="button" class="tm-b" id="tmPick" title="Gắn lô vào tin (hoặc gõ #)" aria-label="Gắn lô vào tin">${svi("folder")}</button><button type="button" class="tm-b" id="tmImg" title="Gửi ảnh: chụp hoặc chọn ảnh (dán ảnh vào ô nhập cũng được)" aria-label="Gửi ảnh">${svi("cam")}</button><textarea id="tmTxt" rows="1" aria-label="Nhắn cả nhóm" placeholder="${matchMedia("(min-width:1024px)").matches?"Nhắn cả nhóm, gõ # để gắn lô, @ để nhắc tên":"Nhắn cả nhóm…"}">${esc(S.teamDraft)}</textarea><button type="button" id="tmSend" title="Gửi (phím Enter)" aria-label="Gửi">${svi("up")}</button></div></div></div>
+      <aside class="tm-side" aria-label="Lô đang bàn"><h3>Lô đang bàn</h3><div id="tmLots"></div></aside></div>`;
+    tmWire();
   }
   teamPaint(true);
 }
 function teamFit(){const b=document.querySelector(".teamchat");if(!b||S.view!=="team")return;
-  const top=b.getBoundingClientRect().top+window.scrollY,vh=window.visualViewport?window.visualViewport.height:window.innerHeight;
+  const mn=document.querySelector("#main"),top=b.getBoundingClientRect().top+(mn&&getComputedStyle(mn).position==="sticky"?0:window.scrollY),vh=window.visualViewport?window.visualViewport.height:window.innerHeight;
   const gb=document.querySelector("#sjg-bar"),tb=gb&&gb.offsetHeight?gb:document.querySelector(".bar .tabs"),tr=tb&&getComputedStyle(tb).position==="fixed"?tb.getBoundingClientRect():null,bot=tr&&tr.top>vh/2?Math.max(0,vh-tr.top):0; // điện thoại: chừa chỗ thanh tab đáy, thanh tab kính #sjg-bar nếu có (màn rộng thanh tab ở bên trái thì không)
   b.style.height=Math.max(320,Math.round(vh-top-10-bot))+"px";
   // đầu trang / thanh tab kính / dải thông báo đổi cỡ sau khi đo (đầu trang kính dựng chậm, thanh tab hiện lại khi đóng phiếu lô) thì đo lại
@@ -8858,11 +9093,13 @@ function teamPaint(force){
   if(S.view!=="team")return;
   const L=$("#tmList");if(!L)return;
   const atBottom=force||L.scrollHeight-L.scrollTop-L.clientHeight<80;
+  const y0=L.getBoundingClientRect().top,an=atBottom?null:[...L.querySelectorAll(".m[data-mid]")].find(x=>x.getBoundingClientRect().bottom>y0+40),an0=an?[an.dataset.mid,an.getBoundingClientRect().top]:null; /* đang đọc giữa chừng: vẽ lại hay tải thêm tin cũ vẫn đứng đúng tin đó */
   msgKeep(L,()=>{L.innerHTML=teamMsgs()});
-  const jb=$("#tmJob");if(jb){const j=S.teamJob&&S.all.find(x=>x.id===S.teamJob);jb.innerHTML=j?`<span class="jchip on">${svi("folder")}<span>${esc(j.code)} · ${esc(jobLabel(j))}</span><button data-tm="unjob" aria-label="Bỏ gắn job">✕</button></span><span class="muted"> Tin này sẽ lưu cả vào Trao đổi của job.</span>`:""}
-  tmImgsPaint();
+  if(an0){const x=L.querySelector(`.m[data-mid="${CSS.escape(an0[0])}"]`);if(x)L.scrollTop+=x.getBoundingClientRect().top-an0[1]}
+  const jb=$("#tmJob");if(jb){const j=S.teamJob&&S.all.find(x=>x.id===S.teamJob);const l=j&&tmLot(j);jb.hidden=!j;jb.innerHTML=j?`${tmDot(l)}<span class="tl-n"><b>${esc(l.code)}</b>${l.name?" · "+esc(l.name):""}</span><span class="tj-n">Lưu cả vào phiếu lô</span><button type="button" data-tm="unjob" aria-label="Bỏ gắn lô" title="Bỏ gắn lô">${svi("x")}</button>`:""}
+  tmImgsPaint();tmSide();
   const nw=force&&!S.teamNewShown&&$("#tmNew"); /* mở Chat chung: cuộn tới vạch "Tin mới" (chỗ đọc dở), không nhảy xuống đáy */
-  if(nw){S.teamNewShown=true;L.scrollTop=Math.max(0,nw.offsetTop-L.offsetTop-60)}else if(atBottom)L.scrollTop=L.scrollHeight; /* cuộn sau khi ô nhập đổi cao (gắn job, Trả lời) */
+  if(nw){S.teamNewShown=true;L.scrollTop=Math.max(0,L.scrollTop+nw.getBoundingClientRect().top-L.getBoundingClientRect().top-56)}else if(atBottom)L.scrollTop=L.scrollHeight;tmDownPaint(); /* cuộn sau khi ô nhập đổi cao (gắn job, Trả lời) */
   if(!document.hidden&&S.team.length){const last=Math.max(...S.team.map(m=>m.at||0));seenPush("team",last);if(last>teamSeen){teamSeen=last;teamSeenSave();teamBadge()}}
 }
 /* ảnh chờ gửi: chọn / chụp / dán, nén ngay, xem trước có nút bỏ */
@@ -8876,7 +9113,7 @@ async function tmImgsAdd(fs){fs=fs.filter(f=>/^image\//.test(f.type));if(!fs.len
   try{for(const f of fs.slice(0,room)){try{const r=await assets.upload(f);const u=String(r.url||r.id),tot=S.teamImgs.reduce((x,y)=>x+y.length,0)+u.length;if(/^data:image\//.test(u)&&u.length<330000&&tot<880000)S.teamImgs.push(u);else toast(tot>=880000&&u.length<330000?"Ảnh trong một tin đã gần 1 MB: gửi tin này trước rồi gửi tiếp.":"Ảnh quá lớn, không nén được: "+(f.name||"ảnh"))}catch(e){toast("Không đọc được ảnh "+(f.name||""))}}}
   finally{S.teamImgBusy=false;tmImgsPaint();$("#tmTxt")?.focus()}}
 function tmImgsPaint(){const box=$("#tmImgs");if(!box)return;
-  box.innerHTML=S.teamImgs.map((u,i)=>`<span class="ti"><img src="${esc(u)}" alt="Ảnh ${i+1}"><button type="button" data-tm="unimg" data-i="${i}" aria-label="Bỏ ảnh ${i+1}">✕</button></span>`).join("")+(S.teamImgBusy?`<span class="ti busy"><span class="spin"></span></span>`:"");
+  box.innerHTML=S.teamImgs.map((u,i)=>`<span class="ti"><img src="${esc(u)}" alt="Ảnh ${i+1}"><button type="button" data-tm="unimg" data-i="${i}" aria-label="Bỏ ảnh ${i+1}">${svi("x")}</button></span>`).join("")+(S.teamImgBusy?`<span class="ti busy"><span class="spin"></span></span>`:"");
   box.hidden=!S.teamImgs.length&&!S.teamImgBusy;
   const L=$("#tmList");if(L&&L.scrollHeight-L.scrollTop-L.clientHeight<140)L.scrollTop=L.scrollHeight}
 function tmImgsToJob(j,imgs){let n=0;for(const u of imgs){if((j.images||[]).length>=12||jobBytes(j)+u.length+200>JOB_MAX)break;(j.images=j.images||[]).push(u);n++}
@@ -8886,7 +9123,7 @@ function teamSug(q){
   if(q===null){box.hidden=true;return}
   const k=q.toLowerCase();const list=teamPickable().filter(j=>!k||[j.code,j.company,j.title,j.fwd,j.tkNo,j.bl].join(" ").toLowerCase().includes(k)).slice(0,8);
   box.hidden=false;
-  box.innerHTML=`<input id="tmSugQ" placeholder="Tìm job: mã, công ty, số TK, B/L…" value="${esc(q)}">`+(list.map(j=>`<button data-tmpick="${esc(j.id)}"><b class="mono">${esc(j.code)}</b> ${esc(jobLabel(j))} <span class="muted">${esc(j.status)}</span></button>`).join("")||`<div class="muted" style="padding:6px">Không có job nào khớp (chỉ gắn được job ở Sổ chung đang mở).</div>`);
+  box.innerHTML=`<input id="tmSugQ" placeholder="Tìm lô: mã, khách, số tờ khai, B/L…" aria-label="Tìm lô để gắn" value="${esc(q)}">`+(list.map(j=>{const l=tmLot(j);return `<button type="button" data-tmpick="${esc(j.id)}">${tmDot(l)}<b>${esc(l.code)}</b><span class="nm">${esc(l.name)}</span><span class="muted">${esc(l.st)}</span></button>`}).join("")||`<div class="muted" style="padding:6px">Không có lô nào khớp (chỉ gắn được lô đang làm ở Sổ chung).</div>`);
 }
 async function teamSend(){
   const t=$("#tmTxt");const text=(t?.value||"").trim(),imgs=S.teamImgs.slice();if(!text&&!imgs.length)return;
@@ -8897,8 +9134,8 @@ async function teamSend(){
   S.teamNewFrom=null;
   const msg=Object.assign({text,by:me(),byName:window.SOJOB_USER||me(),at:Date.now()},imgs.length?{imgs}:{},mnTags("tmTxt",text),replyTake("team"));mnClose();
   const doc=j?Object.assign({job:{id:j.id,code:j.code,label:jobLabel(j)}},msg):msg;
-  t.value="";S.teamDraft="";S.teamJob=null;S.teamImgs=[];teamSug(null);tmImgsPaint();
-  try{await db.collection("teamchat").add(doc)}catch(e){toast("Chưa gửi được: "+(e?.message||e?.code));t.value=text;S.teamImgs=imgs;tmImgsPaint();return}
+  t.value="";tmGrow();S.teamDraft="";S.teamJob=null;S.teamImgs=[];teamSug(null);tmImgsPaint();
+  try{await db.collection("teamchat").add(doc)}catch(e){toast("Chưa gửi được: "+(e?.message||e?.code));t.value=text;tmGrow();S.teamImgs=imgs;tmImgsPaint();return}
   if(j){
     try{await db.collection("jobs/"+j.id+"/chat").add(Object.assign({fromTeam:true},msg));
       if(imgs.length)tmImgsToJob(j,imgs); /* tin gắn job: ảnh lưu luôn vào "Nguồn gốc & tài liệu" của job */
@@ -8917,7 +9154,7 @@ function teamMirror(j,msg){ // tin nhắn trong job ở Sổ chung → hiện �
 document.addEventListener("click",async e=>{
   if(S.view!=="team")return;
   const c=e.target.closest("[data-tmjob]");if(c){e.preventDefault();openJobAny(c.dataset.tmjob);return}
-  const p=e.target.closest("[data-tmpick]");if(p){e.preventDefault();S.teamJob=p.dataset.tmpick;const t=$("#tmTxt");if(t){t.value=t.value.replace(/#\S*$/,"").trimEnd();S.teamDraft=t.value;t.focus()}teamSug(null);teamPaint();return}
+  const p=e.target.closest("[data-tmpick]");if(p){e.preventDefault();S.teamJob=p.dataset.tmpick;const t=$("#tmTxt");if(t){t.value=t.value.replace(/#\S*$/,"").trimEnd();S.teamDraft=t.value;tmGrow();t.focus()}teamSug(null);teamPaint();return}
   const b=e.target.closest("#tmSend,#tmPick,#tmImg,[data-tm]");if(!b)return;e.preventDefault();
   if(b.id==="tmSend")return teamSend();
   if(b.id==="tmImg"){tmImgIn.click();return}
@@ -9129,7 +9366,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-22a";
+const APP_VER="2026-12-23a";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)
@@ -10835,24 +11072,75 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-ct],[data-
    Tab vào danh sách tin là đứng ở tin cuối; ↑ ↓ Home End đổi tin; Tab tiếp vào các nút của tin đó (Thích, Trả lời, Nhắc tôi, Ghim…); Esc về lại tin.
    Mỗi danh sách chỉ một tin nhận Tab nên không phải bấm Tab qua hàng trăm tin. Điện thoại không gắn để chạm vào tin không làm tắt bàn phím ảo. */
 const MSG_KB=!matchMedia("(pointer:coarse)").matches;
-function msgKb(L){if(!L||!MSG_KB)return;const M=[...L.querySelectorAll(":scope>.m[data-mid]")];if(!M.length)return;
+function msgKb(L){if(!L||!MSG_KB)return;const M=[...L.querySelectorAll(".m[data-mid]")];if(!M.length)return;
   const on=M.find(x=>x.dataset.mid&&x.dataset.mid===L._mid)||M[M.length-1];
   M.forEach(x=>{x.tabIndex=x===on?0:-1;x.setAttribute("role","article");x.setAttribute("aria-label","Tin nhắn. Mũi tên lên xuống để đổi tin, Tab để tới các nút.")})}
 /* bấm chuột vào tin thì như cũ: không giữ tiêu điểm (phiếu vẫn nhận cập nhật từ máy khác), bôi chữ để chép bình thường */
-document.addEventListener("pointerdown",e=>{const m=MSG_KB&&e.target.closest&&e.target.closest(".chat>.m[tabindex]");if(!m)return;const v=m.tabIndex;m.removeAttribute("tabindex");
-  const tra=()=>{removeEventListener("pointerup",tra,true);removeEventListener("pointercancel",tra,true);setTimeout(()=>{if(!m.hasAttribute("tabindex"))m.tabIndex=v},0)};
+document.addEventListener("pointerdown",e=>{const m=MSG_KB&&e.target.closest&&e.target.closest(".chat .m[tabindex]");if(!m)return;const v=m.tabIndex;m.removeAttribute("tabindex");
+  const tra=()=>{removeEventListener("pointerup",tra,true);removeEventListener("pointercancel",tra,true);setTimeout(()=>{if(!m.hasAttribute("tabindex"))m.tabIndex=m.closest(".chat")?._mid===m.dataset.mid?0:v},0)}; /* bấm nút trong tin thì tin đó thành tin nhận Tab */
   addEventListener("pointerup",tra,true);addEventListener("pointercancel",tra,true)},true);
 /* vẽ lại danh sách mà không mất chỗ đang đứng */
 function msgKeep(L,paint){const a=document.activeElement,m=L&&L.contains(a)?a.closest(".m[data-mid]"):null,id=m&&m.dataset.mid,act=a&&a.dataset?a.dataset.mact:"";
   paint();msgKb(L);if(!id)return;const x=L.querySelector(`[data-mid="${CSS.escape(id)}"]`);msgFocus(x,act)}
-document.addEventListener("focusin",e=>{const m=e.target.closest&&e.target.closest(".chat>.m[data-mid]");if(!m||!MSG_KB)return;
-  const L=m.parentElement;
-  if(L._mid!==m.dataset.mid){L._mid=m.dataset.mid;L.querySelectorAll(":scope>.m[tabindex]").forEach(x=>x.tabIndex=x===m?0:-1)}});
-document.addEventListener("keydown",e=>{const m=e.target.closest&&e.target.closest(".chat>.m[data-mid]");if(!m||!MSG_KB||e.ctrlKey||e.altKey||e.metaKey)return;
+document.addEventListener("focusin",e=>{const m=e.target.closest&&e.target.closest(".chat .m[data-mid]");if(!m||!MSG_KB)return;
+  const L=m.closest(".chat"); /* Chat chung gom tin theo ngày nên tin không nằm ngay dưới .chat */
+  if(L._mid!==m.dataset.mid){L._mid=m.dataset.mid;L.querySelectorAll(".m[tabindex]").forEach(x=>x.tabIndex=x===m?0:-1)}});
+document.addEventListener("keydown",e=>{const m=e.target.closest&&e.target.closest(".chat .m[data-mid]");if(!m||!MSG_KB||e.ctrlKey||e.altKey||e.metaKey)return;
   if(e.key==="Escape"&&e.target!==m){e.preventDefault();e.stopPropagation();m.focus({preventScroll:true});return}
   if(e.target!==m||!["ArrowUp","ArrowDown","Home","End"].includes(e.key))return;
-  const M=[...m.parentElement.querySelectorAll(":scope>.m[data-mid]")],i=M.indexOf(m),n=e.key==="Home"?0:e.key==="End"?M.length-1:i+(e.key==="ArrowUp"?-1:1);
+  const M=[...m.closest(".chat").querySelectorAll(".m[data-mid]")],i=M.indexOf(m),n=e.key==="Home"?0:e.key==="End"?M.length-1:i+(e.key==="ArrowUp"?-1:1);
   e.preventDefault();if(M[n]){M[n].focus({preventScroll:true});M[n].scrollIntoView({block:"nearest"})}},true);
+/* ---------- Chat chung kiểu mới (23/12/2026, chủ sổ: "thiết kế tab Chat chung lại cho hiện đại") ----------
+   Lô hàng là trục của kênh chat: tin gắn lô có dòng nhỏ ghi mã · khách · bước hiện tại, chấm cùng màu cột bước đó trên bảng Quy trình;
+   màn rộng có thêm cột "Lô đang bàn". Dữ liệu tin (teamchat) giữ nguyên, chỉ đổi cách bày.
+   Một tin = hàng .m[data-mid] (bấm, bàn phím, vạch Tin mới, tin gốc đều bám vào đây); bong bóng là .bb bên trong. */
+Object.assign(SVI,{chev:`<path d="m9 18 6-6-6-6"/>`,x:`<path d="M18 6 6 18"/><path d="m6 6 12 12"/>`,up:`<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>`,down:`<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>`,reply:`<path d="M9 17 4 12l5-5"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/>`});
+const tmHm=at=>new Date(at||0).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"});
+const tmDay=at=>{const d=new Date(at||0),t=new Date(),y=new Date();y.setDate(y.getDate()-1);
+  const dm=d.toLocaleDateString("vi-VN",{day:"2-digit",month:"2-digit"}).replace("-","/");
+  return d.toDateString()===t.toDateString()?"Hôm nay, "+dm:d.toDateString()===y.toDateString()?"Hôm qua, "+dm:d.toLocaleDateString("vi-VN",{weekday:"long"})+", "+dm};
+/* lô của tin: tên ngắn + bước đang đứng. Lô đã chuyển sang Việc riêng hoặc không còn trong sổ thì chỉ dùng chữ đã lưu trong tin */
+function tmLot(x){const j=S.all.find(k=>k.id===x.id),ok=j&&!isMine(j);
+  return {id:x.id,code:x.code||(ok?j.code:"")||"",name:ctyNgan((ok&&j.company)||x.label||""),st:ok?SHORT[j.status]||j.status:"",ci:ok?stIdx(j.status):-1,late:!ok?0:lateState(j)?lateDays(j):isOverdue(j)?odDays(j):0}}
+const tmDot=l=>l.ci<0?"":`<i class="kd kd${l.ci}" aria-hidden="true"></i>`;
+function tmChip(m){const l=tmLot(m.job);
+  return `<button type="button" class="tl" data-tmjob="${esc(l.id)}" title="${esc((m.from==="job"?"Nhắn từ phiếu lô. ":"")+"Bấm để mở lô "+l.code)}">${tmDot(l)}<span class="tl-n"><b>${esc(l.code)}</b>${l.name?" · "+esc(l.name):""}</span>${l.st?`<span class="tl-s">${esc(l.st)}</span>`:""}${svi("chev")}</button>`}
+/* nút của tin: trên máy có chuột là dải nổi cạnh bong bóng, chỉ icon; trên màn cảm ứng nằm dưới tin, có chữ */
+function tmActs(m){if(!m.id||String(m.id).startsWith("tmp"))return "";
+  const mine=m.by===me()&&Date.now()-(m.at||0)<MSG_EDIT_MS,lk=(m.likes||[]).includes(me());
+  const b=(a,ic,t,c)=>`<button type="button" class="${c||""}" data-mact="${a}" title="${t}" aria-label="${t}">${svi(ic)}<span>${t}</span></button>`;
+  return `<span class="macts" role="group" aria-label="Nút của tin">${b("like","like",lk?"Bỏ thích":"Thích",lk?"liked":"")}${b("reply","reply","Trả lời")}${mine?b("edit","penl","Sửa"):""}${boss()||mine?b("del","trash","Xoá","danger"):""}</span>`}
+function tmMsg(T,i,brk){
+  const m=T[i],mine=m.by===me(),first=brk||msgRun(T,i),n=T[i+1],last=!n||msgRun(T,i+1),tag=mnMine(m),bot=msgBot(m);
+  const p=T[i-1],chip=m.job&&(first||!p||!p.job||p.job.id!==m.job.id)?tmChip(m):"";
+  const h=avHue(String(m.by||"").toLowerCase()),nm=msgWho(m),txt=mnText(m),imgs=msgImgs(m);
+  const head=first&&!mine?`<div class="mn"><b>${esc(nm)}</b>${tag?`<span class="tagme-l">nhắc bạn</span>`:""}</div>`:tag?`<div class="mn"><span class="tagme-l">nhắc bạn</span></div>`:"";
+  const bb=txt||m.reply?`<div class="bb">${msgReply(m)}${txt}</div>`:"";
+  return `<div class="m${mine?" me":""}${tag?" tagme":""}${first?"":" cont"}${last?" end":""}${bot?" bot":""}" data-mid="${esc(m.id||"")}" style="--h:${h}">${first&&!mine?`<i class="av" aria-hidden="true">${bot?svi("bot"):esc(avIni(nm))}</i>`:""}<div class="mb">${head}${chip}<div class="mr"><div class="mc">${imgs}${bb}${likeBadge(m)}</div><small class="mt" title="${esc(new Date(m.at||0).toLocaleString("vi-VN"))}">${m.editedAt?"<span>đã sửa</span>":""}${tmHm(m.at)}</small>${tmActs(m)}</div></div></div>`}
+/* cột "Lô đang bàn" (màn rộng): 6 lô có tin gần nhất trong số tin đang tải */
+function tmSide(){const box=$("#tmLots");if(!box)return;const seen=new Set(),L=[];
+  for(let i=S.team.length-1;i>=0&&L.length<6;i--){const m=S.team[i];if(m.job&&!seen.has(m.job.id)){seen.add(m.job.id);L.push(m)}}
+  box.closest(".teamchat").classList.toggle("nolot",!L.length);
+  box.innerHTML=L.map(m=>{const l=tmLot(m.job),t=String(m.text||"").replace(/\s+/g," ").trim()||(m.imgs&&m.imgs.length?"Đã gửi ảnh":"");
+    return `<button type="button" class="tlc" data-tmjob="${esc(l.id)}" title="Mở lô ${esc(l.code)}"><span class="r1"><b>${esc(l.name||l.code)}</b><time>${new Date(m.at||0).toDateString()===new Date().toDateString()?tmHm(m.at):new Date(m.at||0).toLocaleDateString("vi-VN",{day:"2-digit",month:"2-digit"}).replace("-","/")}</time></span><span class="r2">${l.name?`<span class="mono">${esc(l.code)}</span>`:""}${l.st?`<span class="s">${tmDot(l)}${esc(l.st)}</span>`:""}${l.late?`<span class="late">Trễ ${l.late} ngày</span>`:""}</span><span class="r3">${esc(m.by===me()?"Bạn":msgWho(m))}: ${esc(t)}</span></button>`}).join("")}
+/* ô nhập tự cao theo chữ (1 tới 6 dòng), danh sách chừa đúng chỗ cho ô nhập nổi bên trên */
+function tmGrow(){const t=$("#tmTxt");if(!t)return;t.style.height="auto";t.style.height=Math.min(t.scrollHeight,150)+"px";t.style.overflowY=t.scrollHeight>150?"auto":"hidden"}
+let tmBotAt=0,tmStick=true; /* tmStick: đang đứng ở cuối thì ảnh tải xong vẫn giữ ở cuối */
+const tmGap=L=>L.scrollHeight-L.scrollTop-L.clientHeight;
+function tmDownPaint(){const L=$("#tmList"),b=$("#tmDown");if(!L||!b)return;const far=tmGap(L)>160,T=S.team;
+  if(!far||!tmBotAt)tmBotAt=T.length?T[T.length-1].at||0:0;
+  const n=far?T.filter(m=>(m.at||0)>tmBotAt&&m.by!==me()).length:0;
+  tmStick=tmGap(L)<100;b.hidden=!far;b.querySelector("em").hidden=!n;b.querySelector("em").textContent=n>99?"99+":n;b.setAttribute("aria-label",n?`Xuống cuối, ${n} tin mới`:"Xuống tin mới nhất")}
+function tmWire(){const L=$("#tmList"),I=document.querySelector(".tm-in"),M=document.querySelector(".tm-main");if(!L||!I||!M)return;
+  L.addEventListener("scroll",()=>tmDownPaint(),{passive:true});
+  L.addEventListener("load",e=>{if(e.target.tagName==="IMG"&&tmStick)L.scrollTop=L.scrollHeight},true);
+  L.addEventListener("click",e=>{const m=e.target.closest(".m[data-mid]");if(!m||MSG_KB)return; /* chạm vào tin gần đáy: cuộn thêm cho đủ thấy hàng nút */
+    requestAnimationFrame(()=>{const a=m.classList.contains("act")&&m.querySelector(".macts");if(!a)return;const d=a.getBoundingClientRect().bottom-I.getBoundingClientRect().top+10;if(d>0)L.scrollBy({top:d,behavior:"smooth"})})});
+  const fit=()=>{const h=I.offsetHeight;if(h)document.documentElement.dataset.tmh=h; /* glass/src/app/Toasts.tsx đọc để thông báo nằm trên ô nhập */
+    const o=parseFloat(M.style.getPropertyValue("--tmh"))||0;if(h===o)return;const bot=tmGap(L)<100;M.style.setProperty("--tmh",h+"px");if(bot)L.scrollTop=L.scrollHeight};
+  fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(I);tmGrow()}
+document.addEventListener("input",e=>{if(e.target.id==="tmTxt")tmGrow()});
+document.addEventListener("click",e=>{if(!e.target.closest("#tmDown"))return;const L=$("#tmList");if(L)L.scrollTo({top:L.scrollHeight,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
 /* ---------- boot ---------- */
 const OLDST={"Chờ thu tiền":"Nhập Ksmart","Mới":"Mới nhận","Huỷ":DONE,"Đã thu":DONE,"Chờ thông quan":"Đã truyền tờ khai","Chờ trả rỗng":"Bảng kê / debit",[FAIL]:DONE}; // 2026-11-25: đổi/bỏ bước
 function fixJob(j){

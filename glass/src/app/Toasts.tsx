@@ -30,18 +30,33 @@ function useModalOpen() {
   return on
 }
 
+// Chat chung: ô nhập đang cao bao nhiêu (74h-chat-chung.js ghi vào <html data-tmh>)
+function useComposer() {
+  const [h, setH] = useState(0)
+  useEffect(() => {
+    const read = () => setH(Number(document.documentElement.dataset.tmh) || 0)
+    const mo = new MutationObserver(read)
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-tmh'] })
+    read()
+    return () => mo.disconnect()
+  }, [])
+  return h
+}
+
 export function Toasts() {
   // máy tính: góc dưới phải. Điện thoại: ở đáy, ngay trên thanh tab (cao 68) hoặc trên thanh nút của phiếu lô (cao 110),
   // để không che nút tìm, chuông, + ở đầu trang (19/12)
   const desk = useMedia('(min-width:1024px)')
   const detail = useBodyClass('has-detail')
+  // 23/12/2026: điện thoại đang ở Chat chung thì đứng trên ô nhập, để thấy chữ vừa được trả lại khi gửi lỗi
+  const chat = useBodyClass('view-team'), composer = useComposer()
   // điện thoại đang mở hộp thoại (Tạo job…): thông báo lên mép trên, không đè nút Huỷ bỏ / Tạo job ở đáy hộp (19/12)
   const modal = useModalOpen()
   const top = !desk && modal
   // 21/12/2026 (chấm bằng UI Design Review): mở hộp thoại trên điện thoại thì cất các thông báo cũ đang hiện,
   // để chúng không đè lên đầu hộp; thông báo mới phát sinh trong lúc dùng hộp vẫn hiện như thường
   useEffect(() => { if (top) glassToast.dismiss() }, [top])
-  return <GlassToaster side={top ? 'top' : 'bottom'} align={desk ? 'end' : 'center'} offset={desk ? 16 : top ? 12 : detail ? 120 : 78} aria-label="Thông báo nhỏ" title="Thông báo" labels={{ less: 'Thu gọn', clear: 'Xoá hết' }} />
+  return <GlassToaster side={top ? 'top' : 'bottom'} align={desk ? 'end' : 'center'} offset={desk ? 16 : top ? 12 : detail ? 120 : chat ? 90 + composer : 78} aria-label="Thông báo nhỏ" title="Thông báo" labels={{ less: 'Thu gọn', clear: 'Xoá hết' }} />
 }
 
 type Opt = { kind?: string; act?: string; fn?: () => void }
