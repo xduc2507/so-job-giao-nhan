@@ -143,7 +143,7 @@ function Tdb({ el }: { el: HTMLElement }) {
             <span className="inline-flex items-center gap-1.5">
               <span className={`inline-flex ${c.on ? '' : c.kind === 't' ? 'text-[#0A6FE0]' : red ? 'text-[#C4142B]' : c.k === 'td:done' && !c.zero ? 'text-[#16803C]' : 'opacity-60'}`} dangerouslySetInnerHTML={{ __html: c.ic }} />
               <span>{ph || c.zero ? c.t0 || c.t : c.t}</span>
-              {c.n && <b className={`min-w-5 rounded-full px-1.5 text-center text-[12px] leading-5 tabular-nums ${c.on ? 'bg-white/25' : c.zero ? '' : red ? 'bg-[#D11F35] text-white' : c.kind === 't' ? 'bg-[#0A6FE0]/12 text-[#0A4FA8]' : 'bg-black/[0.07]'}`}>{c.n}</b>}
+              {c.n && <b className={`min-w-5 rounded-full px-1.5 text-center text-[12px] leading-5 tabular-nums ${c.on ? 'bg-white/25' : c.zero ? '' : red ? 'bg-[#FF383C] text-white [text-shadow:0_.5px_1.5px_rgba(125,0,10,.62)]' : c.kind === 't' ? 'bg-[#0A6FE0]/12 text-[#0A4FA8]' : 'bg-black/[0.07]'}`}>{c.n}</b>}
             </span>
           </FlatButton>]
       })}

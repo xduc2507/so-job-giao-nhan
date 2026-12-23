@@ -168,7 +168,7 @@ rm -f docs/_full.html
    Các câu cũ kiểu "làm xong tự đẩy lên, không cần hỏi" **không còn hiệu lực**.
 4. **Tính năng lớn:** mô tả kế hoạch trước, chờ đồng ý rồi mới làm.
 5. **Quy trình đẩy:**
-   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-23c"`. Bản kế tiếp trong ngày 23/12 là `2026-12-23d`; sang ngày mới thì đổi ngày và bắt đầu lại từ `a`.
+   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-23d"`. Bản kế tiếp trong ngày 23/12 là `2026-12-23e`; sang ngày mới thì đổi ngày và bắt đầu lại từ `a`.
    2. Chạy `python tools/build.py` bản đầy đủ, rồi `rm -f docs/_full.html`.
    3. `git add` **từng file cụ thể**. Không dùng `git add -A`.
    4. Commit message bằng tiếng Việt, mô tả điều người dùng thấy được.
@@ -264,7 +264,7 @@ App chỉ có **một giao diện: Liquid Glass**. Ngày 19/12/2026 chủ sổ b
 - **Chỉ có nền sáng.** Chế độ tối đã bỏ.
 - Trên laptop (14"), **tab nằm ở thanh trên cùng, không dùng thanh bên trái.**
 - **Cột Quy trình luôn có màu riêng từng bước.** Chủ sổ phàn nàn ngay khi cột bị làm xám.
-- **Thẻ lô trễ hoặc quá hạn tô đỏ cả thẻ**, không chỉ một vạch. **Từ 23/12/2026 (bản 23b) là đỏ đặc, chữ trắng (kiểu 3), thay mức A bên dưới.** Từ 19/12/2026 (bản 19e, chủ sổ chọn mức A vì bản cũ "không đủ để cảnh báo"): nền hồng đậm `#FFDADA`→`#FFC6C6`, viền đỏ 2px `#E5484D`, bóng đỏ, tên lô `#7A1010`. Sửa ở `99m-quy-trinh-kinh.css` (Kính Đục) **và** `tools/kinh-sau-goc.css` (Kính Trong, có luật rê chuột và đang chọn riêng vì luật này mạnh hơn 99m). Đừng làm nhạt lại.
+- **Thẻ lô trễ hoặc quá hạn tô đỏ cả thẻ**, không chỉ một vạch. **Từ 23/12/2026 là đỏ đặc, chữ trắng, thay mức A bên dưới; từ bản 23d là đỏ iPhone `#FF383C`.** Từ 19/12/2026 (bản 19e, chủ sổ chọn mức A vì bản cũ "không đủ để cảnh báo"): nền hồng đậm `#FFDADA`→`#FFC6C6`, viền đỏ 2px `#E5484D`, bóng đỏ, tên lô `#7A1010`. Sửa ở `99m-quy-trinh-kinh.css` (Kính Đục) **và** `tools/kinh-sau-goc.css` (Kính Trong, có luật rê chuột và đang chọn riêng vì luật này mạnh hơn 99m). Đừng làm nhạt lại.
 - Thẻ lô có nút "Sang <bước kế> →" kèm chấm màu của bước đích. Trên điện thoại, đáy phiếu lô có nút to "Sang <bước kế>".
 - **Các kiểu đã bỏ hẳn, đừng đề xuất lại:**
   - Mây, Gọn;
@@ -376,6 +376,7 @@ App chỉ có **một giao diện: Liquid Glass**. Ngày 19/12/2026 chủ sổ b
     - Đỏ cảnh báo: chủ sổ xem ảnh 3 kiểu và chọn **kiểu 3, đỏ đặc cả thẻ, chữ trắng** (23/12): nền `#D4243A→#A80B20` cho `.kc.rd` (Gọn) và `.kc.over` (Đủ); nhãn hạn cont đã quá là viên trắng chữ đỏ, `GẤP` nền `#6A0617`, vòng chọn là viền trắng rồi xanh. Đừng đưa lại nền hồng nhạt.
     - Sửa lỗi có từ trước: ô "Mọi dịch vụ" trong bảng Lọc chọn mà không lọc (thiếu xử lý `#kbSvc` ở `20-text-exports.js`, từ 06/12); trên điện thoại bảng Lọc mở lệch ra ngoài màn hình, thẻ cuối bị thanh tab che, thẻ đang giữ kéo mất nền, vuốt ngang ngay trên thẻ không sang bước.
   - 23c (chủ sổ: "Làm đỏ luôn"): thẻ kiểu Đủ cũng đỏ đặc khi lô chỉ quá hạn cont, giống kiểu Gọn. Cả hai dùng chung `jDo(j)` ở `10-price-memory.js`; nhãn "… quá hạn" ở đầu cột hiện ở cả hai kiểu.
+  - 23d (chủ sổ: "tìm hiểu màu đỏ trên iphone thử", chọn kiểu A trong 3 kiểu): thẻ đỏ dùng đúng đỏ hệ thống iPhone `#FF383C`, một màu phẳng (kiểu B `#E9152D` và kiểu C chuyển màu không được chọn). Chữ trắng trên màu này chỉ 3,6:1, chủ sổ đã được báo và vẫn chọn; bù bằng chữ nhỏ đậm 600–650 và bóng chữ mảnh. Nhãn trễ ở đầu cột và số Gấp cùng màu; nhãn GẤP trên thẻ trắng là `#E9152D`.
   - 23a (chủ sổ: "thiết kế tab Chat chung lại cho hiện đại đi", duyệt ảnh rồi mới đẩy):
     - Bong bóng không viền, tên và giờ nằm ngoài, tin gắn lô có dòng mã · tên ngắn · bước; ô nhập một thanh; cột **Lô đang bàn** khi khung chat rộng từ 1080px; nút xuống cuối có đếm tin mới. Điện thoại và iPad dọc trải hết bề ngang.
     - Nút "Tải thêm tin cũ" trước đây bị ẩn vì trùng lớp `.tmore` với nút Thêm của thanh tab, nay là `.tm-old`. `teamPaint` giữ đúng tin đang đọc khi vẽ lại (`an0`).
