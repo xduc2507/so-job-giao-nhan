@@ -62,9 +62,9 @@ html.ios #detail button.back:not(#_b){background:rgba(118,118,128,.12)!important
 html.ios #detail button.back:not(#_b):hover{background:rgba(118,118,128,.2)!important}
 
 /* #7 Icon: nét theo độ đậm chữ bên cạnh, 3 cỡ cố định (14 / 16 / 20) */
-.svi{stroke-width:1.8}
+.svi{stroke-width:2}
 html.ios .tabs>button .svi,html.ios button.primary .svi,html.ios .kpi .svi,html.ios .sec h3 .svi,html.ios b .svi,html.ios .latebar .svi{stroke-width:2.2}
-html.ios .svi.s-l,html.ios .kpi .ki .svi{stroke-width:2}
+
 .svi.s-s{width:14px;height:14px}.svi.s-m{width:16px;height:16px}.svi.s-l{width:20px;height:20px}
 
 /* #8 Icon động kiểu SF Symbols (tự viết, không chép hình): chuông nảy khi có tin mới, ✓ vẽ nét khi chuyển bước xong, ô Job trễ lắc khi số trễ tăng */

@@ -57,7 +57,7 @@ export function PhoneBar() {
           'aria-label': SHORT[v],
           label: (
             <span className="relative flex w-[50px] flex-col items-center gap-0.5 leading-none">
-              <span className="flex [&_svg]:size-[18px]"><Icon name={ICON[v]} /></span>
+              <span className="flex [&_svg]:size-[21px]"><Icon name={ICON[v] + (!inRest && v === s.view ? 'Fill' : '')} /></span>
               <span className="text-[10.5px] font-semibold">{SHORT[v]}</span>
               {badge(v) && <span className="sjg-dot" style={{ top: -4, right: 6 }}>{badge(v)}</span>}
             </span>
@@ -65,7 +65,7 @@ export function PhoneBar() {
         }))}
       />
       <GlassDropdownMenu>
-        <GlassDropdownMenuTrigger aria-label="Thêm" className={`!h-12 !w-12 !px-0 [&_svg]:size-5 ${inRest ? '!text-[#0A6FE0]' : ''}`}><Icon name={inRest ? ICON[s.view] : 'list'} /></GlassDropdownMenuTrigger>
+        <GlassDropdownMenuTrigger aria-label="Thêm" className={`!h-12 !w-12 !px-0 [&_svg]:size-[22px] ${inRest ? '!text-[#0A6FE0]' : ''}`}><Icon name={inRest ? ICON[s.view] : 'list'} /></GlassDropdownMenuTrigger>
         <GlassDropdownMenuContent side="top" align="end">
           {rest.map((t) => (
             <GlassDropdownMenuItem key={t.value} onSelect={() => pressTab(t.value)}>{t.label}</GlassDropdownMenuItem>

@@ -86,7 +86,7 @@ function msgImgs(m){const L=(m.imgs||[]).filter(u=>/^data:image\//.test(u)||/^ht
   return `<div class="mimgs n${Math.min(L.length,3)}">${L.map((u,i)=>`<button type="button" class="mimg" data-mimg="${esc(m.id||"")}" data-i="${i}" aria-label="Xem ảnh ${i+1}"><img src="${esc(u)}" alt="" loading="lazy" decoding="async"></button>`).join("")}</div>`}
 function imgBox(list,i){if(!list||!list.length)return;let k=Math.max(0,Math.min(i,list.length-1));
   const d=document.createElement("div");d.className="imgbox";d.setAttribute("role","dialog");d.setAttribute("aria-label","Xem ảnh");
-  const paint=()=>{d.innerHTML=`<img src="${esc(list[k])}" alt="Ảnh ${k+1}">${list.length>1?`<span class="ib-n">${k+1} / ${list.length}</span><button type="button" class="ib-p" aria-label="Ảnh trước">‹</button><button type="button" class="ib-x2" aria-label="Ảnh sau">›</button>`:""}<button type="button" class="ib-c" aria-label="Đóng">✕</button>`};
+  const paint=()=>{d.innerHTML=`<img src="${esc(list[k])}" alt="Ảnh ${k+1}">${list.length>1?`<span class="ib-n">${k+1} / ${list.length}</span><button type="button" class="ib-p" aria-label="Ảnh trước">${gl("left")}</button><button type="button" class="ib-x2" aria-label="Ảnh sau">${gl("chev")}</button>`:""}<button type="button" class="ib-c" aria-label="Đóng">${gl("x")}</button>`};
   const close=()=>{document.removeEventListener("keydown",kd,true);d.classList.add("out");setTimeout(()=>d.remove(),150)};
   const kd=e=>{if(e.key==="Escape"){e.preventDefault();e.stopPropagation();close()}else if(e.key==="ArrowRight"&&list.length>1){k=(k+1)%list.length;paint()}else if(e.key==="ArrowLeft"&&list.length>1){k=(k-1+list.length)%list.length;paint()}};
   d.addEventListener("click",e=>{e.stopPropagation();if(e.target.closest(".ib-p")){k=(k-1+list.length)%list.length;paint();return}if(e.target.closest(".ib-x2")){k=(k+1)%list.length;paint();return}close()});
@@ -119,7 +119,7 @@ async function msgEdit(ctx,m){
 function replyTake(ctx){const r=S.reply;if(!r||r.ctx!==ctx)return {};S.reply=null;replyBar();return {reply:{id:r.id,by:r.by,byName:r.byName,text:r.text}}}
 function replyBar(){document.querySelectorAll(".rbar").forEach(x=>x.remove());const r=S.reply;if(!r)return;
   const box=document.querySelector(r.ctx==="job"?"#chatTxt":"#tmTxt")?.closest(".chatin");if(!box)return;
-  const d=document.createElement("div");d.className="rbar";d.innerHTML=`<span><b>↩ Trả lời ${esc(r.by===me()?"tin của bạn":r.byName)}</b><span>${esc(r.text)}</span></span><button type="button" class="x" data-mact="unreply" aria-label="Bỏ trả lời">✕</button>`;
+  const d=document.createElement("div");d.className="rbar";d.innerHTML=`<span><b>↩ Trả lời ${esc(r.by===me()?"tin của bạn":r.byName)}</b><span>${esc(r.text)}</span></span><button type="button" class="x" data-mact="unreply" aria-label="Bỏ trả lời">${gl("x")}</button>`;
   box.parentElement.insertBefore(d,box);
   const L=$(r.ctx==="job"?"#chatList":"#tmList");if(L)L.scrollTop=L.scrollHeight}
 const msgRun=(ms,i)=>{const m=ms[i],p=ms[i-1];return !p||p.by!==m.by||new Date(p.at||0).toDateString()!==new Date(m.at||0).toDateString()||(m.at||0)-(p.at||0)>6e5||!!m.reply}
@@ -183,7 +183,7 @@ function renderReport(el){
     <div class="rp-k">
       <div><b>${r.n}</b><span>job trong tháng</span><small>${r.done} xong · ${r.open} đang làm</small></div>
       <div><b>${v(r.dv)}</b><span>phí dịch vụ (chưa VAT)</span><small>chi hộ ${v(r.ch)}</small></div>
-      <div><b>${v(r.lai)}</b><span>${SPACE==="mine"?"lãi (tiền debit − chi phí)":"lãi gộp (phí dịch vụ − NET)"}</span><small>${SPACE==="mine"?(n=>n?`<button type="button" class="rp-mb" data-rpmiss aria-expanded="${S.rpMiss}">${n} job chưa có tiền debit ›</button>`:"đủ tiền debit")(r.R.filter(x=>!(num(x.j.debitAmount)>0)).length):r.noNet?`<button type="button" class="rp-mb" data-rpmiss aria-expanded="${S.rpMiss}">${r.noNet} job chưa nhập đủ NET ›</button>`:"đủ NET"}</small></div>
+      <div><b>${v(r.lai)}</b><span>${SPACE==="mine"?"lãi (tiền debit − chi phí)":"lãi gộp (phí dịch vụ − NET)"}</span><small>${SPACE==="mine"?(n=>n?`<button type="button" class="rp-mb" data-rpmiss aria-expanded="${S.rpMiss}">${n} job chưa có tiền debit ${gl("chev")}</button>`:"đủ tiền debit")(r.R.filter(x=>!(num(x.j.debitAmount)>0)).length):r.noNet?`<button type="button" class="rp-mb" data-rpmiss aria-expanded="${S.rpMiss}">${r.noNet} job chưa nhập đủ NET ${gl("chev")}</button>`:"đủ NET"}</small></div>
       <div class="${r.noAll?"warn":""}"><b>${v(r.noAll)}</b><span>công nợ chưa thu (mọi tháng)</span><small>${r.noAllN} job đã gửi debit</small></div>
       <div class="${r.late?"bad":""}"><b>${r.late}</b><span>job quá hạn trong tháng</span><small>gồm đã ghi lý do</small></div>${SPACE==="mine"?mineRpHtml(S.rpMonth):""}</div>
     ${rpMissHtml(r)}
@@ -237,8 +237,8 @@ function renderSum(el){
   el.dataset.v="sum";
   const ed=(r,f,val,ph,cls)=>r.first?`<input class="sm-in ${cls||""}" data-sid="${esc(r.j.id)}" data-sf="${f}" value="${esc(val)}" placeholder="${ph||""}"${/thu|chi|qty/.test(f)?' inputmode="numeric"':""}${f==="hqOfficer"?' list="smHq"':""} aria-label="${f}">`:`<span class="muted">${esc(val)}</span>`;
   el.innerHTML=`<div class="rp sm"><div class="rp-h sm-h">${sumModeHtml()}
-      <div class="sm-mon"><button class="ghost" data-smm="-1" ${i>=months.length-1?"disabled":""} aria-label="Tháng trước">‹</button><select id="smMonth" aria-label="Chọn tháng">${months.map(m=>`<option value="${m}"${m===S.sumMonth?" selected":""}>Tháng ${ml(m)}</option>`).join("")}</select><button class="ghost" data-smm="1" ${i<=0?"disabled":""} aria-label="Tháng sau">›</button></div>
-      <button class="primary" id="smXlsx">${ic("xlsx")}Xuất Excel tháng</button><button class="ghost" id="smScan" title="Chọn nhiều tệp tờ khai ECUS (ToKhaiHQ7N / 7X .xlsx, .xls) cùng lúc: tờ khai chưa có job thì tạo job Việc riêng, đã có thì điền ô còn trống">${svi("scan")}Quét tờ khai</button>${S.sumMst?`<span class="sm-mst">Khách: <b>${esc((all[0]&&all[0].company)||S.sumMst)}</b><button class="ghost" data-smst-x="1" aria-label="Bỏ lọc khách">✕</button></span>`:""}
+      <div class="sm-mon"><button class="ghost" data-smm="-1" ${i>=months.length-1?"disabled":""} aria-label="Tháng trước">${gl("left")}</button><select id="smMonth" aria-label="Chọn tháng">${months.map(m=>`<option value="${m}"${m===S.sumMonth?" selected":""}>Tháng ${ml(m)}</option>`).join("")}</select><button class="ghost" data-smm="1" ${i<=0?"disabled":""} aria-label="Tháng sau">${gl("chev")}</button></div>
+      <button class="primary" id="smXlsx">${ic("xlsx")}Xuất Excel tháng</button><button class="ghost" id="smScan" title="Chọn nhiều tệp tờ khai ECUS (ToKhaiHQ7N / 7X .xlsx, .xls) cùng lúc: tờ khai chưa có job thì tạo job Việc riêng, đã có thì điền ô còn trống">${svi("scan")}Quét tờ khai</button>${S.sumMst?`<span class="sm-mst">Khách: <b>${esc((all[0]&&all[0].company)||S.sumMst)}</b><button class="ghost" data-smst-x="1" aria-label="Bỏ lọc khách">${gl("x")}</button></span>`:""}
       <span class="muted">${S.sumBook==="team"?"Sổ chung":S.sumBook==="mine"?"Việc riêng":"Sổ chung + Việc riêng"} · mỗi tờ khai 1 dòng · job có số tờ khai mới vào bảng · bấm ô để sửa</span></div>
     <div class="rp-k sm-k">
       <div><b>${t.n}</b><span>tờ khai${S.sumFwd?" · "+esc(S.sumFwd):""}</span><small>${R.filter(r=>r.state==="TQ").length} TQ · ${R.filter(r=>r.state==="Chưa TQ").length} chưa TQ</small></div>

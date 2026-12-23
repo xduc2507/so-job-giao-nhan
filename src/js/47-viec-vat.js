@@ -3,14 +3,6 @@
    Lưu chung kho jobs với kind:"vv" (dùng lại tách Sổ chung / Việc riêng, luật Firestore, nhắc hẹn máy chủ, sao lưu),
    nhưng lúc tải đã tách ra S.vvAll nên Quy trình, Báo cáo, Tổng hợp, Bản tin… không bao giờ thấy.
    Bấm Xong: việc rời danh sách, vào "Pool việc vặt" (tìm lại, mở lại được). */
-Object.assign(SVI,{
-  vv:`<path d="M5.5 6.5h13a1.5 1.5 0 0 1 1.5 1.5v8.5l-4.5 4.5h-10A1.5 1.5 0 0 1 4 19.5V8a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M20 16.5h-3a1.5 1.5 0 0 0-1.5 1.5v3"/><path d="M8 12h8M8 15.5h4.5"/><circle cx="12" cy="4.6" r="2"/><path d="M12 6.6v2.2"/>`, // giấy note có đinh ghim (cùng icon tab Việc vặt)
-  vvct:`<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="m9.5 14 2 2 3.5-4"/>`,
-  vvtt:`<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4"/><path d="M12 17h.01"/>`,
-  vvtk:`<path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="m13.5 7.5 3 3"/>`,
-  vvgt:`<path d="M4 7h16v12H4z"/><path d="M4 7l3-3h10l3 3"/><path d="M10 12h4"/>`,
-  vvkh:`<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>`,
-  vvok:`<path d="m5 12.5 4.5 4.5L19 7.5"/>`});
 const VVT={ct:"Check chứng từ",tt:"Hỏi thủ tục / HS",tk:"Sửa tờ khai",gt:"Xin giấy tờ",kh:"Khác"};
 /* giấy note: mặc định màu theo loại việc, đổi được từng việc (j.vvColor) */
 const VVC={y:"Vàng",b:"Xanh dương",p:"Hồng",g:"Xanh lá",o:"Cam",v:"Tím"},VVC_T={ct:"y",tt:"b",tk:"p",gt:"g",kh:"v"};
@@ -195,7 +187,7 @@ function vvSheet(id,refresh){const j=S.vvAll.find(x=>x.id===id);let d=document.g
   const P=team()?peopleAll():[],jobsL=S.jobs.filter(x=>!vvName(j)||slug(x.company||"")===slug(j.company||"")||slug(x.fwd||"")===slug(j.fwd||"")).slice(0,60);
   const L=(j.log||[]).slice().reverse(),H=(j.history||[]).slice(-12).reverse();
   d.innerHTML=`<div class="sheet vv-s" role="dialog" aria-modal="true" aria-label="Việc vặt">
-    <div class="vv-sh"><span class="vv-ty t-${j.vvType||"kh"}">${svi("vv"+(j.vvType||"kh"))}${VVT[j.vvType||"kh"]}</span>${vvDuePill(j)}<span class="muted vv-code">${esc(j.code||"")}</span><button type="button" class="vv-x" data-vvx aria-label="Đóng">✕</button></div>
+    <div class="vv-sh"><span class="vv-ty t-${j.vvType||"kh"}">${svi("vv"+(j.vvType||"kh"))}${VVT[j.vvType||"kh"]}</span>${vvDuePill(j)}<span class="muted vv-code">${esc(j.code||"")}</span><button type="button" class="vv-x" data-vvx aria-label="Đóng">${gl("x")}</button></div>
     <textarea class="vv-title" data-vf="title" rows="3" aria-label="Việc cần làm">${esc(j.title)}</textarea>
     <div class="vv-steps">${["Đang làm",...VVWAIT.map(w=>"Chờ "+(w==="FWD"?w:w.toLowerCase()))].map((t,i)=>{const v=i?VVWAIT[i-1]:"";return `<button type="button" class="${(j.vvWait||"")===v&&!j.done?"on":""}" data-vvset="${esc(v)}">${esc(t)}</button>`}).join("")}</div>
     <label class="vv-l">Lưu ý (luôn hiện ở dòng việc)</label><textarea class="vv-pinbox" data-vf="pin" rows="2" placeholder="Vd: chỉ sửa đơn giá dòng 2, không sửa HS; phí 500.000 đ thu khách">${esc(j.pin||"")}</textarea>
@@ -316,7 +308,7 @@ function vvFeeView(mon){mon=mon||S.vvFeeMon||TODAY().slice(0,7);S.vvFeeMon=mon;c
   const sum=L=>L.reduce((a,r)=>a+(+r.j.vvFee||0),0),tot=sum(R);
   let d=document.getElementById("vvFeeM");if(!d){d=document.createElement("div");d.id="vvFeeM";d.className="modal vv-modal";d.addEventListener("click",e=>{if(e.target===d)vvFeeClose()});document.body.appendChild(d)}
   d.innerHTML=`<div class="sheet vv-s vv-fee" role="dialog" aria-modal="true" aria-label="Phí việc vặt">
-    <div class="vv-sh"><h2>Phí việc vặt</h2><input type="month" id="vvFeeMon" value="${esc(mon)}" aria-label="Tháng"><button type="button" class="vv-x" data-vvfeex aria-label="Đóng">✕</button></div>
+    <div class="vv-sh"><h2>Phí việc vặt</h2><input type="month" id="vvFeeMon" value="${esc(mon)}" aria-label="Tháng"><button type="button" class="vv-x" data-vvfeex aria-label="Đóng">${gl("x")}</button></div>
     <p class="muted">Các việc vặt đã xong có ghi phí thu khách, tính theo ngày bấm Xong. Bấm Chép bảng rồi dán vào Excel bảng kê.</p>
     ${R.length?Object.entries(G).map(([k,L])=>`<section class="vv-feeg"><h3><span>${esc(k)}</span><b>${fmt(sum(L))} đ</b></h3><table>${L.map(r=>`<tr data-vvo="${esc(r.j.id)}"><td>${dmShow(r.d)}</td><td>${esc(r.j.title)}${r.j.vvTk?` <span class="muted">· TK ${esc(r.j.vvTk)}</span>`:""}</td><td class="n">${fmt(r.j.vvFee)}</td></tr>`).join("")}</table></section>`).join("")
       :`<div class="vv-none">Tháng ${esc(mon.slice(5)+"/"+mon.slice(0,4))} chưa có việc vặt đã xong nào ghi phí. Mở việc, điền ô “Phí thu khách”, bấm Xong là hiện ở đây.</div>`}

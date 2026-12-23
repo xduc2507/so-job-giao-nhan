@@ -56,7 +56,6 @@ function phMenu(j){const ed=canEdit(),op=isOpen(j.status),L=[],on=j.priority==="
 function phTop(j){const back=S.view==="team"?"Chat chung":S.view==="today"?"Hôm nay":S.view==="archive"?"Lưu trữ":"Quy trình";
   return `<div class="ph-top"><button type="button" class="ph-bk" data-act="close" aria-label="Về ${back}">${svi("left")}${back}</button>${isArch(j)?`<span class="ph-arch" title="Mở lại: chuyển lô về một bước đang làm">${svi("arch")}Đã lưu trữ</span>`:""}<span class="ph-sp"></span>
     ${canEdit()&&remOn(j)?`<button type="button" class="ph-ic" data-act="remind" aria-label="Nhắc tôi" title="Nhắc tôi: hẹn giờ nhắc lô này lên điện thoại">${svi("alarm")}</button>`:""}${canEdit()?`<button type="button" class="ph-ic" data-act="custMsg" aria-label="Báo khách" title="Báo khách: chép sẵn tin theo mốc để dán Zalo">${svi("send")}</button>`:""}<button type="button" class="ph-ic" data-phmenu aria-haspopup="menu" aria-expanded="false" aria-controls="phMenu" aria-label="Việc khác của lô" title="Việc khác">${svi("more")}</button>${phMenu(j)}</div>`}
-SVI.more=`<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>`;
 function phHead(j){const sv=svcOf(j),xk=j.type==="Khai HQ xuất",nk=j.type==="Khai HQ nhập";
   const dv=j.svcPending?"":({HQ:"Hải quan",VC:"Vận chuyển","HQ+VC":"HQ + Xe"}[sv]||sv)+(sv!=="VC"&&(xk||nk)?xk?" · Xuất":" · Nhập":"");
   return `<textarea class="ph-t" id="f-title" data-f="title" rows="1" placeholder="Tiêu đề lô" aria-label="Tiêu đề lô"${canEdit()?"":" readonly"}>${esc(j.title||"")}</textarea>
@@ -64,10 +63,10 @@ function phHead(j){const sv=svcOf(j),xk=j.type==="Khai HQ xuất",nk=j.type==="K
 /* dải cảnh báo: trễ bước, quá hạn xử lý (bấm mở ô ghi lý do), bị trả về, thất bại, vướng mắc */
 function phAlerts(j){const A=[],op=isOpen(j.status);
   A.push(lateBox(j));
-  const od=odBox(j);if(od){const st=odState(j);A.push(`<details class="ph-al ${st==="ok"?"ok":st==="pend"?"pend":""}" data-phod="${esc(j.id)}"${S.odOpen===j.id?" open":""}><summary>${svi("warn")}<b>Quá hạn xử lý ${odDays(j)} ngày</b><span>${st==="ok"?"Đã duyệt lý do":st==="pend"?"Chờ duyệt lý do":"Ghi lý do ›"}</span></summary>${od}</details>`)}
+  const od=odBox(j);if(od){const st=odState(j);A.push(`<details class="ph-al ${st==="ok"?"ok":st==="pend"?"pend":""}" data-phod="${esc(j.id)}"${S.odOpen===j.id?" open":""}><summary>${svi("warn")}<b>Quá hạn xử lý ${odDays(j)} ngày</b><span>${st==="ok"?"Đã duyệt lý do":st==="pend"?"Chờ duyệt lý do":"Ghi lý do"+gl("chev")}</span></summary>${od}</details>`)}
   if(j.status===FAIL)A.push(`<div class="ph-al sd">${svi("warn")}<b>Thất bại: ${esc(j.failReason||"chưa ghi lý do")}${j.failNote?" · "+esc(j.failNote):""}</b></div>`);
   if(j.returnNote&&op)A.push(`<div class="ph-al am">${svi("back")}<b>Bị trả về: ${esc(j.returnNote)}</b></div>`);
-  if(j.blocker&&op)A.push(canEdit()?`<button type="button" class="ph-al am" data-phopen="blk" title="Bấm để sửa hoặc gỡ">${svi("stop")}<b>Vướng: ${esc(j.blocker)}</b><span>Sửa ›</span></button>`:`<div class="ph-al am">${svi("stop")}<b>Vướng: ${esc(j.blocker)}</b></div>`);
+  if(j.blocker&&op)A.push(canEdit()?`<button type="button" class="ph-al am" data-phopen="blk" title="Bấm để sửa hoặc gỡ">${svi("stop")}<b>Vướng: ${esc(j.blocker)}</b><span>Sửa${gl("chev")}</span></button>`:`<div class="ph-al am">${svi("stop")}<b>Vướng: ${esc(j.blocker)}</b></div>`);
   return A.join("")}
 /* mọi hạn của lô nằm một hàng; bấm vào ô để sửa ngày */
 function phHan(j){if(!isOpen(j.status))return "";const ed=canEdit(),need=new Set(needF(j).map(x=>x[0])),O=[];

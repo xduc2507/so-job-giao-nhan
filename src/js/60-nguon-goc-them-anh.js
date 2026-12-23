@@ -53,7 +53,7 @@ function addFiles(files){
   if(pending.length>5){pending.slice(5).forEach(p=>URL.revokeObjectURL(p.url));pending=pending.slice(0,5);note("Tối đa 5 ảnh mỗi job.",true)}
   renderPending();
 }
-function renderPending(){$("#pthumbs").innerHTML=pending.map((p,i)=>`<div class="pthumb"><img src="${p.url}" alt="Ảnh ${i+1}"><button data-rm="${i}" aria-label="Bỏ ảnh">✕</button></div>`).join("")}
+function renderPending(){$("#pthumbs").innerHTML=pending.map((p,i)=>`<div class="pthumb"><img src="${p.url}" alt="Ảnh ${i+1}"><button data-rm="${i}" aria-label="Bỏ ảnh">${gl("x")}</button></div>`).join("")}
 function note(t,err){const n=$("#mNote");n.innerHTML=t;n.className="note"+(err?" err":"")}
 $("#pthumbs").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;URL.revokeObjectURL(pending[+b.dataset.rm].url);pending.splice(+b.dataset.rm,1);renderPending()});
 $("#btnNew").addEventListener("click",openModal);

@@ -17,7 +17,7 @@ async function remAdd(j,note){
 function remDel(j,id){j.reminders=(j.reminders||[]).filter(r=>r.id!==id);queueSave(j);renderAll(true)}
 const remOn=j=>isOpen(j.status)&&j.status!=="Mới nhận"; // chỉ nhắc job đang làm
 function remList(j){const L=(j.reminders||[]).filter(r=>!r.sent&&r.by===me());if(!L.length||!remOn(j))return "";
-  return `<div class="remlist">${L.sort((a,b)=>a.at-b.at).map(r=>`<span class="rem">${svi("alarm")}${esc(new Date(r.at).toLocaleString("vi-VN",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit"}))}${r.note?" · "+esc(r.note):""}<button type="button" class="x" data-act="remDel" data-rid="${esc(r.id)}" aria-label="Bỏ nhắc">✕</button></span>`).join("")}</div>`}
+  return `<div class="remlist">${L.sort((a,b)=>a.at-b.at).map(r=>`<span class="rem">${svi("alarm")}${esc(new Date(r.at).toLocaleString("vi-VN",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit"}))}${r.note?" · "+esc(r.note):""}<button type="button" class="x" data-act="remDel" data-rid="${esc(r.id)}" aria-label="Bỏ nhắc">${gl("x")}</button></span>`).join("")}</div>`}
 function remTick(){if(!S.loaded)return;const now=Date.now();
   S.all.forEach(j=>(j.reminders||[]).forEach(r=>{if(r.sent||r.by!==me()||r.at>now||!inSpace(j))return;r.sent=true;r.sentBy="app";queueSave(j);
     if(!remOn(j)){r.sentBy="bo-qua-job-xong";return} // job Mới nhận / Hoàn thành / Thất bại: không nhắc
@@ -214,7 +214,7 @@ let mailTimer=null;
 function renderMail(el){
   if(el.dataset.v!=="mail"||!$("#mbList")){
     el.dataset.v="mail";
-    el.innerHTML=`<div class="mailbox" id="mailbox"><div class="mb-side" id="mbSide"></div><div class="mb-list"><div class="mb-tools"><input id="mbQ" type="search" aria-label="Tìm thư" placeholder="Tìm thư: mã job, công ty, người gửi…" value="${esc(S.mail.q)}"><button class="ghost sm" data-mail="reload" title="Tải lại">⟳</button></div><div id="mbList" class="mb-rows"></div></div><div class="mb-read" id="mbRead"></div></div>`;
+    el.innerHTML=`<div class="mailbox" id="mailbox"><div class="mb-side" id="mbSide"></div><div class="mb-list"><div class="mb-tools"><input id="mbQ" type="search" aria-label="Tìm thư" placeholder="Tìm thư: mã job, công ty, người gửi…" value="${esc(S.mail.q)}"><button class="ghost sm" data-mail="reload" title="Tải lại">${gl("refresh")}</button></div><div id="mbList" class="mb-rows"></div></div><div class="mb-read" id="mbRead"></div></div>`;
     $("#mbQ").addEventListener("keydown",e=>{if(e.key==="Enter"){S.mail.q=e.target.value.trim();S.mail.sel=null;S.mail.msg=null;S.mail.list=null;mailLoad()}});
     $("#mbQ").addEventListener("search",e=>{if(!e.target.value&&S.mail.q){S.mail.q="";S.mail.list=null;mailLoad()}});
   }
@@ -228,7 +228,7 @@ function mailPaint(){
   {const q=$("#mbQ");if(q&&document.activeElement!==q)q.value=S.mail.q}
   side.innerHTML=`<button class="primary" data-mail="new">${svi("penl")}Soạn thư</button>`+MAIL_FOLDERS.map(([k,n,i])=>`<button class="mb-f${S.mail.folder===k&&!S.mail.q?" on":""}" data-mfold="${k}"><i class="fa ${i}"></i>${n}${k==="inbox"&&S.mail.unread?`<b>${S.mail.unread}</b>`:""}</button>`).join("")+`<div id="mbDung">${dungMailHtml()}</div><small class="muted">${MAIL_ADDR}<br>Cả nhóm dùng chung hộp thư này.</small>`;
   const ms=S.mail.list;
-  L.innerHTML=(S.mail.q?`<div class="mb-qnote">Kết quả tìm “${esc(S.mail.q)}” <button class="ghost sm" data-mail="clearq">✕ Bỏ tìm</button></div>`:"")+
+  L.innerHTML=(S.mail.q?`<div class="mb-qnote">Kết quả tìm “${esc(S.mail.q)}” <button class="ghost sm" data-mail="clearq">${gl("x")} Bỏ tìm</button></div>`:"")+
     (S.mail.err?`<div class="mb-err">${svi("mail")}<b>${/đăng nhập/i.test(S.mail.err)?"Chưa kết nối được hộp thư":"Chưa tải được thư"}</b><span>${/đăng nhập/i.test(S.mail.err)?"Phiên đăng nhập đã hết. Tải lại trang, nếu vẫn vậy thì vào Cài đặt → Đăng xuất rồi đăng nhập lại.":esc(S.mail.err)}</span><button type="button" class="sm" data-mail="reload">${svi("refresh")}Thử lại</button></div>`:!ms?`<div class="none"><span class="spin"></span> Đang tải thư…</div>`:!ms.length?`<div class="none">Không có thư nào.</div>`:
     ms.map(m=>{const j=mailJobOf(m.s,m.id),who=S.mail.folder==="sent"?"Tới: "+mailWho(m.to):(m.fromN||m.from);
       return `<button class="mrow${m.read?"":" unread"}${S.mail.sel===m.id?" on":""}" data-mid="${esc(m.id)}" data-mf="${esc(m.f)}"><span class="mr-top"><b>${esc(who)}</b><time>${mailTime(m.t)}</time></span><span class="mr-s">${m.att?svi("clip"):""}${esc(m.s)}</span><span class="mr-sum">${esc(m.sum)}</span>${j?`<span class="jchip" data-mjob="${esc(j.id)}">${svi("folder")}${esc(j.code)}</span>`:""}</button>`}).join(""));
@@ -239,7 +239,7 @@ function mailPaint(){
     else if(!R.querySelector(`[data-rid="${CSS.escape(m.id)}"]`)){const j=mailJobOf(m.s,m.id);
       R.innerHTML=`<div class="mb-rh" data-rid="${esc(m.id)}"><button class="ghost sm mb-back" data-mail="back">← Thư</button><h3>${esc(m.s||"(không tiêu đề)")}</h3>
         <div class="mb-meta"><b>${esc(m.fromN||m.from)}</b> <span class="muted">&lt;${esc(m.from)}&gt; · ${m.t?new Date(m.t).toLocaleString("vi-VN"):""}</span><br><span class="muted">Tới: ${esc(m.to)}${m.cc&&m.cc!=="Not Provided"?" · Cc: "+esc(m.cc):""}</span></div>
-        <div class="mb-acts">${canEdit()&&!j&&S.mail.folder!=="sent"&&!mailInTrash(m)?`<button class="primary sm" data-mail="mkjob" title="Thư này chưa thành job: bấm để tạo job ở cột Mới nhận">＋ Tạo job từ thư này</button>`:""}<button class="ghost sm" data-mail="reply">↩ Trả lời</button><button class="ghost sm" data-mail="replyall">↩↩ Trả lời tất cả</button><button class="ghost sm" data-mail="forward">↪ Chuyển tiếp</button>${!canEdit()?"":mailInTrash(m)?`<button class="ghost sm" data-mail="restore">${svi("back")}Khôi phục</button>`:`<button class="ghost sm danger" data-mail="trash">${svi("trash")}Xoá</button>`}</div>
+        <div class="mb-acts">${canEdit()&&!j&&S.mail.folder!=="sent"&&!mailInTrash(m)?`<button class="primary sm" data-mail="mkjob" title="Thư này chưa thành job: bấm để tạo job ở cột Mới nhận">${gl("plus")} Tạo job từ thư này</button>`:""}<button class="ghost sm" data-mail="reply">↩ Trả lời</button><button class="ghost sm" data-mail="replyall">↩↩ Trả lời tất cả</button><button class="ghost sm" data-mail="forward">↪ Chuyển tiếp</button>${!canEdit()?"":mailInTrash(m)?`<button class="ghost sm" data-mail="restore">${svi("back")}Khôi phục</button>`:`<button class="ghost sm danger" data-mail="trash">${svi("trash")}Xoá</button>`}</div>
         ${j?`<button type="button" class="mb-job" data-mjob="${esc(j.id)}"><i class="fa fa-folder-open" aria-hidden="true"></i><span>Thư này thuộc job <b>${esc(j.code)}</b>${j.company||j.title?` · ${esc(String(j.company||j.title).slice(0,60))}`:""}${j.status?` <em>${esc(j.status)}</em>`:""}</span><b class="mb-jgo">Mở job →</b></button>`:""}
         ${m.att&&m.att.length?`<div class="mb-att">${m.att.map(a=>`<button class="ghost sm" data-matt="${esc(a.id)}" data-mname="${esc(a.n)}">${svi("clip")}${esc(a.n)} <span class="muted">${a.sz?Math.max(1,Math.round(a.sz/1024))+" KB":""}</span></button>`).join("")}</div>`:""}</div>
         <iframe class="mb-body" sandbox="allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" title="Nội dung thư"></iframe>`;
@@ -287,7 +287,7 @@ function mailComposeHtml(){
   <label>Gắn job<select id="mcJob"><option value="">(không gắn)</option>${jobs.map(j=>`<option value="${esc(j.id)}"${c.job===j.id?" selected":""}>${esc(j.code)} · ${esc(String(j.company||j.title||"").slice(0,40))}</option>`).join("")}</select></label>
   <textarea id="mcBody" rows="10" placeholder="Nội dung thư…">${esc(c.body)}</textarea>
   ${c.quote?`<details class="mc-q"><summary>Thư gốc (sẽ trích dẫn bên dưới)</summary><pre>${esc(c.quote)}</pre></details>`:""}
-  <div class="mc-files">${(c.files||[]).map((f,i)=>`<span class="jchip">${svi("clip")}${esc(f.n)} <button data-mcrm="${i}" aria-label="Bỏ tệp">✕</button></span>`).join("")}<label class="ghost sm mc-add">${svi("clip")}Đính kèm<input type="file" id="mcFile" multiple hidden></label></div>
+  <div class="mc-files">${(c.files||[]).map((f,i)=>`<span class="jchip">${svi("clip")}${esc(f.n)} <button data-mcrm="${i}" aria-label="Bỏ tệp">${gl("x")}</button></span>`).join("")}<label class="ghost sm mc-add">${svi("clip")}Đính kèm<input type="file" id="mcFile" multiple hidden></label></div>
   <div class="mc-foot"><span class="muted">Gửi từ ${MAIL_ADDR} · ký tên ${esc(window.SOJOB_USER||me())}</span><button class="primary" data-mail="send" id="mcSend">${ic("send")}Gửi</button></div></div>`;
 }
 function mailKeep(){const c=S.mail.compose;if(!c)return;const g=id=>{const e=$(id);return e?e.value:undefined};
@@ -340,7 +340,7 @@ async function mailMkJob(btn){
   const data={title:dmShow(TODAY())+" - "+(String(m.s||"Job từ email").replace(/^\s*((re|fwd?|tr|trả lời|chuyển tiếp)\s*:\s*)+/i,"")||"Job từ email"),fwd:"",company:"",type:"Khác",source:"Email",status:STAGES[0],
     summary:("✉ Từ email của "+(m.fromN||m.from)+" <"+(m.from||"")+">: "+(m.s||"")+(txt?"\n"+txt:"")).trim(),mailRef:{mid:String(m.id),f:String(m.f||"")},tasks:[]};
   if(SPACE==="mine")await setSpace("team");
-  let j;try{j=await createJob(data)}catch(e){if(btn){btn.disabled=false;btn.textContent="＋ Tạo job từ thư này"}return toast("Chưa tạo được job: "+(e?.message||e?.code||e))}
+  let j;try{j=await createJob(data)}catch(e){if(btn){btn.disabled=false;btn.innerHTML=gl("plus")+" Tạo job từ thư này"}return toast("Chưa tạo được job: "+(e?.message||e?.code||e))}
   S.mlink=Object.assign({},S.mlink,{[String(m.id)]:{id:j.id,code:j.code||""}});
   S.view="board";renderMain();openJobAny(j.id);toast(`Đã tạo ${j.code} ở cột Mới nhận. Điền thêm công ty, FWD, B/L trong phiếu job.`);
 }

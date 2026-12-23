@@ -52,12 +52,17 @@ html.sjg body:not(#_a) [data-sjg-up]:not(#_b):not(#_c){display:none!important}
 .sjg-host{display:inline-flex;align-items:center;vertical-align:middle}
 .sjg-host:has(>[data-slot=segmented-control]){max-width:100%;overflow-x:auto;scrollbar-width:none}
 .sjg-host .sjg-up svg,.sjg-host [data-slot=segmented-control-item] svg{width:16px;height:16px;flex:0 0 auto}
-.sjg-host .sjg-up svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sjg-host .sjg-up svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Cỡ icon trên thanh kính (23/12, chủ sổ: "trau chuốt lại icon"): trước đó chuông, khoá, dấu cộng chỉ 14–16px trong nút 40–44px, nhìn lọt thỏm */
+#sjg-acts svg[viewBox="0 0 24 24"]{width:18px;height:18px;flex:0 0 auto}
+@media (max-width:1023px){#sjg-acts svg[viewBox="0 0 24 24"]{width:20px;height:20px}}
+.sjg-root .sjg-flat svg[viewBox="0 0 24 24"]{width:16px;height:16px;flex:0 0 auto}
 
 /* Dải Hôm nay ở Quy trình: nút kính thay nút cũ */
 html.sjg .sjg-slot[data-sjg=tdb]{display:contents}
 html.sjg #main .tdb:has(>.sjg-slot[data-sjg=tdb]:not(:empty))>button,html.sjg #main .tdb:has(>.sjg-slot[data-sjg=tdb]:not(:empty))>.tdb-sp{display:none!important}
-.sjg-tdb svg{width:16px;height:16px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sjg-tdb svg{width:16px;height:16px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* Kính Đục (Cài đặt → Kính): tấm kính trắng trong mờ thành trắng đặc (chỉ lớp bg-white/… thật, không đụng dark:bg-white/… của rãnh tab), thanh tab dưới điện thoại không làm mờ phía sau (99q-kinh-duc.css lo phần còn lại) */
 html.kinh-duc .sjg-root :is([class^="bg-white/"],[class*=" bg-white/"]){background-color:#fff!important}

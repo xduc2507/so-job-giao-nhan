@@ -2,13 +2,6 @@
    1. hàng icon mốc trên thẻ lô (xám = chưa, xanh = xong, đỏ / cam = có vấn đề), rê chuột ra chú thích
    5. báo lỗi ngay dưới ô (chữ đỏ + ✕)
    6. bảng Báo cáo / Tổng hợp: cột số thứ tự, dòng đang chọn tô nền, thanh Tìm trong bảng + Làm mới ===== */
-Object.assign(SVI,{
-  shield:`<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>`,
-  barcode:`<path d="M3 5v14"/><path d="M8 5v14"/><path d="M12 5v14"/><path d="M17 5v14"/><path d="M21 5v14"/>`,
-  plus:`<path d="M5 12h14"/><path d="M12 5v14"/>`,
-  send:`<path d="M14.54 21.69a.5.5 0 0 0 .94-.03l6.5-19a.5.5 0 0 0-.64-.64l-19 6.5a.5.5 0 0 0-.03.94l7.93 3.18a2 2 0 0 1 1.11 1.11z"/><path d="m21.85 2.15-10.94 10.94"/>`,
-  print:`<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/>`
-});
 
 /* ---------- 1. hàng icon mốc ---------- */
 function msList(j){const svc=svcOf(j),hq=svc!=="VC",vc=svc!=="HQ",L=[];

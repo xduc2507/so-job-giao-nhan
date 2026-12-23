@@ -2,7 +2,6 @@
    Lô hàng là trục của kênh chat: tin gắn lô có dòng nhỏ ghi mã · khách · bước hiện tại, chấm cùng màu cột bước đó trên bảng Quy trình;
    màn rộng có thêm cột "Lô đang bàn". Dữ liệu tin (teamchat) giữ nguyên, chỉ đổi cách bày.
    Một tin = hàng .m[data-mid] (bấm, bàn phím, vạch Tin mới, tin gốc đều bám vào đây); bong bóng là .bb bên trong. */
-Object.assign(SVI,{chev:`<path d="m9 18 6-6-6-6"/>`,x:`<path d="M18 6 6 18"/><path d="m6 6 12 12"/>`,up:`<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>`,down:`<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>`,reply:`<path d="M9 17 4 12l5-5"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/>`});
 const tmHm=at=>new Date(at||0).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"});
 const tmDay=at=>{const d=new Date(at||0),t=new Date(),y=new Date();y.setDate(y.getDate()-1);
   const dm=d.toLocaleDateString("vi-VN",{day:"2-digit",month:"2-digit"}).replace("-","/");

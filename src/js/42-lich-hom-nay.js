@@ -1,13 +1,6 @@
 /* ===== Tab Hôm nay (12/2026): Lịch tuần (mặc định) / tháng có ghi chú + xem Tờ khai 3 chặng + khối "Cần xử lý ngay" =====
    Ghi chú lịch: Sổ chung lưu ở meta/calnotes (cả phòng đọc, người có quyền Sửa ghi), Việc riêng lưu ở mypartners/_calnotes (chỉ chủ sổ).
    Hai nơi tách hẳn nhau, lịch không bao giờ trộn hai nguồn. */
-Object.assign(SVI,{
-  flag:`<path d="M5 21V4h11l-2 4 2 4H5"/>`,
-  note:`<path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8.5 12h7M8.5 16h5"/>`,
-  plus:`<path d="M12 5v14M5 12h14"/>`,
-  left:`<path d="m14.5 5.5-6.5 6.5 6.5 6.5"/>`,
-  rgt:`<path d="m9.5 5.5 6.5 6.5-6.5 6.5"/>`,
-  tk:`<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/>`});
 const CAL_LS="sojob.calV",CALOFF_LS="sojob.calOff";
 S.calV=(()=>{try{const v=localStorage.getItem(CAL_LS);return ["tuan","thang","tk"].includes(v)?v:"tuan"}catch(e){return "tuan"}})();
 S.calOff=(()=>{try{return JSON.parse(localStorage.getItem(CALOFF_LS)||"{}")||{}}catch(e){return {}}})();
@@ -129,7 +122,7 @@ function calHot(){const D=todayData(),seen=new Set(),rows=[],g=k=>(D.G.find(x=>x
   return {rows,tags:D.tags,pay:boss()?g("pay"):[]}}
 function calHotHtml(H,cls){const MAX=6,L=S.calHotAll?H.rows:H.rows.slice(0,MAX);
   const row=r=>`<div class="hx ${r.lv}"><button type="button" class="ghost hx-i" data-tdopen="${esc(r.j.id)}"><span class="why">${esc(String(r.why).slice(0,90))}</span><span class="who"><span class="mono">${esc(r.j.code)}</span> ${esc(custShort(r.j))}</span></button>${r.nx?`<button type="button" class="primary sm" data-tdnx="${esc(r.j.id)}" data-to="${esc(r.nx)}">→ ${esc(SHORT[r.nx]||r.nx)}</button>`:r.act?`<button type="button" class="primary sm" data-tdact="${r.act.k}" data-id="${esc(r.j.id)}">${esc(r.act.lb)}</button>`:""}</div>`;
-  const pay=H.pay.length?`<button type="button" class="ghost hx-mini" data-calpay>${svi("wallet")}<span>Chờ thu tiền: <b>${H.pay.length}</b> lô · <b>${esc(fmt(H.pay.reduce((a,j)=>a+num(j.debitAmount),0),"VND"))}</b> đ</span><span class="go">›</span></button>`:"";
+  const pay=H.pay.length?`<button type="button" class="ghost hx-mini" data-calpay>${svi("wallet")}<span>Chờ thu tiền: <b>${H.pay.length}</b> lô · <b>${esc(fmt(H.pay.reduce((a,j)=>a+num(j.debitAmount),0),"VND"))}</b> đ</span><span class="go">${gl("chev")}</span></button>`:"";
   const tg=H.tags.length?`<div class="hx-tags"><div class="hx-st">${svi("bell")}Nhắc đến bạn <span class="mono">${H.tags.length}</span></div>${H.tags.slice(0,3).map(m=>`<button type="button" class="ghost hx-tag" ${m.job?`data-tdopen="${esc(m.job.id)}"`:'data-tdteam="1"'}><b>${esc(nmClean(m.byName||m.by))}:</b> ${emoIc(esc(String(m.text||"").slice(0,80)))}</button>`).join("")}</div>`:"";
   return `<section class="hot ${cls||""}"><div class="hot-h"><h3>${svi("warn")}Cần xử lý ngay</h3><span class="cnt${H.rows.length?"":" z"}">${H.rows.length}</span></div>
     ${H.rows.length?L.map(row).join(""):`<div class="cd-e">Không có việc nào gấp. ${svi("party")}</div>`}
@@ -202,7 +195,7 @@ function tdWaitG(){const G=[],since=j=>(tkC(j)&&tkC(j).since)||Number(j.stageAt)
 function tdWait(){const G=tdWaitG(),MAX=3;
   return G.length?G.map(g=>`<div class="wg"><div class="wh">${svi(g.ic)}<span>${esc(g.t)}</span><span class="c">${g.rows.length}</span></div>${g.sum?`<p class="wsum">${g.sum}</p>`:""}
     ${g.rows.slice(0,MAX).map(r=>`<button type="button" class="ghost wr${r.late?" late":""}" data-tdopen="${esc(r.j.id)}"><span class="tx"><b><span class="mono">${esc(r.j.code)}</span> ${esc(custShort(r.j))}</b><small>${esc(String(r.d).slice(0,80))}</small></span>${r.s?`<span class="since">${esc(r.s)}</span>`:""}</button>`).join("")}
-    ${g.rows.length>MAX?(g.pay?`<button type="button" class="ghost wmore" data-calpay>Xem cả ${g.rows.length} lô ở Báo cáo ›</button>`:`<button type="button" class="ghost wmore" data-tdmode="lich" data-v="tk">Còn ${g.rows.length-MAX} lô nữa ›</button>`):""}</div>`).join("")
+    ${g.rows.length>MAX?(g.pay?`<button type="button" class="ghost wmore" data-calpay>Xem cả ${g.rows.length} lô ở Báo cáo ${gl("chev")}</button>`:`<button type="button" class="ghost wmore" data-tdmode="lich" data-v="tk">Còn ${g.rows.length-MAX} lô nữa ${gl("chev")}</button>`):""}</div>`).join("")
     :`<div class="tb-e">Không có lô nào đang phải chờ.</div>`}
 function renderBrief(el,H){const cupNow=!H.rows.length&&!S.tdCupSeen;const T=TODAY(),h=new Date().getHours(),nm=tdFirst(window.SOJOB_USER||"");
   const A=tdAgenda(T),nTk=calTkCols().reduce((a,c)=>a+c[3].length,0),C=calTkCols(),nHq=C[0][3].length+C[1][3].length;
@@ -243,7 +236,7 @@ function renderToday(el){
     ${team()&&SPACE!=="mine"?`<div class="chips2 cal-who" role="group" aria-label="Việc của ai"><button type="button" data-tdall="0" class="ghost ${(S.todayAll??boss())?"":"on"}">Của tôi</button><button type="button" data-tdall="1" class="ghost ${(S.todayAll??boss())?"on":""}">Cả nhóm</button></div>`:""}</div>`;
   const legend=V==="tk"?"":`<div class="cal-lg" role="group" aria-label="Loại việc hiện trên lịch">${Object.entries(CT).map(([k,[ic,lb]])=>`<button type="button" class="ghost lgb${S.calOff[k]?" off":""}" data-caloff="${k}" aria-pressed="${!S.calOff[k]}"><i class="lgi ${k}">${svi(ic)}</i>${esc(lb)}</button>`).join("")}</div>`;
   const hl=boss()&&healthBad(hlLast)?`<div class="hl-bar">${svi("warn")}<span><b>Máy chủ có việc tự động bị lỗi:</b> ${esc(healthRows(hlLast).filter(r=>r.c==="bad").map(r=>r.t.replace(/\s*\(.*$/,"")).join(", "))}</span><button type="button" class="ghost sm" data-hlopen>Xem</button></div>`:"";
-  const hotBar=`<button type="button" class="ghost hot-bar m-only${H.rows.length?"":" z"}" data-calhotopen aria-expanded="${S.calHotOpen}"><span class="c">${H.rows.length}</span>Việc cần xử lý ngay<span class="go">${S.calHotOpen?"Thu gọn":"Xem"} ›</span></button>${S.calHotOpen?calHotHtml(H,"m-only"):""}`;
+  const hotBar=`<button type="button" class="ghost hot-bar m-only${H.rows.length?"":" z"}" data-calhotopen aria-expanded="${S.calHotOpen}"><span class="c">${H.rows.length}</span>Việc cần xử lý ngay<span class="go">${S.calHotOpen?"Thu gọn":"Xem"} ${gl("chev")}</span></button>${S.calHotOpen?calHotHtml(H,"m-only"):""}`;
   let main;
   if(V==="tk")main=calTk();
   else if(V==="thang")main=calMonth(ms);

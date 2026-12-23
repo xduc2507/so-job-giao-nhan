@@ -8,7 +8,6 @@
        dòng chưa có lô: tạo lô Việc riêng; dòng cũ hơn 30 ngày để riêng, tick mới tạo.
    - Xem trước rồi bấm mới ghi. Đang ở Việc riêng thì app tự đọc lại file 15 phút một lần, nút Excel hiện số dòng cần cập nhật.
    - Chỉ chạy cho chủ sổ (spaceOn): nhân viên không có nút, không đọc file, không thấy link. */
-SVI.xls=`<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/>`;
 const XL_OLD=30,XL_GAP=15*60e3,XL_TQ_LS="sojob.xlTq",XL_DOC="mypartners/_excel";
 S.xlCfg=null;S.xlRes=null;let xlT=0,xlBusy=null;
 const xlOn=()=>spaceOn()&&boss(); // chỉ chủ sổ
