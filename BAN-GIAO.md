@@ -168,7 +168,7 @@ rm -f docs/_full.html
    Các câu cũ kiểu "làm xong tự đẩy lên, không cần hỏi" **không còn hiệu lực**.
 4. **Tính năng lớn:** mô tả kế hoạch trước, chờ đồng ý rồi mới làm.
 5. **Quy trình đẩy:**
-   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-23b"`. Bản kế tiếp trong ngày 23/12 là `2026-12-23c`; sang ngày mới thì đổi ngày và bắt đầu lại từ `a`.
+   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-23c"`. Bản kế tiếp trong ngày 23/12 là `2026-12-23d`; sang ngày mới thì đổi ngày và bắt đầu lại từ `a`.
    2. Chạy `python tools/build.py` bản đầy đủ, rồi `rm -f docs/_full.html`.
    3. `git add` **từng file cụ thể**. Không dùng `git add -A`.
    4. Commit message bằng tiếng Việt, mô tả điều người dùng thấy được.
@@ -375,6 +375,7 @@ App chỉ có **một giao diện: Liquid Glass**. Ngày 19/12/2026 chủ sổ b
     - `#content{min-height:0}` từ 1024px để trang không thừa thanh cuộn dọc.
     - Đỏ cảnh báo: chủ sổ xem ảnh 3 kiểu và chọn **kiểu 3, đỏ đặc cả thẻ, chữ trắng** (23/12): nền `#D4243A→#A80B20` cho `.kc.rd` (Gọn) và `.kc.over` (Đủ); nhãn hạn cont đã quá là viên trắng chữ đỏ, `GẤP` nền `#6A0617`, vòng chọn là viền trắng rồi xanh. Đừng đưa lại nền hồng nhạt.
     - Sửa lỗi có từ trước: ô "Mọi dịch vụ" trong bảng Lọc chọn mà không lọc (thiếu xử lý `#kbSvc` ở `20-text-exports.js`, từ 06/12); trên điện thoại bảng Lọc mở lệch ra ngoài màn hình, thẻ cuối bị thanh tab che, thẻ đang giữ kéo mất nền, vuốt ngang ngay trên thẻ không sang bước.
+  - 23c (chủ sổ: "Làm đỏ luôn"): thẻ kiểu Đủ cũng đỏ đặc khi lô chỉ quá hạn cont, giống kiểu Gọn. Cả hai dùng chung `jDo(j)` ở `10-price-memory.js`; nhãn "… quá hạn" ở đầu cột hiện ở cả hai kiểu.
   - 23a (chủ sổ: "thiết kế tab Chat chung lại cho hiện đại đi", duyệt ảnh rồi mới đẩy):
     - Bong bóng không viền, tên và giờ nằm ngoài, tin gắn lô có dòng mã · tên ngắn · bước; ô nhập một thanh; cột **Lô đang bàn** khi khung chat rộng từ 1080px; nút xuống cuối có đếm tin mới. Điện thoại và iPad dọc trải hết bề ngang.
     - Nút "Tải thêm tin cũ" trước đây bị ẩn vì trùng lớp `.tmore` với nút Thêm của thanh tab, nay là `.tm-old`. `teamPaint` giữ đúng tin đang đọc khi vẽ lại (`an0`).

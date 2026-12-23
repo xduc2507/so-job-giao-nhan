@@ -5512,6 +5512,8 @@ function kgMs(j,ok){const L=msList(j).filter(m=>ok?m[0]==="ok"&&m[3]!=="Tờ kha
   return `<span class="${ok?"kg-ok":"kg-ms"}" role="list" aria-label="${ok?"Mốc đã xong":"Mốc cần để ý"}">${L.map(([c,ic,t,sh])=>`<i class="kg-m ${c}" role="listitem" title="${esc(t)}" aria-label="${esc(t)}">${ic}${ok?"":`<em>${esc(sh)}</em>`}</i>`).join("")}</span>`}
 function kgWho(j){if(!asgChip(j,true))return "";const w=whoOf(j),n=whoName(w);
   return `<span class="kg-who${w===me()?" me":""}" title="Phụ trách: ${esc(n)}"><i style="background:${avColor(w)}" aria-hidden="true">${esc((nmClean(n)||"?").slice(0,1).toUpperCase())}</i><span>${esc(nmClean(n)||n)}</span></span>`}
+/* thẻ đỏ (Gọn và Đủ như nhau): trễ bước, quá hạn, hoặc hạn cont gần nhất đã quá */
+const jDo=j=>isLate(j)||isOverdue(j)||(dueNext(j)||{}).cls==="bad";
 function kanbanCardG(j){
   const svc=svcOf(j),ll=lateLine(j),dn=dueNext(j),late=isLate(j),nx=canEdit()?nextStage(j):null,who=groupKey(j);
   const lv=lnShow(j),ln=lv==="Xanh"?"g":lv==="Vàng"?"y":lv==="Đỏ"?"r":"0",nx2=tkX(j).length,A2=nx2?tkAgg(j):null;
@@ -5520,7 +5522,7 @@ function kanbanCardG(j){
   /* thời gian: đang trễ / quá hạn thì nói ở dòng cảnh báo, bình thường thì đứng ở góc phải dòng đầu */
   const tt=timeTag(j).replace(/<[^>]*>/g,"").replace(/^Mới chuyển$/,"").replace(/ ngày ở bước này$/," ngày"),hot=/^(Trễ|Quá hạn|Đứng yên|Hạn hôm nay)/.test(tt),own=!hot&&/^\d/.test(tt);
   const w0=j.returnNote&&isOpen(j.status)?"↩ "+j.returnNote:j.blocker&&isOpen(j.status)?j.blocker:ll&&!ll.cls?"chưa ghi lý do":"",warn=[hot?tt:"",w0].filter(Boolean).join(hot&&w0==="chưa ghi lý do"?", ":" · ");
-  const red=late||isOverdue(j)||(dn&&dn.cls==="bad"),coS=cardCo(j);
+  const red=jDo(j),coS=cardCo(j);
   return `<div class="kc kg ln-${ln}${j.priority==="Gấp"?" gp":""}${late?" lt":""}${red?" rd":""}${S.sel===j.id?" on":""}${S.bulkOn&&S.bulk.has(j.id)?" bsel":""}" draggable="true" data-drag="${j.id}" data-open="${j.id}" data-peek="${j.id}">${cbadge(j,"corner")}
     <button class="mn" data-kmenu="${j.id}" aria-label="Thao tác với job ${esc(j.code)}">⋯</button>
     <span class="kg-1">${j.priority==="Gấp"?'<em class="kg-u">GẤP</em>':""}<b class="sv">${svcTag(j)}</b><span class="who" title="${esc([j.fwd,j.company].filter(Boolean).join(" · ")||who)}">${esc(who)}${coS?`<i class="co"> · ${esc(coS)}</i>`:""}</span>${tt&&!hot?`<span class="tm"${own?' title="Số ngày nằm ở bước này"':""}>${tt}</span>`:""}</span>
@@ -5544,7 +5546,7 @@ function kanbanCard(j){
     lnShow(j)?`<span class="ln ln-${lnShow(j)==="Xanh"?"g":lnShow(j)==="Vàng"?"y":"r"}">Luồng ${esc(lnShow(j))}</span>`:"",
     depositPending(j)?'<span class="w">Chưa hoàn cược</span>':"",mvMissing(j)?'<span class="w" title="Tờ khai đã thông quan, chưa lấy mã vạch">Chưa lấy MV</span>':"",ctHas(j)?`<span class="w" title="Khách còn thiếu: ${esc(ctNames(j).join(", "))}">${esc(ctShort(j))}</span>`:"",j.coNeed==="Có"&&j.coStatus!=="Đã cấp"&&isOpen(j.status)?`<span class="w" title="C/O form ${esc(j.coForm||"?")}">C/O ${esc(j.coStatus||"chưa xin")}</span>`:"",
     num(j.debitAmount)&&stIdx(j.status)>=stIdx("Bảng kê / debit")?`<span class="mono">${fmt(j.debitAmount,j.debitCurrency)} ${esc(j.debitCurrency||"VND")}</span>`:"",j.example?'<span>VÍ DỤ</span>':"",`<span class="cd" title="${esc(cDateFull(j))}">${cDate(j)}</span>`].join("");
-  return `<div class="kc${S.sel===j.id?" on":""}${S.bulkOn&&S.bulk.has(j.id)?" bsel":""}${isLate(j)?" over":""}${j.priority==="Gấp"?" urg":""}" draggable="true" data-drag="${j.id}" data-open="${j.id}">${cbadge(j,"corner")}
+  return `<div class="kc${S.sel===j.id?" on":""}${S.bulkOn&&S.bulk.has(j.id)?" bsel":""}${jDo(j)?" over":""}${j.priority==="Gấp"?" urg":""}" draggable="true" data-drag="${j.id}" data-open="${j.id}">${cbadge(j,"corner")}
     <button class="mn" data-kmenu="${j.id}" aria-label="Thao tác với job ${esc(j.code)}">⋯</button>
     <span class="t" title="${esc(j.title||"")}">${esc(j.title||"(chưa có tiêu đề)")}</span>
     ${desc?`<span class="ds">${esc(desc)}</span>`:""}
@@ -5594,7 +5596,7 @@ function renderBoard(el){
     const n=arr.length;
     if(!isOpen(st))arr=arr.sort((a,b)=>(b.stageAt||0)-(a.stageAt||0)).slice(0,20);
     else arr.sort((a,b)=>(isLate(b)-isLate(a))||((b.priority==="Gấp")-(a.priority==="Gấp"))||(a.stageAt||0)-(b.stageAt||0));
-    const lt=arr.filter(isLate).length,qh=!lt&&isOpen(st)&&S.kgon?arr.filter(j=>(dueNext(j)||{}).cls==="bad").length:0,lim=num(S.stall[st]);
+    const lt=arr.filter(isLate).length,qh=!lt&&isOpen(st)?arr.filter(j=>(dueNext(j)||{}).cls==="bad").length:0,lim=num(S.stall[st]);
     const sub=!isOpen(st)&&n>arr.length?`hiện ${arr.length} lô mới`:"";
     const cwn=kbColWs()[st];
     const thin=!n&&isOpen(st)?(S.kbOpen&&S.kbOpen.has(st)?" cempty open":" cempty"):"";
@@ -9615,7 +9617,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-23b";
+const APP_VER="2026-12-23c";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)
