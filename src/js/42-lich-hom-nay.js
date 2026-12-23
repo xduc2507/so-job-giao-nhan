@@ -59,7 +59,7 @@ function calItems(from,to){
   calPool().forEach(j=>{const nm=custShort(j);
     if(/^\d{4}-\d{2}-\d{2}/.test(j.pickAt||"")){const d=j.pickAt.slice(0,10),hm=j.pickAt.slice(11,16),si=stIdx(j.status),done=!isOpen(j.status)||si>vd,run=j.status==="Đang vận chuyển";
       put(d,{t:"xe",ord:1,tm:hm||"99",a:(hm||"Trong ngày")+(done?" · đã giao":run?" · đang chạy":""),b:nm,j,done})}
-    dueAll(j).forEach(x=>put(x.d,{t:x.days<=0?"do":"cam",ord:0,tm:"",a:x.k==="lfd"?"Hết lưu bãi":x.k==="det"?"Trả rỗng":x.k==="ktcn"?"Nộp KTCN":"Cut-off",b:nm,j}));
+    dueAll(j).forEach(x=>put(x.d,{t:x.days<=0?"do":"cam",ord:0,tm:"",a:x.k==="lfd"?"Hết lưu bãi":x.k==="doExp"?"Hết hạn lệnh":x.k==="det"?"Trả rỗng":x.k==="ktcn"?"Nộp KTCN":"Cut-off",b:nm,j}));
     treoAll(j).forEach(x=>put(x.d,{t:x.days<=0?"do":"cam",ord:0,tm:"",a:x.t.cal,b:nm,j}));
     if(j.deadline&&isOpen(j.status))put(j.deadline,{t:"job",ord:0,tm:"",a:"Hạn xử lý",b:nm,j});
     (j.reminders||[]).forEach(r=>{if(!r.at)return;const dt=new Date(r.at),hm=dt.toTimeString().slice(0,5);
@@ -147,7 +147,7 @@ const tdAv=j=>{const m=whoOf(j);if(!m||!team())return "";const n=whoName(m);retu
 function tdTask(r){const j=r.j;
   if(r.k==="ktcn")return j.bqDen?"Nộp kết quả kiểm tra chuyên ngành cho hải quan":"Báo hải quan hàng đã đến nơi bảo quản";
   if(r.k==="treo"){const x=treoNear(j)[0];return x?x.t.task:"Xử lý hạn còn treo"}
-  if(r.k==="dem"){const x=contDue(j)||{};return x.k==="det"?"Trả rỗng cont"+(j.cont?" "+String(j.cont).split(/[,;\n]/)[0].trim():""):x.k==="cutoff"?"Hạ hàng trước giờ cut-off":r.act&&r.act.k==="pick"?"Đặt xe kéo hàng ra khỏi bãi":"Kéo hàng ra trước khi hết lưu bãi"}
+  if(r.k==="dem"){const x=contDue(j)||{};return x.k==="det"?"Trả rỗng cont"+(j.cont?" "+String(j.cont).split(/[,;\n]/)[0].trim():""):x.k==="cutoff"?"Hạ hàng trước giờ cut-off":r.act&&r.act.k==="pick"?"Đặt xe kéo hàng ra khỏi bãi":x.k==="doExp"?"Kéo hàng ra trước khi hết hạn lệnh":"Kéo hàng ra trước khi hết lưu bãi"}
   if(r.k==="ln")return laneOfJ(j)==="Đỏ"?"Hẹn hải quan kiểm hoá tờ khai luồng đỏ":"Nộp chứng từ giấy tờ khai luồng vàng";
   if(r.k==="od"){const s=odState(j);return s==="pend"?(boss()?"Duyệt lý do lô quá hạn":"Chờ duyệt lý do lô quá hạn"):s==="none"?"Ghi lý do lô quá hạn xử lý":"Đẩy lô quá hạn xử lý"}
   if(r.k==="kt")return "Hỏi hải quan vì sao tờ khai đứng yên";

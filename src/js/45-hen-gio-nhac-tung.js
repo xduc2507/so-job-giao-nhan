@@ -95,7 +95,7 @@ function seenRow(sm,m,last){
   return `<div class="seen${last?" last":""}" data-seen="${esc(tip)}" title="${esc(tip)}" role="button" tabindex="0">${av}${lab}</div>`;
 }
 document.addEventListener("click",e=>{const r=e.target.closest(".chat .seen[data-seen]");if(r)toast("👁 Đã xem\n"+r.dataset.seen)});
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&cur()&&$("#chatList"))chatMarkSeen(cur())});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&cur()&&$("#chatList")&&phOn(cur(),"chat"))chatMarkSeen(cur())});
 /* ---------- Email: hộp thư chung giaonhan@opsdad.net (Zoho Mail qua máy chủ Sổ) ---------- */
 const MAIL_ADDR="giaonhan@opsdad.net";
 const MAIL_FOLDERS=[["inbox","Hộp thư đến","fa-inbox"],["sent","Đã gửi","fa-paper-plane-o"],["archive","Lưu trữ","fa-archive"],["spam","Thư rác","fa-ban"],["trash","Thùng rác","fa-trash-o"]];

@@ -99,7 +99,8 @@ function asgChip(j,short){if(!team()||(boss()&&isMine(j)))return "";const w=whoO
   return `<span class="asgchip${w===me()?" me":""}" title="Phụ trách: ${esc(n)}">${svi("user")}${esc(n)}</span>`}
 function asgSel(j){if(!team()||(boss()&&isMine(j)))return "";const w=whoOf(j),L=[[me(),window.SOJOB_USER||"Tôi"]].concat(Object.entries(S.people||{}).filter(([m,v])=>m!==me()&&v&&v.n).map(([m,v])=>[m,v.n]));
   if(w&&!L.some(x=>x[0]===w))L.push([w,j.assigneeName||whoName(w)]);
-  return `<label class="asgsel" title="Người phụ trách job này">${svi("user")}<select data-asg="1" aria-label="Người phụ trách"><option value="">Chưa giao</option>${L.map(([m,n])=>`<option value="${esc(m)}"${m===w?" selected":""}>${esc(n)}${m===me()?" (tôi)":""}</option>`).join("")}</select></label>`}
+  const nw=w?whoName(w):"Chưa giao";
+  return `<label class="asgsel${w?"":" no"}" title="Người phụ trách lô. Bấm để đổi">${w?`<i class="av" style="background:${avColor(w)}" aria-hidden="true">${esc((nmClean(nw)||"?").slice(0,1).toUpperCase())}</i>`:svi("user")}<span aria-hidden="true">${esc(nw)}</span><select data-asg="1" aria-label="Người phụ trách"><option value="">Chưa giao</option>${L.map(([m,n])=>`<option value="${esc(m)}"${m===w?" selected":""}>${esc(n)}${m===me()?" (tôi)":""}</option>`).join("")}</select></label>`}
 document.addEventListener("change",e=>{const sel=e.target.closest("[data-asg]");if(!sel)return;const j=cur();if(!j)return;
   const m=sel.value,old=whoOf(j),n=m?whoName(m):"";if(m===old)return;
   j.assignee=m;j.assigneeName=n;logH(j,{kind:"note",note:m?"Giao cho "+n:"Bỏ người phụ trách"});queueSave(j);renderAll(true);

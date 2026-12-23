@@ -126,24 +126,11 @@ function timeTag(j){
   if(open&&k!==null)return `<span class="tm ok">Còn ${k} ngày</span>`;
   return d!==null?`<span class="tm" title="Số ngày nằm ở bước này">${d?d+" ngày ở bước này":"Mới chuyển"}</span>`:"";
 }
-/* điện thoại: thanh nút cố định ở đáy phiếu job (ngón cái bấm tới) — mượn đúng nút có sẵn trong phiếu */
-function detBar(el,j){if(!el||el.querySelector(".det-bar"))return;
-  const has=s=>!!el.querySelector(s),B=[],nx=j&&canEdit()&&isOpen(j.status)?nextStage(j):null;
-  /* đề xuất 6 (17/12/2026): nút chính to ghi rõ bước kế "Sang Thông quan"; nút "Bước" nhỏ bên cạnh để chọn bước khác */
-  if(nx)B.push(`<button type="button" class="go go-nx" data-dbar="next" data-nx-id="${esc(j.id)}" aria-label="Chuyển sang bước ${esc(nx)}"><i class="kn-d kd${stIdx(nx)}" aria-hidden="true"></i><span>Sang ${esc(SHORT[nx]||nx)}</span>${svi("right")}</button>`);
-  if(canEdit()&&has('[data-act="stpop"]'))B.push(nx?`<button type="button" data-dbar="stpop">${svi("flag")}<span>Bước</span></button>`:`<button type="button" class="go" data-dbar="stpop">${svi("right")}<span>Chuyển bước</span></button>`);
-  if(has("#chatTxt"))B.push(`<button type="button" data-dbar="chat">${svi("chat")}<span>Nhắn</span></button>`);
-  if(has('[data-act="srcFile"]'))B.push(`<button type="button" data-dbar="srcFile">${svi("clip")}<span>Tệp</span></button>`);
-  if(has('[data-act="mailJob"]'))B.push(`<button type="button" data-dbar="mailJob">${svi("mail")}<span>Email</span></button>`);
-  if(B.length<2)return;
-  el.insertAdjacentHTML("beforeend",`<div class="det-bar" role="toolbar" aria-label="Thao tác nhanh">${B.join("")}</div>`)}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-dbar]");if(!b)return;const el=b.closest("#detail")||document;const a=b.dataset.dbar,sc=document.querySelector("#detail");
-  if(a==="chat"){const t=el.querySelector("#chatTxt");if(t){t.scrollIntoView({block:"center",behavior:"smooth"});setTimeout(()=>t.focus({preventScroll:true}),350)}return}
+/* thanh nổi ở đáy phiếu (phBar trong 74t-phieu-lo.js) */
+document.addEventListener("click",e=>{const b=e.target.closest("[data-dbar]");if(!b)return;const a=b.dataset.dbar;
+  if(a==="chat"){const t=phReveal("#chatTxt");if(t){phTo(t.closest(".ph-it"));setTimeout(()=>t.focus({preventScroll:true}),350)}return}
   if(a==="next"){const j=S.jobs.find(x=>x.id===b.dataset.nxId),nx=j&&isOpen(j.status)?nextStage(j):null;
-    if(nx&&canEdit())ask({title:"Chuyển bước",text:`Chuyển ${j.code} sang bước “${nx}”?`,ok:"Chuyển"}).then(v=>{if(v)moveAndRender(j,nx)});return}
-  const real=el.querySelector(`[data-act="${a}"]`);if(!real)return;
-  if(a==="stpop"){if(sc)sc.scrollTo({top:0,behavior:"smooth"});setTimeout(()=>real.click(),280);return}
-  real.click()});
+    if(nx&&canEdit())ask({title:"Chuyển bước",text:`Chuyển ${j.code} sang bước “${nx}”?`,ok:"Chuyển"}).then(v=>{if(v)moveAndRender(j,nx)})}});
 /* job đã Hoàn thành: chỉ giữ thông tin để tìm lại sau này; bấm "Xem đầy đủ" để mở phiếu như cũ */
 S.detFull=new Set();
 function doneSumHtml(j){
@@ -195,7 +182,7 @@ function kanbanCardG(j){
     ${warn?`<span class="kg-wr" title="${esc([warn,ll&&ll.cls?ll.text:""].filter(Boolean).join(" · "))}">${svi("warn")}<span>${esc(warn)}</span></span>`:""}
     ${ctHas(j)?`<span class="kg-ct" title="Khách còn thiếu: ${esc(ctNames(j).join(", "))}${ctDays(j)?`, đã chờ ${ctDays(j)} ngày`:""}">${svi("file")}<span>${esc(ctShort(j))}${ctDays(j)?` · ${ctDays(j)} ngày`:""}</span></span>`:""}
     ${kgMs(j)}
-    <span class="kg-3"><span class="kg-l">${kgWho(j)}${dn?`<span class="due-l ${dn.cls}" title="${dn.k==="ktcn"?"":"Hạn cont gần nhất: "}${esc(dn.text)}${dn.fee?" · ước "+feeShort(dn.fee)+" phí lưu ("+contN(j)+" cont × "+fmt(num(j.demRate),"VND")+" đ/ngày)":""}">${svi("alarm")}${esc(dn.short.replace(/^(Lưu bãi|Trả rỗng|Cut-off) /,(m,a)=>({"Lưu bãi":"LB ","Trả rỗng":"TR ","Cut-off":"CO "})[a]))}${dn.fee?` <b class="due-fee">≈${esc(feeShort(dn.fee).replace(" triệu","tr").replace(" nghìn","k"))}</b>`:""}</span>`:""}</span>${nx?`<button type="button" class="kn" data-knext="${esc(j.id)}" title="Chuyển sang ${esc(nx)}" aria-label="Chuyển ${esc(j.code)} sang bước ${esc(nx)}"><i class="kn-d kd${stIdx(nx)}" aria-hidden="true"></i>Sang ${esc(SHORT[nx]||nx)} ${svi("right")}</button>`:""}</span>
+    <span class="kg-3"><span class="kg-l">${kgWho(j)}${dn?`<span class="due-l ${dn.cls}" title="${dn.k==="ktcn"?"":"Hạn cont gần nhất: "}${esc(dn.text)}${dn.fee?" · ước "+feeShort(dn.fee)+" phí lưu ("+contN(j)+" cont × "+fmt(num(j.demRate),"VND")+" đ/ngày)":""}">${svi("alarm")}${esc(dn.short.replace(/^(Lưu bãi|Trả rỗng|Cut-off|Hạn lệnh) /,(m,a)=>({"Lưu bãi":"LB ","Trả rỗng":"TR ","Cut-off":"CO ","Hạn lệnh":"HL "})[a]))}${dn.fee?` <b class="due-fee">≈${esc(feeShort(dn.fee).replace(" triệu","tr").replace(" nghìn","k"))}</b>`:""}</span>`:""}</span>${nx?`<button type="button" class="kn" data-knext="${esc(j.id)}" title="Chuyển sang ${esc(nx)}" aria-label="Chuyển ${esc(j.code)} sang bước ${esc(nx)}"><i class="kn-d kd${stIdx(nx)}" aria-hidden="true"></i>Sang ${esc(SHORT[nx]||nx)} ${svi("right")}</button>`:""}</span>
   </div>`}
 function kanbanCard(j){
   if(S.kgon&&j.status!==DONE)return kanbanCardG(j);

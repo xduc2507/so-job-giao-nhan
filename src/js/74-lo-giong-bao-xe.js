@@ -41,10 +41,12 @@ function xeText(j){
   if(!truck){
     if(xk&&isYmd(j.cutoff))L.push("Cut-off: "+dmShow(j.cutoff));
     if(!xk&&isYmd(j.lfd))L.push("Hạn lưu bãi: "+dmShow(j.lfd));
+    if(!xk&&isYmd(j.doExp))L.push("Hạn lệnh: "+dmShow(j.doExp));
     if(isYmd(j.det)&&!j.emptyAt)L.push("Trả rỗng trước "+dmShow(j.det)+(j.yard?" tại "+j.yard:""));
     else if(j.yard)L.push("Hạ rỗng: "+j.yard)}
   if(j.contact)L.push("Liên hệ: "+j.contact);
   if(j.truck)L.push("Xe đã báo: "+j.truck);
+  if(j.driver||j.driverTel)L.push("Tài xế: "+[j.driver,j.driverTel].filter(Boolean).join(", "));
   return L.join("\n")}
 const xePin=p=>"\nLưu ý: "+String(p.text||"").trim();
 function xeOpen(j){if(!j)return;const d=document.createElement("div");d.className="modal ask bk";
@@ -63,7 +65,6 @@ function xeOpen(j){if(!j)return;const d=document.createElement("div");d.classNam
     if(e.target.closest("[data-xecp]"))copyDlg(d.querySelector("#xeTx"),()=>{if(canEdit()){logH(j,{kind:"note",note:"Chép tin cho nhà xe"});queueSave(j)}close()})});
   setTimeout(()=>d.querySelector("[data-xecp]").focus(),20)}
 const xeOn=j=>!!j&&j.kind!=="vv"&&svcOf(j)!=="HQ";
-function xeBtn(j){return xeOn(j)?`<div class="acts xe-acts"><button type="button" class="ghost sm" data-act="xeMsg" title="Chép sẵn tin cho tài xế / nhà xe: giờ lấy, nơi lấy, nơi giao, cont, hạn. Dán Zalo">${svi("send")}Chép tin cho nhà xe</button></div>`:""}
 
 /* nút trong phiếu (bắt trước bộ bắt chung, như nút Báo khách) */
 document.addEventListener("click",e=>{const b=e.target.closest('[data-act="xeMsg"],[data-act="cloneJob"]');if(!b||!b.closest("#detail"))return;e.preventDefault();e.stopImmediatePropagation();

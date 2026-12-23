@@ -49,11 +49,11 @@ const pad=n=>String(n).padStart(2,"0");
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const TODAY=()=>ymd(new Date());
 const dmy=s=>s?s.slice(8,10)+"/"+s.slice(5,7)+"/"+s.slice(2,4):"";
-/* Hạn cont: lưu bãi (hàng nhập, tới khi xe lấy hàng), trả rỗng (tới khi ghi ngày trả), cut-off (hàng xuất, tới khi giao hàng). Trả về hạn gần nhất còn hiệu lực. */
-const DUE_KS=[["lfd","Lưu bãi"],["det","Trả rỗng"],["cutoff","Cut-off"]];
+/* Hạn cont: lưu bãi, hạn lệnh D/O (hàng nhập, tới khi xe lấy hàng), trả rỗng (tới khi ghi ngày trả), cut-off (hàng xuất, tới khi giao hàng). Trả về hạn gần nhất còn hiệu lực. */
+const DUE_KS=[["lfd","Lưu bãi"],["doExp","Hạn lệnh"],["det","Trả rỗng"],["cutoff","Cut-off"]];
 function dueAll(j){if(!j||!isOpen(j.status))return [];const xk=j.type==="Khai HQ xuất",si=stIdx(j.status),T=Date.parse(TODAY()+"T00:00:00"),out=[];
   DUE_KS.forEach(([k,l])=>{const d=j[k];if(!/^\d{4}-\d{2}-\d{2}$/.test(d||""))return;
-    if(k==="lfd"&&(xk||si>=stIdx("Đang vận chuyển")))return;
+    if((k==="lfd"||k==="doExp")&&(xk||si>=stIdx("Đang vận chuyển")))return;
     if(k==="det"&&j.emptyAt)return;
     if(k==="cutoff"&&(!xk||si>=stIdx("Bảng kê / debit")))return;
     const days=Math.round((Date.parse(d+"T00:00:00")-T)/864e5);
@@ -298,7 +298,7 @@ async function moveJob(j,target){if(!canEdit()){viewWarn();return false}
       fields:[{id:"r",label:"Lý do",type:"select",options:FAIL_REASONS,required:true},{id:"n",label:"Ghi chú thêm (không bắt buộc)"}]});
     if(!v)return false;j.failReason=v.r;j.failNote=v.n;setStatus(j,FAIL,"fail",[v.r,v.n].filter(Boolean).join(": "));return true}
   if(!isOpen(from)){setStatus(j,target,"reopen");return true}
-  if(ti>fi&&odState(j)==="none"){toast("Lô quá hạn: ghi lý do (hoặc gia hạn) ở khung đỏ trong phiếu job trước khi chuyển tiếp.");if(cur()?.id!==j.id)openJob(j.id);setTimeout(()=>$("#odTxt")?.focus(),150);return false}
+  if(ti>fi&&odState(j)==="none"){toast("Lô quá hạn: ghi lý do (hoặc gia hạn) ở khung đỏ trong phiếu job trước khi chuyển tiếp.");if(cur()?.id!==j.id)openJob(j.id);setTimeout(()=>phReveal("#odTxt")?.focus(),150);return false}
   if(ti<fi){
     const v=await ask({title:`Trả về “${target}”`,text:`${j.code} đang ở “${from}”. Ghi lý do trả về (thiếu gì, sai gì) để người làm biết cần sửa gì.`,ok:"Trả về",
       fields:[{id:"n",label:"Lý do trả về",required:true}]});

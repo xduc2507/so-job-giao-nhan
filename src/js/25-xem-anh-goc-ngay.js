@@ -221,7 +221,7 @@ function qPresetAdd(j,v){const [n,u]=v.split("|"),ch=QADD==="ch";QADD=null;j.quo
   else j.quote.push({name:"",qty:1,unit:u||"lô",price:0,currency:"VND",...(ch?{ch:true}:{})});
   queueSave(j);renderDetail(true);const i=j.quote.length-1;setTimeout(()=>{const el=document.querySelector(n?`#q-${i}-price`:`#q-${i}-name`);el?.focus();el?.select?.()},30)}
 document.addEventListener("click",e=>{if(!QADD||e.target.closest(".qpre,[data-act=qadd],[data-act=qaddch]"))return;QADD=null;const b=document.querySelector(".qpre");if(b){b.remove();document.querySelectorAll("[data-act=qadd],[data-act=qaddch]").forEach(x=>{x.classList.remove("on");x.setAttribute("aria-expanded","false")})}},true);
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&QADD){QADD=null;document.querySelector(".qpre")?.remove();document.querySelectorAll("[data-act=qadd],[data-act=qaddch]").forEach(x=>x.classList.remove("on"))}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&QADD){e.preventDefault();e.stopImmediatePropagation();const k=QADD;QADD=null;document.querySelector(".qpre")?.remove();document.querySelectorAll("[data-act=qadd],[data-act=qaddch]").forEach(x=>{x.classList.remove("on");x.setAttribute("aria-expanded","false")});document.querySelector(k==="ch"?"[data-act=qaddch]":"[data-act=qadd]")?.focus()}},true); // Esc chỉ đóng bảng chọn, không đóng cả phiếu
 const dropFee=(j,name)=>{if(j.quote)j.quote=j.quote.filter(q=>q.name!==name)};
 const CO_FORMS=["E","D","AK","AJ","VJ","RCEP","CPTPP","EUR.1","B","Khác"];
 /* ô có nút chép (số tờ khai, B/L, cont, MST): chạm biểu tượng là chép ngay để dán vào ECUS / web hãng tàu / Zalo */
@@ -231,23 +231,28 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-copyf]");i
   const done=()=>{toast("Đã chép: "+v);b.classList.add("ok");setTimeout(()=>b.classList.remove("ok"),1200)};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(done,()=>{el.focus();el.select();toast("Đã bôi đen, bấm Chép trên bàn phím.")});else{el.focus();el.select();toast("Đã bôi đen, bấm Chép trên bàn phím.")}},true);
 const LF=(f,label,val,ph="",cls="",type="text")=>`<label class="fld ${cls}"><span>${label}</span><input id="f-${f}" data-f="${f}" type="${type}" value="${esc(val||"")}" placeholder="${esc(ph)}"></label>`;
-const MORE=["pol","pod","incoterm","refs","contact","summary","questions"];
+/* Việc riêng: thu, chi, lãi (ô sửa thẳng trong phiếu) */
+function thuChi(j){return spaceOn()&&isMine(j)?`<div class="row1"><b>Thực hiện</b>${chips2("doer",["R","Tuấn","CHUNG THÁNG"],j.doer||"",["Tự trình HQ","Tuấn","CHUNG THÁNG"])}</div>
+    <div class="g2">${LF("qty","Số lượng (cont / kiện)",j.qty,"VD: 2")}${LF("debitAmount","Thu (đ)",num(j.debitAmount)?fmt(j.debitAmount,"VND"):"","VD: 500.000")}${LF("cost","Chi (đ)",j.cost?fmt(j.cost,"VND"):"","VD: 300.000")}</div>
+    <p style="margin:8px 0 0;font-size:14px">Lãi: <b>${fmt(num(j.debitAmount)-num(j.cost),"VND")}</b> đ${j.doer==="Tuấn"?` · trả Tuấn ${fmt(FEE_TUAN,"VND")} đ`:""}</p>`:""}
+const MORE=["pol","pod","incoterm","refs","summary","questions"];
 function lotSec(j){
-  const core=lotCore(j),vw=lotViewOn(j);
-  const head=`<h3>Thông tin lô hàng<span class="lv-tools">${core?(vw?`<button type="button" class="primary sm" data-lot="edit">${svi("pen")}Sửa thông tin</button>`:`<button type="button" class="ghost sm" data-lot="view">Xem gọn</button>`):""}<button class="ghost sm" data-act="lotFill">${svi("paste")}Dán chữ / ảnh để tự điền</button></span></h3>`;
+  const mo=lotCore(j)||!isOpen(j.status); // đã có số tờ khai / B/L thì đang ở chế độ Sửa, có nút Xong để về bản đọc
+  const head=`<h3>${mo?"Sửa thông tin lô":"Thông tin lô"}<span class="lv-tools"><button type="button" class="ph-b" data-act="lotFill">${svi("paste")}Dán chữ / ảnh để tự điền</button>${mo?`<button type="button" class="ph-b on" data-lot="view">Xong</button>`:""}</span></h3>`;
+  const ten=`<div class="lg cg"><label class="fld"><span>Công ty / chủ hàng</span><input id="f-company" data-f="company" list="names" value="${esc(j.company)}"></label><label class="fld"><span>FWD / đại lý</span><input id="f-fwd" data-f="fwd" list="names" value="${esc(j.fwd)}"></label>${LF("contact","Người liên hệ",j.contact,"Tên, số điện thoại")}</div>`;
   const vcOn=svcOf(j)!=="HQ";
   const filled=MORE.filter(f=>!(vcOn&&(f==="pol"||f==="pod"))&&String(j[f]||"").trim()).length;
-  const more=`<details ${S.lotMore?"open":""} id="lotMore"><summary>Thêm chi tiết${filled?` (${filled} ô đã điền)`:" (cảng, incoterm, liên hệ…)"}</summary>
+  const more=`<details ${S.lotMore?"open":""} id="lotMore"><summary>Thêm chi tiết${filled?` (${filled} ô đã điền)`:" (cảng, incoterm, invoice, ghi chú…)"}</summary>
     <div class="g2">${LF("incoterm","Incoterm",j.incoterm,"FOB, CIF…")}
       ${vcOn?"":LF("pol","Nơi đi (POL)",j.pol,"Ningbo, Shanghai…")+LF("pod","Nơi đến (POD)",j.pod,"Cát Lái, Hải Phòng…")}
-      ${LF("refs","Số booking / invoice",j.refs)}${LF("contact","Người liên hệ",j.contact,"Tên, số điện thoại")}
+      ${LF("refs","Số booking / invoice",j.refs)}
       <label class="fld full"><span>Tóm tắt yêu cầu</span><textarea id="f-summary" data-f="summary" rows="2">${esc(j.summary||"")}</textarea></label>
       <label class="fld full"><span>Cần hỏi lại khách</span><textarea id="f-questions" data-f="questions" rows="2">${esc(j.questions||"")}</textarea></label>
       <label class="fld full"><span>Loại việc (chọn mẫu checklist)</span><select id="f-type" data-f="type">${opt(TYPES,j.type)}</select></label></div></details>`;
   if(j.svcPending)return `<div class="sec lot">${head}
-    <p style="margin:6px 0 0;font-size:15px">Job này làm gì?</p>
+    <p style="margin:6px 0 0;font-size:15px">Lô này làm gì?</p>
     <div class="svcpick"><button data-set="service" data-v="HQ"><span class="ics">${svi("hq")}</span>Hải quan</button><button data-set="service" data-v="VC"><span class="ics">${svi("vc")}</span>Vận chuyển</button><button data-set="service" data-v="HQ+VC"><span class="ics">${svi("hq")}${svi("vc")}</span>Hải quan + Vận chuyển</button></div>
-    ${more}</div>`;
+    ${ten}${more}</div>`;
   const sv=svcOf(j),hq=sv!=="VC",vc=sv!=="HQ",truck=isTruck(j);
   const svcRow=`<div class="row1"><b>Dịch vụ</b>${chips2("service",SERVICES,sv,[svi("hq")+"Hải quan",svi("vc")+"Vận chuyển",`<span class="svi2">${svi("hq")}${svi("vc")}</span>Cả hai`])}</div>`;
   const hangRow=`<div class="row1"><b>Hàng</b>${chips2("type",["Khai HQ nhập","Khai HQ xuất"],j.type==="Khai HQ xuất"?"Khai HQ xuất":j.type==="Khai HQ nhập"?"Khai HQ nhập":"",[svi("imp")+"Nhập khẩu",svi("exp")+"Xuất khẩu"])}</div>`;
@@ -260,24 +265,19 @@ function lotSec(j){
     <div class="row1"><b>Tình trạng</b>${chips2("coStatus",["Đang làm hồ sơ","Đã nộp","Đã cấp"],j.coStatus||"")}</div>`:""}`;
   const vcBlk=`${hq?`<div class="sub">Vận chuyển</div>`:""}
     <div class="lg cg">
-      <div class="fld seg"><span>Loại xe</span>${chips2("vehicle",VEHICLES,j.vehicle||"Xe cont")}</div>${LF("carrier","Nhà xe",j.carrier,"VD: Tân Cảng")}${LF("truck","Biển số xe",j.truck,"VD: 51C-123.45")}${LF("pickAt","Lấy hàng lúc",j.pickAt,"","","datetime-local")}
+      <div class="fld seg"><span>Loại xe</span>${chips2("vehicle",VEHICLES,j.vehicle||"Xe cont")}</div>${LF("carrier","Nhà xe",j.carrier,"VD: Tân Cảng")}${LF("truck","Biển số xe",j.truck,"VD: 51C-123.45")}${LF("driver","Tài xế",j.driver,"VD: Anh Tâm")}${LF("driverTel","Số điện thoại tài xế",j.driverTel,"VD: 0900 000 000","","tel")}${LF("pickAt","Lấy hàng lúc",j.pickAt,"","dt","datetime-local")}
       ${hq||!truck?"":LC("cont","Số xe / tải trọng",j.cont,"VD: 1 xe 8 tấn")}${LF("pol","Nơi lấy hàng",j.pol,"VD: Cảng Tiên Sa")}${LF("pod","Nơi giao hàng",j.pod,"VD: KCN Hoà Khánh")}
       ${truck?LF("cbm","Số khối (m³)",j.cbm,"VD: 12,5"):LF("yard","Bãi hạ cont",j.yard,"VD: Phước Long")}
-      ${truck?"":`<div class="fld seg w2"><span>Hoàn cược</span>${chips2("deposit",["Chưa hoàn","Đã hoàn","Không có cược"],j.deposit||"",["Chưa hoàn","Đã hoàn","Không cược"])}</div>`}</div>${hq||truck?"":contEd(j)}${xeBtn(j)}`;
+      ${truck?"":`<div class="fld seg w2"><span>Hoàn cược</span>${chips2("deposit",["Chưa hoàn","Đã hoàn","Không có cược"],j.deposit||"",["Chưa hoàn","Đã hoàn","Không cược"])}</div>`}</div>${hq||truck?"":contEd(j)}`;
   const xk=j.type==="Khai HQ xuất",dn=dueNext(j);
   const cd=contDue(j);
   const dueBlk=truck?"":`<div class="sub due-h">Hạn cont${cd?` <span class="due-l ${cd.cls}">${svi("alarm")}${esc(cd.text)}</span>`:""}${cd&&cd.fee?` <span class="due-l bad due-fee2" title="${contN(j)} cont × ${fmt(num(j.demRate),"VND")} đ × ${-cd.days} ngày quá hạn. Chỉ là ước, không phải hoá đơn.">Ước phí lưu ${fmt(cd.fee,"VND")} đ</span>`:""}</div>
-    <div class="lg cg">${xk?LF("cutoff","Cut-off",j.cutoff,"","","date"):LF("lfd","Hạn lưu bãi (miễn phí cuối)",j.lfd,"","","date")}${LF("det","Hạn trả rỗng",j.det,"","","date")}${LF("emptyAt","Đã trả rỗng ngày",j.emptyAt,"","","date")}${xk?"":LF("demRate","Phí lưu ước / cont / ngày (đ)",num(j.demRate)?fmt(num(j.demRate),"VND"):"",demHint(j))}</div>`;
-  const mineBlk=spaceOn()&&isMine(j)?`<div class="sub">Việc riêng · thu chi</div>
-    <div class="row1"><b>Thực hiện</b>${chips2("doer",["R","Tuấn","CHUNG THÁNG"],j.doer||"",["Tự trình HQ","Tuấn","CHUNG THÁNG"])}</div>
-    <div class="g2">${LF("qty","Số lượng (cont / kiện)",j.qty,"VD: 2")}${LF("debitAmount","Thu (đ)",num(j.debitAmount)?fmt(j.debitAmount,"VND"):"","VD: 500.000")}${LF("cost","Chi (đ)",j.cost?fmt(j.cost,"VND"):"","VD: 300.000")}</div>
-    <p style="margin:8px 0 0;font-size:14px">Lãi: <b>${fmt(num(j.debitAmount)-num(j.cost),"VND")}</b> đ${j.doer==="Tuấn"?` · trả Tuấn ${fmt(FEE_TUAN,"VND")} đ`:""}</p>`:"";
-  if(vw)return `<div class="sec lot">${head}${needBar(j)}${hq?tkCard(j,lotView(j)):`<div class="tk-card">${lotView(j)}</div>`}${mineBlk}${more}</div>`;
+    <div class="lg cg">${xk?LF("cutoff","Cut-off",j.cutoff,"","","date"):LF("lfd","Hạn lưu bãi",j.lfd,"","","date")+LF("doExp","Hạn lệnh D/O",j.doExp,"","","date")}${LF("det","Hạn trả rỗng",j.det,"","","date")}${LF("emptyAt","Đã trả rỗng ngày",j.emptyAt,"","","date")}${xk?"":LF("demRate","Phí lưu / cont / ngày",num(j.demRate)?fmt(num(j.demRate),"VND"):"",demHint(j))}</div>`;
   // phiếu theo bước: chỉ mở các ô của bước đang làm, ô của bước khác gom vào “Ô của bước khác”
-  const fold=stepFold(j),B=[["hq","Hải quan",hq?hqBlk:""],["vc","Vận chuyển",vc?vcBlk:""],["due","Hạn cont",dueBlk],["mine","Thu chi",mineBlk]].filter(b=>b[2]);
+  const fold=stepFold(j),B=[["hq","Hải quan",hq?hqBlk:""],["vc","Vận chuyển",vc?vcBlk:""],["due","Hạn cont",dueBlk]].filter(b=>b[2]);
   const shown=B.filter(b=>!fold.has(b[0])),hid=B.filter(b=>fold.has(b[0]));
   const hint=hid.length?`<div class="stp-now">Bước <b>${esc(SHORT[j.status]||j.status)}</b>: đang hiện ô cần cho bước này. Ô khác (${hid.map(b=>b[1]).join(", ")}) gom ở dưới, bấm để mở.</div>`:"";
-  return `<div class="sec lot">${head}${needBar(j)}${hint}<div class="lot-top">${svcRow}${hq?hangRow:""}</div>${shown.map(b=>b[2]).join("")}${hq&&vc&&!truck?contEd(j):""}
+  return `<div class="sec lot">${head}${ten}${hint}<div class="lot-top">${svcRow}${hq?hangRow:""}</div>${shown.map(b=>b[2]).join("")}${hq&&vc&&!truck?contEd(j):""}
     ${hq?"":`<div class="g2">${LF("cargo","Hàng hoá / số lượng",j.cargo,"VD: Máy móc, 25 kiện","full")}</div>`}
     ${hid.length?`<details class="stp-more" data-stp="${esc(j.id)}"${S.stpOpen===j.id?" open":""}><summary>Ô của bước khác: ${hid.map(b=>b[1]).join(", ")}</summary>${hid.map(b=>b[2]).join("")}</details>`:""}
     ${more}</div>`;

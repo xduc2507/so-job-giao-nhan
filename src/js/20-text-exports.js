@@ -19,7 +19,7 @@ function quoteText(j){
 const codeOut=j=>{const c=String((j&&j.code)||"").trim();return !c||/^R[-\s]?\d/i.test(c)||isMine(j)?"":c};
 function briefText(j){
   const L=[`${codeOut(j)?`[${codeOut(j)}] `:""}${j.title}`,`FWD/Cty: ${[j.fwd,j.company].filter(Boolean).join(" / ")||"—"}`,`Dịch vụ: ${svcOf(j)} · Giai đoạn: ${j.status}${j.blocker?" (vướng: "+j.blocker+")":""}`,`Loại: ${j.type}${j.mode?" · "+j.mode:""}${j.pol||j.pod?` · ${j.pol||"?"} → ${j.pod||"?"}`:""}`];
-  if(j.cargo)L.push("Hàng: "+j.cargo);const ids=[j.mst&&"MST "+j.mst,j.bl&&"B/L "+j.bl,j.cont&&"Cont "+j.cont,j.tkNo&&"TK "+j.tkNo,j.lane&&"Luồng "+j.lane,j.carrier&&"Nhà xe "+j.carrier,j.truck&&"BKS "+j.truck,j.yard&&"Bãi hạ "+j.yard,j.cbm&&j.cbm+" m³"].filter(Boolean);if(ids.length)L.push(ids.join(" · "));if(j.refs)L.push("Số tham chiếu: "+j.refs);if(j.deadline)L.push("Hạn: "+j.deadline.split("-").reverse().join("/"));
+  if(j.cargo)L.push("Hàng: "+j.cargo);const ids=[j.mst&&"MST "+j.mst,j.bl&&"B/L "+j.bl,j.cont&&"Cont "+j.cont,j.tkNo&&"TK "+j.tkNo,j.lane&&"Luồng "+j.lane,j.carrier&&"Nhà xe "+j.carrier,j.truck&&"BKS "+j.truck,(j.driver||j.driverTel)&&"Tài xế "+[j.driver,j.driverTel].filter(Boolean).join(" "),j.yard&&"Bãi hạ "+j.yard,j.cbm&&j.cbm+" m³"].filter(Boolean);if(ids.length)L.push(ids.join(" · "));if(j.refs)L.push("Số tham chiếu: "+j.refs);if(j.deadline)L.push("Hạn: "+j.deadline.split("-").reverse().join("/"));
   if(j.summary)L.push("Yêu cầu: "+j.summary);
   pinList(j).forEach(p=>L.push("Lưu ý: "+p.text));
   if(ctHas(j))L.push("Khách còn thiếu chứng từ: "+ctNames(j).join(", ")+" ("+ctAskTxt(j)+")");
@@ -284,7 +284,7 @@ async function mstFindJob(j,force,btn){const m=String(j.mst||"").replace(/[^\d-]
 D.addEventListener("change",e=>{if(e.target.dataset.f!=="mst")return;const j=cur();if(j)setTimeout(()=>{mstAutoNow(j);mstFindJob(j,false)},300)});
 D.addEventListener("change",e=>{const t=e.target;if(t.dataset.f!=="tkNo")return;const j=cur();if(!j)return;
   const v=String(t.value).replace(/\D/g,"");if(/^\d{11}$/.test(v)){t.value=v+"0";j.tkNo=v+"0";queueSave(j);toast("Số tờ khai 11 số: đã thêm số 0 ở cuối (bản gốc). Bấm Kiểm tra trạng thái để dò lần sửa mới nhất.")}});
-const LISTF=["vehicle","yard","cbm","title","fwd","company","deadline","priority","type","mode","pol","pod","debitAmount","debitCurrency","service","blocker","bl","cont","lane","deposit","tkNo","truck","carrier","cargo","demRate","lfd","det","emptyAt","cutoff"];
+const LISTF=["vehicle","yard","cbm","title","fwd","company","deadline","priority","type","mode","pol","pod","debitAmount","debitCurrency","service","blocker","bl","cont","lane","deposit","tkNo","truck","carrier","cargo","demRate","lfd","doExp","det","emptyAt","cutoff"];
 function syncStages(j){const b=D.querySelector("#stagebar");if(b)b.innerHTML=stagesHtml(j)}
 D.addEventListener("input",e=>{
   if(e.target.id==="chatTxt"){const j=cur();if(j)S.chatDraft[j.id]=e.target.value;return}

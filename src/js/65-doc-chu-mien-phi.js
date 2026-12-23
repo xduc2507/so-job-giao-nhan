@@ -83,10 +83,6 @@ function tkSugHtml(j){const t=tkNext(j);if(!t||!canEdit())return "";const c=tkC(
 const mvTq=j=>{const c=tkC(j);return !!(c&&c.ok&&(c.mv||RE_TQ.test(c.status||"")))};
 const mvMissing=j=>isOpen(j.status)&&svcOf(j)!=="VC"&&mvTq(j)&&!j.mvAt&&stIdx(j.status)<=stIdx("Chờ điều xe"); // xe đã chạy / đã sang bảng kê thì chắc chắn đã lấy mã vạch
 const MV_FILE=/m[aã]\s*v[aạ]ch|mavach|^mv[\s_.-]/i;
-function mvRow(j){if(svcOf(j)==="VC")return "";
-  if(j.mvAt)return `<div class="mv-row ok">${svi("okc")}<span>Đã lấy mã vạch <small>${tkT(j.mvAt)}${j.mvBy?" · "+esc(j.mvBy):""}</small>${j.mvFile&&j.mvFile.url?` · <a href="${esc(j.mvFile.url)}" target="_blank" rel="noopener">${esc(j.mvFile.name||"Tệp mã vạch")}</a>`:""}</span>${canEdit()?`<button type="button" class="ghost sm" data-act="mvUndo">Bỏ đánh dấu</button>`:""}</div>`;
-  if(!mvTq(j))return "";
-  return `<div class="mv-row need">${svi("pkg")}<span>Tờ khai đã ${RE_TQ.test(tkC(j).status||"")?esc(String(tkC(j).status).toLowerCase()):"có mã vạch"}, <b>chưa lấy mã vạch</b>.${isMine(j)&&j.od?" Lưu tệp tên có “MaVach” vào thư mục lô là Sổ tự đánh dấu.":""}</span>${canEdit()?`<button type="button" class="primary sm" data-act="mvDone">✓ Đã lấy mã vạch</button>`:""}</div>`}
 function mvMark(j,on,file){if(on){j.mvAt=Date.now();j.mvBy=window.SOJOB_USER||me();if(file)j.mvFile=file;logH(j,{kind:"note",note:"Đã lấy mã vạch"+(file?": "+file.name:"")})}
   else{delete j.mvAt;delete j.mvBy;delete j.mvFile;logH(j,{kind:"note",note:"Bỏ đánh dấu đã lấy mã vạch"})}queueSave(j)}
 /* ---------- đọc bản in tờ khai ECUS (ToKhaiHQ7N / ToKhaiHQ7X, .xlsx / .xls) ----------

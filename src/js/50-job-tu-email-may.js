@@ -365,7 +365,7 @@ function nPanelPaint(items){
     if(act==="ok"&&j){if(itm.apv==="od")odDecide(j,true);else{Object.assign(j.lateAck,{approved:true,approvedAt:Date.now(),approvedByName:window.SOJOB_USER||me()||"chủ sổ"});logH(j,{kind:"note",note:"Duyệt lý do: "+j.lateAck.reason});queueSave(j);renderAll(false);toast("Đã duyệt lý do của "+j.code+".",{kind:"ok"})}return}
     if(act==="no"&&j){nToggle(false);if(itm.apv==="od")odDecide(j,false);else{await openJobAny(j.id);S.lateOpen=j.id;renderDetail(true);setTimeout(()=>document.querySelector('[data-act="lateNo"]')?.click(),120)}return}
     nToggle(false);
-    if(act==="fix"&&j){await openJobAny(j.id);if(itm.fix==="late"){S.lateOpen=j.id;renderDetail(true);setTimeout(()=>{$("#lateTxt")?.focus();$("#lateTxt")?.scrollIntoView({block:"center"})},150)}else setTimeout(()=>{$("#odTxt")?.focus();$("#odTxt")?.scrollIntoView({block:"center"})},150);return}
+    if(act==="fix"&&j){await openJobAny(j.id);if(itm.fix==="late"){S.lateOpen=j.id;renderDetail(true);setTimeout(()=>{$("#lateTxt")?.focus();$("#lateTxt")?.scrollIntoView({block:"center"})},150)}else setTimeout(()=>{const x=phReveal("#odTxt");x?.focus();x?.scrollIntoView({block:"center"})},150);return}
     if(itm.go)itm.go();else if(itm.id)openJobAny(itm.id)};
   p.onkeydown=e=>{if(e.key==="Enter"&&e.target.matches(".np-i")){e.preventDefault();e.target.click()}}}
 function nToggle(o){nOpen=o;$("#nbell")?.setAttribute("aria-expanded",o?"true":"false");if(o){nMore.clear();nPanelPaint(notifItems())}else $("#npanel")?.remove()}

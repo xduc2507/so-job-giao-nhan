@@ -1,6 +1,5 @@
 /* ===== Học cách làm của ePort Cảng Đà Nẵng (17/12/2026), giữ màu / chữ / bo góc kiểu macOS:
    1. hàng icon mốc trên thẻ lô (xám = chưa, xanh = xong, đỏ / cam = có vấn đề), rê chuột ra chú thích
-   2. thanh bước hình mũi tên ở đầu phiếu lô
    5. báo lỗi ngay dưới ô (chữ đỏ + ✕)
    6. bảng Báo cáo / Tổng hợp: cột số thứ tự, dòng đang chọn tô nền, thanh Tìm trong bảng + Làm mới ===== */
 Object.assign(SVI,{
@@ -21,22 +20,6 @@ function msList(j){const svc=svcOf(j),hq=svc!=="VC",vc=svc!=="HQ",L=[];
     L.push(ran?["ok",svi("vc"),"Xe đã chạy","Xe"]:late?["bad",svi("vc"),"Chưa có xe, "+cd.text,"Chưa có xe"]:["",svi("vc"),"Chưa điều xe","Xe"])}
   L.push(j.debitDate?["ok",svi("rcpt"),"Đã gửi debit "+dmShow(j.debitDate),"Debit"]:["",svi("rcpt"),"Chưa gửi debit","Debit"]);
   return L}
-function msRow(j,big){return `<span class="ms${big?" ms-big":""}" role="list" aria-label="Các mốc của lô">${msList(j).map(([c,ic,t,sh])=>`<i class="ms-i${c?" "+c:""}" role="listitem" title="${esc(t)}" aria-label="${esc(t)}">${ic}${big?`<em>${esc(sh)}</em>`:""}</i>`).join("")}</span>`}
-
-/* ---------- 2. thanh bước hình mũi tên ---------- */
-function stepBar(j){const [r,i]=jStepIdx(j),bad=j.status===FAIL;
-  const h=`<div class="dsteps${bad?" bad":""}" role="list" aria-label="Các bước của lô: đang ở bước ${i+1} trên ${r.length}"${i>=0&&r[i]?` data-cur="Bước ${i+1}/${r.length} · ${esc(r[i])}"`:""}>${r.map((s,k)=>{const c=k<i?"past":k===i?"cur":"";
-    return `<span class="dst ${c}" role="listitem" title="Bước ${k+1}: ${esc(s)}${k===i?" (đang làm)":k<i?" (đã qua)":""}"${k===i?' aria-current="step"':""}><b>${k<i?"✓":k+1}</b>${k===i?`<em>${esc(SHORT[s]||s)}</em>`:""}</span>`}).join("")}</div>${i>=0&&r[i]?`<div class="dst-cap${bad?" bad":""}" aria-hidden="true">Bước ${i+1}/${r.length} · ${esc(r[i])}</div>`:""}`;
-  /* 21/12/2026: điện thoại, quy trình dài (11–15 bước) không vừa một hàng: dải bước cuộn ngang, tự cuộn tới ô đang làm */
-  if(typeof requestAnimationFrame==="function")requestAnimationFrame(dstScroll);
-  return h}
-function dstScroll(){const d=document.querySelector("#detail .dsteps"),c=d&&d.querySelector(".dst.cur");if(!d)return;
-  /* 21/12/2026 (PC): tên bước trong ô đang làm bị cắt ("4 Đang …") thì ô chỉ còn số, tên đầy đủ hiện ở dòng .dst-cap bên dưới như điện thoại */
-  d.classList.remove("dst-chat");const em=c&&c.querySelector("em");if(em&&em.clientWidth&&em.scrollWidth>em.clientWidth+1)d.classList.add("dst-chat");
-  const cuon=d.scrollWidth>d.clientWidth+1;d.classList.toggle("dst-cuon",cuon);if(!c||!cuon)return;
-  d.scrollLeft+=c.getBoundingClientRect().left-d.getBoundingClientRect().left-(d.clientWidth-c.offsetWidth)/2}
-addEventListener("resize",()=>requestAnimationFrame(dstScroll));
-
 /* ---------- 5. báo lỗi ngay dưới ô ---------- */
 function fErr(inp,msg){if(!inp)return;const lb=inp.closest(".fld")||inp.parentElement;if(!lb)return;let s=lb.querySelector(".fld-err");
   lb.classList.toggle("bad",!!msg);if(!msg){if(s)s.remove();inp.removeAttribute("aria-invalid");return}

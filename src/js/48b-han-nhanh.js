@@ -12,7 +12,7 @@ function qdList(){const t=dOf(TODAY()),at=n=>{const x=new Date(t);x.setDate(x.ge
 function qdHtml(target){return `<span class="qd" role="group" aria-label="Chọn hạn nhanh">${qdList().map(([l,v])=>`<button type="button" class="qd-b" data-qd="${v}" data-qd-for="${esc(target)}" title="${QD_WD[dOf(v).getDay()]} ${dmShow(v)}">${l}<em>${dmShow(v)}</em></button>`).join("")}</span>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-qd]");if(!b)return;e.preventDefault();
   const scope=b.closest(".modal,#vvSheet,#prof,.sheet")||document,t=scope.querySelector(b.dataset.qdFor)||document.querySelector(b.dataset.qdFor);if(!t)return;
-  const v=b.dataset.qd;t.value=t.type==="date"?v:dmShow(v)+(v.slice(0,4)!==String(new Date().getFullYear())?"/"+v.slice(2,4):"");
+  const v=b.dataset.qd;t.value=t.getAttribute("type")==="date"?v:dmShow(v)+(v.slice(0,4)!==String(new Date().getFullYear())?"/"+v.slice(2,4):"");
   t.dispatchEvent(new Event("input",{bubbles:true}));t.dispatchEvent(new Event("change",{bubbles:true}));
   b.parentElement.querySelectorAll(".qd-b").forEach(x=>x.classList.toggle("on",x===b))});
 

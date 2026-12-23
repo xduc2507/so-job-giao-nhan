@@ -77,7 +77,7 @@ function mnUnread(){
   if(!team())return [];
   return (S.team||[]).filter(m=>mnMine(m)&&(m.at||0)>Math.max(teamSeen,m.job?(chatSeen&&chatSeen[m.job.id])||0:0)).sort((a,b)=>(b.at||0)-(a.at||0))}
 /* Khung chọn bước (mở từ nút Chuyển tiếp): bấm ra ngoài hoặc Esc thì đóng */
-document.addEventListener("click",e=>{const p=document.getElementById("stpop");if(!p||p.hidden)return;if(e.target.closest("#stpop,[data-act=stpop]"))return;p.hidden=true;document.querySelector("[data-act=stpop]")?.setAttribute("aria-expanded","false")});
+document.addEventListener("click",e=>{const p=document.getElementById("stpop");if(!p||p.hidden)return;if(e.target.closest("#stpop,[data-act=stpop]"))return;p.hidden=true;document.querySelectorAll("[data-act=stpop]").forEach(x=>x.setAttribute("aria-expanded","false"))});
 document.addEventListener("keydown",e=>{const p=document.getElementById("stpop");if(e.key==="Escape"&&p&&!p.hidden){p.hidden=true;document.querySelector("[data-act=stpop]")?.focus()}});
 /* ---------- Trả lời / xoá tin nhắn (Trao đổi trong job + Chat chung) ---------- */
 S.reply=null; // {ctx:"job"|"team", id, byName, text}
@@ -95,10 +95,6 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-mimg]");if
   const id=b.dataset.mimg,m=(S.team||[]).find(x=>x.id===id)||Object.values(S.chat||{}).flat().find(x=>x&&x.id===id);if(m)imgBox(m.imgs||[],+b.dataset.i||0)},true);
 function msgReply(m){const r=m.reply;if(!r)return "";
   return `<button type="button" class="mreply" data-mgo="${esc(r.id||"")}" title="Xem tin gốc"><b>${svi("back","in")}${esc(r.by===me()?"Bạn":nmClean(r.byName||""))}</b><span>${emoIc(esc(r.text||""))}</span></button>`}
-function msgActs(m,ctx){if(!m.id||String(m.id).startsWith("tmp"))return "";
-  const mine=m.by===me()&&Date.now()-(m.at||0)<MSG_EDIT_MS;
-  const lk=(m.likes||[]).includes(me());
-  return `${likeBadge(m)}<span class="macts"><button type="button" class="ghost sm${lk?" liked":""}" data-mact="like">${svi("like")}${lk?"Bỏ thích":"Thích"}</button><button type="button" class="ghost sm" data-mact="reply">↩ Trả lời</button>${ctx==="job"?msgActsJob(m):""}${mine?`<button type="button" class="ghost sm" data-mact="edit">Sửa</button>`:""}${boss()||mine?`<button type="button" class="ghost sm danger" data-mact="del">Xoá</button>`:""}</span>`}
 const MSG_EDIT_MS=5*60*1000;
 /* 👍 Thích tin nhắn: mỗi tin giữ danh sách email người thích; bấm lại để bỏ */
 function likeBadge(m){const L=m.likes||[];if(!L.length)return "";
@@ -125,13 +121,8 @@ function replyBar(){document.querySelectorAll(".rbar").forEach(x=>x.remove());co
   const box=document.querySelector(r.ctx==="job"?"#chatTxt":"#tmTxt")?.closest(".chatin");if(!box)return;
   const d=document.createElement("div");d.className="rbar";d.innerHTML=`<span><b>↩ Trả lời ${esc(r.by===me()?"tin của bạn":r.byName)}</b><span>${esc(r.text)}</span></span><button type="button" class="x" data-mact="unreply" aria-label="Bỏ trả lời">✕</button>`;
   box.parentElement.insertBefore(d,box);
-  const L=r.ctx==="job"?box.closest(".sec")?.querySelector(".chat"):$("#tmList");if(L)L.scrollTop=L.scrollHeight}
-/* đầu tin: người khác có vòng chữ cái + tên to, cùng màu với dòng "Đã xem"; tin liền mạch của cùng người chỉ ghi giờ; tin của mình chỉ ghi giờ */
+  const L=$(r.ctx==="job"?"#chatList":"#tmList");if(L)L.scrollTop=L.scrollHeight}
 const msgRun=(ms,i)=>{const m=ms[i],p=ms[i-1];return !p||p.by!==m.by||new Date(p.at||0).toDateString()!==new Date(m.at||0).toDateString()||(m.at||0)-(p.at||0)>6e5||!!m.reply}
-function msgHead(m,t,first){const me_=m.by===me(),x=`${mnMine(m)?' · <b class="tagme-l">nhắc bạn</b>':""}${m.editedAt?" · đã sửa":""}`;
-  if(me_||!first)return `<small class="mh">${t}${x}</small>`;
-  const h=avHue(String(m.by||"").toLowerCase()),n=msgWho(m);
-  return `<small class="mh first" style="--h:${h}"><i class="av" aria-hidden="true">${msgBot(m)?svi("bot"):esc(avIni(n))}</i><b class="mw">${esc(n)}</b><span>${t}${x}</span></small>`}
 const msgList=ctx=>ctx==="job"?(S.chat[cur()?.id]||[]):(S.team||[]);
 async function msgDelete(ctx,m){
   if(!db||!(boss()||(m.by===me()&&Date.now()-(m.at||0)<MSG_EDIT_MS)))return;

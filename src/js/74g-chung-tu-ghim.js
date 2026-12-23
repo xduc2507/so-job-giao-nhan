@@ -29,7 +29,8 @@ const ctWhen=t=>{const d=new Date(t),hm=d.toLocaleTimeString("vi-VN",{hour:"2-di
   return d.toDateString()===new Date().toDateString()?hm+" hôm nay":hm+" "+String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")};
 /* ô trống chỉ hiện tới bước Chờ điều xe; đã đánh dấu thiếu thì hiện ở mọi bước đang làm */
 const ctShow=j=>ctOn(j)&&(ctHas(j)||(canEdit()&&stIdx(j.status)<=stIdx("Chờ điều xe")));
-function ctBox(j){if(!ctShow(j))return "";
+/* gon: ngoài bước chứng từ thì chỉ hiện thứ còn thiếu và nút thêm */
+function ctBox(j,gon){if(!ctShow(j))return "";
   const L=ctMiss(j),on=new Set(L.map(x=>x.k)),ed=canEdit();
   const chip=(k,t)=>{const o=on.has(k);
     if(!ed)return o?`<span class="ct-c on" title="${esc(t)}: khách còn thiếu">${svi("warn")}${esc(k)}</span>`:""; // Chỉ xem: chỉ hiện thứ đang thiếu, đủ đậm để đọc
@@ -39,9 +40,9 @@ function ctBox(j){if(!ctShow(j))return "";
   const asked=(L.length>ctNew(j).length?`<span class="ct-ask">${svi("okc")}Đã xin lúc ${esc(ctWhen(j.ctAsk.at))}${j.ctAsk.by&&j.ctAsk.by!==me()?" · "+esc(nmClean(j.ctAsk.byName||j.ctAsk.by)):""}</span>`:"")
     +(neu?`<span class="ct-ask no">${esc(neu[0].toUpperCase()+neu.slice(1))}</span>`:"");
   return `<div class="ct-box${L.length?" has":""}" role="group" aria-label="Chứng từ khách còn thiếu">
-    <div class="ct-h">${svi("file")}<b>Chứng từ còn thiếu</b>${L.length?`<span class="ct-n">${L.length}</span>${dn?`<span class="ct-w" title="Tính từ chứng từ thiếu lâu nhất">đã chờ ${dn} ngày</span>`:""}`:`<span class="ct-hint">Bấm vào chứng từ khách chưa gửi</span>`}</div>
-    <div class="ct-cs">${CT_LIST.map(([k,t])=>chip(k,t)).join("")}${extra.map(x=>chip(x.k,x.k)).join("")}${ed?`<button type="button" class="ct-c ct-add" data-ct="+" title="Thêm chứng từ khác khách còn thiếu">+ Khác</button>`:""}</div>
-    ${L.length?`<div class="ct-f"><span class="ct-as">${asked}</span>${ed?`<button type="button" class="ghost sm ct-cp" data-ctcp title="Chép sẵn tin nhờ khách gửi bổ sung, dán Zalo hoặc email">${svi("copy")}Chép tin xin bổ sung</button>`:""}</div>`:""}
+    <div class="ct-h"><b>${L.length?"Khách còn thiếu":"Chứng từ"}</b>${L.length?dn?`<span class="ct-w" title="Tính từ chứng từ thiếu lâu nhất">đã chờ ${dn} ngày</span>`:"":ed?`<span class="ct-hint">Bấm vào chứng từ khách chưa gửi</span>`:""}</div>
+    <div class="ct-cs">${CT_LIST.filter(c=>!gon||on.has(c[0])).map(([k,t])=>chip(k,t)).join("")}${extra.map(x=>chip(x.k,x.k)).join("")}${ed?`<button type="button" class="ct-c ct-add" data-ct="+" title="Thêm chứng từ khác khách còn thiếu">+ Khác</button>`:""}</div>
+    ${L.length?`<div class="ct-f"><span class="ct-as">${asked}</span>${ed?`<button type="button" class="ph-b ct-cp" data-ctcp title="Chép sẵn tin nhờ khách gửi bổ sung, dán Zalo hoặc email">${svi("copy")}Chép tin xin bổ sung</button>`:""}</div>`:""}
   </div>`}
 async function ctToggle(j,k){
   if(!canEdit()){viewWarn();return}
@@ -108,13 +109,13 @@ function pinMsg(m){const j=cur();if(!j)return;if(!canEdit()){viewWarn();return}
   j.pins=P;logH(j,{kind:"note",note:"Ghim lên đầu phiếu: "+t.slice(0,80)});queueSave(j);renderAll(true);toast("Đã ghim lên đầu phiếu.")}
 function pinDel(j,id){if(!canEdit()){viewWarn();return}const p=pinList(j).find(x=>x.id===id);if(!p)return;
   j.pins=pinList(j).filter(x=>x.id!==id);logH(j,{kind:"note",note:"Bỏ ghim: "+String(p.text).slice(0,80)});pinOpen.delete(id);queueSave(j);renderAll(true)}
-function pinGo(mid){const t=document.querySelector(`#chatList [data-mid="${CSS.escape(mid)}"]`);
+function pinGo(mid){phReveal("#chatList");const t=document.querySelector(`#chatList [data-mid="${CSS.escape(mid)}"]`);
   if(!t){toast("Tin gốc đã bị xoá hoặc chưa tải xong.");return}
   t.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});t.classList.add("flash");setTimeout(()=>t.classList.remove("flash"),1400)}
-/* nút trong tin Trao đổi của lô (msgActs gọi) */
-function msgActsJob(m){const j=cur();if(!j||j.kind==="vv")return "";
+/* nút riêng của tin Trao đổi trong lô (tmActs gọi, b = hàm vẽ nút) */
+function msgActsJob(m,b){const j=cur();if(!j||j.kind==="vv")return "";
   const pin=pinOf(j,m);
-  return `${canEdit()&&remOn(j)?`<button type="button" class="ghost sm" data-mact="rem" title="Đặt nhắc kèm nội dung tin này">${svi("alarm")}Nhắc tôi</button>`:""}${canEdit()&&(pin||String(m.text||"").trim())?`<button type="button" class="ghost sm" data-mact="pin" title="${pin?"Bỏ ghim tin này khỏi đầu phiếu":"Ghim tin này lên đầu phiếu cho cả nhóm thấy"}">${svi("pin")}${pin?"Bỏ ghim":"Ghim"}</button>`:""}`}
+  return (canEdit()&&remOn(j)?b("rem","alarm","Nhắc tôi"):"")+(canEdit()&&(pin||String(m.text||"").trim())?b("pin","pin",pin?"Bỏ ghim":"Ghim",pin?"liked":""):"")}
 
 /* nút trong phiếu (bắt trước bộ bắt chung) */
 document.addEventListener("click",e=>{const b=e.target.closest("[data-ct],[data-ctcp],[data-pinx],[data-pinto],[data-pinfull]");if(!b||!b.closest("#detail"))return;

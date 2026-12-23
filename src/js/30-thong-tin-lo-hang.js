@@ -34,7 +34,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   if(b.dataset.copyv!==undefined){e.preventDefault();const v=b.dataset.copyv;const ok=()=>{toast("Đã chép: "+v);b.classList.add("ok");setTimeout(()=>b.classList.remove("ok"),1200)};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(ok,()=>toast("Chưa chép được, giữ ngón tay lên chữ để chép."));return}
   const j=cur();if(!j)return;const L=S.lotEdit||(S.lotEdit={});
-  if(b.dataset.lot){if(b.dataset.lot==="edit")L[j.id]=1;else delete L[j.id];renderDetail(true);document.querySelector("#detail .sec.lot")?.scrollIntoView({block:"start",behavior:"smooth"});return}
+  if(b.dataset.lot){if(b.dataset.lot==="edit")L[j.id]=1;else delete L[j.id];renderDetail(true);phTo(document.querySelector(b.dataset.lot==="edit"?"#detail .ph-form.full":"#detail .ph-c.so"));return}
   if(b.dataset.lotneed){const f=b.dataset.lotneed;L[j.id]=1;renderDetail(true);
     const x=f==="cont"?document.querySelector("#f-cont-box [data-cn]"):document.getElementById("f-"+f);if(!x)return;
     let p=x.closest("details");while(p){p.open=true;p=p.parentElement.closest("details")}
@@ -51,46 +51,13 @@ function needF(j){if(!isOpen(j.status)||j.svcPending)return [];const i=stIdx(j.s
   if(vc&&!truck&&i>=at("Nhận & kiểm tra chứng từ")&&i<=at("Đang vận chuyển")){if(!cnGet(j).nums.some(n=>cnOk(n)!==null))N.push(["cont","Số cont"]);add(xk?"cutoff":"lfd",xk?"Cut-off":"Hạn lưu bãi")}
   if(vc&&i>=at("Chờ điều xe")&&i<=at("Đang vận chuyển")){add("pol","Nơi lấy hàng");add("pod","Nơi giao hàng");add("carrier","Nhà xe");add("truck","Biển số xe");if(i<at("Đang vận chuyển"))add("pickAt","Giờ lấy hàng")}
   return N}
-function needBar(j){const N=needF(j);if(!N.length)return "";
-  return `<div class="need-bar">${svi("warn")}<span>Bước <b>${esc(SHORT[j.status]||j.status)}</b> còn thiếu:</span>${N.map(([f,l])=>`<button type="button" class="sm" data-lotneed="${f}">${esc(l)}</button>`).join("")}</div>`}
 function lotMark(el,j){if(lotViewOn(j))return;needF(j).forEach(([f])=>{const x=f==="cont"?el.querySelector("#f-cont-box"):el.querySelector("#f-"+f)?.closest(".fld");x?.classList.add("need")})}
-/* bản chỉ đọc: chữ to, ô trống không hiện, có nút chép cho số hay dùng */
-function lotView(j){const sv=svcOf(j),hq=sv!=="VC",vc=sv!=="HQ",truck=isTruck(j),xk=j.type==="Khai HQ xuất",P=cnGet(j),R=j.contRet||{},rows=[];
-  const r=(l,h,cp)=>{if(h)rows.push(`<dt>${l}</dt><dd><span class="lv-v">${h}</span>${cp?`<button type="button" class="cpb" data-copyv="${esc(cp)}" aria-label="Chép ${esc(l)}" title="Chép">${svi("copy")}</button>`:""}</dd>`)};
-  r("Dịch vụ",esc([{HQ:"Hải quan",VC:"Vận chuyển","HQ+VC":"Hải quan + Vận chuyển"}[sv],hq?(xk?"Xuất khẩu":j.type==="Khai HQ nhập"?"Nhập khẩu":""):""].filter(Boolean).join(" · ")));
-  if(hq){const m=String(j.mst||"").trim();
-    r("MST",m?esc(m)+(j.custName&&j.custMst===m.replace(/[^\d-]/g,"")?`<small>${esc(j.custName)}</small>`:""):"",m);
-    r("Tờ khai",j.tkNo?esc(j.tkNo)+`<small>${[j.tkDate?dmy(j.tkDate):"",j.hqCode,j.hqName].filter(Boolean).map(esc).join(" · ")}</small>`:"",j.tkNo);
-    {const L=lnShow(j);r("Luồng",L?`<span class="lv-ln ln-${{Xanh:"g",Vàng:"y",Đỏ:"r"}[L]||"0"}">Luồng ${esc(String(L).toLowerCase())}</span>${tkX(j).length?`<small>${tkxSum(j).replace(/<[^>]+>/g,"")}</small>`:""}`:"")}
-    r("Cán bộ HQ",esc(j.hqOfficer||""));r(xk?"Booking":"B/L",esc(j.bl||""),j.bl)}
-  if(truck)r("Xe / tải trọng",esc(j.cont||""));
-  else{const ns=P.nums.filter(Boolean);r("Cont",(P.size?`<span class="lv-sz">${esc(P.size)}</span>`:"")+ns.map(n=>{const ok=cnOk(n);return `<span class="cn-c${ok===false?" bad":""}"${ok===false?' title="Số cont sai số kiểm tra: bấm Sửa thông tin để xem lại"':""}>${ok===false?svi("warn"):""}${esc(n)}${R[n]?`<small>trả rỗng ${dmy(R[n])}</small>`:""}</span>`}).join(""),ns.join(", "))}
-  r("Hàng hoá",esc(j.cargo||""));
-  if(j.coNeed==="Có")r("C/O",esc([j.coForm&&"Form "+j.coForm,j.coNo,j.coStatus].filter(Boolean).join(" · ")||"Cần xin"));
-  if(vc){r("Lấy hàng",esc(j.pol||""));r("Giao hàng",esc(j.pod||""));r("Xe",esc([j.carrier,j.truck].filter(Boolean).join(" · ")),j.truck);r("Lấy hàng lúc",j.pickAt?esc(j.pickAt.slice(11,16)+" · "+dmy(j.pickAt.slice(0,10))):"");
-    if(!truck){r("Bãi hạ cont",esc(j.yard||""));r("Hoàn cược",esc(j.deposit||""))}}
-  r("Hạn",dueAll(j).map(d=>`<span class="due-l ${d.cls}">${svi("alarm")}${esc(d.k==="ktcn"?d.text.replace(/:.*$/,""):d.text)}${d.fee?` · <b>ước ${esc(fmt(d.fee,"VND"))} đ phí lưu</b>`:""}</span>`).join(""));
-  if(vc&&!truck&&!xk&&num(j.demRate))r("Phí lưu ước",esc(fmt(num(j.demRate),"VND"))+" đ / cont / ngày"+`<small>${contN(j)} cont · chỉ để ước khi quá hạn, không phải hoá đơn</small>`);
-  if(j.emptyAt)r("Đã trả rỗng",esc(dmy(j.emptyAt)));
-  return `<dl class="lv">${rows.join("")}</dl>${xeBtn(j)}`}
 /* các khối ô gom lại theo bước: Mới nhận / Báo giá: hiện hết; chứng từ → kiểm hoá: Hải quan; xe: Vận chuyển + hạn cont; bảng kê / Ksmart: thu chi */
 function stepFold(j){const i=stIdx(j.status),F=new Set();if(!isOpen(j.status)||i<=1||S.stpAll)return F;const dn=contDue(j),soon=dn&&dn.days<=3;
   if(i<=stIdx("Kiểm hóa")){F.add("vc");if(!soon)F.add("due")}
   else if(i<=stIdx("Đang vận chuyển")){if(!mvMissing(j))F.add("hq")}
   else{F.add("hq");F.add("vc");if(!soon)F.add("due")}
   return F}
-/* mục Báo giá / Lịch sử trong phiếu: thu gọn khi chưa cần ở bước này, bấm tiêu đề để mở */
-function secFold(el,j){const i=stIdx(j.status),K=S.secOpen||(S.secOpen={});
-  el.querySelectorAll(":scope>.d>.sec>h3").forEach(h=>{const t=h.textContent.trim(),k=/^Báo giá/.test(t)?"bg":/^Lịch sử/.test(t)?"ls":"";if(!k)return;
-    const st=K[j.id+k],fold=st===1?false:st===-1?true:(k==="ls"||(isOpen(j.status)&&i>=stIdx("Nhận & kiểm tra chứng từ")&&i<=stIdx("Đang vận chuyển")));
-    const s=h.parentElement;s.classList.toggle("fold",fold);s.dataset.fk=k;secFoldLbl(h,fold)})}
-function secFoldLbl(h,fold){h.querySelector(".fold-t")?.remove();h.insertAdjacentHTML("beforeend",fold?`<span class="fold-t">▸ bấm để mở</span>`:`<span class="fold-t up" role="button" tabindex="0" title="Thu gọn mục này">▾ Thu lại</span>`)}
-/* bấm tiêu đề mục đang gọn để mở; bấm “Thu lại” để gọn lại (nhớ theo từng job trong lần mở app) */
-document.addEventListener("click",e=>{const h=e.target.closest("#detail .sec[data-fk]>h3");if(!h||e.target.closest("button,a,input,select"))return;const s=h.parentElement,j=cur();if(!j)return;
-  const K=S.secOpen||(S.secOpen={}),fold=s.classList.contains("fold");
-  if(fold){K[j.id+s.dataset.fk]=1;s.classList.remove("fold");secFoldLbl(h,false);return}
-  if(e.target.closest(".fold-t.up")){K[j.id+s.dataset.fk]=-1;s.classList.add("fold");secFoldLbl(h,true)}});
-document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("#detail .fold-t.up")){e.preventDefault();e.target.click()}});
 document.addEventListener("toggle",e=>{const d=e.target;if(!d.matches||!d.matches("details.stp-more"))return;S.stpOpen=d.open?d.dataset.stp:null},true);
 function setLotField(j,f,v){
   if(f==="type"&&["Khai HQ nhập","Khai HQ xuất"].includes(v))OPT_OPEN=OPT_OPEN===j.id&&j.type===v?"":j.id; // bấm NK / XK thì mở tuỳ chọn, bấm lại thì ẩn
@@ -180,36 +147,41 @@ S.chat={};S.chatDraft={};let chatSub={id:null,off:null};
 const chatNew=j=>!!(chatSeen&&j.chatAt&&j.chatBy&&j.chatBy!==me()&&j.chatAt>(chatSeen[j.id]||0));
 function chatMsgs(id){
   const ms=S.chat[id];if(!ms)return `<div class="none"><span class="spin"></span> Đang tải…</div>`;
-  if(!ms.length)return `<div class="none">Chưa có trao đổi nào. Gõ tin bên dưới, mọi người thấy job này đều đọc được.</div>`;
+  if(!ms.length)return `<div class="none">Chưa có trao đổi nào. Gõ tin bên dưới, mọi người trong nhóm đều đọc được.</div>`;
   const sm=seenMap(id,ms);
-  return ms.map((m,i)=>`<div class="m${m.by===me()?" me":""}${mnMine(m)?" tagme":""}" data-mid="${esc(m.id||"")}">${msgReply(m)}${msgHead(m,hm(m.at),msgRun(ms,i))}${msgImgs(m)}${mnText(m)}${msgActs(m,"job")}</div>`+seenRow(sm,m,i===ms.length-1)).join("");
+  let ngay="";
+  return ms.map((m,i)=>{const d=new Date(m.at||0).toDateString(),brk=d!==ngay;ngay=d;
+    return (brk?`${i?"</div>":""}<div class="tg${d===new Date().toDateString()?" now":""}"><div class="tday"><span>${tmDay(m.at)}</span></div>`:"")+tmMsg(ms,i,brk,true)+seenRow(sm,m,i===ms.length-1)}).join("")+"</div>";
 }
 function dlRow(j){const k=dayDiff(j.deadline),open=isOpen(j.status);
   const tag=!j.deadline?`<span class="dltag none">Chưa đặt hạn</span>`:!open?"":k<0?`<span class="dltag late">${svi("warn")}Quá hạn ${-k} ngày</span>`:k===0?`<span class="dltag today">Hôm nay</span>`:`<span class="dltag ${k<=2?"soon":""}">Còn ${k} ngày</span>`;
   return `<div class="sec dlrow"><label for="f-deadline">${svi("alarm")}Thời hạn xử lý</label><input id="f-deadline" data-f="deadline" type="date" value="${esc(j.deadline||"")}">${tag}${canEdit()?qdHtml("#f-deadline"):""}</div>`}
 function chatSec(j){
   chatWatch(j);
-  return `<div class="sec"><h3><span>Trao đổi <span class="mono">${(S.chat[j.id]||[]).length||""}</span></span>${mailOn()&&!(boss()&&isMine(j))?`<button class="ghost sm" data-act="mailJob" title="Email của job này (tìm theo mã job) và soạn thư mới có mã job trong tiêu đề">${svi("mail")}Email</button>`:""}${(S.chat[j.id]||[]).length>=3?`<button class="ghost sm ai" data-act="aiChatSum" title="AI tóm tắt khung trao đổi: lô đang vướng gì, ai đang làm, việc tiếp theo">${svi("spark")}Tóm tắt</button>`:""}</h3>
-    <div class="chat" id="chatList">${chatMsgs(j.id)}</div>
-    <div class="chatin"><textarea id="chatTxt" rows="1" placeholder="Nhắn cho nhóm…" title="Enter để gửi, Shift+Enter để xuống dòng">${esc(S.chatDraft[j.id]||"")}</textarea><button class="primary" data-act="chatSend">${ic("send")}Gửi</button></div></div>`;
+  return `<div class="ph-chat"><div class="chat" id="chatList">${chatMsgs(j.id)}</div>
+    <div class="ph-in"><div class="chatin"><textarea id="chatTxt" rows="1" aria-label="Nhắn cho nhóm" placeholder="Nhắn cho nhóm…" title="Enter để gửi, Shift+Enter để xuống dòng">${esc(S.chatDraft[j.id]||"")}</textarea><button type="button" class="ph-send" data-act="chatSend" aria-label="Gửi" title="Gửi">${svi("up")}</button></div></div>
+    ${(S.chat[j.id]||[]).length>=3?`<div class="ph-ac"><button type="button" class="ph-b lt" data-act="aiChatSum" title="AI tóm tắt khung trao đổi: lô đang vướng gì, ai đang làm, việc tiếp theo">${svi("spark")}Tóm tắt trao đổi</button></div>`:""}</div>`;
 }
+/* ô nhắn tự cao theo chữ, 1 tới 6 dòng */
+function phChatGrow(){const t=$("#chatTxt");if(!t||!t.offsetParent)return;t.style.height="auto";t.style.height=Math.min(t.scrollHeight,150)+"px";t.style.overflowY=t.scrollHeight>150?"auto":"hidden"}
+document.addEventListener("input",e=>{if(e.target.id==="chatTxt")phChatGrow()});
 function chatPaint(id){
   const el=$("#chatList");if(!el||cur()?.id!==id)return;
   const atB=!el.childElementCount||el.scrollHeight-el.scrollTop-el.clientHeight<80;
   msgKeep(el,()=>{el.innerHTML=chatMsgs(id)});if(atB)el.scrollTop=el.scrollHeight;if(S.reply&&S.reply.ctx==="job"&&!document.querySelector(".rbar"))replyBar();
-  const h=el.closest(".sec")?.querySelector("h3 .mono");if(h)h.textContent=(S.chat[id]||[]).length||"";
+  phChatRow(cur());
 }
 function chatMarkSeen(j){if(j){const ms=S.chat[j.id];if(ms&&ms.length)seenPush(j.id,ms[ms.length-1].at||0)}if(!j||!chatSeen)return;if(seenN[j.id]!==(j.chatN||0)){seenN[j.id]=j.chatN||0;seenNSave()}const t=Math.max(j.chatAt||0,Date.now());if((chatSeen[j.id]||0)<t){chatSeen[j.id]=t;chatSeenSave()}}
 function chatWatch(j){
   seenWatch(j.id);
-  if(chatSub.id===j.id){setTimeout(()=>{chatPaint(j.id);chatMarkSeen(j)},0);return}
+  if(chatSub.id===j.id){setTimeout(()=>{chatPaint(j.id);if(phOn(j,"chat"))chatMarkSeen(j)},0);return} // chỉ tính đã xem khi dòng Trao đổi đang mở
   if(chatSub.off)try{chatSub.off()}catch(e){}
   chatSub={id:j.id,off:null};
   if(!db)return;
   try{
     chatSub.off=db.collection("jobs/"+j.id+"/chat").onSnapshot(snap=>{
       S.chat[j.id]=snap.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(a.at||0)-(b.at||0));
-      chatPaint(j.id);if(cur()?.id===j.id){chatMarkSeen(cur());renderMain()}
+      chatPaint(j.id);if(cur()?.id===j.id&&phOn(cur(),"chat")){chatMarkSeen(cur());renderMain()}
     },e=>{S.chat[j.id]=S.chat[j.id]||[];const el=$("#chatList");if(el)el.innerHTML=`<div class="none">Chưa đọc được trao đổi: ${esc(e?.message||e?.code||"")}</div>`});
   }catch(e){S.chat[j.id]=[]}
 }
@@ -218,7 +190,7 @@ async function chatSend(j){
   if(text.length>4000){toast("Tin quá dài (tối đa 4000 ký tự).");return}
   if(!(await secretOk(text,"Trao đổi của lô")))return;
   const msg=Object.assign({text,by:me(),byName:window.SOJOB_USER||me(),at:Date.now()},mnTags("chatTxt",text),replyTake("job"));mnClose();
-  t.value="";S.chatDraft[j.id]="";
+  t.value="";S.chatDraft[j.id]="";phChatGrow();
   (S.chat[j.id]=S.chat[j.id]||[]).push(Object.assign({id:"tmp"+msg.at},msg));chatPaint(j.id);
   try{await db.collection("jobs/"+j.id+"/chat").add(msg)}
   catch(e){toast("Chưa gửi được: "+(e?.message||e?.code));S.chat[j.id]=S.chat[j.id].filter(m=>m.id!=="tmp"+msg.at);chatPaint(j.id);t.value=text;return}
@@ -236,7 +208,7 @@ function chatNotify(){
   openFromUrl();
   if(!chatSeen){chatSeen={};S.all.forEach(j=>{if(j.chatAt)chatSeen[j.id]=j.chatAt});chatSeenSave();return}
   chatToastLoad();
-  const fresh=chatPool().filter(j=>chatNew(j)&&j.id!==cur()?.id&&!chatMuted(j)&&chatToasted.get(j.id)!==j.chatAt);
+  const fresh=chatPool().filter(j=>chatNew(j)&&!(j.id===cur()?.id&&phOn(j,"chat"))&&!chatMuted(j)&&chatToasted.get(j.id)!==j.chatAt);
   fresh.forEach(j=>chatToasted.set(j.id,j.chatAt));
   if(!fresh.length)return;chatToastSave();
   fresh.sort((a,b)=>(b.chatAt||0)-(a.chatAt||0));chatPop(fresh[0]);if(!document.hidden)nBeep();
@@ -280,14 +252,14 @@ function openFromUrl(){
   try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
   setTimeout(()=>Promise.resolve(openJobAny(id)).then(()=>{if(go)notiGo(go)}),0)}
 /* bấm thông báo: mở đúng chỗ trong phiếu lô. go=chat: khung Trao đổi (máy tính đặt sẵn con trỏ vào ô nhắn);
-   go=step: nhấp nháy nút Chuyển bước (thông quan, luồng, đứng yên) */
+   go=step: nhấp nháy nút Sang bước kế (thông quan, luồng, đứng yên) */
 function notiGo(go,tries){tries=tries||0;const d=document.querySelector("#detail");if(!d)return;
   const again=()=>{if(tries<25)setTimeout(()=>notiGo(go,tries+1),160)};
-  if(go==="chat"){const t=d.querySelector("#chatTxt");if(!t)return again();
-    const sec=t.closest(".sec")||t;sec.scrollIntoView({block:window.matchMedia("(min-width:781px)").matches?"start":"end",behavior:"smooth"});
-    const L=sec.querySelector&&sec.querySelector(".chat");if(L)L.scrollTop=L.scrollHeight;
+  if(go==="chat"){const t=phReveal("#chatTxt");if(!t)return again();
+    phTo(t.closest(".ph-it"));
+    const L=d.querySelector("#chatList");if(L)L.scrollTop=L.scrollHeight;
     if(window.matchMedia("(min-width:781px)").matches)setTimeout(()=>t.focus({preventScroll:true}),450);return}
-  if(go==="step"){const b=d.querySelector('.det-bar [data-dbar="stpop"]')||d.querySelector('[data-act="stpop"]');if(!b)return again();
+  if(go==="step"){const b=d.querySelector('.ph-bar [data-dbar="next"]')||d.querySelector(".ph-rail");if(!b)return again();
     d.scrollTo({top:0,behavior:"smooth"});b.classList.remove("noti-hl");void b.offsetWidth;b.classList.add("noti-hl");setTimeout(()=>b.classList.remove("noti-hl"),4600)}}
 function notiOpen(D){D=D||{};
   if(D.job){Promise.resolve(openJobAny(D.job)).then(()=>{if(D.go)notiGo(D.go)});return}

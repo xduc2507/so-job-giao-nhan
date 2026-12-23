@@ -14,17 +14,18 @@ const tmDot=l=>l.ci<0?"":`<i class="kd kd${l.ci}" aria-hidden="true"></i>`;
 function tmChip(m){const l=tmLot(m.job);
   return `<button type="button" class="tl" data-tmjob="${esc(l.id)}" title="${esc((m.from==="job"?"Nhắn từ phiếu lô. ":"")+"Bấm để mở lô "+l.code)}">${tmDot(l)}<span class="tl-n"><b>${esc(l.code)}</b>${l.name?" · "+esc(l.name):""}</span>${l.st?`<span class="tl-s">${esc(l.st)}</span>`:""}${svi("chev")}</button>`}
 /* nút của tin: trên máy có chuột là dải nổi cạnh bong bóng, chỉ icon; trên màn cảm ứng nằm dưới tin, có chữ */
-function tmActs(m){if(!m.id||String(m.id).startsWith("tmp"))return "";
+function tmActs(m,job){if(!m.id||String(m.id).startsWith("tmp"))return "";
   const mine=m.by===me()&&Date.now()-(m.at||0)<MSG_EDIT_MS,lk=(m.likes||[]).includes(me());
   const b=(a,ic,t,c)=>`<button type="button" class="${c||""}" data-mact="${a}" title="${t}" aria-label="${t}">${svi(ic)}<span>${t}</span></button>`;
-  return `<span class="macts" role="group" aria-label="Nút của tin">${b("like","like",lk?"Bỏ thích":"Thích",lk?"liked":"")}${b("reply","reply","Trả lời")}${mine?b("edit","penl","Sửa"):""}${boss()||mine?b("del","trash","Xoá","danger"):""}</span>`}
-function tmMsg(T,i,brk){
+  return `<span class="macts" role="group" aria-label="Nút của tin">${b("like","like",lk?"Bỏ thích":"Thích",lk?"liked":"")}${b("reply","reply","Trả lời")}${job?msgActsJob(m,b):""}${mine?b("edit","penl","Sửa"):""}${boss()||mine?b("del","trash","Xoá","danger"):""}</span>`}
+/* job: tin trong Trao đổi của một lô (không cần dòng ghi lô, thêm nút Nhắc tôi và Ghim) */
+function tmMsg(T,i,brk,job){
   const m=T[i],mine=m.by===me(),first=brk||msgRun(T,i),n=T[i+1],last=!n||msgRun(T,i+1),tag=mnMine(m),bot=msgBot(m);
-  const p=T[i-1],chip=m.job&&(first||!p||!p.job||p.job.id!==m.job.id)?tmChip(m):"";
+  const p=T[i-1],chip=!job&&m.job&&(first||!p||!p.job||p.job.id!==m.job.id)?tmChip(m):"";
   const h=avHue(String(m.by||"").toLowerCase()),nm=msgWho(m),txt=mnText(m),imgs=msgImgs(m);
   const head=first&&!mine?`<div class="mn"><b>${esc(nm)}</b>${tag?`<span class="tagme-l">nhắc bạn</span>`:""}</div>`:tag?`<div class="mn"><span class="tagme-l">nhắc bạn</span></div>`:"";
   const bb=txt||m.reply?`<div class="bb">${msgReply(m)}${txt}</div>`:"";
-  return `<div class="m${mine?" me":""}${tag?" tagme":""}${first?"":" cont"}${last?" end":""}${bot?" bot":""}" data-mid="${esc(m.id||"")}" style="--h:${h}">${first&&!mine?`<i class="av" aria-hidden="true">${bot?svi("bot"):esc(avIni(nm))}</i>`:""}<div class="mb">${head}${chip}<div class="mr"><div class="mc">${imgs}${bb}${likeBadge(m)}</div><small class="mt" title="${esc(new Date(m.at||0).toLocaleString("vi-VN"))}">${m.editedAt?"<span>đã sửa</span>":""}${tmHm(m.at)}</small>${tmActs(m)}</div></div></div>`}
+  return `<div class="m${mine?" me":""}${tag?" tagme":""}${first?"":" cont"}${last?" end":""}${bot?" bot":""}" data-mid="${esc(m.id||"")}" style="--h:${h}">${first&&!mine?`<i class="av" aria-hidden="true">${bot?svi("bot"):esc(avIni(nm))}</i>`:""}<div class="mb">${head}${chip}<div class="mr"><div class="mc">${imgs}${bb}${likeBadge(m)}</div><small class="mt" title="${esc(new Date(m.at||0).toLocaleString("vi-VN"))}">${m.editedAt?"<span>đã sửa</span>":""}${tmHm(m.at)}</small>${tmActs(m,job)}</div></div></div>`}
 /* cột "Lô đang bàn" (màn rộng): 6 lô có tin gần nhất trong số tin đang tải */
 function tmSide(){const box=$("#tmLots");if(!box)return;const seen=new Set(),L=[];
   for(let i=S.team.length-1;i>=0&&L.length<6;i--){const m=S.team[i];if(m.job&&!seen.has(m.job.id)){seen.add(m.job.id);L.push(m)}}

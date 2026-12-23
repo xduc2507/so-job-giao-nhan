@@ -13,7 +13,6 @@ import { useMedia } from './app/legacy'
 import { startSlots } from './app/slots'
 import { startUpgrade } from './app/upgrade'
 import './app/Board'
-import './app/Detail'
 
 declare global { interface Window { toast?: unknown; SJGlass?: unknown } }
 

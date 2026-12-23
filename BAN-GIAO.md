@@ -37,13 +37,16 @@ Thư mục còn sót bản PHP cũ (`index.php`, `api/`, `install.php`, `vendor/
 | Báo cáo | Thống kê |
 | Tổng hợp | Chỉ hiện trong Việc riêng, gộp cả hai sổ |
 
-Bấm thẻ lô sẽ mở **phiếu lô**: bên phải trên máy tính, toàn màn hình trên điện thoại. Phiếu có các mục:
-- Tổng quan;
-- Trao đổi (chat theo lô);
-- Lô hàng (thẻ Tờ khai; một lô có thể có nhiều tờ khai);
-- Báo giá;
-- Lịch sử;
-- Tài liệu.
+Bấm thẻ lô sẽ mở **phiếu lô**: bên phải trên máy tính, toàn màn hình trên điện thoại. Từ 23/12 phiếu xếp từ trên xuống:
+- tên lô, người phụ trách, đường bước (bấm để đổi bước);
+- báo trễ, bị trả về, vướng mắc, tin ghim (có mới hiện);
+- ba ô hạn: Lưu bãi, Hạn lệnh, Trả rỗng (hàng xuất là Cut-off);
+- **Cần ở bước này**: đổi theo bước (chứng từ, tờ khai, xe, debit), nói còn thiếu gì, bấm vào là tới ô cần điền;
+- Còn treo (thuế bảo lãnh, cược cont, trả rỗng);
+- Số của lô, Khách và kho: xem gọn và chép; nút Sửa mở biểu mẫu đủ ô;
+- các dòng bấm mở: Thời hạn xử lý, Vướng mắc, Trao đổi, Chứng từ, Báo giá, Tài liệu, Lịch sử.
+
+Các việc ít dùng nằm trong menu ba chấm.
 
 Chuông trên thanh trên mở **bảng Thông báo**, gồm Cần xử lý ngay và Tin nhắn mới.
 
@@ -68,7 +71,7 @@ Chuông trên thanh trên mở **bảng Thông báo**, gồm Cần xử lý ngay
 | `99t-vung-bam.css` | Vùng bấm đủ lớn (44px trên điện thoại), viền khi đi bằng phím Tab |
 | `99u-kinh-sau.css` | **Liquid Glass "Kính sâu"** (17/12, chủ sổ chọn bản mẫu B): tấm kính nổi, đầu cột cao bằng nhau. File này được sinh ra, xem mục 5 |
 | `99v-viec-nho.css` | Nút Tạo lô giống lô này, Chép tin cho nhà xe, danh sách job thiếu NET trong Báo cáo (18/12) |
-| `99w-tom-tat-lo.css` | Khung Tóm tắt lô ở đầu phiếu (18/12): kiểu hộp, nút chép, nút cam "chưa có …", nhãn tiền; dải nút đáy phiếu điện thoại nằm trên thanh tab |
+| `99zd-phieu-lo.css` | Kiểu của cả phiếu lô (23/12). File này được sinh ra từ `tools/phieu-lo-goc.css` bằng `python tools/phieu-lo-sinh.py`, **không sửa tay**. Trong file gốc: P = `.ph`, M = Việc riêng, W / MW = khung `#detail`, D = Kính Đục. Luật chung cho ô nhập có `:not(#chatTxt)`, muốn đè thì thêm `:not(#_,#_a)` |
 | `99x-excel-onedrive.css` | Hộp "Lấy từ Excel OneDrive" (xem trước các dòng sẽ ghi), nút Excel trên dải Hôm nay của Việc riêng, mục link trong Cài đặt (18/12) |
 | `99y-chung-tu-ghim.css` | (21/12) Khung Chứng từ còn thiếu, dải ghim vàng nhạt đầu phiếu, dòng cam "Thiếu C/O, D/O" trên thẻ, nút trong tin được xuống dòng |
 | `99z-kinh-ra-soat.css` | Liquid Glass, rà theo skill impeccable (19/12): ẩn thanh tab kính khi mở hộp thoại trên điện thoại, số tin chưa đọc trên thẻ màu xanh, cột trống chỉ số bước + tên ngắn, viên "1 trễ" ở đầu cột. Phần lớn chỉ tác dụng khi html có lớp `sjg`; riêng khối "Rà soát 19/12" dùng tiền tố `G` (mọi giao diện) cho nút Dịch vụ một hàng và khung Trao đổi trống |
@@ -80,7 +83,7 @@ Chuông trên thanh trên mở **bảng Thông báo**, gồm Cần xử lý ngay
 | File | Nội dung |
 |---|---|
 | `05-khoi-dong.js` | Khởi động, lưu dữ liệu, chuyển bước, nút đổi sổ `#space` |
-| `10-price-memory.js` | Có `detBar`, dải nút ở đáy phiếu lô |
+| `10-price-memory.js` | Bảng Quy trình, thẻ lô; xử lý nút `[data-dbar]` ở đáy phiếu lô |
 | `30-thong-tin-lo-hang.js` | Phiếu lô |
 | `31-excel-onedrive.js` | (18/12) Nối file Excel tờ khai trên OneDrive với Việc riêng. Xem mục 4 và mục 8 |
 | `38-nhieu-to-khai.js` | Lô nhiều tờ khai |
@@ -96,7 +99,7 @@ Chuông trên thanh trên mở **bảng Thông báo**, gồm Cần xử lý ngay
 | `72-so-ghi-loi.js` | Sổ ghi lỗi từ máy từng người |
 | `73-han-treo-bao-khach.js` | KTCN; hạn còn treo (nợ C/O, thuế bảo lãnh); tin báo khách |
 | `74-lo-giong-bao-xe.js` | (18/12) Tạo lô giống lô này; chép tin cho nhà xe; Báo cáo bấm số job thiếu NET / thiếu tiền debit ra danh sách; hỏi lại khi gửi tin có vẻ chứa mật khẩu, mã OTP, số CCCD (Chat chung và Trao đổi) |
-| `74t-tom-tat-lo.js` | (18/12) `sumBox(j)`: khung Tóm tắt lô ngay dưới thanh bước trong phiếu (khách, hạn gần nhất, tờ khai + luồng, B/L, cont / xe tải, xe, lấy hàng, tiền + debit). Chỉ hiện với lô đang làm, không hiện với việc vặt và lô đã xong; dùng chung nút chép `[data-copyv]` và nút mở ô thiếu `[data-lotneed]` của phần Lô hàng |
+| `74t-phieu-lo.js` | (23/12, thay khung Tóm tắt lô) Xếp cả phiếu lô: `phHtml` gọi `phTop` (tên, người, đường bước), báo trễ / vướng, `phHan` (ô hạn), `phNow` (Cần ở bước này, đổi theo bước), Còn treo, Số của lô, Khách và kho, `phList` (các dòng bấm mở), `phBar` (thanh nút đáy). `phIt` là một dòng bấm mở, `phOn` / `S.phO` nhớ dòng nào đang mở, `phReveal` mở đúng dòng khi bấm từ thông báo, `phMenu` là menu ba chấm |
 | `74c-cai-app.js` | (18/12) Cài đặt → **App trên máy này**: giữ sự kiện `beforeinstallprompt` (không chặn gợi ý cài của trình duyệt), nút "Cài app vào máy tính / điện thoại"; báo "Đang mở bằng app đã cài" khi chạy dạng app; iPhone chưa thêm vào màn hình chính thì hướng dẫn. Mục do `static-shim.js` vẽ qua `window.sojobAppOn` / `window.sojobApp` |
 | `74g-chung-tu-ghim.js` | (21/12) `ctBox` chứng từ còn thiếu (`j.ctMiss`, `j.ctAsk`, tin xin bổ sung không ghi mã R), `msgActsJob` thêm Nhắc tôi / Ghim vào tin Trao đổi của lô, `pinBox` dải ghim (`j.pins`, tối đa 3) |
 | `74h-chat-chung.js` | (23/12) Phần hiện của Chat chung: `tmMsg` một tin, `tmLot` dòng lô (lô Việc riêng chỉ dùng chữ đã lưu trong tin), `tmSide` cột Lô đang bàn, `tmGrow` ô nhập tự cao, `tmDownPaint` nút xuống cuối, `tmWire` gắn sự kiện |
@@ -168,7 +171,7 @@ rm -f docs/_full.html
    Các câu cũ kiểu "làm xong tự đẩy lên, không cần hỏi" **không còn hiệu lực**.
 4. **Tính năng lớn:** mô tả kế hoạch trước, chờ đồng ý rồi mới làm.
 5. **Quy trình đẩy:**
-   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-23d"`. Bản kế tiếp trong ngày 23/12 là `2026-12-23e`; sang ngày mới thì đổi ngày và bắt đầu lại từ `a`.
+   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-23e"`. Bản kế tiếp trong ngày 23/12 là `2026-12-23f`; sang ngày mới thì đổi ngày và bắt đầu lại từ `a`.
    2. Chạy `python tools/build.py` bản đầy đủ, rồi `rm -f docs/_full.html`.
    3. `git add` **từng file cụ thể**. Không dùng `git add -A`.
    4. Commit message bằng tiếng Việt, mô tả điều người dùng thấy được.
@@ -232,7 +235,7 @@ App chỉ có **một giao diện: Liquid Glass**. Ngày 19/12/2026 chủ sổ b
 - Làm theo bộ linh kiện liquidglass.onemorethink.dev. Thư mục `glass/` (React 19 + Tailwind v4) được dựng ra `glass/dist/` rồi nhúng vào trang.
 - **Không bao giờ sửa** các file lõi trong `glass/src/components/liquid-glass/`. Đây là bản chép nguyên, giấy phép MIT.
 - Phần do mình viết:
-  - `glass/src/app/`: `Header.tsx`, `Board.tsx`, `Detail.tsx`, `Phone.tsx`, `upgrade.tsx`, `slots.tsx`, `flat.tsx`…;
+  - `glass/src/app/`: `Header.tsx`, `Board.tsx`, `Phone.tsx`, `upgrade.tsx`, `slots.tsx`, `flat.tsx`…;
   - `glass/src/glass.css`.
   
   Nút kính "bấm hộ" nút cũ đang ẩn.
@@ -377,6 +380,14 @@ App chỉ có **một giao diện: Liquid Glass**. Ngày 19/12/2026 chủ sổ b
     - Sửa lỗi có từ trước: ô "Mọi dịch vụ" trong bảng Lọc chọn mà không lọc (thiếu xử lý `#kbSvc` ở `20-text-exports.js`, từ 06/12); trên điện thoại bảng Lọc mở lệch ra ngoài màn hình, thẻ cuối bị thanh tab che, thẻ đang giữ kéo mất nền, vuốt ngang ngay trên thẻ không sang bước.
   - 23c (chủ sổ: "Làm đỏ luôn"): thẻ kiểu Đủ cũng đỏ đặc khi lô chỉ quá hạn cont, giống kiểu Gọn. Cả hai dùng chung `jDo(j)` ở `10-price-memory.js`; nhãn "… quá hạn" ở đầu cột hiện ở cả hai kiểu.
   - 23d (chủ sổ: "tìm hiểu màu đỏ trên iphone thử", chọn kiểu A trong 3 kiểu): thẻ đỏ dùng đúng đỏ hệ thống iPhone `#FF383C`, một màu phẳng (kiểu B `#E9152D` và kiểu C chuyển màu không được chọn). Chữ trắng trên màu này chỉ 3,6:1, chủ sổ đã được báo và vẫn chọn; bù bằng chữ nhỏ đậm 600–650 và bóng chữ mảnh. Nhãn trễ ở đầu cột và số Gấp cùng màu; nhãn GẤP trên thẻ trắng là `#E9152D`.
+  - 23e (chủ sổ: "nghiên cứu thêm cải thiện thông tin phiếu lô", rồi "Dựng theo mẫu"): **phiếu lô xếp lại từ đầu** (xem mục "Các tab chính" và `74t-phieu-lo.js`):
+    - Mỗi thông tin chỉ hiện một chỗ. Bỏ khung Tóm tắt lô, dải mục, hàng nút trên đầu và `glass/src/app/Detail.tsx`; phiếu giờ là HTML thường, không còn phần React.
+    - Hai trường mới, để trống được: `doExp` (hạn lệnh D/O), `driver` + `driverTel` (tài xế). Có trong biểu mẫu, ô hạn, tin gửi nhà xe.
+    - Vẽ lại phiếu cùng lô giữ nguyên chỗ đang cuộn (`cuon` trong `renderDetail`); Safari vốn nhảy về đầu.
+    - Màu bong bóng chat trong phiếu dùng chung nguồn với Chat chung (`chat-chung-goc.css`).
+    - Bảng giá trên máy tính: mỗi khoản hai dòng (dòng dưới là giá lần trước và NET), không còn phải kéo ngang. Esc khi đang mở bảng chọn loại phí chỉ đóng bảng chọn, không đóng phiếu.
+    - "Đã đủ" chỉ hiện khi không còn ô trống và tờ khai đã thông quan (từ bước Đã truyền tờ khai).
+    - Chưa thử trên iPhone thật.
   - 23a (chủ sổ: "thiết kế tab Chat chung lại cho hiện đại đi", duyệt ảnh rồi mới đẩy):
     - Bong bóng không viền, tên và giờ nằm ngoài, tin gắn lô có dòng mã · tên ngắn · bước; ô nhập một thanh; cột **Lô đang bàn** khi khung chat rộng từ 1080px; nút xuống cuối có đếm tin mới. Điện thoại và iPad dọc trải hết bề ngang.
     - Nút "Tải thêm tin cũ" trước đây bị ẩn vì trùng lớp `.tmore` với nút Thêm của thanh tab, nay là `.tm-old`. `teamPaint` giữ đúng tin đang đọc khi vẽ lại (`an0`).
