@@ -171,7 +171,7 @@ rm -f docs/_full.html
    Các câu cũ kiểu "làm xong tự đẩy lên, không cần hỏi" **không còn hiệu lực**.
 4. **Tính năng lớn:** mô tả kế hoạch trước, chờ đồng ý rồi mới làm.
 5. **Quy trình đẩy:**
-   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-23e"`. Bản kế tiếp trong ngày 23/12 là `2026-12-23f`; sang ngày mới thì đổi ngày và bắt đầu lại từ `a`.
+   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-23f"`. Bản kế tiếp trong ngày 23/12 là `2026-12-23g`; sang ngày mới thì đổi ngày và bắt đầu lại từ `a`.
    2. Chạy `python tools/build.py` bản đầy đủ, rồi `rm -f docs/_full.html`.
    3. `git add` **từng file cụ thể**. Không dùng `git add -A`.
    4. Commit message bằng tiếng Việt, mô tả điều người dùng thấy được.
@@ -388,6 +388,7 @@ App chỉ có **một giao diện: Liquid Glass**. Ngày 19/12/2026 chủ sổ b
     - Bảng giá trên máy tính: mỗi khoản hai dòng (dòng dưới là giá lần trước và NET), không còn phải kéo ngang. Esc khi đang mở bảng chọn loại phí chỉ đóng bảng chọn, không đóng phiếu.
     - "Đã đủ" chỉ hiện khi không còn ô trống và tờ khai đã thông quan (từ bước Đã truyền tờ khai).
     - Chưa thử trên iPhone thật.
+  - 23f (chủ sổ: dải bước trong phiếu "thô và xấu quá", muốn "tối giản mà đẹp, sang trọng, đúng chất iOS", "chỉ sửa cái thanh kia thôi"): thanh bước trong phiếu lô (`phRail` ở `74t-phieu-lo.js`) còn tên bước, "8/10 · 3 ngày" và một thanh mảnh liền nét. Bấm vào để chọn bước. Thanh xanh (Việc riêng tím), xanh lá khi xong; trễ thì số ngày chữ đỏ. Sang bước mới thì thanh chạy từ mức cũ tới mức mới (`PH_P`). Bản vòng tròn nhỏ bị chủ sổ bỏ. Bảng Quy trình, thẻ và Chat chung giữ nguyên.
   - 23a (chủ sổ: "thiết kế tab Chat chung lại cho hiện đại đi", duyệt ảnh rồi mới đẩy):
     - Bong bóng không viền, tên và giờ nằm ngoài, tin gắn lô có dòng mã · tên ngắn · bước; ô nhập một thanh; cột **Lô đang bàn** khi khung chat rộng từ 1080px; nút xuống cuối có đếm tin mới. Điện thoại và iPad dọc trải hết bề ngang.
     - Nút "Tải thêm tin cũ" trước đây bị ẩn vì trùng lớp `.tmore` với nút Thêm của thanh tab, nay là `.tm-old`. `teamPaint` giữ đúng tin đang đọc khi vẽ lại (`an0`).

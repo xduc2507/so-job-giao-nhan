@@ -27,12 +27,14 @@ function phTienO(j,T){const lb=stIdx(j.status)>=stIdx("Bảng kê / debit")?"Kh�
   return `<div class="ph-tien"><div><span>${lb}</span>${T.map(x=>`<b>${phVnd(x.tong,x.c)}</b>`).join("")}</div><div><span>Lãi gộp</span>${T.some(x=>x.net>0)?T.map(x=>x.net>0?`<b class="${x.lai<0?"bad":"ok"}">${phVnd(x.lai,x.c)}</b>`:"").join("")+(T.some(x=>x.thieu)?`<small>${T.reduce((a,x)=>a+x.thieu,0)} dòng chưa có NET</small>`:""):`<b class="mo">Chưa nhập NET</b>`}</div></div>`}
 
 /* ---------- đầu phiếu ---------- */
+let PH_P={};
 function phRail(j){const [r,i]=jStepIdx(j),bad=j.status===FAIL,ed=canEdit()&&isOpen(j.status);
-  const dots=r.map((s,k)=>`<i class="kd${stIdx(s)} ${k<i?"x":k===i?"on":""}">${k===i?k+1:""}</i>`).join("");
-  const d=stageDays(j),bd=d===null||!isOpen(j.status)?"":d<1?"Hôm nay mới sang":d+" ngày ở bước này";
-  const lab=`Bước ${i+1} trên ${r.length}: ${r[i]||j.status}`;
-  return `${ed?`<button type="button" class="ph-rail" data-act="stpop" aria-haspopup="true" aria-expanded="false" aria-controls="stpop" aria-label="${esc(lab)}. Bấm để chọn bước khác" title="${esc(lab)}. Bấm để chọn bước khác">${dots}</button>`:`<div class="ph-rail" role="img" aria-label="${esc(lab)}">${dots}</div>`}
-    <div class="ph-st${bad?" bad":""}"><b>${esc(bad?"Thất bại":SHORT[j.status]||j.status)}</b><span>${bd}</span></div>`}
+  const op=isOpen(j.status),xong=j.status===DONE,d=op?stageDays(j):null,bd=d===null?"":d<1?"mới sang hôm nay":d+" ngày";
+  const lab=bad?"Thất bại":`Bước ${i+1} trên ${r.length}: ${r[i]||j.status}${bd?", "+bd:""}`;
+  /* thanh chạy từ mức cũ tới mức mới khi lô vừa sang bước; vẽ lại cùng bước thì đứng yên */
+  const p=xong||bad?100:Math.round((i+1)/r.length*1000)/10,t=PH_P.id===j.id?PH_P.p:p;PH_P={id:j.id,p};
+  const h=`<b${bad?` class="bad"`:""}>${esc(bad?"Thất bại":SHORT[j.status]||j.status)}</b>${ed?svi("chev"):""}${bad?"":`<span>${i+1}/${r.length}${bd?" · "+(op&&isLate(j)?`<em>${bd}</em>`:bd):""}</span>`}<span class="ph-vach${xong?" xong":bad?" hong":""}" style="--p:${p}%;--t:${t}%"><i></i></span>`;
+  return ed?`<button type="button" class="ph-rail" data-act="stpop" aria-haspopup="true" aria-expanded="false" aria-controls="stpop" aria-label="${esc(lab)}. Bấm để chọn bước khác" title="Bấm để chọn bước khác">${h}</button>`:`<div class="ph-rail" role="img" aria-label="${esc(lab)}">${h}</div>`}
 function phMenu(j){const ed=canEdit(),op=isOpen(j.status),L=[],on=j.priority==="Gấp";
   const b=(a,ic_,t,x)=>`<button type="button" role="menuitem" ${a}>${svi(ic_)}<span>${t}</span>${x||""}</button>`;
   if(ed&&op)L.push(b(`data-act="stpop"`,"flag","Chọn bước khác"));
