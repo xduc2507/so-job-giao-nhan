@@ -87,7 +87,7 @@ T .tl-s{flex:none;color:#55635C}
 T .tl-s::before{content:"";display:inline-block;width:1px;height:11px;margin-right:7px;vertical-align:-1px;background:rgba(20,60,45,.22)}
 T .tl .svi{flex:none;width:13px;height:13px;margin:0 0 0 -3px;color:#6B7A73}
 T .kd{flex:none;width:9px;height:9px;border-radius:50%;background:#8E8E93}
-T .kd0{background:#0066D6}T .kd1{background:#FF9500}T .kd2{background:#32ADE6}T .kd3{background:#AF52DE}T .kd4{background:#5856D6}T .kd5{background:#FF2D55}T .kd6{background:#FF6B22}T .kd7{background:#E6B800}T .kd8{background:#00C7BE}T .kd9{background:#A2845E}T .kd10{background:#8E8E93}T .kd11{background:#34C759}
+T .kd0{background:#B03CC1}T .kd1{background:#9848D9}T .kd2{background:#7F52E8}T .kd3{background:#625BEF}T .kd4{background:#3C64F0}T .kd5{background:#036EDC}T .kd6{background:#0276B5}T .kd7{background:#017A9E}T .kd8{background:#057D87}T .kd9{background:#037F71}T .kd10{background:#02805A}T .kd11{background:#05823B}
 
 /* --- nút của tin (máy có chuột): dải nổi cạnh giờ, không đẩy bố cục --- */
 T .m .macts{display:flex;gap:1px;margin:0;padding:3px;border-radius:999px;background:rgba(255,255,255,.96);box-shadow:0 0 0 .5px rgba(20,60,45,.14),0 4px 14px rgba(20,60,45,.16);flex-wrap:nowrap;align-self:center;order:3;visibility:hidden;opacity:0;transition:opacity .12s ease-out}

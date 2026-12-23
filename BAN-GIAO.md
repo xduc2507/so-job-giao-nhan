@@ -73,6 +73,7 @@ Chuông trên thanh trên mở **bảng Thông báo**, gồm Cần xử lý ngay
 | `99y-chung-tu-ghim.css` | (21/12) Khung Chứng từ còn thiếu, dải ghim vàng nhạt đầu phiếu, dòng cam "Thiếu C/O, D/O" trên thẻ, nút trong tin được xuống dòng |
 | `99z-kinh-ra-soat.css` | Liquid Glass, rà theo skill impeccable (19/12): ẩn thanh tab kính khi mở hộp thoại trên điện thoại, số tin chưa đọc trên thẻ màu xanh, cột trống chỉ số bước + tên ngắn, viên "1 trễ" ở đầu cột. Phần lớn chỉ tác dụng khi html có lớp `sjg`; riêng khối "Rà soát 19/12" dùng tiền tố `G` (mọi giao diện) cho nút Dịch vụ một hàng và khung Trao đổi trống |
 | `99zb-chat-chung.css` | (23/12) Tab Chat chung kiểu mới. File này được sinh ra từ `tools/chat-chung-goc.css`, **không sửa tay** |
+| `99zc-quy-trinh.css` | (23/12) Bảng Quy trình kiểu mới: tuyến 12 ga, thẻ Gọn. File này được sinh ra từ `tools/quy-trinh-goc.css`, **không sửa tay** |
 
 **JS (`src/js/*.js`):** chia theo chức năng.
 
@@ -106,6 +107,7 @@ Chuông trên thanh trên mở **bảng Thông báo**, gồm Cần xử lý ngay
 - `glass/`: bộ kính Liquid Glass (React 19 + Tailwind v4, dựng bằng Vite). Xem mục 5.
 - `tools/kinh-sau-goc.css` và `tools/kinh-sau-sinh.sh`: file gốc của lớp "Kính sâu" và lệnh sinh ra `99u-kinh-sau.css`. Xem mục 5.
 - `tools/chat-chung-goc.css` và `tools/chat-chung-sinh.py`: file gốc của Chat chung (`T` = `.teamchat`, `B` = `body.view-team`). Sửa xong chạy `python tools/chat-chung-sinh.py` rồi mới dựng.
+- `tools/quy-trinh-goc.css` và `tools/quy-trinh-sinh.py`: file gốc của bảng Quy trình (`K` = Liquid Glass, `G` = chỉ Kính Trong, `D` = chỉ Kính Đục, `M` = Việc riêng). Sửa xong chạy `python tools/quy-trinh-sinh.py` rồi mới dựng.
 - `tools/thong-bao-chat.gs`: máy chủ Apps Script.
 - `tests/logic.html`: 40 test logic. `tests/mau-lo.js`: dữ liệu mẫu (lô giả).
 
@@ -166,7 +168,7 @@ rm -f docs/_full.html
    Các câu cũ kiểu "làm xong tự đẩy lên, không cần hỏi" **không còn hiệu lực**.
 4. **Tính năng lớn:** mô tả kế hoạch trước, chờ đồng ý rồi mới làm.
 5. **Quy trình đẩy:**
-   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-23a"`. Bản kế tiếp trong ngày 23/12 là `2026-12-23b`; sang ngày mới thì đổi ngày và bắt đầu lại từ `a`.
+   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-23b"`. Bản kế tiếp trong ngày 23/12 là `2026-12-23c`; sang ngày mới thì đổi ngày và bắt đầu lại từ `a`.
    2. Chạy `python tools/build.py` bản đầy đủ, rồi `rm -f docs/_full.html`.
    3. `git add` **từng file cụ thể**. Không dùng `git add -A`.
    4. Commit message bằng tiếng Việt, mô tả điều người dùng thấy được.
@@ -262,7 +264,7 @@ App chỉ có **một giao diện: Liquid Glass**. Ngày 19/12/2026 chủ sổ b
 - **Chỉ có nền sáng.** Chế độ tối đã bỏ.
 - Trên laptop (14"), **tab nằm ở thanh trên cùng, không dùng thanh bên trái.**
 - **Cột Quy trình luôn có màu riêng từng bước.** Chủ sổ phàn nàn ngay khi cột bị làm xám.
-- **Thẻ lô trễ hoặc quá hạn tô đỏ cả thẻ**, không chỉ một vạch. Từ 19/12/2026 (bản 19e, chủ sổ chọn mức A vì bản cũ "không đủ để cảnh báo"): nền hồng đậm `#FFDADA`→`#FFC6C6`, viền đỏ 2px `#E5484D`, bóng đỏ, tên lô `#7A1010`. Sửa ở `99m-quy-trinh-kinh.css` (Kính Đục) **và** `tools/kinh-sau-goc.css` (Kính Trong, có luật rê chuột và đang chọn riêng vì luật này mạnh hơn 99m). Đừng làm nhạt lại.
+- **Thẻ lô trễ hoặc quá hạn tô đỏ cả thẻ**, không chỉ một vạch. **Từ 23/12/2026 (bản 23b) là đỏ đặc, chữ trắng (kiểu 3), thay mức A bên dưới.** Từ 19/12/2026 (bản 19e, chủ sổ chọn mức A vì bản cũ "không đủ để cảnh báo"): nền hồng đậm `#FFDADA`→`#FFC6C6`, viền đỏ 2px `#E5484D`, bóng đỏ, tên lô `#7A1010`. Sửa ở `99m-quy-trinh-kinh.css` (Kính Đục) **và** `tools/kinh-sau-goc.css` (Kính Trong, có luật rê chuột và đang chọn riêng vì luật này mạnh hơn 99m). Đừng làm nhạt lại.
 - Thẻ lô có nút "Sang <bước kế> →" kèm chấm màu của bước đích. Trên điện thoại, đáy phiếu lô có nút to "Sang <bước kế>".
 - **Các kiểu đã bỏ hẳn, đừng đề xuất lại:**
   - Mây, Gọn;
@@ -365,6 +367,14 @@ App chỉ có **một giao diện: Liquid Glass**. Ngày 19/12/2026 chủ sổ b
     - Chỉ xem: `ctBox` chỉ hiện chứng từ đang thiếu; `remAdd` chặn theo `canEdit()`; `viewLock` chừa nút trong `.pin-m`.
     - Bàn phím: `kbBack` trả tiêu điểm sau khi phiếu vẽ lại, chỉ khi đang dùng bàn phím; `msgKb`/`msgKeep` cho danh sách tin (máy có chuột). Đừng cho tin giữ tiêu điểm khi bấm chuột: vừa mất bôi chữ, vừa làm `renderDetail` hoãn cập nhật từ máy khác.
     - `.det-bar` z 21 phải luôn cao hơn `.dnav` z 20. Hàng nút hộp thoại `.mrow` có `overflow-y:clip` vì khung vẽ nút kính rộng hơn nút, gây thanh cuộn thừa. Đầu cột PC cao 69px, từ 10 lô trở lên và có lô trễ ở bước 3 thì vẫn 3 dòng.
+  - 23b (chủ sổ: "thiết kế giao diện quy trình đẹp hơn đi", "bóng bẩy, tương phản tốt hơn, màu đẹp hơn", "hiện đại hơn"; duyệt ảnh rồi mới đẩy):
+    - Đầu cột thành 12 "ga" nối nhau bằng một vạch tuyến. Màu bước là một dải đi đều tím → xanh dương → xanh lá; đỏ chỉ còn nghĩa trễ, quá hạn, gấp hoặc thiếu. Đổi màu bước thì đổi cả ở `60-ios.css`, `99p-nut-tiep.css`, `tools/chat-chung-goc.css` và `tools/quy-trinh-goc.css`.
+    - Thẻ Gọn (`kanbanCardG`) bỏ thanh tiến độ và các mốc chưa tới; mốc xong là icon xanh cạnh số tờ khai, mốc cần để ý mới có chữ. "Trễ" chỉ nói một lần. Có ảnh đại diện người phụ trách.
+    - Đầu cột đếm "n trễ"; cột không có lô trễ mà có lô quá hạn cont thì ghi "n quá hạn" (chỉ ở chế độ Gọn).
+    - Cột hẹp dưới 200px dùng khung đo bề ngang (`container-type`). Khung này cô lập bộ đếm CSS, nên số bước đếm ở `.col`, đừng chuyển lại vào `.nm::before`.
+    - `#content{min-height:0}` từ 1024px để trang không thừa thanh cuộn dọc.
+    - Đỏ cảnh báo: chủ sổ xem ảnh 3 kiểu và chọn **kiểu 3, đỏ đặc cả thẻ, chữ trắng** (23/12): nền `#D4243A→#A80B20` cho `.kc.rd` (Gọn) và `.kc.over` (Đủ); nhãn hạn cont đã quá là viên trắng chữ đỏ, `GẤP` nền `#6A0617`, vòng chọn là viền trắng rồi xanh. Đừng đưa lại nền hồng nhạt.
+    - Sửa lỗi có từ trước: ô "Mọi dịch vụ" trong bảng Lọc chọn mà không lọc (thiếu xử lý `#kbSvc` ở `20-text-exports.js`, từ 06/12); trên điện thoại bảng Lọc mở lệch ra ngoài màn hình, thẻ cuối bị thanh tab che, thẻ đang giữ kéo mất nền, vuốt ngang ngay trên thẻ không sang bước.
   - 23a (chủ sổ: "thiết kế tab Chat chung lại cho hiện đại đi", duyệt ảnh rồi mới đẩy):
     - Bong bóng không viền, tên và giờ nằm ngoài, tin gắn lô có dòng mã · tên ngắn · bước; ô nhập một thanh; cột **Lô đang bàn** khi khung chat rộng từ 1080px; nút xuống cuối có đếm tin mới. Điện thoại và iPad dọc trải hết bề ngang.
     - Nút "Tải thêm tin cũ" trước đây bị ẩn vì trùng lớp `.tmore` với nút Thêm của thanh tab, nay là `.tm-old`. `teamPaint` giữ đúng tin đang đọc khi vẽ lại (`an0`).

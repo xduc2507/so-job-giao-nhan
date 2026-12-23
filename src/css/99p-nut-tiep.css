@@ -3,8 +3,8 @@
 .kc .kn{white-space:nowrap}
 .kc .asgl{flex-wrap:wrap;row-gap:6px}
 .kn .kn-d{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;flex:none;background:#8E8E93;box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}
-.kn .kd0,.go-nx .kd0{background:#0066D6}.kn .kd1,.go-nx .kd1{background:#FF9500}.kn .kd2,.go-nx .kd2{background:#32ADE6}.kn .kd3,.go-nx .kd3{background:#AF52DE}.kn .kd4,.go-nx .kd4{background:#5856D6}.kn .kd5,.go-nx .kd5{background:#FF2D55}
-.kn .kd6,.go-nx .kd6{background:#FF6B22}.kn .kd7,.go-nx .kd7{background:#E6B800}.kn .kd8,.go-nx .kd8{background:#00C7BE}.kn .kd9,.go-nx .kd9{background:#A2845E}.kn .kd10,.go-nx .kd10{background:#8E8E93}.kn .kd11,.go-nx .kd11{background:#34C759}
+.kn .kd0,.go-nx .kd0{background:#B03CC1}.kn .kd1,.go-nx .kd1{background:#9848D9}.kn .kd2,.go-nx .kd2{background:#7F52E8}.kn .kd3,.go-nx .kd3{background:#625BEF}.kn .kd4,.go-nx .kd4{background:#3C64F0}.kn .kd5,.go-nx .kd5{background:#036EDC}
+.kn .kd6,.go-nx .kd6{background:#0276B5}.kn .kd7,.go-nx .kd7{background:#017A9E}.kn .kd8,.go-nx .kd8{background:#057D87}.kn .kd9,.go-nx .kd9{background:#037F71}.kn .kd10,.go-nx .kd10{background:#02805A}.kn .kd11,.go-nx .kd11{background:#05823B}
 
 /* đề xuất 6: phiếu lô trên điện thoại — dải đáy có nút chính rộng hết màn ghi bước kế "Sang Thông quan →",
    hàng dưới là các nút nhỏ (Bước để chọn bước khác, Nhắn, Tệp, Email). Dải chỉ hiện trên điện thoại. */

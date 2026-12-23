@@ -209,6 +209,7 @@ async function manualJob(status,qa){if(!canEdit()){viewWarn();return}
 $("#btnManual").addEventListener("click",()=>manualJob());
 $("#content").addEventListener("change",e=>{
   if(e.target.id==="kbGroup"){S.group=e.target.value;S.sel=null;renderAll(true);return}
+  if(e.target.id==="kbSvc"){S.svc=e.target.value;S.sel=null;renderAll(true);return} /* 23/12/2026: ô này trước đây chọn xong không có tác dụng */
   const td=e.target.dataset.ptodo;
   /* tích xong: ô tô xanh, chữ gạch ngang, giữ 1,2 giây cho thấy "đã xong" rồi mới bớt khỏi danh sách; bấm nhầm thì Hoàn tác */
   const row=e.target.closest(".plan-task");if(row&&(td||e.target.dataset.ptask))row.classList.add("pdone");
@@ -238,18 +239,20 @@ $("#content").addEventListener("drop",e=>{const c=e.target.closest("[data-col]")
   moveAndRender(j,c.dataset.col,{drop:1})});
 
 /* Quy trình trên điện thoại: giữ ngón tay lên thẻ ~0,4 giây (máy rung nhẹ) rồi kéo sang cột khác để chuyển bước */
-(function(){let tm=0,drag=null,sx=0,sy=0,ghost=null,lastCol=null,ox=0,oy=0,r0=null,edge=0,ex=0,ey=0,noClick=0;
+(function(){let tm=0,drag=null,sx=0,sy=0,ghost=null,gw=null,lastCol=null,ox=0,oy=0,r0=null,edge=0,ex=0,ey=0,noClick=0;
   const kb=()=>document.querySelector(".kb");
   const start=(c)=>{if(!c.isConnected)return;const id=c.dataset.drag||c.dataset.open,j=S.jobs.find(x=>x.id===id);if(!j)return;
     drag={id,c,j};try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}
     r0=c.getBoundingClientRect();ox=sx-r0.left;oy=sy-r0.top;ghost=c.cloneNode(true);ghost.classList.add("kc-ghost");
+    /* màu nền, viền của thẻ chỉ có trong .kb: bọc bản sao bằng một khung .kb để thẻ đang kéo giữ nguyên hình (23/12/2026) */
+    gw=document.createElement("div");gw.className="kb kc-flyw";gw.setAttribute("aria-hidden","true");["data-drag","data-open","data-peek","draggable"].forEach(a=>ghost.removeAttribute(a));
     ghost.style.cssText=`position:fixed;left:${r0.left}px;top:${r0.top}px;width:${r0.width}px;margin:0;z-index:90;pointer-events:none;transform:scale(1.05) rotate(1.5deg)`;
-    document.body.appendChild(ghost);c.classList.add("dragging");document.body.classList.add("kb-touchdrag");const k=kb();if(k)k.style.scrollSnapType="none"};
+    gw.appendChild(ghost);document.body.appendChild(gw);c.classList.add("dragging");document.body.classList.add("kb-touchdrag");const k=kb();if(k)k.style.scrollSnapType="none"};
   const loop=()=>{if(!drag)return;const k=kb();if(k&&edge)k.scrollLeft+=edge;if(edge)hover(ex,ey);requestAnimationFrame(loop)};
   const hover=(x,y)=>{const col=document.elementFromPoint(x,y)?.closest(".kb .col")||[...document.querySelectorAll(".kb .col")].find(c=>{const r=c.getBoundingClientRect();return x>=r.left-10&&x<=r.right+10&&r.right>0&&r.left<innerWidth});if(col!==lastCol){lastCol?.classList.remove("over");col?.classList.add("over");lastCol=col}};
   const move=(x,y)=>{ex=x;ey=y;ghost.style.transform=`translate(${x-ox-r0.left}px,${y-oy-r0.top}px) scale(1.05) rotate(1.5deg)`;
     const W=innerWidth;edge=x<44?-14:x>W-44?14:0;hover(x,y)};
-  const clean=()=>{clearTimeout(tm);tm=0;if(!drag)return;ghost?.remove();ghost=null;drag.c.classList.remove("dragging");lastCol?.classList.remove("over");
+  const clean=()=>{clearTimeout(tm);tm=0;if(!drag)return;gw?.remove();gw=null;ghost=null;drag.c.classList.remove("dragging");lastCol?.classList.remove("over");
     document.body.classList.remove("kb-touchdrag");const k=kb();if(k)k.style.scrollSnapType="";edge=0;noClick=Date.now()};
   document.addEventListener("touchstart",e=>{if(S.view!=="board"||e.touches.length!==1||drag||!canEdit())return;const c=e.target.closest(".kb .kc");
     if(!c||e.target.closest("button,a,input,select,textarea"))return;const t=e.touches[0];sx=t.clientX;sy=t.clientY;clearTimeout(tm);

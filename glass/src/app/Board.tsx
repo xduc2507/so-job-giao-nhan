@@ -35,7 +35,7 @@ function KbTools() {
         size="sm"
         value={s.gon ? '1' : '0'}
         onValueChange={(v) => q(`#content [data-kgon="${v}"]`)?.click()}
-        options={[{ value: '1', label: 'Gọn' }, { value: '0', label: 'Đủ' }]}
+        options={[['1', 'Gọn'], ['0', 'Đủ']].map(([v, t]) => ({ value: v, 'aria-label': t, label: <span className={(v === '1') === s.gon ? '' : 'text-[#2F403A]'}>{t}</span> }))}
       />
     </span>
   )
@@ -96,7 +96,7 @@ function AddCol({ st }: { st: string }) {
     <FlatButton
       size="sm"
      
-      className="w-8 !px-0 bg-white/75 text-neutral-700"
+      className="w-8 !px-0 bg-white text-[#24423A]"
       aria-label={`Tạo job ở cột ${st}`}
       title={`Tạo job ở cột “${st}”`}
       icon={<Icon name="plus" />}
@@ -135,15 +135,15 @@ function Tdb({ el }: { el: HTMLElement }) {
     <>
       {s.c.map((c) => {
         const red = c.k === 'td:bad' && !c.zero
-        const tone = c.on ? 'bg-[#0A6FE0] text-white' : c.zero ? 'bg-white/50 text-[#6E6E73]' : red ? 'bg-[#E0242E]/10 text-[#C4141C]' : 'bg-white/80 text-neutral-800'
+        const tone = c.on ? 'bg-[#0B63D9] text-white' : c.zero ? 'bg-white/45 text-[#4A5B54]' : red ? 'bg-[#FFE3E6] text-[#A10D20]' : 'bg-white text-[#10261F]'
         const lead = c.kind === 't' && !sp ? (sp = true, <span key="sp" className="flex-[1_0_4px]" />) : null
         if (c.kind === 'x') return <FlatButton key={c.k} size="sm" className="sjg-tdb w-8 !px-0 bg-white/80 text-[#0A6FE0]" aria-label="Bỏ lọc" title="Bỏ lọc" onClick={() => press(c.k)}>✕</FlatButton>
         return [lead,
           <FlatButton key={c.k} size="sm" className={`sjg-tdb shrink-0 !px-2.5 !text-[13px] ${tone}`} title={c.title || undefined} aria-pressed={c.kind === 'c' ? c.on : undefined} onClick={() => press(c.k)}>
             <span className="inline-flex items-center gap-1.5">
-              <span className={`inline-flex ${c.on ? '' : c.kind === 't' ? 'text-[#0A6FE0]' : red ? 'text-[#D92D20]' : c.k === 'td:done' && !c.zero ? 'text-[#16803C]' : 'opacity-60'}`} dangerouslySetInnerHTML={{ __html: c.ic }} />
+              <span className={`inline-flex ${c.on ? '' : c.kind === 't' ? 'text-[#0A6FE0]' : red ? 'text-[#C4142B]' : c.k === 'td:done' && !c.zero ? 'text-[#16803C]' : 'opacity-60'}`} dangerouslySetInnerHTML={{ __html: c.ic }} />
               <span>{ph || c.zero ? c.t0 || c.t : c.t}</span>
-              {c.n && <b className={`min-w-5 rounded-full px-1.5 text-center text-[12px] leading-5 tabular-nums ${c.on ? 'bg-white/25' : c.zero ? '' : red ? 'bg-[#E0242E] text-white' : c.kind === 't' ? 'bg-[#0A6FE0]/12 text-[#0A6FE0]' : 'bg-black/[0.07]'}`}>{c.n}</b>}
+              {c.n && <b className={`min-w-5 rounded-full px-1.5 text-center text-[12px] leading-5 tabular-nums ${c.on ? 'bg-white/25' : c.zero ? '' : red ? 'bg-[#D11F35] text-white' : c.kind === 't' ? 'bg-[#0A6FE0]/12 text-[#0A4FA8]' : 'bg-black/[0.07]'}`}>{c.n}</b>}
             </span>
           </FlatButton>]
       })}
@@ -185,7 +185,7 @@ function KbPg({ el }: { el: HTMLElement }) {
         value: o.i,
         'aria-label': o.t,
         label: (
-          <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+          <span className={`inline-flex items-center gap-1.5 whitespace-nowrap ${String(o.i) === String(s.on) ? '' : 'text-[#2F403A]'}`}>
             <span className="size-2 shrink-0 rounded-full" style={{ background: o.c || '#0A6FE0' }} />
             {o.t}
             <b className={`min-w-5 rounded-full px-1.5 text-center text-[11.5px] leading-5 tabular-nums ${o.has ? 'bg-[#0A6FE0] text-white' : 'bg-black/[0.07]'}`}>{o.n}</b>
