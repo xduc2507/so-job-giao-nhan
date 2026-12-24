@@ -171,7 +171,7 @@ rm -f docs/_full.html
    Các câu cũ kiểu "làm xong tự đẩy lên, không cần hỏi" **không còn hiệu lực**.
 4. **Tính năng lớn:** mô tả kế hoạch trước, chờ đồng ý rồi mới làm.
 5. **Quy trình đẩy:**
-   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-23g"`. Bản kế tiếp trong ngày 23/12 là `2026-12-23h`; sang ngày mới thì đổi ngày và bắt đầu lại từ `a`.
+   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-24a"`. Bản kế tiếp trong ngày 24/12 là `2026-12-24b`; sang ngày mới thì đổi ngày và bắt đầu lại từ `a`.
    2. Chạy `python tools/build.py` bản đầy đủ, rồi `rm -f docs/_full.html`.
    3. `git add` **từng file cụ thể**. Không dùng `git add -A`.
    4. Commit message bằng tiếng Việt, mô tả điều người dùng thấy được.
@@ -388,6 +388,7 @@ App chỉ có **một giao diện: Liquid Glass**. Ngày 19/12/2026 chủ sổ b
     - Bảng giá trên máy tính: mỗi khoản hai dòng (dòng dưới là giá lần trước và NET), không còn phải kéo ngang. Esc khi đang mở bảng chọn loại phí chỉ đóng bảng chọn, không đóng phiếu.
     - "Đã đủ" chỉ hiện khi không còn ô trống và tờ khai đã thông quan (từ bước Đã truyền tờ khai).
     - Chưa thử trên iPhone thật.
+  - 24a (chủ sổ: "KO thể cuộn xuống để điền thông tin"): phiếu lô trên máy tính, chế độ Kính Trong, bị khoá cuộn từ bản 17/12 vì `overflow:hidden!important` của `G #detail` trong `tools/kinh-sau-goc.css`; đổi thành `hidden auto`. Các phép thử cũ cuộn bằng lệnh nên không thấy. `tools/kiem-tra-man.mjs` giờ lăn chuột thật trong phiếu ở cả Kính Trong và Kính Đục.
   - 23g (chủ sổ: "Trau chuốt lại icon đi"): vẽ lại toàn bộ icon thành một bộ, nguồn duy nhất là `tools/icon-sinh.py` (chạy xong mới `tools/build.py`). Nó sinh ra `src/js/24-icon.js` (SVI, `svi()`, `gl()`), `glass/src/app/icons.tsx` và `src/css/99ze-icon.css`; ba tệp này đừng sửa tay. Trước đó có ba bộ khác nét. Nét 2 trên khung 24, bo tròn, bớt chi tiết. Tab đang chọn trên điện thoại dùng bản đặc (`…Fill`). `gl("x")`, `gl("chev","d")`, `gl("more")` thay các dấu chữ ✕ ▾ › ‹ ⋯ ⟳ trong nút; icon này không nhận chuột nên bấm trúng vẫn tính là bấm nút. Icon trên thanh kính to hơn (máy tính 18px, điện thoại 20–22px). Không chép SF Symbols vì Apple không cho dùng trên web.
   - 23f (chủ sổ: dải bước trong phiếu "thô và xấu quá", muốn "tối giản mà đẹp, sang trọng, đúng chất iOS", "chỉ sửa cái thanh kia thôi"): thanh bước trong phiếu lô (`phRail` ở `74t-phieu-lo.js`) còn tên bước, "8/10 · 3 ngày" và một thanh mảnh liền nét. Bấm vào để chọn bước. Thanh xanh (Việc riêng tím), xanh lá khi xong; trễ thì số ngày chữ đỏ. Sang bước mới thì thanh chạy từ mức cũ tới mức mới (`PH_P`). Bản vòng tròn nhỏ bị chủ sổ bỏ. Bảng Quy trình, thẻ và Chat chung giữ nguyên.
   - 23a (chủ sổ: "thiết kế tab Chat chung lại cho hiện đại đi", duyệt ảnh rồi mới đẩy):

@@ -59,7 +59,7 @@ G header.top{margin:10px 14px 0!important;border-radius:24px!important;top:10px!
 G.space-mine header.top{background:rgba(252,248,255,.42)!important}
 /* phiếu lô: tấm kính nổi bên phải, cách thanh trên và mép */
 G #npanel{top:76px!important;right:14px!important}
-G #detail{top:76px!important;bottom:12px!important;right:14px!important;height:auto!important;max-height:none!important;border-radius:26px!important;background:rgba(255,255,255,.8)!important;-webkit-backdrop-filter:blur(30px) saturate(1.8)!important;backdrop-filter:blur(30px) saturate(1.8)!important;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(255,255,255,.6),0 20px 50px -20px rgba(30,40,90,.45)!important;overflow:hidden!important}
+G #detail{top:76px!important;bottom:12px!important;right:14px!important;height:auto!important;max-height:none!important;border-radius:26px!important;background:rgba(255,255,255,.8)!important;-webkit-backdrop-filter:blur(30px) saturate(1.8)!important;backdrop-filter:blur(30px) saturate(1.8)!important;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(255,255,255,.6),0 20px 50px -20px rgba(30,40,90,.45)!important;overflow:hidden auto!important;overscroll-behavior:contain}
 }
 /* dải Hôm nay */
 G #main .kb-head{border-radius:24px!important;background:rgba(255,255,255,.5)!important;-webkit-backdrop-filter:blur(26px) saturate(1.9)!important;backdrop-filter:blur(26px) saturate(1.9)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.45),0 10px 30px -14px rgba(30,40,90,.3)!important}

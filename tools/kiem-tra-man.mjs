@@ -72,6 +72,17 @@ for (const m of MAY) {
       S.sel = null; renderAll(true);
       return { out, n: window.sjErrN || 0 };
     });
+    // phiếu lô phải cuộn được thật (24/12/2026: từ 17/12 phiếu trên máy tính bị khoá cuộn mà không ai biết, vì các phép thử cũ cuộn bằng lệnh)
+    for (const duc of [false, true]) {
+      const ten = "phiếu lô" + (duc ? " (Kính Đục)" : "");
+      const o = await p.evaluate(async duc => { document.documentElement.classList.toggle("kinh-duc", duc); const j = S.jobs[0]; await openJobAny(j.id); (S.lotEdit || (S.lotEdit = {}))[j.id] = true; renderDetail(true); await new Promise(r => setTimeout(r, 700));
+        const d = document.getElementById("detail"), r = d.getBoundingClientRect(); d.scrollTop = 0; return { x: r.x + r.width / 2, y: r.y + Math.min(r.height, innerHeight) / 2, ov: getComputedStyle(d).overflowY, dai: d.scrollHeight - d.clientHeight }; }, duc);
+      if (o.dai < 100) kq.out.push(`${ten}: phiếu thử ngắn quá, không kiểm được cuộn`);
+      else if (!/auto|scroll/.test(o.ov)) kq.out.push(`${ten}: bị khoá cuộn (overflow ${o.ov})`);
+      else if (!m.ctx.isMobile) { await p.mouse.move(o.x, o.y); await p.mouse.wheel(0, 300); await p.waitForTimeout(500);
+        if (await p.evaluate(() => document.getElementById("detail").scrollTop) < 50) kq.out.push(`${ten}: lăn chuột không cuộn`); }
+    }
+    await p.evaluate(() => { document.documentElement.classList.remove("kinh-duc"); S.sel = null; renderAll(true); }); await p.waitForTimeout(200);
     // bấm thật vào thanh tab như người dùng
     for (const v of ["board", "team"]) { const bt = p.locator(`.tabs button[data-view="${v}"]`).first(); if (await bt.isVisible().catch(() => false)) { await bt.click(); await p.waitForTimeout(400); } }
     const bd = await p.evaluate(() => { const c = document.getElementById("content"), r = c.getBoundingClientRect(); return { w: r.width, h: r.height, fail: !!c.querySelector(".vfail") }; });
