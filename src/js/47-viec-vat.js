@@ -274,8 +274,8 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-vvo],[data
   if(D.vvwait){vvWaitAsk(j);return}
   if(D.vvrem){vvRem(j);return}
   if(D.vvdel){if(!confirm("Xoá hẳn việc vặt này? Không khôi phục được (muốn cất đi thì bấm Xong)."))return;
-    const path="jobs/"+j.id;S.vvAll=S.vvAll.filter(x=>x.id!==j.id);applySpace();clearTimeout(timers[path]);delete timers[path];dirty.delete(path);
-    (chains[path]||Promise.resolve()).then(()=>db&&db.doc(path).delete()).catch(()=>toast("Chưa xoá được, thử lại."));vvClose();vvRe();toast("Đã xoá việc vặt.")}});
+    const path="jobs/"+j.id;S.vvAll=S.vvAll.filter(x=>x.id!==j.id);applySpace();
+    xoaDoc(path).catch(()=>toast("Chưa xoá được, thử lại."));vvClose();vvRe();toast("Đã xoá việc vặt.")}});
 document.addEventListener("change",e=>{const f=e.target.closest&&e.target.closest("#vvSheet [data-vf]");if(!f)return;const j=vvGet(S.vvOpen);if(!j)return;if(!canEdit()){viewWarn();vvSheet(j.id);return}
   const k=f.dataset.vf;let v=String(f.value||"").trim();if(k==="title"&&!v){f.value=j.title;return}
   if(k==="vvFee"){const n=+v.replace(/\D/g,"")||0;if((j.vvFee||0)!==n){if(n)j.vvFee=n;else delete j.vvFee;logH(j,{kind:"note",note:n?"Phí thu khách "+fmt(n)+" đ":"Bỏ phí thu khách"});vvSave(j);if(S.view==="vv")renderMain()}vvSheet(j.id);return}

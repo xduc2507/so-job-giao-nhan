@@ -158,21 +158,68 @@ function renderSpace(){
   const b=(v,t)=>{const n=SPACE===v?0:alert(v);return `<button role="tab" aria-selected="${SPACE===v}" class="${SPACE===v?"on":""}" data-space="${v}">${t}${n?`<span class="n" title="Có ${n} job cần xem">${n}</span>`:""}</button>`};
   el.innerHTML=b("team",ic("team"))+b("mine",ic("lock"));[["team","Sổ chung"],["mine","Việc riêng"]].forEach(([v,t])=>{const k=el.querySelector(`[data-space="${v}"]`);if(k){k.title=t;k.setAttribute("aria-label",t);k.classList.add("sp-lock")}});iosInd(el);
 }
-const dirty=new Set(),timers={},chains={};
+const dirty=new Set(),timers={};
 
 /* ---------- persistence ---------- */
 function cur(){return S.jobs.find(j=>j.id===S.sel)||null}
 function body(j){const b={...j};delete b.id;return b}
-function saveDoc(path,getBody,delay=500){if(!canEdit()&&/^(partners|meta)\//.test(path)){viewWarn();return}
+/* Lưu khi mất mạng (28/12/2026). Mỗi lần sửa giao NGAY cho Firebase: nó cất trên máy và tự gửi đúng thứ tự khi có mạng, kể cả sau khi tắt app.
+   Không chờ lần trước được máy chủ xác nhận rồi mới giao lần sau (cách cũ: mất mạng thì các lần sau chỉ nằm trong bộ nhớ, tắt app là mất).
+   PEND: đường dẫn → các ô đã giao mà máy chủ chưa xác nhận; chép ra localStorage để mở lại app vẫn đếm được. */
+const PEND=new Map(),SEQ={},runs={},GUI={}; // GUI: ô đã giao nhưng chưa vọng về BASE
+let pendCu={},pendLoi=false,pendHien=false,pendT=0;
+const pendLS=()=>"sojob.chuagui."+me();
+const pendAll=()=>{const o={};Object.entries(pendCu).forEach(([p,k])=>o[p]=new Set(k));PEND.forEach((x,p)=>{o[p]=o[p]||new Set();x.k.forEach(k=>o[p].add(k))});return o};
+function pendLuu(){const o=pendAll(),r={};Object.keys(o).forEach(p=>r[p]=[...o[p]]);try{Object.keys(r).length?localStorage.setItem(pendLS(),JSON.stringify(r)):localStorage.removeItem(pendLS())}catch(e){}pendVe()}
+const PEND_BO=["updatedAt","history","stageAt","stSig"]; // ô app tự ghi kèm, không đếm là chỗ sửa
+function pendGhi(path,keys,pr){
+  let x=PEND.get(path);if(!x){x={n:0,k:new Set()};PEND.set(path,x)}
+  x.n++;const k=keys.filter(k=>!PEND_BO.includes(k));(k.length?k:x.k.size?[]:["khác"]).forEach(v=>x.k.add(v));pendLuu();
+  const xong=()=>{x.n--;if(x.n<=0&&PEND.get(path)===x){PEND.delete(path);delete GUI[path]}pendLuu()};
+  return pr.then(v=>{xong();return v},e=>{pendLoi=true;xong();throw e})}
+/* Có mạng thì báo "đang gửi" sau 5 giây chưa xong; mất mạng thì hiện ngay */
+function pendVe(){
+  clearTimeout(pendT);const o=pendAll(),P=Object.keys(o),off=navigator.onLine===false,el=$("#chuagui");
+  if(!P.length){if(el)el.remove();if(pendHien&&!pendLoi)toast("Đã gửi hết các chỗ sửa lên máy chủ.");pendHien=false;pendLoi=false;document.body.classList.remove("co-chuagui");return}
+  if(!off&&!pendHien){pendT=setTimeout(()=>{pendHien=true;pendVe()},5000);return}
+  pendHien=true;const n=P.reduce((a,p)=>a+o[p].size,0),b=el||document.body.appendChild(Object.assign(document.createElement("button"),{id:"chuagui",type:"button"}));
+  b.setAttribute("role","status");document.body.classList.add("co-chuagui");b.classList.toggle("off",off);
+  const t=n+" chỗ chưa gửi";if(b.textContent!==t)b.textContent=t;b.title=off?"Đang mất mạng. Bấm xem lô nào":"Đang chờ máy chủ. Bấm xem lô nào";
+  b.onclick=()=>pendXem()}
+function pendXem(){
+  const o=pendAll(),ten=p=>{const [c,id]=p.split("/");if(c!=="jobs")return {todos:"Việc cần làm",partners:"Danh bạ",mypartners:"Danh bạ",meta:"Cài đặt"}[c]||"Mục khác";const j=S.all.concat(S.vvAll||[]).find(x=>x.id===id);return j?(j.kind==="vv"?"Việc vặt: ":"")+(j.code||j.title||"Lô"):"Lô đã xoá"};
+  const d=document.createElement("div");d.className="modal ask";
+  d.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="Chỗ chưa gửi" style="max-width:420px;margin-top:12vh"><h2>${navigator.onLine===false?"Đang mất mạng":"Đang chờ máy chủ"}</h2><p>${window.SOJOB_CATMAY===false?"Máy này không cất được dữ liệu, <b>đừng đóng app</b> cho tới khi gửi xong.":"Các chỗ sửa này đã cất trên máy. Có mạng là tự gửi; nếu đã tắt app thì mở lại app khi có mạng."}</p><ul class="cg-ds">${Object.keys(o).map(p=>`<li><b>${esc(ten(p))}</b><span>${o[p].size} chỗ</span></li>`).join("")}</ul><div class="mrow"><button type="button" class="primary" data-c>Đóng</button></div></div>`;
+  const dong=()=>{d.remove();document.removeEventListener("keydown",esk,true)},esk=e=>{if(e.key==="Escape"){e.stopPropagation();dong()}};
+  document.addEventListener("keydown",esk,true);d.onclick=e=>{if(e.target===d||e.target.closest("[data-c]"))dong()};document.body.appendChild(d);d.querySelector("[data-c]").focus()}
+/* Mở app: chỗ sửa còn treo từ lần trước. waitForPendingWrites xong nghĩa là máy chủ đã nhận hết */
+function pendMo(){try{pendCu=JSON.parse(localStorage.getItem(pendLS())||"{}")||{}}catch(e){pendCu={}}
+  if(!Object.keys(pendCu).length)return;const het=()=>{pendCu={};pendLuu()};
+  if(db&&db.waitForPendingWrites)db.waitForPendingWrites().then(het,()=>{});else het();pendVe()}
+/* Đang chờ 0,5 giây gom chữ mà app bị ẩn / đóng: giao luôn */
+let dangAn=false;const cuoiLS=()=>"sojob.cuoi."+me();
+const flushSaves=()=>{dangAn=true;try{Object.keys(runs).forEach(p=>{clearTimeout(timers[p]);runs[p]()})}finally{dangAn=false}};
+/* Đóng app ngay sau khi gõ: kho của Firebase có khi chưa ghi kịp, nên chép thêm các ô vừa sửa vào localStorage (ghi tức thì) */
+function cuoiGhi(id,up){try{const o=JSON.parse(localStorage.getItem(cuoiLS())||"{}");o[id]=up;localStorage.setItem(cuoiLS(),JSON.stringify(o))}catch(e){}}
+/* Mở lại: bản trên máy chủ cũ hơn thì bù vào; bằng (đã gửi) hoặc mới hơn (người khác sửa sau) thì bỏ */
+let cuoiXong=false;
+function cuoiBu(){if(cuoiXong)return;cuoiXong=true;let o={};try{o=JSON.parse(localStorage.getItem(cuoiLS())||"{}");localStorage.removeItem(cuoiLS())}catch(e){}
+  Object.entries(o).forEach(([id,up])=>{const j=S.all.concat(S.vvAll||[]).find(x=>x.id===id),t=up&&up.updatedAt;
+    if(!j||!t||!(num(j.updatedAt)<t)||Date.now()-t>7*864e5||!canEdit())return;Object.assign(j,up);saveJob("jobs/"+id,id,()=>body(j),0)})}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)flushSaves();else if(cuoiXong)try{localStorage.removeItem(cuoiLS())}catch(e){}});addEventListener("pagehide",flushSaves);
+addEventListener("online",pendVe);addEventListener("offline",pendVe);
+addEventListener("beforeunload",e=>{flushSaves();if(window.SOJOB_CATMAY===false&&PEND.size)e.preventDefault()});
+const luuLoi=e=>toast(e?.code==="quota_exceeded"?"Hết dung lượng lưu trữ, hãy xoá bớt job cũ.":"Chưa lưu được: "+(e?.message||e?.code||"lỗi"));
+function luuSau(path,delay,fn){
   dirty.add(path);clearTimeout(timers[path]);
-  timers[path]=setTimeout(()=>{
-    delete timers[path];
-    const snap=JSON.parse(JSON.stringify(getBody()));
-    chains[path]=(chains[path]||Promise.resolve()).then(()=>db&&db.doc(path).set(snap))
-      .catch(e=>toast(e?.code==="quota_exceeded"?"Hết dung lượng lưu trữ, hãy xoá bớt job cũ.":"Chưa lưu được: "+(e?.message||e?.code||"lỗi")))
-      .finally(()=>{if(!timers[path])dirty.delete(path)});
-  },delay);
-}
+  runs[path]=()=>{delete timers[path];delete runs[path];const xong=()=>{if(!timers[path]&&!PEND.has(path))dirty.delete(path)};
+    let p=null;try{p=db&&fn()}catch(e){luuLoi(e)}
+    p?p.catch(luuLoi).finally(xong):xong()};
+  timers[path]=setTimeout(runs[path],delay)}
+/* Xoá: bỏ lần lưu đang chờ rồi giao lệnh xoá ngay (sau các lần sửa đã giao, đúng thứ tự) */
+function xoaDoc(path){clearTimeout(timers[path]);delete timers[path];delete runs[path];dirty.delete(path);SEQ[path]=(SEQ[path]||0)+1;return db?pendGhi(path,["xoá"],db.doc(path).delete()):Promise.resolve()}
+function saveDoc(path,getBody,delay=500){if(!canEdit()&&/^(partners|meta)\//.test(path)){viewWarn();return}
+  luuSau(path,delay,()=>pendGhi(path,["khác"],db.doc(path).set(JSON.parse(JSON.stringify(getBody())))))}
 /* Bản máy chủ của từng job (lần đọc / lưu gần nhất). Lưu job chỉ gửi các ô khác bản này,
    nên bot hay máy khác sửa ô khác cùng lúc (tra tờ khai, chuyển bước, tin nhắn) không bị ghi đè. */
 const BASE=new Map();
@@ -181,22 +228,20 @@ function jobDiff(base,b){const up={},del=[];
   new Set([...Object.keys(base),...Object.keys(b)]).forEach(k=>{if(b[k]===undefined){if(base[k]!==undefined)del.push(k)}else if(stab(b[k])!==stab(base[k]))up[k]=b[k]});
   return {up,del}}
 function saveJob(path,id,getBody,delay=500){
-  dirty.add(path);clearTimeout(timers[path]);
-  timers[path]=setTimeout(()=>{
-    delete timers[path];
-    const snap=JSON.parse(JSON.stringify(getBody()));
-    chains[path]=(chains[path]||Promise.resolve()).then(async()=>{if(!db)return;
-      const base=BASE.get(id),ref=db.doc(path);
-      if(!base||Object.keys(snap).some(k=>/[.~*\/\[\]`]/.test(k))){await ref.set(snap);BASE.set(id,snap);return} // job mới (chưa có trên máy chủ): ghi cả job
-      const {up,del}=jobDiff(base,snap);if(!Object.keys(up).length&&!del.length)return;
-      const FV=window.firebase&&firebase.firestore&&firebase.firestore.FieldValue,w={...up};
-      del.forEach(k=>w[k]=FV?FV.delete():null);
-      try{await ref.update(w)}
-      catch(e){if(/not.?found|không tồn tại/i.test((e?.code||"")+" "+(e?.message||""))){await ref.set(snap);BASE.set(id,snap);return}else throw e} // job đã bị xoá trên máy chủ
-      const nb={...(BASE.get(id)||base),...up};del.forEach(k=>delete nb[k]);BASE.set(id,nb)}) // chỉ cập nhật các ô vừa gửi, giữ nguyên ô máy chủ đổi trong lúc chờ
-      .catch(e=>toast(e?.code==="quota_exceeded"?"Hết dung lượng lưu trữ, hãy xoá bớt job cũ.":"Chưa lưu được: "+(e?.message||e?.code||"lỗi")))
-      .finally(()=>{if(!timers[path])dirty.delete(path)});
-  },delay);
+  luuSau(path,delay,()=>{
+    const snap=JSON.parse(JSON.stringify(getBody())),bs=BASE.get(id),g=GUI[path],base=bs&&g?{...bs,...g}:bs,ref=db.doc(path),seq=SEQ[path]=(SEQ[path]||0)+1;
+    const caLo=()=>ref.set(snap).then(()=>{if(SEQ[path]===seq)BASE.set(id,snap)});
+    if(!base||Object.keys(snap).some(k=>/[.~*\/\[\]`]/.test(k)))return pendGhi(path,base?Object.keys(jobDiff(base,snap).up):["lô mới"],caLo()); // job mới (chưa có trên máy chủ): ghi cả job
+    const {up,del}=jobDiff(base,snap);if(!Object.keys(up).length&&!del.length)return null;if(dangAn)cuoiGhi(id,up);
+    const FV=window.firebase&&firebase.firestore&&firebase.firestore.FieldValue,w={...up};
+    del.forEach(k=>w[k]=FV?FV.delete():null);
+    GUI[path]={...g,...up};del.forEach(k=>GUI[path][k]=undefined); // đổi A→B rồi B→A thật nhanh vẫn gửi đủ hai lần
+    return pendGhi(path,[...Object.keys(up),...del],ref.update(w).then(()=>{
+      if(SEQ[path]!==seq)return; // đã có lần sửa mới hơn: bản máy chủ do onSnapshot cập nhật
+      const nb={...(BASE.get(id)||base),...up};del.forEach(k=>delete nb[k]);BASE.set(id,nb)}, // chỉ cập nhật các ô vừa gửi, giữ nguyên ô máy chủ đổi trong lúc chờ
+      e=>{if(!/not.?found|không tồn tại/i.test((e?.code||"")+" "+(e?.message||"")))throw e;
+        if(SEQ[path]===seq&&S.all.concat(S.vvAll||[]).some(x=>x.id===id))return caLo()})) // job đã bị xoá trên máy chủ mà máy này còn đang sửa: ghi lại cả job
+  });
 }
 function queueSave(j,chatOnly){if(!canEdit()&&!chatOnly){viewWarn();return}j.updatedAt=Date.now();saveJob("jobs/"+j.id,j.id,()=>body(j));if(!chatOnly&&S.view==="sum")sumLive()}
 function saveTpl(){saveDoc("meta/templates",()=>({byType:S.tpl,stall:S.stall,stallV2:true,holidays:[...HOLI].sort(),ktcnDays:S.ktcnDays,custMsg:S.msgTpl||{}}),700)}
@@ -243,6 +288,8 @@ function mstHint(j){const P=mstPast(j);if(!P.length)return "";const F=mstFwds(P)
   const pick=!String(j.fwd||"").trim()&&F.length>1?`<div class="mh-r"><span>Khách này từng đi:</span>${F.slice(0,4).map(([f,n])=>`<button type="button" class="sm" data-act="mstFwd" data-v="${esc(f)}">${esc(f)} <small>${n} lô</small></button>`).join("")}</div>`:"";
   const done=j.mstAuto&&j.mstAuto.t?`<div class="mh-r muted">${svi("okc")}Đã tự điền theo MST: ${esc(j.mstAuto.t)}. Sai thì sửa lại ô đó.</div>`:"";
   return pick||done?`<div class="msthint">${pick}${done}</div>`:""}
+/* chờ các lần lưu khi tạo hàng loạt; mất mạng thì đã cất trên máy, không chờ */
+const bulkCho=()=>Promise.race([Promise.all(S.bulkP||[]),new Promise(r=>setTimeout(r,navigator.onLine===false?0:20000))]);
 async function createJob(data){
   const j=Object.assign({
     code:nextCode(),title:"",fwd:"",company:"",contact:"",source:"Email",type:"Khác",mode:"",pol:"",pod:"",
@@ -260,7 +307,7 @@ async function createJob(data){
   if(cut)setTimeout(()=>toast(`Bỏ bớt ${cut} ảnh cuối vì job vượt giới hạn 1 MB. Ảnh nhiều nên để OneDrive rồi gắn link.`),600);
   j.id=newId();
   S.all.unshift(j);S.jobs.unshift(j);S.sel=j.id;
-  if(db){const pr=db.doc("jobs/"+j.id).set(body(j));if(S.bulk)(S.bulkP=S.bulkP||[]).push(pr.catch(()=>{S.bulkErr=(S.bulkErr||0)+1}));else{try{await pr}catch(e){toast("Chưa lưu được job: "+(e?.message||e?.code))}}}
+  if(db){const pr=pendGhi("jobs/"+j.id,["lô mới"],db.doc("jobs/"+j.id).set(body(j)));if(S.bulk)(S.bulkP=S.bulkP||[]).push(pr.catch(()=>{S.bulkErr=(S.bulkErr||0)+1}));else{const cho=pr.catch(e=>toast("Chưa lưu được job: "+(e?.message||e?.code)));await Promise.race([cho,new Promise(r=>setTimeout(r,navigator.onLine===false?0:2500))])}} // mất mạng: đã cất trên máy, mở lô luôn
   else toast("Đang ở chế độ tạm: job sẽ mất khi tải lại trang.");
   if(!S.bulk)renderAll(true);
   return j;

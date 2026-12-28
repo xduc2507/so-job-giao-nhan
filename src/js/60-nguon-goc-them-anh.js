@@ -48,7 +48,7 @@ function openModal(){if(!canEdit()){viewWarn();return}M.hidden=false;if(thuOk())
 function closeModal(){if(ctl)ctl.abort();if(thuOk()&&!M.hidden){const sh=M.querySelector(".sheet");M.classList.add("thu-on");thuTo(sh,$("#btnManual"),"out",()=>{sh.getAnimations().forEach(a=>a.cancel());M.classList.remove("thu-on");M.hidden=true})}else iosHide(M,300);pending.forEach(p=>URL.revokeObjectURL(p.url));pending=[];$("#rawtext").value=""}
 function addFiles(files){
   const xl=[...files].filter(f=>f&&TK_XL.test(f.name||""));
-  if(xl.length){closeModal();(async()=>{for(const f of xl)await tkFromFile(null,f)})();return}
+  if(xl.length){closeModal();thaNhan(xl,null);return}
   [...files].filter(f=>f&&f.type&&f.type.startsWith("image/")).forEach(f=>pending.push({file:f,url:URL.createObjectURL(f)}));
   if(pending.length>5){pending.slice(5).forEach(p=>URL.revokeObjectURL(p.url));pending=pending.slice(0,5);note("Tối đa 5 ảnh mỗi job.",true)}
   renderPending();

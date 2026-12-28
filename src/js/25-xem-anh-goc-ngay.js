@@ -83,8 +83,8 @@ D.addEventListener("click",e=>{
       toast("Đã chuyển "+j.code+" sang Sổ chung.",{act:"Hoàn tác",fn:()=>{if(j.shared)flip()}})});return}
   if(a==="del"){if(!boss())return;
     if(!b.classList.contains("arm")){b.classList.add("arm");b.textContent="Bấm lần nữa để xoá vĩnh viễn";setTimeout(()=>{if(b.isConnected){b.classList.remove("arm");b.textContent="Xoá job"}},4000);return}
-    const id=j.id,path="jobs/"+id;S.jobs=S.jobs.filter(x=>x.id!==id);S.all=S.all.filter(x=>x.id!==id);S.sel=null;clearTimeout(timers[path]);delete timers[path];dirty.delete(path);
-    (chains[path]||Promise.resolve()).then(()=>db&&db.doc(path).delete()).then(()=>toast("Đã xoá job "+j.code+".")).catch(()=>toast("Chưa xoá được, thử lại."));
+    const id=j.id,path="jobs/"+id;S.jobs=S.jobs.filter(x=>x.id!==id);S.all=S.all.filter(x=>x.id!==id);S.sel=null;
+    xoaDoc(path).then(()=>toast("Đã xoá job "+j.code+".")).catch(()=>toast("Chưa xoá được, thử lại."));
     renderAll(true);
   }
 });

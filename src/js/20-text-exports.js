@@ -113,8 +113,8 @@ function onOpenClick(e){
 $("#content").addEventListener("click",e=>{
   if(e.target.closest("#pa-add")){addPlanItem();return}
   const del=e.target.closest("[data-todel]");
-  if(del){const id=del.dataset.todel,path="todos/"+id;S.todos=S.todos.filter(x=>x.id!==id);clearTimeout(timers[path]);delete timers[path];dirty.delete(path);
-    (chains[path]||Promise.resolve()).then(()=>db&&db.doc(path).delete()).catch(()=>toast("Chưa xoá được, thử lại."));renderPlan($("#content"));return}
+  if(del){const id=del.dataset.todel,path="todos/"+id;S.todos=S.todos.filter(x=>x.id!==id);
+    xoaDoc(path).catch(()=>toast("Chưa xoá được, thử lại."));renderPlan($("#content"));return}
   const ac=e.target.closest("[data-addcol]");if(ac){manualJob(ac.dataset.addcol);return}
   const kn=e.target.closest("[data-knext]");if(kn){e.stopPropagation();const j=S.jobs.find(x=>x.id===kn.dataset.knext),nx=j&&isOpen(j.status)?nextStage(j):null;
     if(nx&&canEdit())ask({title:"Chuyển bước",text:`Chuyển ${j.code} sang bước “${nx}”?`,ok:"Chuyển"}).then(v=>{if(v)moveAndRender(j,nx)});return}
@@ -150,8 +150,8 @@ async function manualJob(status,qa){if(!canEdit()){viewWarn();return}
   const pre=S.group!=="__all"&&S.group!==NOGROUP?S.group:"";
   const IN=(id,label,ph="",type="text",cls="",hint="")=>`<label class="fld ${cls}"><span>${label.replace(/ \*$/,"").replace(/^/,label.endsWith(" *")?'<i class="req" aria-label="bắt buộc">*</i>':"")}</span><input name="${id}" type="${type}" placeholder="${esc(ph)}" autocomplete="off" ${id==="fwd"||id==="company"?'list="mj-names"':""}>${hint?`<small class="fld-hint">${hint}</small>`:""}</label>`;
   d.innerHTML=`<div class="sheet lot" role="dialog" aria-modal="true" style="max-width:560px;margin-top:6vh"><h2>Tạo job</h2>
-    <div class="mj-img"><span>${svi("cam")}Có ảnh chụp email / Zalo / chứng từ, hoặc tệp tờ khai? <b>Dán / kéo thả vào đây</b> hoặc</span>
-      <span class="mj-acts"><button type="button" class="primary" data-mj="img">Chọn ảnh</button><button type="button" class="ghost" data-mj="text">Dán chữ</button><button type="button" class="ghost" data-mj="tk" title="Chọn tệp ToKhaiHQ7N / ToKhaiHQ7X (.xlsx, .xls), có thể chọn nhiều tệp: tự đọc số tờ khai, ngày, luồng, mã HQ, MST, công ty, B/L, cont, hàng hoá rồi tạo job">${svi("file")}Tờ khai ECUS</button></span>
+    <div class="mj-img"><span>${svi("cam")}<b>Tờ khai Excel, ảnh email / Zalo:</b> <span class="drop-pc">Ctrl+V hoặc kéo thả vào đây, sổ tự đọc và tạo job. Hoặc</span></span>
+      <span class="mj-acts"><button type="button" class="ghost" data-mj="img">Chọn ảnh</button><button type="button" class="ghost" data-mj="text">Dán chữ</button><button type="button" class="primary" data-mj="tk" title="Chọn tệp ToKhaiHQ7N / ToKhaiHQ7X (.xlsx, .xls), có thể chọn nhiều tệp: tự đọc số tờ khai, ngày, luồng, mã HQ, MST, công ty, B/L, cont, hàng hoá rồi tạo job">${svi("file")}Chọn tờ khai Excel</button></span>
       <input type="file" accept="image/*" multiple hidden data-mj="file"><input type="file" accept=".xls,.xlsx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple hidden data-mj="tkf"></div>
     <p class="note" style="margin:0">Hoặc gõ tay: chỉ cần tiêu đề. Ô nào biết thì điền, còn lại điền sau trong phiếu job.${status&&status!==STAGES[0]?` Job sẽ nằm ở cột “${esc(status)}”.`:""}</p>
     <form><div class="g2">${IN("title","Tiêu đề *","VD: Khai nhập 2x40 máy móc cho Cty A","text","full","Ngày nhận - tên khách - hàng, ví dụ: 17/12 - MẪU AN máy ép")}
@@ -188,7 +188,7 @@ async function manualJob(status,qa){if(!canEdit()){viewWarn();return}
     d.querySelector('[data-mj="img"]').onclick=()=>fin.click();
     fin.onchange=()=>{const fs=[...fin.files];if(fs.length)toImg(fs)};
     d.querySelector('[data-mj="text"]').onclick=()=>toImg(null,true);
-    const tkf=d.querySelector('[data-mj="tkf"]'),toTk=fs=>{const ok=fs.filter(x=>TK_XL.test(x.name||""));if(!ok.length){toast("Chọn tệp tờ khai ECUS dạng Excel (ToKhaiHQ7N_… / ToKhaiHQ7X_… .xlsx / .xls).");return}done();(async()=>{for(const x of ok)await tkFromFile(null,x)})()};
+    const tkf=d.querySelector('[data-mj="tkf"]'),toTk=fs=>{const ok=fs.filter(x=>TK_XL.test(x.name||""));if(!ok.length){toast("Chọn tệp tờ khai ECUS dạng Excel (ToKhaiHQ7N_… / ToKhaiHQ7X_… .xlsx / .xls).");return}done();thaNhan(ok,null)};
     d.querySelector('[data-mj="tk"]').onclick=()=>tkf.click();
     tkf.onchange=()=>{const fs=[...tkf.files];tkf.value="";if(fs.length)toTk(fs)};
     d.addEventListener("dragover",e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes("Files"))e.preventDefault()});

@@ -1,0 +1,12 @@
+/* Nút "n chỗ chưa gửi" và lớp phủ khi kéo tờ khai vào (28/12/2026) */
+#chuagui{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;min-height:40px;padding:0 16px;border:1px solid #E3B667!important;border-radius:20px!important;background:#FFF4DC!important;color:#7A4100!important;font-size:14px!important;font-weight:600;box-shadow:0 6px 20px rgba(60,40,0,.18)!important;cursor:pointer}
+#chuagui.off{border-color:#E09A8C!important;background:#FFE9E4!important;color:#8E2410!important}
+#chuagui:focus-visible{outline:2.5px solid #0A5FC7!important;outline-offset:2px}
+@media (max-width:780px){#chuagui{left:12px;bottom:calc(152px + env(safe-area-inset-bottom,0px));min-height:44px}}
+@media print{#chuagui{display:none}}
+.cg-ds{list-style:none;margin:0 0 14px;padding:0;max-height:45vh;overflow:auto}
+.cg-ds li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+#thatk{position:fixed;inset:10px;z-index:60;display:grid;place-items:center;border:3px dashed #0A6BE0;border-radius:18px;background:rgba(232,242,255,.9);color:#0A4FA8;font-size:20px;pointer-events:none}
+#thatk span{display:flex;align-items:center;gap:10px}#thatk .svi{width:30px;height:30px}
+.tha-l{max-height:52vh;overflow:auto!important}.tha-l .tkap-r{flex:none;align-items:flex-start!important}
+.tha-l small{display:block;margin-top:2px;font-size:13px;color:var(--muted)}.tha-l small.tha-co{color:#8A4B00}.tha-l small.tha-moi{color:#0A6B3C}

@@ -103,7 +103,7 @@ async function xlApply(P,withOld,tq){
       if(x.stg==="huy"){j.failReason="Huỷ tờ khai";setStatus(j,DONE,"auto",note)}else if(x.stg)setStatus(j,x.stg,"auto",note);else{logH(j,{kind:"note",note});queueSave(j)}nU++}
     for(const x of P.nw.concat(withOld?P.old:[])){await xlCreate(x,tq);nN++}}
   finally{S.bulk=false}
-  await Promise.all(S.bulkP||[]);S.bulkP=[];const err=S.bulkErr||0;S.bulkErr=0;
+  await bulkCho();S.bulkP=[];const err=S.bulkErr||0;S.bulkErr=0;
   return {nU,nN,err}}
 
 /* ---------- hộp xem trước ---------- */

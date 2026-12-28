@@ -454,7 +454,7 @@
     fauth = firebase.auth();
     fdb = firebase.firestore();
     fdb.settings({ ignoreUndefinedProperties: true, merge: true });
-    try { await fdb.enablePersistence({ synchronizeTabs: true }); } catch (e) { /* trình duyệt không hỗ trợ: vẫn chạy online */ }
+    try { await fdb.enablePersistence({ synchronizeTabs: true }); window.SOJOB_CATMAY = true; } catch (e) { window.SOJOB_CATMAY = false; /* trình duyệt không hỗ trợ: vẫn chạy online */ }
     let first = true;
     return new Promise(res => {
       fauth.onAuthStateChanged(async u => {

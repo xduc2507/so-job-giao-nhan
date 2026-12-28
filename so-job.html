@@ -5397,6 +5397,18 @@ html body .svi.gl:not(#g0#g1#g2#g3#g4#g5#g6#g7#g8#g9#g10#g11#g12#g13#g14#g15#g16
 html body :is(.ib-p,.ib-x2,[data-lb='-1'],[data-lb='1']) .svi.gl:not(#g0#g1#g2#g3#g4#g5#g6#g7#g8#g9#g10#g11#g12#g13#g14#g15#g16#g17){width:24px!important;height:24px!important;margin:auto!important} /* mũi tên hai bên khi xem ảnh */
 html body .kb .kc .mn:hover .svi.gl:not(#g0#g1#g2#g3#g4#g5#g6#g7#g8#g9#g10#g11#g12#g13#g14#g15#g16#g17){color:#33433C!important} /* nút … trên thẻ đỏ: nền sáng trắng khi bấm nên chấm phải đậm */
 html body .svi.gl:not(#g0#g1#g2#g3#g4#g5#g6#g7#g8#g9#g10#g11#g12#g13#g14#g15#g16#g17).gl-d{transform:rotate(90deg)}html body .svi.gl:not(#g0#g1#g2#g3#g4#g5#g6#g7#g8#g9#g10#g11#g12#g13#g14#g15#g16#g17).gl-u{transform:rotate(-90deg)}
+/* Nút "n chỗ chưa gửi" và lớp phủ khi kéo tờ khai vào (28/12/2026) */
+#chuagui{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;min-height:40px;padding:0 16px;border:1px solid #E3B667!important;border-radius:20px!important;background:#FFF4DC!important;color:#7A4100!important;font-size:14px!important;font-weight:600;box-shadow:0 6px 20px rgba(60,40,0,.18)!important;cursor:pointer}
+#chuagui.off{border-color:#E09A8C!important;background:#FFE9E4!important;color:#8E2410!important}
+#chuagui:focus-visible{outline:2.5px solid #0A5FC7!important;outline-offset:2px}
+@media (max-width:780px){#chuagui{left:12px;bottom:calc(152px + env(safe-area-inset-bottom,0px));min-height:44px}}
+@media print{#chuagui{display:none}}
+.cg-ds{list-style:none;margin:0 0 14px;padding:0;max-height:45vh;overflow:auto}
+.cg-ds li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+#thatk{position:fixed;inset:10px;z-index:60;display:grid;place-items:center;border:3px dashed #0A6BE0;border-radius:18px;background:rgba(232,242,255,.9);color:#0A4FA8;font-size:20px;pointer-events:none}
+#thatk span{display:flex;align-items:center;gap:10px}#thatk .svi{width:30px;height:30px}
+.tha-l{max-height:52vh;overflow:auto!important}.tha-l .tkap-r{flex:none;align-items:flex-start!important}
+.tha-l small{display:block;margin-top:2px;font-size:13px;color:var(--muted)}.tha-l small.tha-co{color:#8A4B00}.tha-l small.tha-moi{color:#0A6B3C}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgf" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="b"/><feDisplacementMap in="SourceGraphic" in2="b" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -5443,10 +5455,10 @@ html body .svi.gl:not(#g0#g1#g2#g3#g4#g5#g6#g7#g8#g9#g10#g11#g12#g13#g14#g15#g16
     <h2 id="mTitle">Tạo job mới</h2>
     <p>Chụp màn hình email hoặc tin Zalo, dán vào đây. Claude đọc ảnh, tách FWD / công ty, chọn loại việc, áp checklist mẫu và thêm các việc riêng của lô.</p>
     <div id="drop" class="drop" tabindex="0">
-      <span class="drop-pc">Nhấn <span class="kbd">Ctrl</span> + <span class="kbd">V</span> để dán ảnh, kéo thả ảnh vào đây, hoặc</span><span class="drop-dt">Chạm vào đây để</span>
+      <span class="drop-pc">Nhấn <span class="kbd">Ctrl</span> + <span class="kbd">V</span> để dán ảnh hoặc tờ khai Excel, kéo thả vào đây, hoặc</span><span class="drop-dt">Chạm vào đây để</span>
       <label for="file">chọn ảnh</label><input id="file" type="file" accept="image/*,.xls,.xlsx" multiple><span class="drop-dt"> chụp màn hình trong máy</span>.
     </div>
-    <button type="button" id="btnTk" class="tk-pick"><span class="tkp-t">Tạo job từ tệp tờ khai ECUS</span><small>Chọn tệp ToKhaiHQ7N / ToKhaiHQ7X (.xlsx, .xls), có thể chọn nhiều tệp: tự đọc số tờ khai, ngày, luồng, mã HQ, MST, công ty, B/L, cont, hàng hoá rồi tạo job.<span class="drop-pc"> Kéo thả tệp vào khung trên cũng được.</span></small></button>
+    <button type="button" id="btnTk" class="tk-pick"><span class="tkp-t">Tạo job từ tệp tờ khai ECUS</span><small>Chọn tệp ToKhaiHQ7N / ToKhaiHQ7X (.xlsx, .xls), có thể chọn nhiều tệp: tự đọc số tờ khai, ngày, luồng, mã HQ, MST, công ty, B/L, cont, hàng hoá rồi tạo job.<span class="drop-pc"> Kéo thả tệp, hoặc copy các ô trong Excel rồi Ctrl+V ở bất kỳ đâu trong sổ cũng được.</span></small></button>
     <input id="tkfile" type="file" accept=".xls,.xlsx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple hidden>
     <div id="pthumbs" class="thumbs"></div>
     <textarea id="rawtext" rows="4" placeholder="Hoặc dán nội dung chữ của email / tin nhắn (có thể dùng kèm ảnh)"></textarea>
@@ -5623,21 +5635,68 @@ function renderSpace(){
   const b=(v,t)=>{const n=SPACE===v?0:alert(v);return `<button role="tab" aria-selected="${SPACE===v}" class="${SPACE===v?"on":""}" data-space="${v}">${t}${n?`<span class="n" title="Có ${n} job cần xem">${n}</span>`:""}</button>`};
   el.innerHTML=b("team",ic("team"))+b("mine",ic("lock"));[["team","Sổ chung"],["mine","Việc riêng"]].forEach(([v,t])=>{const k=el.querySelector(`[data-space="${v}"]`);if(k){k.title=t;k.setAttribute("aria-label",t);k.classList.add("sp-lock")}});iosInd(el);
 }
-const dirty=new Set(),timers={},chains={};
+const dirty=new Set(),timers={};
 
 /* ---------- persistence ---------- */
 function cur(){return S.jobs.find(j=>j.id===S.sel)||null}
 function body(j){const b={...j};delete b.id;return b}
-function saveDoc(path,getBody,delay=500){if(!canEdit()&&/^(partners|meta)\//.test(path)){viewWarn();return}
+/* Lưu khi mất mạng (28/12/2026). Mỗi lần sửa giao NGAY cho Firebase: nó cất trên máy và tự gửi đúng thứ tự khi có mạng, kể cả sau khi tắt app.
+   Không chờ lần trước được máy chủ xác nhận rồi mới giao lần sau (cách cũ: mất mạng thì các lần sau chỉ nằm trong bộ nhớ, tắt app là mất).
+   PEND: đường dẫn → các ô đã giao mà máy chủ chưa xác nhận; chép ra localStorage để mở lại app vẫn đếm được. */
+const PEND=new Map(),SEQ={},runs={},GUI={}; // GUI: ô đã giao nhưng chưa vọng về BASE
+let pendCu={},pendLoi=false,pendHien=false,pendT=0;
+const pendLS=()=>"sojob.chuagui."+me();
+const pendAll=()=>{const o={};Object.entries(pendCu).forEach(([p,k])=>o[p]=new Set(k));PEND.forEach((x,p)=>{o[p]=o[p]||new Set();x.k.forEach(k=>o[p].add(k))});return o};
+function pendLuu(){const o=pendAll(),r={};Object.keys(o).forEach(p=>r[p]=[...o[p]]);try{Object.keys(r).length?localStorage.setItem(pendLS(),JSON.stringify(r)):localStorage.removeItem(pendLS())}catch(e){}pendVe()}
+const PEND_BO=["updatedAt","history","stageAt","stSig"]; // ô app tự ghi kèm, không đếm là chỗ sửa
+function pendGhi(path,keys,pr){
+  let x=PEND.get(path);if(!x){x={n:0,k:new Set()};PEND.set(path,x)}
+  x.n++;const k=keys.filter(k=>!PEND_BO.includes(k));(k.length?k:x.k.size?[]:["khác"]).forEach(v=>x.k.add(v));pendLuu();
+  const xong=()=>{x.n--;if(x.n<=0&&PEND.get(path)===x){PEND.delete(path);delete GUI[path]}pendLuu()};
+  return pr.then(v=>{xong();return v},e=>{pendLoi=true;xong();throw e})}
+/* Có mạng thì báo "đang gửi" sau 5 giây chưa xong; mất mạng thì hiện ngay */
+function pendVe(){
+  clearTimeout(pendT);const o=pendAll(),P=Object.keys(o),off=navigator.onLine===false,el=$("#chuagui");
+  if(!P.length){if(el)el.remove();if(pendHien&&!pendLoi)toast("Đã gửi hết các chỗ sửa lên máy chủ.");pendHien=false;pendLoi=false;document.body.classList.remove("co-chuagui");return}
+  if(!off&&!pendHien){pendT=setTimeout(()=>{pendHien=true;pendVe()},5000);return}
+  pendHien=true;const n=P.reduce((a,p)=>a+o[p].size,0),b=el||document.body.appendChild(Object.assign(document.createElement("button"),{id:"chuagui",type:"button"}));
+  b.setAttribute("role","status");document.body.classList.add("co-chuagui");b.classList.toggle("off",off);
+  const t=n+" chỗ chưa gửi";if(b.textContent!==t)b.textContent=t;b.title=off?"Đang mất mạng. Bấm xem lô nào":"Đang chờ máy chủ. Bấm xem lô nào";
+  b.onclick=()=>pendXem()}
+function pendXem(){
+  const o=pendAll(),ten=p=>{const [c,id]=p.split("/");if(c!=="jobs")return {todos:"Việc cần làm",partners:"Danh bạ",mypartners:"Danh bạ",meta:"Cài đặt"}[c]||"Mục khác";const j=S.all.concat(S.vvAll||[]).find(x=>x.id===id);return j?(j.kind==="vv"?"Việc vặt: ":"")+(j.code||j.title||"Lô"):"Lô đã xoá"};
+  const d=document.createElement("div");d.className="modal ask";
+  d.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="Chỗ chưa gửi" style="max-width:420px;margin-top:12vh"><h2>${navigator.onLine===false?"Đang mất mạng":"Đang chờ máy chủ"}</h2><p>${window.SOJOB_CATMAY===false?"Máy này không cất được dữ liệu, <b>đừng đóng app</b> cho tới khi gửi xong.":"Các chỗ sửa này đã cất trên máy. Có mạng là tự gửi; nếu đã tắt app thì mở lại app khi có mạng."}</p><ul class="cg-ds">${Object.keys(o).map(p=>`<li><b>${esc(ten(p))}</b><span>${o[p].size} chỗ</span></li>`).join("")}</ul><div class="mrow"><button type="button" class="primary" data-c>Đóng</button></div></div>`;
+  const dong=()=>{d.remove();document.removeEventListener("keydown",esk,true)},esk=e=>{if(e.key==="Escape"){e.stopPropagation();dong()}};
+  document.addEventListener("keydown",esk,true);d.onclick=e=>{if(e.target===d||e.target.closest("[data-c]"))dong()};document.body.appendChild(d);d.querySelector("[data-c]").focus()}
+/* Mở app: chỗ sửa còn treo từ lần trước. waitForPendingWrites xong nghĩa là máy chủ đã nhận hết */
+function pendMo(){try{pendCu=JSON.parse(localStorage.getItem(pendLS())||"{}")||{}}catch(e){pendCu={}}
+  if(!Object.keys(pendCu).length)return;const het=()=>{pendCu={};pendLuu()};
+  if(db&&db.waitForPendingWrites)db.waitForPendingWrites().then(het,()=>{});else het();pendVe()}
+/* Đang chờ 0,5 giây gom chữ mà app bị ẩn / đóng: giao luôn */
+let dangAn=false;const cuoiLS=()=>"sojob.cuoi."+me();
+const flushSaves=()=>{dangAn=true;try{Object.keys(runs).forEach(p=>{clearTimeout(timers[p]);runs[p]()})}finally{dangAn=false}};
+/* Đóng app ngay sau khi gõ: kho của Firebase có khi chưa ghi kịp, nên chép thêm các ô vừa sửa vào localStorage (ghi tức thì) */
+function cuoiGhi(id,up){try{const o=JSON.parse(localStorage.getItem(cuoiLS())||"{}");o[id]=up;localStorage.setItem(cuoiLS(),JSON.stringify(o))}catch(e){}}
+/* Mở lại: bản trên máy chủ cũ hơn thì bù vào; bằng (đã gửi) hoặc mới hơn (người khác sửa sau) thì bỏ */
+let cuoiXong=false;
+function cuoiBu(){if(cuoiXong)return;cuoiXong=true;let o={};try{o=JSON.parse(localStorage.getItem(cuoiLS())||"{}");localStorage.removeItem(cuoiLS())}catch(e){}
+  Object.entries(o).forEach(([id,up])=>{const j=S.all.concat(S.vvAll||[]).find(x=>x.id===id),t=up&&up.updatedAt;
+    if(!j||!t||!(num(j.updatedAt)<t)||Date.now()-t>7*864e5||!canEdit())return;Object.assign(j,up);saveJob("jobs/"+id,id,()=>body(j),0)})}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)flushSaves();else if(cuoiXong)try{localStorage.removeItem(cuoiLS())}catch(e){}});addEventListener("pagehide",flushSaves);
+addEventListener("online",pendVe);addEventListener("offline",pendVe);
+addEventListener("beforeunload",e=>{flushSaves();if(window.SOJOB_CATMAY===false&&PEND.size)e.preventDefault()});
+const luuLoi=e=>toast(e?.code==="quota_exceeded"?"Hết dung lượng lưu trữ, hãy xoá bớt job cũ.":"Chưa lưu được: "+(e?.message||e?.code||"lỗi"));
+function luuSau(path,delay,fn){
   dirty.add(path);clearTimeout(timers[path]);
-  timers[path]=setTimeout(()=>{
-    delete timers[path];
-    const snap=JSON.parse(JSON.stringify(getBody()));
-    chains[path]=(chains[path]||Promise.resolve()).then(()=>db&&db.doc(path).set(snap))
-      .catch(e=>toast(e?.code==="quota_exceeded"?"Hết dung lượng lưu trữ, hãy xoá bớt job cũ.":"Chưa lưu được: "+(e?.message||e?.code||"lỗi")))
-      .finally(()=>{if(!timers[path])dirty.delete(path)});
-  },delay);
-}
+  runs[path]=()=>{delete timers[path];delete runs[path];const xong=()=>{if(!timers[path]&&!PEND.has(path))dirty.delete(path)};
+    let p=null;try{p=db&&fn()}catch(e){luuLoi(e)}
+    p?p.catch(luuLoi).finally(xong):xong()};
+  timers[path]=setTimeout(runs[path],delay)}
+/* Xoá: bỏ lần lưu đang chờ rồi giao lệnh xoá ngay (sau các lần sửa đã giao, đúng thứ tự) */
+function xoaDoc(path){clearTimeout(timers[path]);delete timers[path];delete runs[path];dirty.delete(path);SEQ[path]=(SEQ[path]||0)+1;return db?pendGhi(path,["xoá"],db.doc(path).delete()):Promise.resolve()}
+function saveDoc(path,getBody,delay=500){if(!canEdit()&&/^(partners|meta)\//.test(path)){viewWarn();return}
+  luuSau(path,delay,()=>pendGhi(path,["khác"],db.doc(path).set(JSON.parse(JSON.stringify(getBody())))))}
 /* Bản máy chủ của từng job (lần đọc / lưu gần nhất). Lưu job chỉ gửi các ô khác bản này,
    nên bot hay máy khác sửa ô khác cùng lúc (tra tờ khai, chuyển bước, tin nhắn) không bị ghi đè. */
 const BASE=new Map();
@@ -5646,22 +5705,20 @@ function jobDiff(base,b){const up={},del=[];
   new Set([...Object.keys(base),...Object.keys(b)]).forEach(k=>{if(b[k]===undefined){if(base[k]!==undefined)del.push(k)}else if(stab(b[k])!==stab(base[k]))up[k]=b[k]});
   return {up,del}}
 function saveJob(path,id,getBody,delay=500){
-  dirty.add(path);clearTimeout(timers[path]);
-  timers[path]=setTimeout(()=>{
-    delete timers[path];
-    const snap=JSON.parse(JSON.stringify(getBody()));
-    chains[path]=(chains[path]||Promise.resolve()).then(async()=>{if(!db)return;
-      const base=BASE.get(id),ref=db.doc(path);
-      if(!base||Object.keys(snap).some(k=>/[.~*\/\[\]`]/.test(k))){await ref.set(snap);BASE.set(id,snap);return} // job mới (chưa có trên máy chủ): ghi cả job
-      const {up,del}=jobDiff(base,snap);if(!Object.keys(up).length&&!del.length)return;
-      const FV=window.firebase&&firebase.firestore&&firebase.firestore.FieldValue,w={...up};
-      del.forEach(k=>w[k]=FV?FV.delete():null);
-      try{await ref.update(w)}
-      catch(e){if(/not.?found|không tồn tại/i.test((e?.code||"")+" "+(e?.message||""))){await ref.set(snap);BASE.set(id,snap);return}else throw e} // job đã bị xoá trên máy chủ
-      const nb={...(BASE.get(id)||base),...up};del.forEach(k=>delete nb[k]);BASE.set(id,nb)}) // chỉ cập nhật các ô vừa gửi, giữ nguyên ô máy chủ đổi trong lúc chờ
-      .catch(e=>toast(e?.code==="quota_exceeded"?"Hết dung lượng lưu trữ, hãy xoá bớt job cũ.":"Chưa lưu được: "+(e?.message||e?.code||"lỗi")))
-      .finally(()=>{if(!timers[path])dirty.delete(path)});
-  },delay);
+  luuSau(path,delay,()=>{
+    const snap=JSON.parse(JSON.stringify(getBody())),bs=BASE.get(id),g=GUI[path],base=bs&&g?{...bs,...g}:bs,ref=db.doc(path),seq=SEQ[path]=(SEQ[path]||0)+1;
+    const caLo=()=>ref.set(snap).then(()=>{if(SEQ[path]===seq)BASE.set(id,snap)});
+    if(!base||Object.keys(snap).some(k=>/[.~*\/\[\]`]/.test(k)))return pendGhi(path,base?Object.keys(jobDiff(base,snap).up):["lô mới"],caLo()); // job mới (chưa có trên máy chủ): ghi cả job
+    const {up,del}=jobDiff(base,snap);if(!Object.keys(up).length&&!del.length)return null;if(dangAn)cuoiGhi(id,up);
+    const FV=window.firebase&&firebase.firestore&&firebase.firestore.FieldValue,w={...up};
+    del.forEach(k=>w[k]=FV?FV.delete():null);
+    GUI[path]={...g,...up};del.forEach(k=>GUI[path][k]=undefined); // đổi A→B rồi B→A thật nhanh vẫn gửi đủ hai lần
+    return pendGhi(path,[...Object.keys(up),...del],ref.update(w).then(()=>{
+      if(SEQ[path]!==seq)return; // đã có lần sửa mới hơn: bản máy chủ do onSnapshot cập nhật
+      const nb={...(BASE.get(id)||base),...up};del.forEach(k=>delete nb[k]);BASE.set(id,nb)}, // chỉ cập nhật các ô vừa gửi, giữ nguyên ô máy chủ đổi trong lúc chờ
+      e=>{if(!/not.?found|không tồn tại/i.test((e?.code||"")+" "+(e?.message||"")))throw e;
+        if(SEQ[path]===seq&&S.all.concat(S.vvAll||[]).some(x=>x.id===id))return caLo()})) // job đã bị xoá trên máy chủ mà máy này còn đang sửa: ghi lại cả job
+  });
 }
 function queueSave(j,chatOnly){if(!canEdit()&&!chatOnly){viewWarn();return}j.updatedAt=Date.now();saveJob("jobs/"+j.id,j.id,()=>body(j));if(!chatOnly&&S.view==="sum")sumLive()}
 function saveTpl(){saveDoc("meta/templates",()=>({byType:S.tpl,stall:S.stall,stallV2:true,holidays:[...HOLI].sort(),ktcnDays:S.ktcnDays,custMsg:S.msgTpl||{}}),700)}
@@ -5708,6 +5765,8 @@ function mstHint(j){const P=mstPast(j);if(!P.length)return "";const F=mstFwds(P)
   const pick=!String(j.fwd||"").trim()&&F.length>1?`<div class="mh-r"><span>Khách này từng đi:</span>${F.slice(0,4).map(([f,n])=>`<button type="button" class="sm" data-act="mstFwd" data-v="${esc(f)}">${esc(f)} <small>${n} lô</small></button>`).join("")}</div>`:"";
   const done=j.mstAuto&&j.mstAuto.t?`<div class="mh-r muted">${svi("okc")}Đã tự điền theo MST: ${esc(j.mstAuto.t)}. Sai thì sửa lại ô đó.</div>`:"";
   return pick||done?`<div class="msthint">${pick}${done}</div>`:""}
+/* chờ các lần lưu khi tạo hàng loạt; mất mạng thì đã cất trên máy, không chờ */
+const bulkCho=()=>Promise.race([Promise.all(S.bulkP||[]),new Promise(r=>setTimeout(r,navigator.onLine===false?0:20000))]);
 async function createJob(data){
   const j=Object.assign({
     code:nextCode(),title:"",fwd:"",company:"",contact:"",source:"Email",type:"Khác",mode:"",pol:"",pod:"",
@@ -5725,7 +5784,7 @@ async function createJob(data){
   if(cut)setTimeout(()=>toast(`Bỏ bớt ${cut} ảnh cuối vì job vượt giới hạn 1 MB. Ảnh nhiều nên để OneDrive rồi gắn link.`),600);
   j.id=newId();
   S.all.unshift(j);S.jobs.unshift(j);S.sel=j.id;
-  if(db){const pr=db.doc("jobs/"+j.id).set(body(j));if(S.bulk)(S.bulkP=S.bulkP||[]).push(pr.catch(()=>{S.bulkErr=(S.bulkErr||0)+1}));else{try{await pr}catch(e){toast("Chưa lưu được job: "+(e?.message||e?.code))}}}
+  if(db){const pr=pendGhi("jobs/"+j.id,["lô mới"],db.doc("jobs/"+j.id).set(body(j)));if(S.bulk)(S.bulkP=S.bulkP||[]).push(pr.catch(()=>{S.bulkErr=(S.bulkErr||0)+1}));else{const cho=pr.catch(e=>toast("Chưa lưu được job: "+(e?.message||e?.code)));await Promise.race([cho,new Promise(r=>setTimeout(r,navigator.onLine===false?0:2500))])}} // mất mạng: đã cất trên máy, mở lô luôn
   else toast("Đang ở chế độ tạm: job sẽ mất khi tải lại trang.");
   if(!S.bulk)renderAll(true);
   return j;
@@ -6678,8 +6737,8 @@ function onOpenClick(e){
 $("#content").addEventListener("click",e=>{
   if(e.target.closest("#pa-add")){addPlanItem();return}
   const del=e.target.closest("[data-todel]");
-  if(del){const id=del.dataset.todel,path="todos/"+id;S.todos=S.todos.filter(x=>x.id!==id);clearTimeout(timers[path]);delete timers[path];dirty.delete(path);
-    (chains[path]||Promise.resolve()).then(()=>db&&db.doc(path).delete()).catch(()=>toast("Chưa xoá được, thử lại."));renderPlan($("#content"));return}
+  if(del){const id=del.dataset.todel,path="todos/"+id;S.todos=S.todos.filter(x=>x.id!==id);
+    xoaDoc(path).catch(()=>toast("Chưa xoá được, thử lại."));renderPlan($("#content"));return}
   const ac=e.target.closest("[data-addcol]");if(ac){manualJob(ac.dataset.addcol);return}
   const kn=e.target.closest("[data-knext]");if(kn){e.stopPropagation();const j=S.jobs.find(x=>x.id===kn.dataset.knext),nx=j&&isOpen(j.status)?nextStage(j):null;
     if(nx&&canEdit())ask({title:"Chuyển bước",text:`Chuyển ${j.code} sang bước “${nx}”?`,ok:"Chuyển"}).then(v=>{if(v)moveAndRender(j,nx)});return}
@@ -6715,8 +6774,8 @@ async function manualJob(status,qa){if(!canEdit()){viewWarn();return}
   const pre=S.group!=="__all"&&S.group!==NOGROUP?S.group:"";
   const IN=(id,label,ph="",type="text",cls="",hint="")=>`<label class="fld ${cls}"><span>${label.replace(/ \*$/,"").replace(/^/,label.endsWith(" *")?'<i class="req" aria-label="bắt buộc">*</i>':"")}</span><input name="${id}" type="${type}" placeholder="${esc(ph)}" autocomplete="off" ${id==="fwd"||id==="company"?'list="mj-names"':""}>${hint?`<small class="fld-hint">${hint}</small>`:""}</label>`;
   d.innerHTML=`<div class="sheet lot" role="dialog" aria-modal="true" style="max-width:560px;margin-top:6vh"><h2>Tạo job</h2>
-    <div class="mj-img"><span>${svi("cam")}Có ảnh chụp email / Zalo / chứng từ, hoặc tệp tờ khai? <b>Dán / kéo thả vào đây</b> hoặc</span>
-      <span class="mj-acts"><button type="button" class="primary" data-mj="img">Chọn ảnh</button><button type="button" class="ghost" data-mj="text">Dán chữ</button><button type="button" class="ghost" data-mj="tk" title="Chọn tệp ToKhaiHQ7N / ToKhaiHQ7X (.xlsx, .xls), có thể chọn nhiều tệp: tự đọc số tờ khai, ngày, luồng, mã HQ, MST, công ty, B/L, cont, hàng hoá rồi tạo job">${svi("file")}Tờ khai ECUS</button></span>
+    <div class="mj-img"><span>${svi("cam")}<b>Tờ khai Excel, ảnh email / Zalo:</b> <span class="drop-pc">Ctrl+V hoặc kéo thả vào đây, sổ tự đọc và tạo job. Hoặc</span></span>
+      <span class="mj-acts"><button type="button" class="ghost" data-mj="img">Chọn ảnh</button><button type="button" class="ghost" data-mj="text">Dán chữ</button><button type="button" class="primary" data-mj="tk" title="Chọn tệp ToKhaiHQ7N / ToKhaiHQ7X (.xlsx, .xls), có thể chọn nhiều tệp: tự đọc số tờ khai, ngày, luồng, mã HQ, MST, công ty, B/L, cont, hàng hoá rồi tạo job">${svi("file")}Chọn tờ khai Excel</button></span>
       <input type="file" accept="image/*" multiple hidden data-mj="file"><input type="file" accept=".xls,.xlsx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple hidden data-mj="tkf"></div>
     <p class="note" style="margin:0">Hoặc gõ tay: chỉ cần tiêu đề. Ô nào biết thì điền, còn lại điền sau trong phiếu job.${status&&status!==STAGES[0]?` Job sẽ nằm ở cột “${esc(status)}”.`:""}</p>
     <form><div class="g2">${IN("title","Tiêu đề *","VD: Khai nhập 2x40 máy móc cho Cty A","text","full","Ngày nhận - tên khách - hàng, ví dụ: 17/12 - MẪU AN máy ép")}
@@ -6753,7 +6812,7 @@ async function manualJob(status,qa){if(!canEdit()){viewWarn();return}
     d.querySelector('[data-mj="img"]').onclick=()=>fin.click();
     fin.onchange=()=>{const fs=[...fin.files];if(fs.length)toImg(fs)};
     d.querySelector('[data-mj="text"]').onclick=()=>toImg(null,true);
-    const tkf=d.querySelector('[data-mj="tkf"]'),toTk=fs=>{const ok=fs.filter(x=>TK_XL.test(x.name||""));if(!ok.length){toast("Chọn tệp tờ khai ECUS dạng Excel (ToKhaiHQ7N_… / ToKhaiHQ7X_… .xlsx / .xls).");return}done();(async()=>{for(const x of ok)await tkFromFile(null,x)})()};
+    const tkf=d.querySelector('[data-mj="tkf"]'),toTk=fs=>{const ok=fs.filter(x=>TK_XL.test(x.name||""));if(!ok.length){toast("Chọn tệp tờ khai ECUS dạng Excel (ToKhaiHQ7N_… / ToKhaiHQ7X_… .xlsx / .xls).");return}done();thaNhan(ok,null)};
     d.querySelector('[data-mj="tk"]').onclick=()=>tkf.click();
     tkf.onchange=()=>{const fs=[...tkf.files];tkf.value="";if(fs.length)toTk(fs)};
     d.addEventListener("dragover",e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes("Files"))e.preventDefault()});
@@ -7087,8 +7146,8 @@ D.addEventListener("click",e=>{
       toast("Đã chuyển "+j.code+" sang Sổ chung.",{act:"Hoàn tác",fn:()=>{if(j.shared)flip()}})});return}
   if(a==="del"){if(!boss())return;
     if(!b.classList.contains("arm")){b.classList.add("arm");b.textContent="Bấm lần nữa để xoá vĩnh viễn";setTimeout(()=>{if(b.isConnected){b.classList.remove("arm");b.textContent="Xoá job"}},4000);return}
-    const id=j.id,path="jobs/"+id;S.jobs=S.jobs.filter(x=>x.id!==id);S.all=S.all.filter(x=>x.id!==id);S.sel=null;clearTimeout(timers[path]);delete timers[path];dirty.delete(path);
-    (chains[path]||Promise.resolve()).then(()=>db&&db.doc(path).delete()).then(()=>toast("Đã xoá job "+j.code+".")).catch(()=>toast("Chưa xoá được, thử lại."));
+    const id=j.id,path="jobs/"+id;S.jobs=S.jobs.filter(x=>x.id!==id);S.all=S.all.filter(x=>x.id!==id);S.sel=null;
+    xoaDoc(path).then(()=>toast("Đã xoá job "+j.code+".")).catch(()=>toast("Chưa xoá được, thử lại."));
     renderAll(true);
   }
 });
@@ -7662,7 +7721,7 @@ async function xlApply(P,withOld,tq){
       if(x.stg==="huy"){j.failReason="Huỷ tờ khai";setStatus(j,DONE,"auto",note)}else if(x.stg)setStatus(j,x.stg,"auto",note);else{logH(j,{kind:"note",note});queueSave(j)}nU++}
     for(const x of P.nw.concat(withOld?P.old:[])){await xlCreate(x,tq);nN++}}
   finally{S.bulk=false}
-  await Promise.all(S.bulkP||[]);S.bulkP=[];const err=S.bulkErr||0;S.bulkErr=0;
+  await bulkCho();S.bulkP=[];const err=S.bulkErr||0;S.bulkErr=0;
   return {nU,nN,err}}
 
 /* ---------- hộp xem trước ---------- */
@@ -9443,8 +9502,8 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-vvo],[data
   if(D.vvwait){vvWaitAsk(j);return}
   if(D.vvrem){vvRem(j);return}
   if(D.vvdel){if(!confirm("Xoá hẳn việc vặt này? Không khôi phục được (muốn cất đi thì bấm Xong)."))return;
-    const path="jobs/"+j.id;S.vvAll=S.vvAll.filter(x=>x.id!==j.id);applySpace();clearTimeout(timers[path]);delete timers[path];dirty.delete(path);
-    (chains[path]||Promise.resolve()).then(()=>db&&db.doc(path).delete()).catch(()=>toast("Chưa xoá được, thử lại."));vvClose();vvRe();toast("Đã xoá việc vặt.")}});
+    const path="jobs/"+j.id;S.vvAll=S.vvAll.filter(x=>x.id!==j.id);applySpace();
+    xoaDoc(path).catch(()=>toast("Chưa xoá được, thử lại."));vvClose();vvRe();toast("Đã xoá việc vặt.")}});
 document.addEventListener("change",e=>{const f=e.target.closest&&e.target.closest("#vvSheet [data-vf]");if(!f)return;const j=vvGet(S.vvOpen);if(!j)return;if(!canEdit()){viewWarn();vvSheet(j.id);return}
   const k=f.dataset.vf;let v=String(f.value||"").trim();if(k==="title"&&!v){f.value=j.title;return}
   if(k==="vvFee"){const n=+v.replace(/\D/g,"")||0;if((j.vvFee||0)!==n){if(n)j.vvFee=n;else delete j.vvFee;logH(j,{kind:"note",note:n?"Phí thu khách "+fmt(n)+" đ":"Bỏ phí thu khách"});vvSave(j);if(S.view==="vv")renderMain()}vvSheet(j.id);return}
@@ -10075,7 +10134,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-28h";
+const APP_VER="2026-12-28i";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)
@@ -10109,7 +10168,7 @@ let updChecking=false;
 async function checkUpdate(){
   if(updChecking||!/^https?:/.test(location.protocol)||/localhost|127\.0\.0\.1/.test(location.hostname))return;updChecking=true;
   try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=/APP_VER="([^"]+)"/.exec(t);
-    if(m&&m[1]!==APP_VER){let last=0;try{last=+sessionStorage.getItem("sojob.updAt")||0}catch(e){}
+    if(m&&m[1]!==APP_VER&&!(window.SOJOB_CATMAY===false&&PEND.size)){let last=0;try{last=+sessionStorage.getItem("sojob.updAt")||0}catch(e){}
       if(Date.now()-last>60000){try{sessionStorage.setItem("sojob.updAt",String(Date.now()))}catch(e){}toast("Đang cập nhật bản mới…");setTimeout(()=>location.reload(),800)}}}
   catch(e){}finally{updChecking=false}}
 setTimeout(checkUpdate,4000);
@@ -10470,7 +10529,7 @@ function openModal(){if(!canEdit()){viewWarn();return}M.hidden=false;if(thuOk())
 function closeModal(){if(ctl)ctl.abort();if(thuOk()&&!M.hidden){const sh=M.querySelector(".sheet");M.classList.add("thu-on");thuTo(sh,$("#btnManual"),"out",()=>{sh.getAnimations().forEach(a=>a.cancel());M.classList.remove("thu-on");M.hidden=true})}else iosHide(M,300);pending.forEach(p=>URL.revokeObjectURL(p.url));pending=[];$("#rawtext").value=""}
 function addFiles(files){
   const xl=[...files].filter(f=>f&&TK_XL.test(f.name||""));
-  if(xl.length){closeModal();(async()=>{for(const f of xl)await tkFromFile(null,f)})();return}
+  if(xl.length){closeModal();thaNhan(xl,null);return}
   [...files].filter(f=>f&&f.type&&f.type.startsWith("image/")).forEach(f=>pending.push({file:f,url:URL.createObjectURL(f)}));
   if(pending.length>5){pending.slice(5).forEach(p=>URL.revokeObjectURL(p.url));pending=pending.slice(0,5);note("Tối đa 5 ảnh mỗi job.",true)}
   renderPending();
@@ -10802,7 +10861,8 @@ function tkpHqList(ten) {
   while ((m = re.exec(TKP_HQ))) out.push(m[1]);
   return out;
 }
-function tkpDoc(G) {
+/* nhap = true: nhận cả tờ in nháp chưa có số tờ khai (tkNo rỗng) */
+function tkpDoc(G, nhap) {
   if (!G || !G.length) return null;
   var T = function (v) { if (v === null || v === undefined) return ""; if (typeof v === "number") return String(v); return String(v).replace(/\s+/g, " ").trim(); };
   var R = G.map(function (r) { return (r || []).map(T); });
@@ -10812,7 +10872,8 @@ function tkpDoc(G) {
   var right = function (p) { if (!p) return ""; for (var c = p[1] + 1; c < R[p[0]].length; c++) if (R[p[0]][c]) return R[p[0]][c]; return ""; };
   var val = function (lab) { return right(find(lab)); };
   var tk = val("Số tờ khai").replace(/\.0+$/, "").replace(/\D/g, "");
-  if (!kind || tk.length !== 12) return null;
+  if (tk.length !== 12) { if (!nhap || !find("Số tờ khai") || !find("Mã loại hình")) return null; tk = ""; }
+  if (!kind) return null;
   var d = (val("Ngày đăng ký").match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/) || []);
   var o = { kind: kind, tkNo: tk, tkDate: d[3] ? d[3] + "-" + ("0" + d[2]).slice(-2) + "-" + ("0" + d[1]).slice(-2) : "" };
   o.lane = { "1": "Xanh", "2": "Vàng", "3": "Đỏ" }[val("Mã phân loại kiểm tra").replace(/\.0+$/, "")] || "";
@@ -10854,19 +10915,19 @@ let SJlib=null;
 const loadSJ=()=>SJlib||(SJlib=new Promise((res,rej)=>{if(window.XLSX)return res(window.XLSX);const sc=document.createElement("script");
   sc.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";sc.onload=()=>res(window.XLSX);sc.onerror=()=>{SJlib=null;rej(new Error("Không tải được bộ đọc Excel. Kiểm tra mạng."))};document.head.appendChild(sc)}));
 const TK_XL=/\.xlsx?$/i;
-async function tkRead(file){const X=await loadSJ(),wb=X.read(await file.arrayBuffer(),{type:"array"});
-  for(const n of wb.SheetNames){const o=tkpDoc(X.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:""}));if(o){o.file=file.name;return tkHqPick(o)}}return null}
+async function tkRead(file,nhap){const X=await loadSJ(),wb=X.read(await file.arrayBuffer(),{type:"array"});
+  for(const n of wb.SheetNames){const o=tkpDoc(X.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:""}),nhap);if(o){o.file=file.name;return tkHqPick(o)}}return null}
 /* tên HQ có nhiều mã (danh mục cũ / mới): chọn mã đã dùng nhiều nhất ở các job trước */
 function tkHqPick(o){if(o.hqCode||!o.hqCodes.length)return o;const n={};S.all.forEach(j=>{const c=String(j.hqCode||"").toUpperCase();if(o.hqCodes.includes(c))n[c]=(n[c]||0)+(j.hqName===o.hqName?10:1)});
   const best=o.hqCodes.slice().sort((a,b)=>(n[b]||0)-(n[a]||0))[0];if(n[best]){o.hqCode=best}else o.hqGuess=true;return o}
 function tkFields(o){const nc=+o.contN||0;
-  return {tkNo:o.tkNo,tkDate:o.tkDate,lane:o.lane,hqCode:o.hqCode,mst:o.mst,company:o.company,bl:o.bl,cont:nc?nc+" cont":"",
+  return {tkNo:o.tkNo,tkDate:o.tkDate,lane:o.lane,hqCode:o.hqCode,mst:o.mst,company:o.company,bl:/^X+$/i.test(o.bl)?"":o.bl,cont:nc?nc+" cont":"",
     cargo:[o.desc+(o.lines>1?` (+${o.lines-1} dòng)`:""),o.pkg,o.gross].filter(Boolean).join(" · ")}}
 const TK_LAB={tkNo:"Số tờ khai",tkDate:"Ngày tờ khai",lane:"Luồng",hqCode:"Mã Hải quan",mst:"MST",company:"Công ty / chủ hàng",bl:"Số B/L",cont:"Cont",cargo:"Hàng hoá"};
 const TK_HARD=["tkNo","tkDate","lane","hqCode","mst","bl"]; // lấy theo tờ khai (số liệu đã truyền); các ô khác chỉ điền khi đang trống
 /* hỏi rồi điền vào job có sẵn */
 async function tkApply(j,o){if(!canEdit()){viewWarn();return}
-  if(tkDig(j.tkNo)&&tkBase(o.tkNo)!==tkBase(j.tkNo)){ // tệp là tờ khai khác của lô (nhánh, loại hình khác)
+  if(o.tkNo&&tkDig(j.tkNo)&&tkBase(o.tkNo)!==tkBase(j.tkNo)){ // tệp là tờ khai khác của lô (nhánh, loại hình khác)
     const ex=(j.tks||[]).find(t=>tkBase(t.no)===tkBase(o.tkNo)),nh=o.nhanh?"Nhánh "+o.nhanh:"";
     if(ex){ex.no=o.tkNo;if(o.tkDate&&o.tkDate!==j.tkDate)ex.d=o.tkDate;if(LN_W[o.lane])ex.lane=o.lane;if(nh&&!ex.nh)ex.nh=nh;queueSave(j);renderAll(true);toast(`${j.code}: đã cập nhật tờ khai ${o.tkNo} của lô.`);return}
     const br=o.tkDau&&tkBase(o.tkDau)===tkBase(j.tkNo);
@@ -10897,7 +10958,8 @@ async function tkApply(j,o){if(!canEdit()){viewWarn();return}
   if(sel.step){await moveAndRender(j,"Đã truyền tờ khai");return}
   toast(sel.rows.length?`${j.code}: đã điền ${sel.rows.length} ô từ tờ khai.`:"Không điền ô nào.");renderAll(true)}
 async function tkFromFile(j,file){if(!file)return;if(!TK_XL.test(file.name||"")){toast("Chọn tệp tờ khai ECUS dạng Excel (ToKhaiHQ7N_… / ToKhaiHQ7X_… .xlsx / .xls).");return}
-  let o=null;try{o=await tkRead(file)}catch(e){toast(e.message||String(e));return}
+  let o=null;try{o=await tkRead(file,true)}catch(e){toast(e.message||String(e));return}
+  if(!o&&!j)return thaAI(file);
   if(!o){toast(`${file.name} không phải bản in tờ khai ECUS (ToKhaiHQ7N / ToKhaiHQ7X).`);return}
   if(j)return tkApply(j,o);
   return tkNewJob(o)}
@@ -10906,19 +10968,31 @@ async function tkFromFile(j,file){if(!file)return;if(!TK_XL.test(file.name||""))
 function ctyNgan(s){return String(s||"").replace(/^\s*(CÔNG TY|CTY|CT)\.?\s+(TNHH|CỔ PHẦN|CP)?\s*(MỘT THÀNH VIÊN|MTV|HAI THÀNH VIÊN TRỞ LÊN)?\s*/i,"").replace(/\s+(VIỆT NAM|VIETNAM|VN)\.?\s*$/i,"").trim()||String(s||"").trim()}
 function tkTitle(o,cont){const d=String(o.desc||"").replace(/\s+/g," ").trim();let h=d.slice(0,32);if(d.length>32)h=h.replace(/[\s,;.-]+\S*$/,"");h=h.trim();
   return `Khai ${o.kind==="X"?"xuất":"nhập"}${cont?" "+cont:""}${h?" "+h:""} - ${ctyNgan(o.company)||o.mst}`}
+  /* tờ nháp ↔ tờ chính thức của cùng lô: một bên chưa có số, cùng MST và số B/L, lô còn đang làm */
+const blK=s=>String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+const tkCung=o=>/\d/.test(o.bl)&&blK(o.bl).length>5&&mstKey(o.mst)?S.all.find(x=>inSpace(x)&&isOpen(x.status)&&(!o.tkNo||!tkDig(x.tkNo))&&mstKey(x.mst)===mstKey(o.mst)&&blK(x.bl)===blK(o.bl)):null;
+const tkDup=o=>{const same=x=>!!o.tkNo&&tkAllNos(x).some(n=>tkBase(n)===o.tkNo.slice(0,11));return S.all.find(x=>inSpace(x)&&same(x))||S.all.find(same)||null};
+const tkGoc=o=>o.tkDau&&S.all.find(x=>inSpace(x)&&tkAllNos(x).some(n=>tkBase(n)===tkBase(o.tkDau)))||null; // lô chứa tờ đầu tiên của tờ nhánh
+const tkNhanhVao=(j,o)=>{tkxAddNos(j,[o.tkNo],{t:Object.assign(o.nhanh?{nh:"Nhánh "+o.nhanh}:{},o.tkDate&&o.tkDate!==j.tkDate?{d:o.tkDate}:{},LN_W[o.lane]?{lane:o.lane}:{})});
+  logH(j,{kind:"note",note:`Thêm tờ khai nhánh ${o.tkNo} từ tệp ${o.file||""}`});queueSave(j)};
+const tenSo=j=>spaceOn()?(isMine(j)?" vào Việc riêng":" vào Sổ chung"):"";
 async function tkNewJob(o){
-  const same=x=>tkAllNos(x).some(n=>tkBase(n)===o.tkNo.slice(0,11)),dup=S.all.find(x=>inSpace(x)&&same(x))||S.all.find(same);
-  const brOf=o.tkDau&&!dup&&(S.all.find(x=>inSpace(x)&&tkAllNos(x).some(n=>tkBase(n)===tkBase(o.tkDau)))||null);
+  const cung=tkCung(o);
+  if(cung){const v=await ask({title:"Lô này đã có job",text:`Cùng công ty và số B/L ${o.bl} với ${cung.code} (${cung.title||""}). Mở job đó để điền tiếp từ tờ khai này?`,ok:"Mở "+cung.code});
+    if(v){await openJobAny(cung.id);if(S.sel===cung.id)setTimeout(()=>tkApply(cung,o),350)}return}
+  const dup=tkDup(o),brOf=dup?null:tkGoc(o);
   if(brOf){const v=await ask({title:"Tờ khai nhánh của lô có sẵn",text:`${o.tkNo} là tờ khai nhánh ${o.nhanh||""} của ${o.tkDau}, đang ở ${brOf.code} (${brOf.title||""}). Thêm vào lô đó thay vì tạo lô mới?`,ok:"Thêm vào "+brOf.code});
-    if(v){await openJobAny(brOf.id);const j2=S.all.find(x=>x.id===brOf.id)||brOf;tkxAddNos(j2,[o.tkNo],{t:Object.assign(o.nhanh?{nh:"Nhánh "+o.nhanh}:{},o.tkDate&&o.tkDate!==j2.tkDate?{d:o.tkDate}:{},LN_W[o.lane]?{lane:o.lane}:{})});
-      logH(j2,{kind:"note",note:`Thêm tờ khai nhánh ${o.tkNo} từ tệp ${o.file||""}`});queueSave(j2);renderAll(true);toast(`Đã thêm tờ khai nhánh ${o.tkNo} vào ${j2.code}.`)}return}
+    if(v){await openJobAny(brOf.id);const j2=S.all.find(x=>x.id===brOf.id)||brOf;tkNhanhVao(j2,o);renderAll(true);toast(`Đã thêm tờ khai nhánh ${o.tkNo} vào ${j2.code}.`)}return}
   if(dup){const v=await ask({title:"Tờ khai này đã có job",text:`Tờ khai ${o.tkNo} đã nằm ở ${dup.code} (${dup.title||""}). Mở job đó để điền thông tin mới?`,ok:"Mở "+dup.code});
     if(v){await openJobAny(dup.id);if(S.sel===dup.id)setTimeout(()=>tkApply(dup,o),350)}return}
-  const F=tkFields(o),step=F.hqCode&&F.tkDate?"Đã truyền tờ khai":"Đang khai báo"; // thiếu ngày TK thì máy chủ không tra được: chưa chuyển bước
+  const j=await tkTao(o);
+  toast(!o.tkNo?`Đã tạo ${j.code}${tenSo(j)} từ tờ khai nháp. Có số tờ khai thì thả tờ chính thức vào để điền tiếp.`:`Đã tạo ${j.code}${tenSo(j)} từ tờ khai ${o.tkNo}${j.status==="Đang khai báo"?". Chưa rõ mã Hải quan, điền mã HQ để Sổ tự tra tờ khai.":", Sổ sẽ tự tra trạng thái 15 phút/lần."}`)}
+async function tkTao(o){
+  const F=tkFields(o),step=F.tkNo&&F.hqCode&&F.tkDate?"Đã truyền tờ khai":"Đang khai báo"; // thiếu ngày TK thì máy chủ không tra được: chưa chuyển bước
   const j=await createJob(Object.assign(F,{title:tkTitle(o,F.cont),source:"Tờ khai ECUS",
-    type:o.kind==="X"?"Khai HQ xuất":"Khai HQ nhập",hqName:o.hqName,status:step,summary:`Tạo từ tờ khai ${o.file||o.tkNo}${o.hqGuess?` (chưa rõ mã HQ: ${o.hqCodes.join(" / ")}, kiểm tra lại)`:""}`}));
+    type:o.kind==="X"?"Khai HQ xuất":"Khai HQ nhập",hqName:o.hqName,status:step,summary:`Tạo từ tờ khai ${o.tkNo?"":"nháp "}${o.file||o.tkNo}${o.hqGuess?` (chưa rõ mã HQ: ${o.hqCodes.join(" / ")}, kiểm tra lại)`:""}`}));
   if(j.svcPending)setLotField(j,"service","HQ"); // tờ khai = dịch vụ Hải quan: thêm phí HQ, checklist như bấm chọn
-  toast(`Đã tạo ${j.code} từ tờ khai ${o.tkNo}${step==="Đang khai báo"?". Chưa rõ mã Hải quan, điền mã HQ để Sổ tự tra tờ khai.":", Sổ sẽ tự tra trạng thái 15 phút/lần."}`)}
+  return j}
 const tkPick=document.createElement("input");tkPick.type="file";tkPick.accept=".xls,.xlsx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";tkPick.hidden=true;document.body.appendChild(tkPick);
 tkPick.addEventListener("change",()=>{const f=tkPick.files[0];tkPick.value="";const j=cur();if(f&&j)tkFromFile(j,f)});
 /* thẻ Tờ khai trên điện thoại: "⋯" hiện các nút ECUS / Gửi HQ / Tra MST */
@@ -10968,7 +11042,7 @@ async function tkScan(files){
     const nj=await createJob(Object.assign(F,{title:tkTitle(o,F.cont),source:"Tờ khai ECUS",type:o.kind==="X"?"Khai HQ xuất":"Khai HQ nhập",hqName:o.hqName,status:step,service:"HQ",
       summary:`Tạo từ tờ khai ${o.file||o.tkNo} (Quét tờ khai)${o.hqGuess?` · chưa rõ mã HQ: ${o.hqCodes.join(" / ")}, kiểm tra lại`:""}`}));
     if(!xong){nj.tasks=tplTasks(nj.type);queueSave(nj)}mk++}
-    await Promise.all(S.bulkP||[])}
+    await bulkCho()}
   finally{S.bulk=false;S.bulkP=null}
   renderAll(true);toast(`Quét xong: tạo ${mk} job, điền thêm ${fill} job${S.bulkErr?` · ${S.bulkErr} job chưa lưu được, thử lại`:""}${bad.length?` · bỏ qua ${bad.length} tệp`:""}.`)}
 /* ---------- Xem nhanh thẻ job (máy tính): rê chuột 0,5 giây hoặc nhấn Space khi đang trỏ vào thẻ ---------- */
@@ -10996,6 +11070,114 @@ document.addEventListener("mouseover",e=>{if(!canHover()||S.view!=="board")retur
 ["scroll","dragstart","mousedown"].forEach(ev=>document.addEventListener(ev,e=>{if(ev==="mousedown"&&e.target.closest&&e.target.closest("#peek"))return;peekHide(0)},true));
 document.addEventListener("keydown",e=>{if(e.key===" "&&PEEK.hov&&S.view==="board"&&!e.target.closest("input,textarea,select,[contenteditable]")&&document.contains(PEEK.hov)){e.preventDefault();PEEK.id?peekHide(0):peekShow(PEEK.hov)}
   else if(e.key==="Escape"&&PEEK.id)peekHide(0)});
+/* ---------- Thả / Ctrl+V tờ khai Excel ở bất kỳ đâu trong sổ → tự đọc và tạo job (28/12/2026) ----------
+   - Tệp .xls / .xlsx thả hoặc dán ở mọi màn; hoặc mở tờ khai trong Excel, chọn hết (Ctrl+A), Ctrl+C rồi Ctrl+V vào sổ.
+   - Bản in ECUS: đọc bằng code (tkpDoc), không tốn AI, không đoán. Excel kiểu khác: chép chữ vào hộp Tạo job, chỉ gửi AI khi người dùng bấm.
+   - Đang mở phiếu lô thì hỏi: tạo job mới hay điền vào lô đang mở. */
+function thaTsv(t){ // chữ copy từ Excel: ô cách nhau bằng tab, ô có xuống dòng nằm trong "…"
+  const R=[[]];let v="",q=false;t=String(t||"").replace(/\r\n?/g,"\n");
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){v+='"';i++}else q=false}else v+=c}
+    else if(c==='"'&&!v)q=true;
+    else if(c==="\t"){R[R.length-1].push(v);v=""}
+    else if(c==="\n"){R[R.length-1].push(v);v="";R.push([])}
+    else v+=c}
+  R[R.length-1].push(v);return R}
+function thaDan(cd){ // clipboard có phải các ô của bản in tờ khai không
+  if(!cd)return null;const t=cd.getData("text/plain")||"";if(!/Số tờ khai/.test(t))return null;
+  let o=tkpDoc(thaTsv(t),true);
+  if(!o){const h=cd.getData("text/html")||"";if(h){const d=new DOMParser().parseFromString(h,"text/html");o=tkpDoc([...d.querySelectorAll("tr")].map(r=>[...r.cells].map(c=>c.textContent)),true)}}
+  if(o){o.file="";return tkHqPick(o)}return null}
+/* đóng hộp Tạo job đang mở (nếu có) trước khi làm tiếp */
+function thaDongHop(){if(!M.hidden)closeModal();const b=[...document.querySelectorAll(".modal.ask")].find(x=>x.querySelector(".mj-img"));if(b)b.querySelector("[data-c]").click()}
+function thaHoi(j,o){return new Promise(res=>{const d=document.createElement("div");d.className="modal ask";
+  d.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="Tờ khai này làm gì" style="max-width:460px;margin-top:12vh"><h2>${o.tkNo?"Tờ khai "+esc(o.tkNo):"Tờ khai nháp"}</h2><p>${esc(ctyNgan(o.company)||o.mst)}${o.tkDate?" · "+esc(dmShow(o.tkDate)):""}. Đang mở lô <b>${esc(j.code)}</b>.</p>
+    <div class="mrow"><button type="button" data-v="">Huỷ bỏ</button><button type="button" data-v="fill">Điền vào ${esc(j.code)}</button><button type="button" class="primary" data-v="new">Tạo job mới</button></div></div>`;
+  const xong=v=>{d.remove();document.removeEventListener("keydown",k,true);res(v)},k=e=>{if(e.key==="Escape"){e.stopPropagation();xong("")}};
+  document.addEventListener("keydown",k,true);d.onclick=e=>{const b=e.target.closest("[data-v]");if(b)xong(b.dataset.v);else if(e.target===d)xong("")};
+  document.body.appendChild(d);d.querySelector(".primary").focus()})}
+async function thaXong(o,j){
+  if(!j||o.tkNo&&tkAllNos(j).some(n=>tkBase(n)===tkBase(o.tkNo)))return j?tkApply(j,o):tkNewJob(o);
+  const v=await thaHoi(j,o);if(v==="fill")return tkApply(j,o);if(v==="new")return tkNewJob(o)}
+let thaBan=false;
+async function thaNhan(files,j){
+  if(!canEdit()){viewWarn();return}if(thaBan){toast("Đang đọc tờ khai trước, chờ một chút.");return}
+  thaBan=true;thaDongHop();toast(files.length>1?`Đang đọc ${files.length} tờ khai…`:"Đang đọc tờ khai…");
+  try{
+    if(files.length>1){await thaNhieu(files);return}
+    const f=files[0];let o=null;try{o=await tkRead(f,true)}catch(e){toast(`Không đọc được ${f.name}: ${e.message||e}`);return}
+    if(o)await thaXong(o,j);else if(j)await srcAddFiles(j,[f]);else await thaAI(f)}
+  finally{thaBan=false}}
+/* Thả từ 2 tờ: hiện danh sách chọn. Tờ đã có job: không tick sẵn, tick thì chỉ điền ô còn trống */
+async function thaNhieu(files){
+  const R=[],bad=[];for(const f of files){let o=null;try{o=await tkRead(f,true)}catch(e){}if(o)R.push(o);else bad.push(f.name)}
+  const by=new Map();R.forEach((o,i)=>{const k=o.tkNo?tkBase(o.tkNo):"nhap"+i,c=by.get(k);if(!c||o.tkNo>c.tkNo)by.set(k,o)}); // nhiều lần sửa của một tờ: lấy lần mới nhất
+  const L=[...by.values()].sort((a,b)=>(a.tkDau?1:0)-(b.tkDau?1:0));
+  if(!L.length){toast("Không tệp nào là bản in tờ khai ECUS. Thả từng tệp một nếu muốn AI đọc.");return}
+  const lo=o=>mstKey(o.mst)+"|"+blK(o.bl),coBL=o=>/\d/.test(o.bl)&&blK(o.bl).length>5;
+  const rows=L.map(o=>{const co=tkDup(o)||tkCung(o),goc=co?null:tkGoc(o);
+    const trung=!co&&!o.tkNo&&coBL(o)?L.find(x=>x.tkNo&&lo(x)===lo(o)):null; // tờ nháp của tờ chính thức cũng nằm trong lần thả này
+    const dau=!co&&!goc&&o.tkDau?L.find(x=>x!==o&&x.tkNo&&tkBase(x.tkNo)===tkBase(o.tkDau)):null;
+    return {o,co,goc,trung,dau,on:!co&&!trung}});
+  const ghi=r=>r.co?`đã có ${esc(r.co.code)}, tick để điền ô còn trống`:r.goc?`thêm tờ nhánh vào ${esc(r.goc.code)}`:r.dau?"tờ nhánh, đi cùng tờ đầu":r.trung?"tờ nháp của "+esc(r.trung.tkNo):"tạo job mới";
+  const nut=n=>n?`Thực hiện ${n} tờ`:"Chưa chọn tờ nào";
+  const sel=await new Promise(res=>{const d=document.createElement("div");d.className="modal ask";
+    d.innerHTML=`<div class="sheet tkap" role="dialog" aria-modal="true" aria-label="Chọn tờ khai"><h2>${L.length} tờ khai</h2>
+      <p class="muted">${spaceOn()?`Job mới vào <b>${mineOn()?"Việc riêng":"Sổ chung"}</b>.`:"Bỏ tick tờ không cần."}${bad.length?` Bỏ qua ${bad.length} tệp không phải bản in ECUS: ${esc(bad.slice(0,3).join(", "))}${bad.length>3?"…":""}.`:""}</p>
+      <div class="tkap-l tha-l">${rows.map((r,i)=>`<label class="tkap-r"><input type="checkbox" data-i="${i}"${r.on?" checked":""}><span class="tkap-v"><b>${r.o.tkNo?esc(r.o.tkNo):"Tờ nháp"}</b> · ${esc(ctyNgan(r.o.company)||r.o.mst)}<small>${[r.o.kind==="X"?"Xuất":"Nhập",r.o.tkDate&&dmShow(r.o.tkDate),r.o.lane&&"luồng "+r.o.lane.toLowerCase(),r.o.bl&&!/^X+$/i.test(r.o.bl)&&r.o.bl].filter(Boolean).map(esc).join(" · ")}</small><small class="${r.co||r.trung?"tha-co":"tha-moi"}">${ghi(r)}</small></span></label>`).join("")}</div>
+      <div class="mrow"><button type="button" data-c>Huỷ bỏ</button><button class="primary" type="button" data-ok></button></div></div>`;
+    const ok=d.querySelector("[data-ok]"),dem=()=>{const n=d.querySelectorAll("[data-i]:checked").length;ok.textContent=nut(n);ok.disabled=!n};
+    const xong=v=>{d.remove();document.removeEventListener("keydown",k,true);res(v)},k=e=>{if(e.key==="Escape"){e.stopPropagation();xong(null)}};
+    document.addEventListener("keydown",k,true);d.addEventListener("change",dem);
+    d.onclick=e=>{if(e.target===d||e.target.closest("[data-c]"))xong(null)};
+    ok.onclick=()=>xong([...d.querySelectorAll("[data-i]:checked")].map(x=>rows[+x.dataset.i]));
+    dem();document.body.appendChild(d);ok.focus()});
+  if(!sel||!sel.length)return;
+  let mk=0,dien=0,nhanh=0,khong=0;S.bulk=true;S.bulkP=[];S.bulkErr=0;
+  try{for(const {o} of sel){const co=tkDup(o)||tkCung(o),goc=co?null:tkGoc(o); // tìm lại: tờ trước trong danh sách có thể vừa tạo job
+      if(co){if(thaDien(co,o))dien++;else khong++}else if(goc){tkNhanhVao(goc,o);nhanh++}else{await tkTao(o);mk++}}
+    await bulkCho()}
+  finally{S.bulk=false;S.bulkP=null}
+  S.sel=null;renderAll(true);
+  const so=spaceOn()?(mineOn()?" vào Việc riêng":" vào Sổ chung"):"";
+  toast([mk&&`tạo ${mk} job${so}`,dien&&`điền thêm ${dien} job`,nhanh&&`thêm ${nhanh} tờ nhánh`,khong&&`${khong} job đã đủ, không đổi`,S.bulkErr&&`${S.bulkErr} job chưa lưu được, thử lại`].filter(Boolean).join(" · ").replace(/^./,c=>c.toUpperCase())+".")}
+/* chỉ điền ô đang trống, không đè ô đã có, không đổi bước. Trả true nếu có điền */
+function thaDien(j,o){const F=tkFields(o),phu=o.tkNo&&tkDig(j.tkNo)&&tkBase(j.tkNo)!==tkBase(o.tkNo)?tkX(j).find(t=>tkBase(t.no)===tkBase(o.tkNo)):null,got=[];
+  if(phu){if(o.tkDate&&!phu.d&&o.tkDate!==j.tkDate){phu.d=o.tkDate;got.push("ngày tờ khai")}if(LN_W[o.lane]&&!phu.lane){phu.lane=o.lane;got.push("luồng")}} // tờ thứ hai trở đi của lô
+  else{Object.keys(TK_LAB).forEach(k=>{if(F[k]&&!String(j[k]||"").trim()){j[k]=F[k];got.push(TK_LAB[k].toLowerCase())}});if(o.hqName&&!j.hqName){j.hqName=o.hqName;if(!got.length)got.push("tên Hải quan")}}
+  if(!got.length)return false;
+  logH(j,{kind:"note",note:`Điền từ tờ khai ${o.file||o.tkNo}: ${got.join(", ")}`});queueSave(j);return true}
+/* Excel không phải bản in ECUS: lấy chữ trong các ô cho AI đọc */
+async function thaAI(file){let t="";
+  try{const X=await loadSJ(),wb=X.read(await file.arrayBuffer(),{type:"array"});
+    t=wb.SheetNames.map(n=>X.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:false,defval:""}).map(r=>r.map(c=>String(c).trim()).filter(Boolean).join(" | ")).filter(Boolean).join("\n")).filter(Boolean).join("\n\n")}
+  catch(e){toast(`Không đọc được ${file.name}: ${e.message||e}`);return false}
+  if(!t.trim()){toast(`${file.name} không có chữ nào để đọc.`);return false}
+  openModal();$("#rawtext").value=t.slice(0,12000);
+  note(`${esc(file.name)} không phải bản in tờ khai ECUS. Bấm “${esc($("#btnAnalyze").textContent.trim())}” nếu muốn AI đọc.`);return true}
+const thaMo=el=>{const j=cur();return j&&D.contains(el)?j:null};
+document.addEventListener("paste",e=>{
+  const cd=e.clipboardData;if(!cd)return;
+  const xl=[...(cd.files||[])].filter(f=>TK_XL.test(f.name||""));
+  const j=thaMo(e.target)||thaMo(document.activeElement);
+  if(xl.length){e.preventDefault();e.stopImmediatePropagation();thaNhan(xl,j);return}
+  if(e.target.closest&&e.target.closest("#tmTxt,#detail textarea"))return; // ô nhắn tin: dán chữ như thường
+  const o=thaDan(cd);if(!o)return;
+  e.preventDefault();e.stopImmediatePropagation();if(!canEdit()){viewWarn();return}
+  thaDongHop();thaXong(o,j)},true);
+/* kéo thả: khung nào đã tự nhận (hộp Tạo job, OneDrive, thẻ Tờ khai) thì để khung đó làm */
+let thaT=0;const thaTat=()=>{clearTimeout(thaT);const el=$("#thatk");if(el)el.remove()};
+document.addEventListener("dragover",e=>{if(!e.dataTransfer||![...e.dataTransfer.types].includes("Files"))return;
+  if(e.defaultPrevented||document.querySelector(".modal:not([hidden])")){thaTat();return}
+  e.preventDefault();if(!canEdit())return;
+  if(!$("#thatk"))document.body.appendChild(Object.assign(document.createElement("div"),{id:"thatk",innerHTML:`<span>${svi("xls")}<b>Thả tờ khai Excel để tạo job</b></span>`}));
+  clearTimeout(thaT);thaT=setTimeout(thaTat,600)});
+document.addEventListener("drop",e=>{thaTat();if(e.defaultPrevented||!e.dataTransfer||!e.dataTransfer.files.length)return;
+  e.preventDefault();const fs=[...e.dataTransfer.files],xl=fs.filter(f=>TK_XL.test(f.name||"")),j=thaMo(e.target);
+  if(xl.length){thaNhan(xl,j);return}
+  if(document.querySelector(".modal:not([hidden])"))return;
+  if(j){if(assets&&canEdit())srcAddFiles(j,fs);return}
+  const im=fs.filter(f=>/^image\//.test(f.type||""));if(im.length&&canEdit()){openModal();addFiles(im)}else toast("Thả tờ khai Excel hoặc ảnh để tạo job.")});
 /* ---------- Ctrl+K: tìm số TK, B/L, MST, mã job, công ty → mở thẳng lô (chỉ sổ đang mở) ---------- */
 let CK=null;
 function ckFind(q){q=String(q||"").trim().toLowerCase();if(!q)return S.jobs.filter(j=>isOpen(j.status)).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,8);
@@ -12141,6 +12323,7 @@ renderAll(true);
   const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
   [db,sample,assets]=await Promise.all([use("db"),use("sample"),use("assets")]);
   if(!db){S.loaded=true;$("#banner").innerHTML=`<div class="banner">Không kết nối được kho lưu job. Bạn vẫn tạo job được, nhưng sẽ mất khi tải lại trang.</div>`;renderAll(true);return}
+  pendMo();
   const timer=setTimeout(()=>{if(!S.loaded){S.loaded=true;$("#banner").innerHTML=`<div class="banner">Chưa tải được dữ liệu, đang thử lại…</div>`;renderAll()}},10000);
   const fail=err=>{clearTimeout(timer);S.loaded=true;$("#banner").innerHTML=`<div class="banner">Mất kết nối kho dữ liệu (${esc(err?.code)}). Tải lại trang để thử lại.</div>`;renderAll()};
   const onJobs=(docs,fromCache)=>{
@@ -12156,7 +12339,7 @@ renderAll(true);
       return loc});
     local.forEach((j,id)=>{if(dirty.has("jobs/"+id)&&!AL.some(x=>x.id===id))AL.push(j)});
     S.all=AL.filter(j=>!isVV(j));S.vvAll=AL.filter(isVV); // việc vặt tách riêng: Quy trình, Báo cáo, Bản tin… chỉ thấy S.all
-    applySpace();if(!fromCache){S.jobsServer=true;splitPartners()}
+    applySpace();if(!fromCache||navigator.onLine===false)cuoiBu();if(!fromCache){S.jobsServer=true;splitPartners()}
     if(!fromCache){clearTimeout(timer);$("#banner").innerHTML="";if(!S.errFl){S.errFl=1;setTimeout(()=>window.sjErrFlush(),4000)}} // gửi lỗi đang chờ trên máy (72-so-ghi-loi.js)
     S.loaded=true;if(S.sel&&!cur())S.sel=null;renderAll(false);notifySoon();vvBadge();if(S.vvOpen)vvSheet(S.vvOpen,true);
     if(boss())S.all.filter(j=>j._mig).forEach(j=>{delete j._mig;const up={status:j.status,stageAt:j.stageAt};if(j.failReason)up.failReason=j.failReason;db.doc("jobs/"+j.id).update(up).catch(()=>{})}); // lưu lại bước đã đổi tên / đã bỏ (chỉ ghi trường bước, không ghi đè cả job)
