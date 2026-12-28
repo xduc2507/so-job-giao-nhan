@@ -171,7 +171,7 @@ rm -f docs/_full.html
    Các câu cũ kiểu "làm xong tự đẩy lên, không cần hỏi" **không còn hiệu lực**.
 4. **Tính năng lớn:** mô tả kế hoạch trước, chờ đồng ý rồi mới làm.
 5. **Quy trình đẩy:**
-   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-28f"`. Bản kế tiếp trong ngày 28/12 là `2026-12-28g`; sang ngày mới thì đổi ngày và bắt đầu lại từ `a`.
+   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-28g"`. Bản kế tiếp trong ngày 28/12 là `2026-12-28h`; sang ngày mới thì đổi ngày và bắt đầu lại từ `a`.
    2. Chạy `python tools/build.py` bản đầy đủ, rồi `rm -f docs/_full.html`.
    3. `git add` **từng file cụ thể**. Không dùng `git add -A`.
    4. Commit message bằng tiếng Việt, mô tả điều người dùng thấy được.
@@ -288,7 +288,8 @@ App chỉ có **một giao diện: Liquid Glass**. Ngày 19/12/2026 chủ sổ b
 
 **Bản đang chạy:**
 - Code ở `tools/thong-bao-chat.gs`.
-- Bản đang chạy là **Phiên bản 45**, triển khai lúc 14:32 ngày 28/12/2026 (commit `8376d2b`, ô FWD và khách hàng, tự gom tên FWD). Mã băm (12 ký tự đầu SHA-256, đổi CRLF thành LF trước khi băm) là `0b296ccb0a48`.
+- Bản đang chạy là **Phiên bản 46**, triển khai lúc 16:41 ngày 28/12/2026 (commit `79d9b83`, sao lưu đọc lỗi thì dừng, nhắc 8h thêm hạn). Mã băm (12 ký tự đầu SHA-256, đổi CRLF thành LF trước khi băm) là `6c994009a868`.
+- Phiên bản 45 (28/12 14:32): commit `8376d2b`, ô FWD và khách hàng, tự gom tên FWD. Mã băm `0b296ccb0a48`.
 - Phiên bản 44 (28/12 13:49): commit `30aeb86`, trang khách gửi tách tên và số điện thoại (`kg.ten`, `kg.sdt`). Mã băm `e466b9c849ef`.
 - Phiên bản 43 (28/12 13:37): commit `6ea976a`, dán khoá Microsoft từ Cài đặt, dọn dấu `last_`. Mã băm `5866009612e5`.
 - Phiên bản 42 (28/12 11:46): commit `a084004`, chứng từ khách gửi chỉ đọc bằng Claude. Mã băm `61f602154016`.
@@ -307,6 +308,12 @@ App chỉ có **một giao diện: Liquid Glass**. Ngày 19/12/2026 chủ sổ b
 - Phiếu lô: khung "Khách gửi" (`kgBox` trong `74t-phieu-lo.js`), chỉ chủ sổ thấy; nút chuyển file sang lô cũ gọi `kgop`. Mục OneDrive cũ trong app vẫn tắt (`odOn`), phần này không phụ thuộc vào nó.
 - Nối OneDrive: Cài đặt → "OneDrive (file khách gửi)" (`sojobOd` trong `55-thong-bao-day-len.js`). Máy chủ cần `OD_SECRET` (client secret của ứng dụng Microsoft "So Job OneDrive", chủ sổ tự tạo và tự dán vào ô trong Cài đặt của Sổ, có hạn; trang Thuộc tính tập lệnh khoá sửa khi quá 50 dòng, `donLast_` dọn dấu `last_<job>` mỗi đêm). Chỉ nối được OneDrive cá nhân. Đã nối ngày 28/12/2026, thư mục gốc `KHACH GUI`, khoá hạn 730 ngày (tới cuối 12/2028); lô thử lưu đạt. Chưa có `CLAUDE_KEY` nên AI chưa đọc chứng từ khách gửi.
 - Logo sổ (28/12, chủ sổ chọn kiểu A: máy bay, mũi tàu, con đường, sóng): sửa ở `tools/logo-sinh.mjs` rồi chạy `node tools/logo-sinh.mjs`, sinh ra `docs/logo.svg`, favicon, icon app, `docs/splash/*-l.png`; đổi hình thì tăng `?v=4`. `docs/fdi-logo.jpg` là logo công ty in trên Debit Note, không thay.
+- Chấm điểm 28/12: 73/100. Đã vá trong bản 28g / Phiên bản 46: đọc thư lạ, sao lưu, nhắc 8h. Quy ước mới:
+  - Lấy chữ từ HTML lạ (thư) dùng `DOMParser` như `mailText`, không gán `innerHTML`.
+  - `docHet` đọc lỗi thì thử lại 3 lần rồi **ném lỗi**, không trả danh sách thiếu. Sao lưu hỏng thì không lưu bản cụt, báo chủ sổ, bảng Tình trạng máy chủ hiện đỏ (`HEALTH.bk.loi`).
+  - Nhắc 8h gồm hạn lệnh D/O (`doExp`), lô Việc riêng (chỉ chủ sổ), hạn cont của lô Mới nhận; hạn xử lý của lô Mới nhận vẫn không nhắc.
+  - Mã nguồn công khai: không ghi tên FWD, khách. `FWD_ALIAS` chỉ ghi dấu băm.
+  - Chưa sửa: mất mạng sửa nhiều lần rồi tắt app; trang khách bị gửi rác; app tự tải lại khi đang gõ; tải cả trang để xem bản mới; đóng phiếu lô hai lần; khôi phục không hỏi lại; người Chỉ xem gửi được email.
 - Ô FWD, Khách hàng ở trang khách: gõ tay, **không gợi ý, không đưa tên FWD nào ra trang hay vào câu trả lời của máy chủ** (chủ sổ yêu cầu, để các FWD không biết nhau). `kgGom_` so tên bằng quy tắc (không dùng AI): chắc thì đổi `fwd`, giữ chữ khách ghi ở `kg.fwdK`; không chắc thì ghi `kg.fwdG`, chủ sổ chọn trong phiếu lô (`kgop` op `fwd`, dời cả thư mục lô). Lô khách gửi không bao giờ sang thư mục FWD khác chỉ vì trùng tên công ty.
 
 **Lưu code chưa làm web app đổi:**
