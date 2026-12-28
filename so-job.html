@@ -10069,7 +10069,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-28a";
+const APP_VER="2026-12-28b";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)
@@ -10182,7 +10182,7 @@ async function odResume(){let p=null,cb=null;try{p=JSON.parse(localStorage.getIt
   toast("Đã nối OneDrive"+(OD.acct?": "+OD.acct:"")+".");
   if(odOn()){if(spaceOn()&&SPACE!=="mine"&&typeof setSpace==="function")await setSpace("mine");S.odPick=null;S.odPath=null;S.view="od";S.sel=null;renderAll(true)}
   return true}
-{let n=0;const t=setInterval(()=>{if(++n>60||!odOn())return clearInterval(t);if(!me()||!S.all)return;clearInterval(t);odResume().catch(e=>toast("OneDrive: "+(e.message||e)))},1000)}
+{let n=0;const t=setInterval(()=>{if(++n>60)return clearInterval(t);if(!me()||!S.all)return;clearInterval(t);if(boss())odResume().catch(e=>toast("OneDrive: "+(e.message||e)))},1000)}
 async function odToken(p){
   const r=await fetch(OD_AUTH+"/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(Object.assign({client_id:OD_CLIENT,scope:OD_SCOPE},p))});
   let j={};try{j=await r.json()}catch(e){}
@@ -10341,6 +10341,29 @@ async function odEnsure(j){if(j.od&&j.od.id)return j.od.id;
   odLink(j,r);return j.od.id}
 async function odSub(base,sub){let id=base;for(const p of String(sub||"").split("/").filter(Boolean)){const nm=odSafe(p).toLowerCase();let f=(await odKids(id)).find(x=>x.folder&&x.name.toLowerCase()===nm);if(!f)f=await odMkdir(id,p);id=f.id}return id}
 const b64blob=(b,t)=>{const s=atob(b),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return new Blob([a],{type:t||"application/octet-stream"})};
+/* Cài đặt → OneDrive (28/12): nối OneDrive cho MÁY CHỦ lưu file khách gửi (và tệp bot Zalo Việc riêng). Không bật lại tab / mục OneDrive trong phiếu. */
+window.sojobOd=async(el,o)=>{if(!boss()){el.textContent="";return}odInit();
+  const row=(c,t,d)=>`<div class="hl-row ${c}"><i class="hl-dot"></i><div><b>${t}</b><span>${d}</span></div></div>`,nut=(a,t,p)=>`<button type="button" class="${p?"primary":"ghost sm"}" data-sod="${a}">${t}</button>`;
+  if(!o){el.innerHTML=`<span class="spin"></span> Đang hỏi máy chủ…`;try{o=odTake(await odSrv({op:"tok"}))}catch(e){o={ok:false,msg:"Máy chủ chưa trả lời, thử lại sau."}}}
+  let h="",at=null;
+  if(o.code==="nosecret")h=row("bad","Máy chủ chưa có khoá Microsoft","Tạo khoá trong ứng dụng So Job OneDrive bên Microsoft, dán vào Apps Script, mục Thuộc tính của tập lệnh, tên OD_SECRET. File khách gửi tạm nằm ở Google Drive.")+`<div class="lrow" style="margin-top:10px">${nut("lai","Đã dán, kiểm tra lại",1)}</div>`;
+  else if(!o.ok)h=row("bad","Chưa dùng được OneDrive",esc(o.msg||"Lỗi máy chủ")+". Khoá Microsoft hết hạn thì tạo khoá mới rồi dán lại vào OD_SECRET.")+`<div class="lrow" style="margin-top:10px">${OD.srv?nut("vao","Đăng nhập Microsoft",1):""}${nut("lai","Kiểm tra lại")}</div>`;
+  else if(!o.linked)h=row("warn","Chưa đăng nhập Microsoft","Đăng nhập một lần bằng tài khoản OneDrive cá nhân, máy chủ giữ phiên cho mọi máy.")+`<div class="lrow" style="margin-top:10px">${nut("vao","Đăng nhập Microsoft",1)}</div>`;
+  else if(!o.root)h=row("warn","Chưa chọn thư mục lưu","Đã nối "+esc(o.acct||"OneDrive")+". Chọn thư mục để Sổ tạo thư mục lô bên trong.")+`<div class="lrow" style="margin-top:10px">${nut("chon","Chọn thư mục",1)}${nut("ra","Ngắt kết nối")}</div>`;
+  else h=row("","Đã nối OneDrive",esc(o.acct||"")+". Lưu vào thư mục: "+esc(o.root.name||"")+". File đang chờ sẽ được lưu trong vòng 10 phút.")+`<div class="lrow" style="margin-top:10px">${nut("chon","Đổi thư mục")}${nut("ra","Ngắt kết nối")}</div>`;
+  el.innerHTML=h+`<div data-sodl></div>`;const L=el.querySelector("[data-sodl]");let P=[{id:"root",name:"OneDrive"}];
+  const ve=async()=>{at=P[P.length-1];L.innerHTML=`<p class="muted"><span class="spin"></span> Đang mở ${esc(at.name)}…</p>`;let K;
+    try{K=(await odKids(at.id,true)).filter(x=>x.folder)}catch(e){L.innerHTML=`<p style="color:var(--bad)">${esc(e.message||String(e))}</p>`;return}
+    L.innerHTML=`<p style="margin:12px 0 8px">Đang ở: <b>${P.map(x=>esc(x.name)).join(" / ")}</b></p><div class="lrow" style="margin-top:10px">${nut("day","Lưu vào đây",1)}${P.length>1?nut("len","Lên một cấp"):""}</div><div class="od-list" style="max-height:260px;overflow:auto;margin-top:8px">${K.length?K.map((k,i)=>`<button type="button" class="od-row fo" data-sodi="${i}">${svi("folder")}<span class="nm">${esc(k.name)}</span></button>`).join(""):`<p class="muted">Không có thư mục con.</p>`}</div>`;
+    L.querySelectorAll("[data-sodi]").forEach(b=>b.onclick=()=>{const k=K[+b.dataset.sodi];P.push({id:k.id,name:k.name});ve()})};
+  el.onclick=async e=>{const b=e.target.closest("[data-sod]");if(!b||b.disabled)return;const a=b.dataset.sod;
+    if(a==="lai")return sojobOd(el);if(a==="chon"){P=[{id:"root",name:"OneDrive"}];return ve()}if(a==="len"){P.pop();return ve()}
+    if(a==="ra"&&!confirm("Ngắt OneDrive? File khách gửi sẽ nằm tạm ở Google Drive cho tới khi nối lại. File đã lưu vẫn giữ nguyên."))return;
+    b.disabled=true;
+    try{if(a==="vao"){await odLogin();toast("Đã nối OneDrive.");return sojobOd(el)}
+      const r=odTake(await odSrv(a==="ra"?{op:"out"}:{op:"root",root:at}));if(!r.ok)throw new Error(r.msg||"Lỗi máy chủ");
+      if(a==="day")toast("Đã chọn thư mục "+at.name+".");return sojobOd(el,r)}
+    catch(x){b.disabled=false;toast(x.message||String(x))}}};
 let odSweeping=false;OD.ztFail=new Set(); // job lưu lỗi: không tự thử lại mỗi lần mở phiếu cho tới khi bấm "Tìm lại" hoặc tải lại trang
 async function odSweep(){if(odSweeping||!odOn()||!odReady()||!OD.root||!canEdit())return;
   const L=S.all.filter(j=>isMine(j)&&Array.isArray(j.odPending)&&j.odPending.length&&!OD.ztFail.has(j.id));if(!L.length)return;

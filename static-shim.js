@@ -235,6 +235,7 @@
       ${(window.SJ_UI || "glass") === "glass" ? `<h2 style="margin-top:14px">Kính</h2><div class="chips2 sj-kinh" role="group" aria-label="Độ trong của kính">${[["trong","Trong"],["duc","Đục (dễ đọc hơn)"]].map(([v, l]) => `<button type="button" data-kinh-set="${v}" class="${(window.SJ_KINH || "trong") === v ? "on" : ""}" aria-pressed="${(window.SJ_KINH || "trong") === v}">${l}</button>`).join("")}</div><p class="note" style="margin-top:4px">Đục: nền phẳng, các tấm thành trắng đặc, chữ rõ hơn khi màn hình chói. Chỉ đổi trên máy này.</p><p class="note sj-kinh-sys" style="margin-top:4px"${window.SJ_KINH_SYS && window.SJ_KINH_SYS() ? "" : " hidden"}>Máy này đang bật Tăng tương phản hoặc Giảm độ trong suốt nên app luôn dùng Kính Đục (theo cách iPhone, Mac làm). Tắt cài đặt đó trong máy thì lựa chọn ở trên có hiệu lực lại.</p>` : ""}
       ${window.sojobAppOn && window.sojobAppOn() ? `<h2 style="margin-top:14px">App trên máy này</h2><div id="sj-app" class="note sj-app"></div>` : ""}
       ${FB && ROLE === "owner" && window.sojobXl ? `<h2 style="margin-top:14px">File Excel tờ khai (Việc riêng)</h2><div id="sj-xl" class="note xl-set"></div>` : ""}
+      ${FB && ROLE === "owner" && window.sojobOd ? `<h2 style="margin-top:14px">OneDrive (file khách gửi)</h2><div id="sj-od" class="note"></div>` : ""}
       ${FB && ROLE === "owner" ? `<h2 style="margin-top:14px">Tình trạng máy chủ</h2><div id="sj-health" class="note">Đang hỏi máy chủ…</div>` : ""}
       ${FB && ROLE === "owner" ? `<h2 style="margin-top:14px">Lỗi trên máy mọi người</h2><div id="sj-errs" class="note er-box">Đang tải…</div>` : ""}
       ${FB && ROLE === "owner" ? `<h2 style="margin-top:14px">Ngày nghỉ lễ, Tết của hải quan</h2><div id="sj-holi" class="note stall holi"></div>` : ""}
@@ -269,6 +270,7 @@
     d.querySelectorAll("[data-big-set]").forEach(b => b.onclick = () => { const v = window.sojobBig ? window.sojobBig(b.dataset.bigSet === "1") : false; d.querySelectorAll("[data-big-set]").forEach(x => { const on = (x.dataset.bigSet === "1") === v; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); });
     { const mt = $("#sj-msgtpl", d); if (mt) { if (window.sojobMsgTpl) window.sojobMsgTpl(mt); else mt.textContent = "Mở sổ xong mới sửa được."; } }
     { const hh = $("#sj-holi", d); if (hh) { if (window.sojobHoli) window.sojobHoli(hh); else hh.textContent = "Mở sổ xong mới sửa được."; } }
+    { const ob = $("#sj-od", d); if (ob) window.sojobOd(ob); }
     { const hb = $("#sj-health", d); if (hb) { if (window.sojobHealth) window.sojobHealth(hb); else hb.textContent = "Chưa xem được."; } }
     { const eb = $("#sj-errs", d); if (eb) { if (window.sojobErrs) window.sojobErrs(eb); else eb.textContent = "Mở sổ xong mới xem được."; } }
     { const lo = $("#sj-logout", d); if (lo) lo.onclick = () => { if (confirm("Đăng xuất " + (fuser && fuser.email || "") + "?")) fauth.signOut(); }; } // điện thoại: nút Đăng xuất ở đầu trang đã ẩn, đăng xuất ở đây
