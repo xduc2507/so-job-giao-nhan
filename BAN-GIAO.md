@@ -171,7 +171,7 @@ rm -f docs/_full.html
    Các câu cũ kiểu "làm xong tự đẩy lên, không cần hỏi" **không còn hiệu lực**.
 4. **Tính năng lớn:** mô tả kế hoạch trước, chờ đồng ý rồi mới làm.
 5. **Quy trình đẩy:**
-   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-24a"`. Bản kế tiếp trong ngày 24/12 là `2026-12-24b`; sang ngày mới thì đổi ngày và bắt đầu lại từ `a`.
+   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-28a"`. Bản kế tiếp trong ngày 28/12 là `2026-12-28b`; sang ngày mới thì đổi ngày và bắt đầu lại từ `a`.
    2. Chạy `python tools/build.py` bản đầy đủ, rồi `rm -f docs/_full.html`.
    3. `git add` **từng file cụ thể**. Không dùng `git add -A`.
    4. Commit message bằng tiếng Việt, mô tả điều người dùng thấy được.
@@ -288,12 +288,19 @@ App chỉ có **một giao diện: Liquid Glass**. Ngày 19/12/2026 chủ sổ b
 
 **Bản đang chạy:**
 - Code ở `tools/thong-bao-chat.gs`.
-- Bản đang chạy là **Phiên bản 40**, triển khai lúc 14:54 ngày 18/12/2026 (commit `74b7983`, sửa luật dò lần sửa tờ khai: không còn dò lên tới đuôi 9 khi trang tra cứu báo lỗi). 12 ký tự đầu mã băm SHA-256 của code là `9a425681b026` (đổi CRLF thành LF trước khi băm).
+- Bản đang chạy là **Phiên bản 41**, triển khai lúc 11:36 ngày 28/12/2026 (commit `b8dd827`, thêm phần nhận chứng từ khách gửi). Mã băm (12 ký tự đầu SHA-256, đổi CRLF thành LF trước khi băm) là `2f47d1d83194`.
+- Bản trước là Phiên bản 40, triển khai lúc 14:54 ngày 18/12/2026 (commit `74b7983`, sửa luật dò lần sửa tờ khai: không còn dò lên tới đuôi 9 khi trang tra cứu báo lỗi). 12 ký tự đầu mã băm SHA-256 của code là `9a425681b026` (đổi CRLF thành LF trước khi băm).
 - Dự án tên **"So Job - Thong bao chat"** (trong script.google.com, mục Dự án của tôi), một tệp `Mã.gs`. Các bản trước:
   - Phiên bản 39 (18/12 10:03): commit `9c7ceaf`, thêm dòng "Cont sắp hết hạn" vào tin nhắc 8 giờ sáng. Mã băm `545496bb33a7`.
   - Phiên bản 38 (16/12 16:07): bản lô nhiều tờ khai `3deb6bf`. Mã băm `a85b41b7dbe1`.
 - Năm trigger hẹn giờ chạy code vừa lưu ("Phần đầu"): theoDoiToKhai, thuMoi, saoLuuDem, nhacViecSang (8 giờ sáng), nhacHen.
 - Trình duyệt tích hợp có thể bị đăng xuất Google; khi đó chủ sổ tự đăng nhập lại (trang accounts.google.com mở trong khung trình duyệt).
+
+**Trang khách gửi chứng từ (28/12):** `opsdad.net/chungtu` = `docs/chungtu/index.html` (sửa thẳng, không qua build).
+- Khách thả file, chọn "Kiểm tra chứng từ" hoặc "Mở tờ khai", điền tên hoặc số điện thoại → máy chủ (`khachGui`) tạo lô mới trong **Việc riêng**, chỉ báo máy chủ sổ. Không trả mã lô R hay lỗi nội bộ cho khách.
+- Giới hạn: 25 MB / file, 40 file và 40 MB / lần, 60 lần / ngày, AI đọc tối đa 20 bộ / ngày (hằng `KG_*`).
+- `kgXuLy` (trigger một lần, tự hẹn sau mỗi lần khách gửi): AI điền ô trống, lưu file vào thư mục lô OneDrive. OneDrive lỗi thì file nằm ở Drive "So Job - Khach gui", `nhacHen` thử lại 10 phút / lần.
+- Phiếu lô: khung "Khách gửi" (`kgBox` trong `74t-phieu-lo.js`), chỉ chủ sổ thấy; nút chuyển file sang lô cũ gọi `kgop`. Mục OneDrive cũ trong app vẫn tắt (`odOn`), phần này không phụ thuộc vào nó.
 
 **Lưu code chưa làm web app đổi:**
 - Hàm `doPost` (`/exec`) chạy theo phiên bản đã triển khai.
