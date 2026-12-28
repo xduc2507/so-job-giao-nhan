@@ -303,6 +303,8 @@ App chỉ có **một giao diện: Liquid Glass**. Ngày 19/12/2026 chủ sổ b
 - Năm trigger hẹn giờ chạy code vừa lưu ("Phần đầu"): theoDoiToKhai, thuMoi, saoLuuDem, nhacViecSang (8 giờ sáng), nhacHen.
 - Trình duyệt tích hợp có thể bị đăng xuất Google; khi đó chủ sổ tự đăng nhập lại (trang accounts.google.com mở trong khung trình duyệt).
 
+**Trang giới thiệu (28/12):** `opsdad.net/landing` = `docs/landing/` (sửa thẳng, không qua build; ảnh Unsplash và phông Be Vietnam Pro, Patrick Hand để sẵn trong thư mục, không gọi ra ngoài). Nút Gửi chứng từ trỏ sang `/chungtu/`. `docs/sw.js` loại cả `/chungtu` lẫn `/landing` khi mở thông báo.
+
 **Trang khách gửi chứng từ (28/12):** `opsdad.net/chungtu` = `docs/chungtu/index.html` (sửa thẳng, không qua build).
 - Khách thả file, chọn "Kiểm tra chứng từ" hoặc "Mở tờ khai", điền tên hoặc số điện thoại → máy chủ (`khachGui`) tạo lô mới trong **Việc riêng**, chỉ báo máy chủ sổ. Không trả mã lô R hay lỗi nội bộ cho khách.
 - Giới hạn: 25 MB / file, 40 file và 40 MB / lần, 60 lần / ngày, 300 MB / ngày, AI đọc tối đa 20 bộ / ngày (hằng `KG_*`).
