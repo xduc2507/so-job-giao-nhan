@@ -171,7 +171,7 @@ rm -f docs/_full.html
    Các câu cũ kiểu "làm xong tự đẩy lên, không cần hỏi" **không còn hiệu lực**.
 4. **Tính năng lớn:** mô tả kế hoạch trước, chờ đồng ý rồi mới làm.
 5. **Quy trình đẩy:**
-   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-28j"`. Bản kế tiếp trong ngày 28/12 là `2026-12-28k`; sang ngày mới thì đổi ngày và bắt đầu lại từ `a`.
+   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-28k"`. Bản kế tiếp trong ngày 28/12 là `2026-12-28l`; sang ngày mới thì đổi ngày và bắt đầu lại từ `a`.
    2. Chạy `python tools/build.py` bản đầy đủ, rồi `rm -f docs/_full.html`.
    3. `git add` **từng file cụ thể**. Không dùng `git add -A`.
    4. Commit message bằng tiếng Việt, mô tả điều người dùng thấy được.
@@ -315,6 +315,8 @@ App chỉ có **một giao diện: Liquid Glass**. Ngày 19/12/2026 chủ sổ b
   - `docHet` đọc lỗi thì thử lại 3 lần rồi **ném lỗi**, không trả danh sách thiếu. Sao lưu hỏng thì không lưu bản cụt, báo chủ sổ, bảng Tình trạng máy chủ hiện đỏ (`HEALTH.bk.loi`).
   - Nhắc 8h gồm hạn lệnh D/O (`doExp`), lô Việc riêng (chỉ chủ sổ), hạn cont của lô Mới nhận; hạn xử lý của lô Mới nhận vẫn không nhắc.
   - Mã nguồn công khai: không ghi tên FWD, khách. `FWD_ALIAS` chỉ ghi dấu băm.
+  - Chấm lại bản 28j: 83/100. Chưa sửa: (1) khôi phục "Chỉ thêm mục thiếu" thêm lại cả lô đã cố ý xoá và nhân viên đã bỏ quyền (`members/`); (2) `KG_LO` 60 bộ / ngày vẫn tính chung, lời giải `kgCong_` chỉ cản được máy gửi rác thông thường.
+  - Bản 28k: trong Thông tin lô và bản tóm tắt lô đã xong, ô FWD đứng trước Khách hàng (chủ sổ yêu cầu).
   - Đã sửa nốt trong bản 28j / Phiên bản 47:
     - Trang khách: gói đầu của mỗi bộ phải kèm lời giải `so` + `ng` (`kgCong_` ở máy chủ, `giai` ở `docs/chungtu/index.html`, hai bên phải sửa cùng nhau). Quá `KG_NGAYMAX` 300 MB / ngày không mở bộ mới, quá `KG_NGAYHET` 500 MB chặn hẳn, `kgBaoDay_` báo chủ sổ một lần mỗi mức.
     - Bản mới: `build.py` ghi số bản vào `docs/ban.json` (**phải commit cùng `docs/index.html`**). `checkUpdate` chỉ hỏi file này; người dùng đã chạm vào app thì hiện nút `#banmoi`, không tự tải lại.

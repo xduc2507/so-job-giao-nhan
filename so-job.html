@@ -6024,7 +6024,7 @@ function doneSumHtml(j){
   const back=S.view==="team"?"Chat chung":S.view==="today"?"Hôm nay":S.view==="archive"?"Lưu trữ":"Quy trình";
   const doneAt=j.stageAt?new Date(j.stageAt).toLocaleDateString("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric"}):"";
   const money=num(j.debitAmount)?`${fmt(j.debitAmount,j.debitCurrency)} ${esc(j.debitCurrency||"VND")}`:"";
-  const R=[["Khách hàng",j.company],["FWD / đại lý",j.fwd],["Dịch vụ",[svcTag(j),j.type].filter(Boolean).join(" · ")],["Số B/L",j.bl],["Số tờ khai",[j.tkNo,j.tkDate?"ngày "+(String(j.tkDate).includes("-")?dmy(j.tkDate):j.tkDate):""].filter(Boolean).join(" · ")],
+  const R=[["FWD / đại lý",j.fwd],["Khách hàng",j.company],["Dịch vụ",[svcTag(j),j.type].filter(Boolean).join(" · ")],["Số B/L",j.bl],["Số tờ khai",[j.tkNo,j.tkDate?"ngày "+(String(j.tkDate).includes("-")?dmy(j.tkDate):j.tkDate):""].filter(Boolean).join(" · ")],
     ["Cont / xe",j.cont],["Hàng hoá",j.cargo],["MST",j.mst],["Mã vạch",j.mvAt?"Đã lấy "+tkT(j.mvAt):""],["Debit",money?money+(j.debitDate?" · gửi "+dmy(j.debitDate):""):""],
     ["Thu tiền",j.paidDate?"Đã thu "+dmy(j.paidDate):money?`<b class="bad">Chưa thu</b>`:""]].filter(r=>r[1]);
   return `<div class="d dsum"><div class="d-head">
@@ -7308,7 +7308,7 @@ const MORE=["pol","pod","incoterm","refs","summary","questions"];
 function lotSec(j){
   const mo=lotCore(j)||!isOpen(j.status); // đã có số tờ khai / B/L thì đang ở chế độ Sửa, có nút Xong để về bản đọc
   const head=`<h3>${mo?"Sửa thông tin lô":"Thông tin lô"}<span class="lv-tools"><button type="button" class="ph-b" data-act="lotFill">${svi("paste")}Dán chữ / ảnh để tự điền</button>${mo?`<button type="button" class="ph-b on" data-lot="view">Xong</button>`:""}</span></h3>`;
-  const ten=`<div class="lg cg"><label class="fld"><span>Công ty / chủ hàng</span><input id="f-company" data-f="company" list="names" value="${esc(j.company)}"></label><label class="fld"><span>FWD / đại lý</span><input id="f-fwd" data-f="fwd" list="names" value="${esc(j.fwd)}"></label>${LF("contact","Người liên hệ",j.contact,"Tên, số điện thoại")}</div>`;
+  const ten=`<div class="lg cg"><label class="fld"><span>FWD / đại lý</span><input id="f-fwd" data-f="fwd" list="names" value="${esc(j.fwd)}"></label><label class="fld"><span>Công ty / chủ hàng</span><input id="f-company" data-f="company" list="names" value="${esc(j.company)}"></label>${LF("contact","Người liên hệ",j.contact,"Tên, số điện thoại")}</div>`;
   const vcOn=svcOf(j)!=="HQ";
   const filled=MORE.filter(f=>!(vcOn&&(f==="pol"||f==="pod"))&&String(j[f]||"").trim()).length;
   const more=`<details ${S.lotMore?"open":""} id="lotMore"><summary>Thêm chi tiết${filled?` (${filled} ô đã điền)`:" (cảng, incoterm, invoice, ghi chú…)"}</summary>
@@ -10144,7 +10144,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-28j";
+const APP_VER="2026-12-28k";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)

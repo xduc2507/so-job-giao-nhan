@@ -237,7 +237,7 @@ const MORE=["pol","pod","incoterm","refs","summary","questions"];
 function lotSec(j){
   const mo=lotCore(j)||!isOpen(j.status); // đã có số tờ khai / B/L thì đang ở chế độ Sửa, có nút Xong để về bản đọc
   const head=`<h3>${mo?"Sửa thông tin lô":"Thông tin lô"}<span class="lv-tools"><button type="button" class="ph-b" data-act="lotFill">${svi("paste")}Dán chữ / ảnh để tự điền</button>${mo?`<button type="button" class="ph-b on" data-lot="view">Xong</button>`:""}</span></h3>`;
-  const ten=`<div class="lg cg"><label class="fld"><span>Công ty / chủ hàng</span><input id="f-company" data-f="company" list="names" value="${esc(j.company)}"></label><label class="fld"><span>FWD / đại lý</span><input id="f-fwd" data-f="fwd" list="names" value="${esc(j.fwd)}"></label>${LF("contact","Người liên hệ",j.contact,"Tên, số điện thoại")}</div>`;
+  const ten=`<div class="lg cg"><label class="fld"><span>FWD / đại lý</span><input id="f-fwd" data-f="fwd" list="names" value="${esc(j.fwd)}"></label><label class="fld"><span>Công ty / chủ hàng</span><input id="f-company" data-f="company" list="names" value="${esc(j.company)}"></label>${LF("contact","Người liên hệ",j.contact,"Tên, số điện thoại")}</div>`;
   const vcOn=svcOf(j)!=="HQ";
   const filled=MORE.filter(f=>!(vcOn&&(f==="pol"||f==="pod"))&&String(j[f]||"").trim()).length;
   const more=`<details ${S.lotMore?"open":""} id="lotMore"><summary>Thêm chi tiết${filled?` (${filled} ô đã điền)`:" (cảng, incoterm, invoice, ghi chú…)"}</summary>

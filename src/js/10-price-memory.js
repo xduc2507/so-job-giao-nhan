@@ -137,7 +137,7 @@ function doneSumHtml(j){
   const back=S.view==="team"?"Chat chung":S.view==="today"?"Hôm nay":S.view==="archive"?"Lưu trữ":"Quy trình";
   const doneAt=j.stageAt?new Date(j.stageAt).toLocaleDateString("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric"}):"";
   const money=num(j.debitAmount)?`${fmt(j.debitAmount,j.debitCurrency)} ${esc(j.debitCurrency||"VND")}`:"";
-  const R=[["Khách hàng",j.company],["FWD / đại lý",j.fwd],["Dịch vụ",[svcTag(j),j.type].filter(Boolean).join(" · ")],["Số B/L",j.bl],["Số tờ khai",[j.tkNo,j.tkDate?"ngày "+(String(j.tkDate).includes("-")?dmy(j.tkDate):j.tkDate):""].filter(Boolean).join(" · ")],
+  const R=[["FWD / đại lý",j.fwd],["Khách hàng",j.company],["Dịch vụ",[svcTag(j),j.type].filter(Boolean).join(" · ")],["Số B/L",j.bl],["Số tờ khai",[j.tkNo,j.tkDate?"ngày "+(String(j.tkDate).includes("-")?dmy(j.tkDate):j.tkDate):""].filter(Boolean).join(" · ")],
     ["Cont / xe",j.cont],["Hàng hoá",j.cargo],["MST",j.mst],["Mã vạch",j.mvAt?"Đã lấy "+tkT(j.mvAt):""],["Debit",money?money+(j.debitDate?" · gửi "+dmy(j.debitDate):""):""],
     ["Thu tiền",j.paidDate?"Đã thu "+dmy(j.paidDate):money?`<b class="bad">Chưa thu</b>`:""]].filter(r=>r[1]);
   return `<div class="d dsum"><div class="d-head">
