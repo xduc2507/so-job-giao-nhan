@@ -24,12 +24,12 @@ header a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;b
 main{flex:1;display:grid;align-content:center;padding-block:clamp(22px,4vh,44px) max(28px,env(safe-area-inset-bottom))}
 h1{font-size:clamp(28px,5vw,36px);font-weight:700;line-height:1.2;letter-spacing:-.025em;text-align:center;text-wrap:balance;margin-bottom:18px}
 .box{background:#fff;border-radius:24px;padding:clamp(14px,2.6vw,22px);box-shadow:0 1px 6px rgba(20,20,60,.08),0 18px 44px -18px rgba(60,30,130,.35)}
-.drop{display:grid;justify-items:center;align-content:center;gap:4px;text-align:center;min-height:clamp(200px,31vh,280px);padding:22px 16px;border:1.5px dashed #9b86e0;border-radius:18px;background:#f8f5ff;cursor:pointer;transition:background .2s,border-color .2s}
+.drop{display:flex;align-items:center;justify-content:center;gap:16px;min-height:112px;padding:18px 16px;border:1.5px dashed #9b86e0;border-radius:18px;background:#f8f5ff;cursor:pointer;transition:background .2s,border-color .2s}
 .drop:hover{background:#f2ecff}.drop.on{background:var(--soft);border:1.5px solid var(--blue)}
-.has .drop{min-height:112px}.has .drop svg{display:none}
-.drop svg{width:26px;height:26px;padding:17px;box-sizing:content-box;border-radius:50%;background:linear-gradient(160deg,#9a6bf0,#6236b8);color:#fff;margin-bottom:12px;box-shadow:0 8px 18px -6px rgba(90,40,180,.6)}
+.drop>span{flex:0 1 auto}.drop strong,.drop small{display:block}.has .drop{min-height:78px;padding-block:12px}
+.drop svg{flex:none;width:24px;height:24px;padding:14px;box-sizing:content-box;border-radius:50%;background:linear-gradient(160deg,#9a6bf0,#6236b8);color:#fff;box-shadow:0 8px 18px -6px rgba(90,40,180,.6)}
 svg{display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
-.drop strong{font-size:18px;font-weight:650;line-height:1.35;letter-spacing:-.01em}.drop small{font-size:14px;color:var(--mut);text-wrap:balance}
+.drop strong{font-size:17px;font-weight:650;line-height:1.35;letter-spacing:-.01em}.drop small{font-size:14px;color:var(--mut);text-wrap:balance}
 .drop input{position:absolute;opacity:0;width:1px;height:1px}
 .drop .ph{display:none}
 :focus-visible,.drop:has(:focus-visible){outline:2px solid var(--blue);outline-offset:3px}
@@ -37,40 +37,41 @@ svg{display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-line
 #files li{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:10px;align-items:center}#files li+li{border-top:1px solid var(--line)}
 #files span{overflow-wrap:anywhere;line-height:1.35;font-size:15px;font-weight:600;padding-block:9px}#files small{color:var(--mut);font-size:13.5px;white-space:nowrap}
 #files button{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;border-radius:50%;cursor:pointer;color:var(--mut)}#files button:hover{background:#fdecec;color:var(--bad)}#files svg{width:15px;height:15px}
-.fs{border:0;margin:18px 0 0;padding:0}.fs legend,.lb{font-size:15px;font-weight:700;letter-spacing:-.01em;padding:0;margin-bottom:8px;display:block}
+.fs{border:0;margin:22px 0 0;padding:0}.fs legend,.lb{font-size:15px;font-weight:700;letter-spacing:-.01em;padding:0;margin-bottom:8px;display:block}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:#ecebf2}
 .two label{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;padding:6px 10px;border-radius:999px;font-size:15.5px;font-weight:600;line-height:1.25;text-align:center;color:#0a5fc7;background:#fff;box-shadow:0 1px 4px rgba(40,20,90,.14);cursor:pointer;transition:background .15s}
 .two input{position:absolute;opacity:0;width:1px;height:1px}
 .two label:hover{background:var(--soft)}.two label:has(:checked){background:var(--blue);color:#fff;box-shadow:0 3px 10px rgba(10,80,190,.32)}
 .two label:has(:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
-.lb{margin-top:18px}.hai{display:grid;gap:0 14px}@media(min-width:560px){.hai{grid-template-columns:1fr 1fr}}.hai>div{min-width:0}.hai .lb{display:block}.lb small{font-weight:400;color:#5f5d6e;margin-left:6px}.hai input{font:inherit;width:100%;min-height:50px;padding:0 16px;border:1px solid #8d8b9c;border-radius:14px;background:#fff;color:var(--ink)}
+.hai{display:grid;gap:16px 14px;grid-template-columns:1fr 1fr}@media(max-width:559px){.hai .r{grid-column:1/-1}}@media(max-width:339px){.hai{grid-template-columns:1fr}}.hai>div{min-width:0}.hai .lb{display:block}.lb small{font-weight:400;color:#5f5d6e;margin-left:6px}.hai input{font:inherit;width:100%;min-height:50px;padding:0 16px;border:1px solid #8d8b9c;border-radius:14px;background:#fff;color:var(--ink)}
 .hai input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(10,102,214,.2)}
-#err{color:var(--bad);font-size:14.5px;font-weight:600;margin-top:10px;text-wrap:balance}#err:empty{display:none}#err a{color:inherit}.err2{border-color:var(--bad)!important}
+#err{color:var(--bad);font-size:14.5px;font-weight:600;line-height:1.4;margin-top:8px;text-wrap:balance}#err:empty{display:none}#err a{color:inherit}.err2{border-color:var(--bad)!important}
 #bar{height:6px;border-radius:9px;background:#e4e1ee;margin-top:18px;overflow:hidden}#bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#b99cf5,#7a5ae0);transform:scaleX(0);transform-origin:0 0;transition:transform .3s}
 #note{font-size:14.5px;color:var(--mut);margin-top:8px;text-align:center}#note:empty{display:none}
 .busy .drop,.busy .two,.busy #files button{pointer-events:none;opacity:.55}
-.go{font:inherit;font-size:17px;font-weight:650;min-height:54px;border:0;border-radius:999px;background:var(--blue);color:#fff;cursor:pointer;width:100%;margin-top:18px;box-shadow:0 6px 18px rgba(10,80,190,.35);transition:background .15s}.go:hover{background:#0858bb}
+.go{font:inherit;font-size:17px;font-weight:650;min-height:54px;border:0;border-radius:999px;background:var(--blue);color:#fff;cursor:pointer;width:100%;margin-top:22px;box-shadow:0 6px 18px rgba(10,80,190,.35);transition:background .15s}.go:hover{background:#0858bb}
 .go:disabled{background:#e6e5ed;color:#62616f;box-shadow:none;cursor:default}
 #done{text-align:center;padding:clamp(28px,5vw,44px) 18px}#done svg{width:34px;height:34px;padding:15px;box-sizing:content-box;border-radius:50%;margin:0 auto 14px;background:#dff3e6;color:#0a7a3c}
 #done strong{display:block;font-size:23px;font-weight:700;line-height:1.3;letter-spacing:-.02em}#done p{margin-top:6px;color:var(--mut);text-wrap:balance}
 #done button{font:inherit;font-weight:600;min-height:46px;padding:0 24px;margin-top:20px;border:0;border-radius:999px;background:var(--soft);color:#0a5fc7;cursor:pointer}#done button:hover{background:#dce9fc}
-[hidden]{display:none!important}
+h1:focus{outline:0}[hidden]{display:none!important}
 @media(max-width:430px){header .w{padding-left:14px}header b span{font-size:12px}header a{padding:0 12px;font-size:13.5px}.two label{font-size:14.5px}}
 @media(pointer:coarse){.drop .pc{display:none}.drop .ph{display:inline}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(prefers-reduced-transparency:reduce){header .w{background:#fcf8ff}}
 </style></head><body>
 <header><div class="w"><b>Lê Xuân Đức<span>Khai báo hải quan, Đà Nẵng</span></b><a href="https://zalo.me/0906437707" target="_blank" rel="noopener">Zalo 0906 437 707</a></div></header>
-<main class="w"><h1>Gửi bộ chứng từ</h1>
+<main class="w"><h1 id="h" tabindex="-1">Gửi bộ chứng từ</h1>
 <form class="box" id="f" novalidate>
-  <label class="drop" id="drop" for="pick"><input type="file" id="pick" multiple accept=".pdf,.xls,.xlsx,.doc,.docx,.jpg,.jpeg,.png,.zip,.rar">
-    <svg viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
-    <strong><span class="pc">Kéo thả chứng từ vào đây, hoặc bấm để chọn</span><span class="ph">Chạm để chọn chứng từ</span></strong>
-    <small>Chọn nhiều file cùng lúc. PDF, Excel, Word, ảnh, ZIP.</small></label>
-  <ul id="files"></ul>
-  <fieldset class="fs" id="nv"><legend>Cần làm gì?</legend><div class="two"><label><input type="radio" name="nv" value="check">Kiểm tra chứng từ</label><label><input type="radio" name="nv" value="mo">Mở tờ khai</label></div></fieldset>
   <div class="hai"><div><label class="lb" for="ten">Tên</label><input id="ten" maxlength="80" autocomplete="name"></div><div><label class="lb" for="sdt">Số điện thoại</label><input id="sdt" type="tel" maxlength="20" autocomplete="tel"></div>
-    <div><label class="lb" for="fwd">FWD<small>nếu có</small></label><input id="fwd" maxlength="60" autocomplete="off" spellcheck="false"></div><div><label class="lb" for="kh">Khách hàng<small>nếu có</small></label><input id="kh" maxlength="120" autocomplete="off" spellcheck="false" placeholder="Công ty đứng tên tờ khai"></div></div>
+    <div class="r"><label class="lb" for="fwd">FWD<small>nếu có</small></label><input id="fwd" maxlength="60" autocomplete="off" spellcheck="false"></div><div class="r"><label class="lb" for="kh">Khách hàng<small>nếu có</small></label><input id="kh" maxlength="120" autocomplete="off" spellcheck="false" placeholder="Công ty đứng tên tờ khai"></div></div>
+  <fieldset class="fs" id="nv"><legend>Cần làm gì?</legend><div class="two"><label><input type="radio" name="nv" value="check">Kiểm tra chứng từ</label><label><input type="radio" name="nv" value="mo">Mở tờ khai</label></div></fieldset>
+  <div class="fs" id="ct"><b class="lb" id="lct">Chứng từ</b>
+  <label class="drop" id="drop" for="pick"><input type="file" id="pick" multiple aria-describedby="lct" accept=".pdf,.xls,.xlsx,.doc,.docx,.jpg,.jpeg,.png,.zip,.rar">
+    <svg viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+    <span><strong><span class="pc">Kéo thả vào đây, hoặc bấm để chọn</span><span class="ph">Chạm để chọn file</span></strong>
+    <small>Chọn nhiều file cùng lúc. PDF, Excel, Word, ảnh, ZIP.</small></span></label>
+  <ul id="files"></ul></div>
   <div id="bar" role="progressbar" aria-label="Đang gửi" aria-valuemin="0" aria-valuemax="100" hidden><i></i></div><p id="note" role="status"></p>
   <p id="err" role="alert"></p>
   <button class="go" id="go" disabled>Gửi chứng từ</button>
@@ -83,7 +84,8 @@ const URL_GUI="https://script.google.com/macros/s/AKfycbx-FOdffH6f0eEgM5IDNO7Nav
 const $=i=>document.getElementById(i),OK=/\.(pdf|xlsx?|docx?|jpe?g|png|zip|rar)$/i,MAX=25*1048576,TONG=40e6,SO=40;let files=[],bo=null,busy=false; // bo: lần gửi đang dở {g, xong}
 const size=b=>b<1048576?Math.max(1,Math.round(b/1024))+' KB':(b/1048576).toFixed(1).replace('.',',')+' MB';
 const ngu=ms=>new Promise(r=>setTimeout(r,ms));
-function err(t,zalo){$('err').textContent=t;if(zalo){const a=document.createElement('a');a.href='https://zalo.me/0906437707';a.target='_blank';a.rel='noopener';a.textContent='Zalo 0906 437 707';$('err').append(' Hoặc gửi qua ',a,'.')}}
+function err(t,zalo,sau){(sau||$('note')).after($('err'));$('err').textContent=t; // lỗi của ô nào hiện ngay dưới ô đó
+  if(zalo){const a=document.createElement('a');a.href='https://zalo.me/0906437707';a.target='_blank';a.rel='noopener';a.textContent='Zalo 0906 437 707';$('err').append(' Hoặc gửi qua ',a,'.')}}
 function draw(){$('f').classList.toggle('has',!!files.length);$('f').classList.toggle('busy',busy);$('go').disabled=busy||!files.length;$('go').textContent=busy?'Đang gửi…':files.length?`Gửi ${files.length} file`:'Gửi chứng từ';
   for(const x of document.querySelectorAll('#f input'))x.disabled=busy;
   $('files').replaceChildren(...files.map(f=>{const li=document.createElement('li');li.innerHTML='<span></span><small></small><button type="button"><svg width="18" height="18" viewBox="0 0 18 18" stroke-width="2" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button>';
@@ -94,23 +96,24 @@ function add(list){if(busy)return;const bad=[];let tong=files.reduce((a,f)=>a+f.
     else if(files.some(x=>x.name===f.name&&x.size===f.size&&duong(x)===duong(f)))continue;
     else if(files.length>=SO||tong+f.size>TONG)day++;else{files.push(f);tong+=f.size;bo=null}}
   if(day)bad.push(`Mỗi lần gửi tối đa ${SO} file, tổng 40 MB. Còn ${day} file chưa thêm, gửi ở lần sau.`);
-  err(bad.join(' '));draw()}
+  err(bad.join(' '),false,$('files'));draw()}
 // Thả cả thư mục cũng nhận, nhớ thư mục con
 async function walk(e,sub=''){if(e.isFile){const f=await new Promise((a,b)=>e.file(a,b));f.sub=sub;return[f]}const r=e.createReader(),out=[];for(;;){const p=await new Promise((a,b)=>r.readEntries(a,b));if(!p.length)return out;for(const x of p)out.push(...await walk(x,x.isDirectory?(sub?sub+'/':'')+x.name:sub))}}
 $('pick').onchange=e=>{add([...e.target.files]);e.target.value=''};
 const D=$('drop');for(const v of['dragover','drop'])addEventListener(v,e=>e.preventDefault());
-D.addEventListener('dragover',()=>D.classList.add('on'));D.addEventListener('dragleave',()=>D.classList.remove('on'));
-D.addEventListener('drop',async e=>{D.classList.remove('on');const plain=[...e.dataTransfer.files],en=[...e.dataTransfer.items].map(i=>i.webkitGetAsEntry?.()).filter(Boolean);
-  try{add(en.some(x=>x.isDirectory)?(await Promise.all(en.map(x=>walk(x)))).flat():plain)}catch{err('Không đọc được thư mục này. Mở thư mục ra rồi chọn các file bên trong.')}});
+// thả ở đâu trên trang cũng nhận, ô chứng từ sáng lên
+addEventListener('dragover',e=>{if(!busy&&[...e.dataTransfer.types].includes('Files'))D.classList.add('on')});addEventListener('dragleave',e=>{if(!e.relatedTarget)D.classList.remove('on')});
+addEventListener('drop',async e=>{D.classList.remove('on');if($('f').hidden||busy)return;const plain=[...e.dataTransfer.files],en=[...e.dataTransfer.items].map(i=>i.webkitGetAsEntry?.()).filter(Boolean);
+  try{add(en.some(x=>x.isDirectory)?(await Promise.all(en.map(x=>walk(x)))).flat():plain)}catch{err('Không đọc được thư mục này. Mở thư mục ra rồi chọn các file bên trong.',false,$('files'))}});
 const b64=f=>new Promise((a,b)=>{const r=new FileReader();r.onload=()=>a(r.result.slice(r.result.indexOf(',')+1));r.onerror=()=>b(Object.assign(new Error(`Không đọc được ${f.name}. Bỏ file này rồi chọn lại.`),{ro:1}));r.readAsDataURL(f)});
 async function goi(kg){for(let i=0;;i++){let o;try{const r=await fetch(URL_GUI,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({kg})});o=await r.json()}catch{o={thu:true}} // gửi lại không bị nhân đôi: máy chủ nhớ từng file
     if(o.ok)return o;if(!o.thu)throw Object.assign(new Error(o.msg||'Chưa gửi được.'),{ro:1,thieu:o.thieu});if(i>=3)throw new Error('mang');await ngu(1500*(i+1))}}
 const tien=(p,t)=>{$('bar').hidden=false;$('bar').firstChild.style.transform=`scaleX(${p})`;$('bar').setAttribute('aria-valuenow',Math.round(p*100));$('note').textContent=t};
 $('f').onsubmit=async e=>{e.preventDefault();if(busy||!files.length)return;
-  const ten=$('ten').value.trim(),sdt=$('sdt').value.trim(),so=sdt.replace(/\D/g,'').length,nv=document.querySelector('[name=nv]:checked')?.value,sai=(id,m)=>{err(m);$(id).classList.add('err2');$(id).focus()};$('ten').classList.remove('err2');$('sdt').classList.remove('err2');
-  if(!nv){err('Chọn Kiểm tra chứng từ hoặc Mở tờ khai.');document.querySelector('[name=nv]').focus();return}
+  const ten=$('ten').value.trim(),sdt=$('sdt').value.trim(),so=sdt.replace(/\D/g,'').length,nv=document.querySelector('[name=nv]:checked')?.value,sai=(id,m)=>{err(m,false,$(id));$(id).classList.add('err2');$(id).focus()};$('ten').classList.remove('err2');$('sdt').classList.remove('err2');
   if(ten.length<2)return sai('ten','Điền tên của bạn.');
   if(so<9||so>15)return sai('sdt',sdt?'Số điện thoại chưa đúng, kiểm tra lại giúp.':'Điền số điện thoại để Đức liên hệ lại.');
+  if(!nv){err('Chọn Kiểm tra chứng từ hoặc Mở tờ khai.',false,document.querySelector('#nv .two'));document.querySelector('[name=nv]').focus();return}
   busy=true;err('');draw();bo=bo||{g:[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join(''),xong:new Set()};
   const tong=files.reduce((a,f)=>a+f.size,0);let da=0;
   try{for(let i=0;i<files.length;i++){const f=files[i];tien(da/tong*.95,`Đang gửi file ${i+1} / ${files.length}. Đừng đóng trang này.`);
@@ -122,6 +125,6 @@ $('f').onsubmit=async e=>{e.preventDefault();if(busy||!files.length)return;
   finally{busy=false;$('bar').hidden=true;$('note').textContent='';draw()}};
 $('f').addEventListener('input',e=>{if(['ten','sdt'].includes(e.target.id)||e.target.name==='nv'){$('ten').classList.remove('err2');$('sdt').classList.remove('err2');err('')}});
 addEventListener('beforeunload',e=>{if(busy)e.preventDefault()});
-$('again').onclick=()=>{err('');$('kh').value='';for(const x of document.querySelectorAll('[name=nv]'))x.checked=false;draw();$('done').hidden=true;$('f').hidden=false;$('pick').focus()};
+$('again').onclick=()=>{err('');$('kh').value='';for(const x of document.querySelectorAll('[name=nv]'))x.checked=false;draw();$('done').hidden=true;$('f').hidden=false;scrollTo(0,0);$('h').focus({preventScroll:true})};
 draw();
 }</script></body></html>
