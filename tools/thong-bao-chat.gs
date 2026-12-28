@@ -1694,22 +1694,24 @@ function kgKhop_(s) { // để nhận ra cùng một khách: số điện thoạ
 }
 function kgXong_(g, q) {
   var ten = String(q.ten || "").replace(/[\u0000-\u001f<>]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 80), nv = KG_NV[q.nv] ? q.nv : "";
-  if (ten.length < 2) return { ok: false, msg: "Điền tên hoặc số điện thoại." };
+  var sdt = String(q.sdt || "").replace(/[^\d+ .()-]+/g, "").replace(/\s+/g, " ").trim().slice(0, 20), so = sdt.replace(/\D/g, "").length;
+  if (ten.length < 2) return { ok: false, msg: "Điền tên của bạn." };
+  if (q.sdt !== undefined && (so < 9 || so > 15)) return { ok: false, msg: "Số điện thoại chưa đúng." }; // trang cũ còn mở sẵn chỉ có một ô: không gửi sdt
   if (!nv) return { ok: false, msg: "Chọn việc cần làm." };
   var kq = kgKhoa_(function () {
     var dir = kgBo_(g); if (!dir) return { ok: false, msg: "Chưa nhận được file nào." };
     var L = kgTep_(dir);
     if (dir.getDescription()) return { ok: true, n: Number(dir.getDescription().split("|")[1]) || L.length, cu: true };
     if (!L.length || L.length !== Number(q.n)) return { ok: false, thieu: true, msg: "Máy chủ mới nhận " + L.length + " file." };
-    var owner = chuSo(), jobs = docHet("jobs"), now = Date.now(), d = homNay(), khop = kgKhop_(ten);
-    var cu = jobs.filter(function (j) { return laViecRieng(j, owner) && j.kg && kgKhop_(j.kg.ten) === khop && !(j.kg.gop && j.kg.gop.id) && now - (j.createdAt || 0) < 30 * 864e5; }).sort(function (a, b) { return b.createdAt - a.createdAt; })[0];
+    var owner = chuSo(), jobs = docHet("jobs"), now = Date.now(), d = homNay(), khop = kgKhop_(sdt || ten);
+    var cu = jobs.filter(function (j) { return laViecRieng(j, owner) && j.kg && kgKhop_(j.kg.sdt || j.kg.ten) === khop && !(j.kg.gop && j.kg.gop.id) && now - (j.createdAt || 0) < 30 * 864e5; }).sort(function (a, b) { return b.createdAt - a.createdAt; })[0];
     var ppl = docFs("meta/people") || {}, tenChu = ((ppl.p || {})[owner] || {}).n || "Chủ sổ";
-    var job = { code: maMoi_(jobs, "R" + d.slice(2, 4) + d.slice(5, 7) + d.slice(8, 10), ""), title: dm(d) + " - " + KG_NV[nv] + ": " + ten, fwd: "", company: "", contact: ten, source: "Web khách gửi",
+    var job = { code: maMoi_(jobs, "R" + d.slice(2, 4) + d.slice(5, 7) + d.slice(8, 10), ""), title: dm(d) + " - " + KG_NV[nv] + ": " + ten, fwd: "", company: "", contact: ten + (sdt ? " " + sdt : ""), source: "Web khách gửi",
       type: nv === "check" ? "Chứng từ / C/O" : "Khai HQ nhập", mode: "", pol: "", pod: "", cargo: "", incoterm: "", refs: "", deadline: "", priority: "Thường", status: "Mới nhận",
-      summary: KG_NV[nv] + "\n📥 Khách gửi qua trang chứng từ: " + ten + ", " + L.length + " file", questions: "", service: "HQ", vehicle: "", yard: "", cbm: "", mst: "", bl: "", cont: "", tkNo: "", lane: "", truck: "", deposit: "", blocker: "", returnNote: "",
+      summary: KG_NV[nv] + "\n📥 Khách gửi qua trang chứng từ: " + ten + (sdt ? " (" + sdt + ")" : "") + ", " + L.length + " file", questions: "", service: "HQ", vehicle: "", yard: "", cbm: "", mst: "", bl: "", cont: "", tkNo: "", lane: "", truck: "", deposit: "", blocker: "", returnNote: "",
       tasks: [], quote: [], vat: 8, quoteNote: "", quoteSentAt: "", debitAmount: 0, debitCurrency: "VND", debitDate: "", paidDate: "", raw: "", images: [], createdAt: now, updatedAt: now, stageAt: now,
       history: [{ at: now, by: "Khách gửi", kind: "create", to: "Mới nhận", note: "Tạo từ trang chứng từ" }], shared: false, createdBy: owner, createdByName: tenChu, assignee: owner, assigneeName: tenChu,
-      kg: { ten: ten, nv: nv, n: L.length, at: now, dir: dir.getUrl(), f: [] } };
+      kg: { ten: ten, sdt: sdt, nv: nv, n: L.length, at: now, dir: dir.getUrl(), f: [] } };
     if (cu) job.kg.bs = { id: cu._id, code: cu.code };
     var f = {}; for (var k in job) f[k] = veFs(job[k]);
     var w = goi(FS + "/jobs", { method: "post", payload: { fields: f } });
@@ -1721,7 +1723,7 @@ function kgXong_(g, q) {
   if (kq.job) {
     var j = kq.job;
     try { kgHang_(function (H) { H.push({ j: j._id, g: g }); }); kgHen_(); } catch (e) { Logger.log("kgHen " + e); }
-    try { guiToi([chuSo()], "📥 Khách gửi: " + KG_NV[nv], ten + " · " + kq.n + " file" + (j.kg.bs ? "\nCó thể bổ sung cho lô " + j.kg.bs.code : ""), { job: j._id }, APP + "?job=" + encodeURIComponent(j._id), "kg-" + j._id); } catch (e) { Logger.log("kg báo " + e); }
+    try { guiToi([chuSo()], "📥 Khách gửi: " + KG_NV[nv], ten + (sdt ? " · " + sdt : "") + " · " + kq.n + " file" + (j.kg.bs ? "\nCó thể bổ sung cho lô " + j.kg.bs.code : ""), { job: j._id }, APP + "?job=" + encodeURIComponent(j._id), "kg-" + j._id); } catch (e) { Logger.log("kg báo " + e); }
   }
   return kq.ok ? { ok: true, n: kq.n } : kq;
 }

@@ -43,8 +43,8 @@ svg{display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-line
 .two input{position:absolute;opacity:0;width:1px;height:1px}
 .two label:hover{background:var(--soft)}.two label:has(:checked){background:var(--blue);color:#fff;box-shadow:0 3px 10px rgba(10,80,190,.32)}
 .two label:has(:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
-.lb{margin-top:18px}#ten{font:inherit;width:100%;min-height:50px;padding:0 16px;border:1px solid #8d8b9c;border-radius:14px;background:#fff;color:var(--ink)}
-#ten:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(10,102,214,.2)}
+.lb{margin-top:18px}.hai{display:grid;gap:0 14px}@media(min-width:560px){.hai{grid-template-columns:1fr 1fr}}.hai>div{min-width:0}.hai .lb{display:block}#ten,#sdt{font:inherit;width:100%;min-height:50px;padding:0 16px;border:1px solid #8d8b9c;border-radius:14px;background:#fff;color:var(--ink)}
+#ten:focus,#sdt:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(10,102,214,.2)}
 #err{color:var(--bad);font-size:14.5px;font-weight:600;margin-top:10px;text-wrap:balance}#err:empty{display:none}#err a{color:inherit}.err2{border-color:var(--bad)!important}
 #bar{height:6px;border-radius:9px;background:#e4e1ee;margin-top:18px;overflow:hidden}#bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#b99cf5,#7a5ae0);transform:scaleX(0);transform-origin:0 0;transition:transform .3s}
 #note{font-size:14.5px;color:var(--mut);margin-top:8px;text-align:center}#note:empty{display:none}
@@ -69,7 +69,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-line
     <small>Chọn nhiều file cùng lúc. PDF, Excel, Word, ảnh, ZIP.</small></label>
   <ul id="files"></ul>
   <fieldset class="fs" id="nv"><legend>Cần làm gì?</legend><div class="two"><label><input type="radio" name="nv" value="check">Kiểm tra chứng từ</label><label><input type="radio" name="nv" value="mo">Mở tờ khai</label></div></fieldset>
-  <label class="lb" for="ten">Tên hoặc số điện thoại</label><input id="ten" maxlength="80" autocomplete="name">
+  <div class="hai"><div><label class="lb" for="ten">Tên</label><input id="ten" maxlength="80" autocomplete="name"></div><div><label class="lb" for="sdt">Số điện thoại</label><input id="sdt" type="tel" maxlength="20" autocomplete="tel"></div></div>
   <div id="bar" role="progressbar" aria-label="Đang gửi" aria-valuemin="0" aria-valuemax="100" hidden><i></i></div><p id="note" role="status"></p>
   <p id="err" role="alert"></p>
   <button class="go" id="go" disabled>Gửi chứng từ</button>
@@ -106,19 +106,20 @@ async function goi(kg){for(let i=0;;i++){let o;try{const r=await fetch(URL_GUI,{
     if(o.ok)return o;if(!o.thu)throw Object.assign(new Error(o.msg||'Chưa gửi được.'),{ro:1,thieu:o.thieu});if(i>=3)throw new Error('mang');await ngu(1500*(i+1))}}
 const tien=(p,t)=>{$('bar').hidden=false;$('bar').firstChild.style.transform=`scaleX(${p})`;$('bar').setAttribute('aria-valuenow',Math.round(p*100));$('note').textContent=t};
 $('f').onsubmit=async e=>{e.preventDefault();if(busy||!files.length)return;
-  const ten=$('ten').value.trim(),nv=document.querySelector('[name=nv]:checked')?.value;$('ten').classList.remove('err2');
+  const ten=$('ten').value.trim(),sdt=$('sdt').value.trim(),so=sdt.replace(/\D/g,'').length,nv=document.querySelector('[name=nv]:checked')?.value,sai=(id,m)=>{err(m);$(id).classList.add('err2');$(id).focus()};$('ten').classList.remove('err2');$('sdt').classList.remove('err2');
   if(!nv){err('Chọn Kiểm tra chứng từ hoặc Mở tờ khai.');document.querySelector('[name=nv]').focus();return}
-  if(ten.length<2){err('Điền tên hoặc số điện thoại để Đức liên hệ lại.');$('ten').classList.add('err2');$('ten').focus();return}
+  if(ten.length<2)return sai('ten','Điền tên của bạn.');
+  if(so<9||so>15)return sai('sdt',sdt?'Số điện thoại chưa đúng, kiểm tra lại giúp.':'Điền số điện thoại để Đức liên hệ lại.');
   busy=true;err('');draw();bo=bo||{g:[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join(''),xong:new Set()};
   const tong=files.reduce((a,f)=>a+f.size,0);let da=0;
   try{for(let i=0;i<files.length;i++){const f=files[i];tien(da/tong*.95,`Đang gửi file ${i+1} / ${files.length}. Đừng đóng trang này.`);
       if(!bo.xong.has(i)){await goi({op:'tep',g:bo.g,i,n:f.name,sub:duong(f),d:await b64(f)});bo.xong.add(i)}da+=f.size}
-    tien(.97,'Sắp xong…');const o=await goi({op:'xong',g:bo.g,n:files.length,ten,nv});
+    tien(.97,'Sắp xong…');const o=await goi({op:'xong',g:bo.g,n:files.length,ten,sdt,nv});
     $('said').textContent=`Đã nhận ${o.n} file`;$('luc').textContent='Gửi lúc '+new Date().toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'})+'. Đức sẽ liên hệ lại.';
     files=[];bo=null;$('f').hidden=true;$('done').hidden=false;$('done').focus()}
   catch(x){if(x.thieu)bo=null;err(x.ro?x.message:'Chưa gửi xong, mạng hoặc máy chủ đang trục trặc. Bấm Gửi để gửi tiếp.',true)}
   finally{busy=false;$('bar').hidden=true;$('note').textContent='';draw()}};
-$('f').addEventListener('input',e=>{if(e.target.id==='ten'||e.target.name==='nv'){$('ten').classList.remove('err2');err('')}});
+$('f').addEventListener('input',e=>{if(['ten','sdt'].includes(e.target.id)||e.target.name==='nv'){$('ten').classList.remove('err2');$('sdt').classList.remove('err2');err('')}});
 addEventListener('beforeunload',e=>{if(busy)e.preventDefault()});
 $('again').onclick=()=>{err('');for(const x of document.querySelectorAll('[name=nv]'))x.checked=false;draw();$('done').hidden=true;$('f').hidden=false;$('pick').focus()};
 draw();
