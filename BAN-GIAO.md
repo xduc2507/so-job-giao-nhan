@@ -171,7 +171,7 @@ rm -f docs/_full.html
    Các câu cũ kiểu "làm xong tự đẩy lên, không cần hỏi" **không còn hiệu lực**.
 4. **Tính năng lớn:** mô tả kế hoạch trước, chờ đồng ý rồi mới làm.
 5. **Quy trình đẩy:**
-   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-28e"`. Bản kế tiếp trong ngày 28/12 là `2026-12-28f`; sang ngày mới thì đổi ngày và bắt đầu lại từ `a`.
+   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-28f"`. Bản kế tiếp trong ngày 28/12 là `2026-12-28g`; sang ngày mới thì đổi ngày và bắt đầu lại từ `a`.
    2. Chạy `python tools/build.py` bản đầy đủ, rồi `rm -f docs/_full.html`.
    3. `git add` **từng file cụ thể**. Không dùng `git add -A`.
    4. Commit message bằng tiếng Việt, mô tả điều người dùng thấy được.
@@ -306,6 +306,7 @@ App chỉ có **một giao diện: Liquid Glass**. Ngày 19/12/2026 chủ sổ b
 - `kgXuLy` (trigger một lần, tự hẹn sau mỗi lần khách gửi): AI điền ô trống, lưu file vào thư mục lô OneDrive. OneDrive lỗi thì file nằm ở Drive "So Job - Khach gui", `nhacHen` thử lại 10 phút / lần.
 - Phiếu lô: khung "Khách gửi" (`kgBox` trong `74t-phieu-lo.js`), chỉ chủ sổ thấy; nút chuyển file sang lô cũ gọi `kgop`. Mục OneDrive cũ trong app vẫn tắt (`odOn`), phần này không phụ thuộc vào nó.
 - Nối OneDrive: Cài đặt → "OneDrive (file khách gửi)" (`sojobOd` trong `55-thong-bao-day-len.js`). Máy chủ cần `OD_SECRET` (client secret của ứng dụng Microsoft "So Job OneDrive", chủ sổ tự tạo và tự dán vào ô trong Cài đặt của Sổ, có hạn; trang Thuộc tính tập lệnh khoá sửa khi quá 50 dòng, `donLast_` dọn dấu `last_<job>` mỗi đêm). Chỉ nối được OneDrive cá nhân. Đã nối ngày 28/12/2026, thư mục gốc `KHACH GUI`, khoá hạn 730 ngày (tới cuối 12/2028); lô thử lưu đạt. Chưa có `CLAUDE_KEY` nên AI chưa đọc chứng từ khách gửi.
+- Logo sổ (28/12, chủ sổ chọn kiểu A: máy bay, mũi tàu, con đường, sóng): sửa ở `tools/logo-sinh.mjs` rồi chạy `node tools/logo-sinh.mjs`, sinh ra `docs/logo.svg`, favicon, icon app, `docs/splash/*-l.png`; đổi hình thì tăng `?v=4`. `docs/fdi-logo.jpg` là logo công ty in trên Debit Note, không thay.
 - Ô FWD, Khách hàng ở trang khách: gõ tay, **không gợi ý, không đưa tên FWD nào ra trang hay vào câu trả lời của máy chủ** (chủ sổ yêu cầu, để các FWD không biết nhau). `kgGom_` so tên bằng quy tắc (không dùng AI): chắc thì đổi `fwd`, giữ chữ khách ghi ở `kg.fwdK`; không chắc thì ghi `kg.fwdG`, chủ sổ chọn trong phiếu lô (`kgop` op `fwd`, dời cả thư mục lô). Lô khách gửi không bao giờ sang thư mục FWD khác chỉ vì trùng tên công ty.
 
 **Lưu code chưa làm web app đổi:**
