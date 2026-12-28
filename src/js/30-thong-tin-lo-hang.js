@@ -49,6 +49,8 @@ function needF(j){if(!isOpen(j.status)||j.svcPending)return [];const i=stIdx(j.s
   if(hq&&i>=at("Đang khai báo")&&i<=at("Kiểm hóa")){add("tkNo","Số tờ khai");add("tkDate","Ngày tờ khai");add("hqCode","Mã HQ")}
   if(hq&&i>=at("Đã truyền tờ khai")&&i<=at("Kiểm hóa"))add("lane","Luồng");
   if(vc&&!truck&&i>=at("Nhận & kiểm tra chứng từ")&&i<=at("Đang vận chuyển")){if(!cnGet(j).nums.some(n=>cnOk(n)!==null))N.push(["cont","Số cont"]);add(xk?"cutoff":"lfd",xk?"Cut-off":"Hạn lưu bãi")}
+  // 28/12: lô chỉ làm hải quan cũng hỏi hạn (thông quan chậm vẫn trễ tàu, phát sinh lưu bãi); hàng air, chuyển phát nhanh, đường bộ thì không hỏi
+  if(!vc&&!truck&&!["Air","Express","Road"].includes(j.mode)&&i>=at("Nhận & kiểm tra chứng từ")&&i<=at("Kiểm hóa"))add(xk?"cutoff":"lfd",xk?"Cut-off":"Hạn lưu bãi");
   if(vc&&i>=at("Chờ điều xe")&&i<=at("Đang vận chuyển")){add("pol","Nơi lấy hàng");add("pod","Nơi giao hàng");add("carrier","Nhà xe");add("truck","Biển số xe");if(i<at("Đang vận chuyển"))add("pickAt","Giờ lấy hàng")}
   return N}
 function lotMark(el,j){if(lotViewOn(j))return;needF(j).forEach(([f])=>{const x=f==="cont"?el.querySelector("#f-cont-box"):el.querySelector("#f-"+f)?.closest(".fld");x?.classList.add("need")})}

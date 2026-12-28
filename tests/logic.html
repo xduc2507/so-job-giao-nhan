@@ -118,6 +118,10 @@ app.addEventListener("load",async()=>{
   const M=(id,by,at,x)=>Object.assign({id,by,byName:by[0].toUpperCase(),at:hm0.getTime()+at*6e4,text:"tin "+id},x),html=T0=>{S.team=T0;const d=document.createElement("div");d.innerHTML=E("teamMsgs")();return d};
   t("Chat chung: dòng lô có mã, tên ngắn, bước",()=>{const l=E("tmLot")({id:"L1",code:"FDI-0417",label:"x"});return l.name==="AN PHÁT"&&l.st==="Đang khai báo"&&l.ci===3});
   t("Chat chung: lô đã sang Việc riêng → không lộ bước, chỉ dùng chữ trong tin",()=>{const l=E("tmLot")({id:"L2",code:"FDI-0400",label:"Khách A"});return l.code==="FDI-0400"&&l.name==="Khách A"&&l.st===""&&l.ci===-1&&l.late===0});
+  const nf=x=>E("needF")(Object.assign({id:"nf",status:"Đang khai báo",service:"HQ",type:"Khai HQ nhập",mode:"",vehicle:""},x)).map(v=>v[0]);
+  t("Lô chỉ làm hải quan: nhập hỏi lưu bãi, xuất hỏi cut-off",()=>{const a=nf({}),b=nf({type:"Khai HQ xuất"});return a.includes("lfd")&&!a.includes("cutoff")&&b.includes("cutoff")&&!b.includes("lfd")});
+  t("Lô chỉ làm hải quan: đã có hạn, hàng air, hoặc chưa tới / đã qua bước thì không hỏi hạn",()=>[{lfd:"2026-12-30"},{mode:"Air"},{status:"Mới nhận"},{status:"Bảng kê / debit"}].every(x=>!nf(x).includes("lfd")));
+  t("Lô hải quan + vận chuyển: vẫn hỏi lưu bãi đúng một lần",()=>nf({service:"HQ+VC"}).filter(k=>k==="lfd").length===1);
   t("Chat chung: tin liền nhau cùng người, cùng lô → một tên, một dòng lô, đủ giờ",()=>{const d=html([M("a","lan@x.vn",0,{job:{id:"L1",code:"FDI-0417"}}),M("b","lan@x.vn",1,{job:{id:"L1",code:"FDI-0417"}})]);return d.querySelectorAll(".mn b").length===1&&d.querySelectorAll(".tl").length===1&&d.querySelectorAll(".mt").length===2});
   t("Chat chung: người khác nhắn cùng lô → hiện lại dòng lô",()=>html([M("a","lan@x.vn",0,{job:{id:"L1",code:"FDI-0417"}}),M("b","hoa@x.vn",1,{job:{id:"L1",code:"FDI-0417"}})]).querySelectorAll(".tl").length===2);
   t("Chat chung: tin hai ngày → hai nhãn ngày, nhãn sau là hôm nay",()=>{const d=html([M("a","lan@x.vn",-1440),M("b","lan@x.vn",0)]),n=[...d.querySelectorAll(".tday")].map(x=>x.textContent);return n.length===2&&/^Hôm qua/.test(n[0])&&/^Hôm nay/.test(n[1])});

@@ -7335,6 +7335,8 @@ function needF(j){if(!isOpen(j.status)||j.svcPending)return [];const i=stIdx(j.s
   if(hq&&i>=at("Đang khai báo")&&i<=at("Kiểm hóa")){add("tkNo","Số tờ khai");add("tkDate","Ngày tờ khai");add("hqCode","Mã HQ")}
   if(hq&&i>=at("Đã truyền tờ khai")&&i<=at("Kiểm hóa"))add("lane","Luồng");
   if(vc&&!truck&&i>=at("Nhận & kiểm tra chứng từ")&&i<=at("Đang vận chuyển")){if(!cnGet(j).nums.some(n=>cnOk(n)!==null))N.push(["cont","Số cont"]);add(xk?"cutoff":"lfd",xk?"Cut-off":"Hạn lưu bãi")}
+  // 28/12: lô chỉ làm hải quan cũng hỏi hạn (thông quan chậm vẫn trễ tàu, phát sinh lưu bãi); hàng air, chuyển phát nhanh, đường bộ thì không hỏi
+  if(!vc&&!truck&&!["Air","Express","Road"].includes(j.mode)&&i>=at("Nhận & kiểm tra chứng từ")&&i<=at("Kiểm hóa"))add(xk?"cutoff":"lfd",xk?"Cut-off":"Hạn lưu bãi");
   if(vc&&i>=at("Chờ điều xe")&&i<=at("Đang vận chuyển")){add("pol","Nơi lấy hàng");add("pod","Nơi giao hàng");add("carrier","Nhà xe");add("truck","Biển số xe");if(i<at("Đang vận chuyển"))add("pickAt","Giờ lấy hàng")}
   return N}
 function lotMark(el,j){if(lotViewOn(j))return;needF(j).forEach(([f])=>{const x=f==="cont"?el.querySelector("#f-cont-box"):el.querySelector("#f-"+f)?.closest(".fld");x?.classList.add("need")})}
@@ -10073,7 +10075,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-28g";
+const APP_VER="2026-12-28h";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)
