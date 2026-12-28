@@ -19,7 +19,8 @@ self.addEventListener("notificationclick", e => {
   e.notification.close();
   e.waitUntil((async () => {
     const list = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-    for (const c of list) { if (c.url.startsWith(self.registration.scope)) { c.postMessage({ openJob: job, go: go, view: view, mj: mj }); return c.focus(); } }
+    for (const c of list) { if (c.url.startsWith(self.registration.scope) && !/^\/chungtu(\/|$)/.test(new URL(c.url).pathname)) { // trừ trang khách gửi chứng từ
+      c.postMessage({ openJob: job, go: go, view: view, mj: mj }); return c.focus(); } }
     return self.clients.openWindow(url);
   })());
 });
