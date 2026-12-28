@@ -171,7 +171,7 @@ rm -f docs/_full.html
    Các câu cũ kiểu "làm xong tự đẩy lên, không cần hỏi" **không còn hiệu lực**.
 4. **Tính năng lớn:** mô tả kế hoạch trước, chờ đồng ý rồi mới làm.
 5. **Quy trình đẩy:**
-   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-28c"`. Bản kế tiếp trong ngày 28/12 là `2026-12-28d`; sang ngày mới thì đổi ngày và bắt đầu lại từ `a`.
+   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-28d"`. Bản kế tiếp trong ngày 28/12 là `2026-12-28e`; sang ngày mới thì đổi ngày và bắt đầu lại từ `a`.
    2. Chạy `python tools/build.py` bản đầy đủ, rồi `rm -f docs/_full.html`.
    3. `git add` **từng file cụ thể**. Không dùng `git add -A`.
    4. Commit message bằng tiếng Việt, mô tả điều người dùng thấy được.
@@ -288,7 +288,8 @@ App chỉ có **một giao diện: Liquid Glass**. Ngày 19/12/2026 chủ sổ b
 
 **Bản đang chạy:**
 - Code ở `tools/thong-bao-chat.gs`.
-- Bản đang chạy là **Phiên bản 43**, triển khai lúc 13:37 ngày 28/12/2026 (commit `6ea976a`, dán khoá Microsoft từ Cài đặt, dọn dấu `last_`). Mã băm (12 ký tự đầu SHA-256, đổi CRLF thành LF trước khi băm) là `5866009612e5`.
+- Bản đang chạy là **Phiên bản 44**, triển khai lúc 13:49 ngày 28/12/2026 (commit `30aeb86`, trang khách gửi tách tên và số điện thoại: `kg.ten`, `kg.sdt`). Mã băm (12 ký tự đầu SHA-256, đổi CRLF thành LF trước khi băm) là `e466b9c849ef`.
+- Phiên bản 43 (28/12 13:37): commit `6ea976a`, dán khoá Microsoft từ Cài đặt, dọn dấu `last_`. Mã băm `5866009612e5`.
 - Phiên bản 42 (28/12 11:46): commit `a084004`, chứng từ khách gửi chỉ đọc bằng Claude. Mã băm `61f602154016`.
 - Phiên bản 41 (28/12 11:36): commit `b8dd827`, thêm phần nhận chứng từ khách gửi. Mã băm `2f47d1d83194`.
 - Bản trước là Phiên bản 40, triển khai lúc 14:54 ngày 18/12/2026 (commit `74b7983`, sửa luật dò lần sửa tờ khai: không còn dò lên tới đuôi 9 khi trang tra cứu báo lỗi). 12 ký tự đầu mã băm SHA-256 của code là `9a425681b026` (đổi CRLF thành LF trước khi băm).
@@ -303,7 +304,7 @@ App chỉ có **một giao diện: Liquid Glass**. Ngày 19/12/2026 chủ sổ b
 - Giới hạn: 25 MB / file, 40 file và 40 MB / lần, 60 lần / ngày, AI đọc tối đa 20 bộ / ngày (hằng `KG_*`).
 - `kgXuLy` (trigger một lần, tự hẹn sau mỗi lần khách gửi): AI điền ô trống, lưu file vào thư mục lô OneDrive. OneDrive lỗi thì file nằm ở Drive "So Job - Khach gui", `nhacHen` thử lại 10 phút / lần.
 - Phiếu lô: khung "Khách gửi" (`kgBox` trong `74t-phieu-lo.js`), chỉ chủ sổ thấy; nút chuyển file sang lô cũ gọi `kgop`. Mục OneDrive cũ trong app vẫn tắt (`odOn`), phần này không phụ thuộc vào nó.
-- Nối OneDrive: Cài đặt → "OneDrive (file khách gửi)" (`sojobOd` trong `55-thong-bao-day-len.js`). Máy chủ cần `OD_SECRET` (client secret của ứng dụng Microsoft "So Job OneDrive", chủ sổ tự tạo và tự dán vào ô trong Cài đặt của Sổ, có hạn; trang Thuộc tính tập lệnh khoá sửa khi quá 50 dòng, `donLast_` dọn dấu `last_<job>` mỗi đêm). Chỉ nối được OneDrive cá nhân. Lúc 11:43 ngày 28/12 máy chủ chưa có `OD_SECRET` lẫn `CLAUDE_KEY`.
+- Nối OneDrive: Cài đặt → "OneDrive (file khách gửi)" (`sojobOd` trong `55-thong-bao-day-len.js`). Máy chủ cần `OD_SECRET` (client secret của ứng dụng Microsoft "So Job OneDrive", chủ sổ tự tạo và tự dán vào ô trong Cài đặt của Sổ, có hạn; trang Thuộc tính tập lệnh khoá sửa khi quá 50 dòng, `donLast_` dọn dấu `last_<job>` mỗi đêm). Chỉ nối được OneDrive cá nhân. Đã nối ngày 28/12/2026, thư mục gốc `KHACH GUI`, khoá hạn 730 ngày (tới cuối 12/2028); lô thử lưu đạt. Chưa có `CLAUDE_KEY` nên AI chưa đọc chứng từ khách gửi.
 
 **Lưu code chưa làm web app đổi:**
 - Hàm `doPost` (`/exec`) chạy theo phiên bản đã triển khai.
