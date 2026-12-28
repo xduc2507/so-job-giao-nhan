@@ -171,7 +171,7 @@ rm -f docs/_full.html
    Các câu cũ kiểu "làm xong tự đẩy lên, không cần hỏi" **không còn hiệu lực**.
 4. **Tính năng lớn:** mô tả kế hoạch trước, chờ đồng ý rồi mới làm.
 5. **Quy trình đẩy:**
-   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-28i"`. Bản kế tiếp trong ngày 28/12 là `2026-12-28j`; sang ngày mới thì đổi ngày và bắt đầu lại từ `a`.
+   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-28j"`. Bản kế tiếp trong ngày 28/12 là `2026-12-28k`; sang ngày mới thì đổi ngày và bắt đầu lại từ `a`.
    2. Chạy `python tools/build.py` bản đầy đủ, rồi `rm -f docs/_full.html`.
    3. `git add` **từng file cụ thể**. Không dùng `git add -A`.
    4. Commit message bằng tiếng Việt, mô tả điều người dùng thấy được.
@@ -288,7 +288,8 @@ App chỉ có **một giao diện: Liquid Glass**. Ngày 19/12/2026 chủ sổ b
 
 **Bản đang chạy:**
 - Code ở `tools/thong-bao-chat.gs`.
-- Bản đang chạy là **Phiên bản 46**, triển khai lúc 16:41 ngày 28/12/2026 (commit `79d9b83`, sao lưu đọc lỗi thì dừng, nhắc 8h thêm hạn). Mã băm (12 ký tự đầu SHA-256, đổi CRLF thành LF trước khi băm) là `6c994009a868`.
+- Bản đang chạy là **Phiên bản 47**, triển khai lúc 17:42 ngày 28/12/2026 (commit `1454835`, chống gửi rác trang khách, Chỉ xem không gửi email). Mã băm (12 ký tự đầu SHA-256, đổi CRLF thành LF trước khi băm) là `27b0f3472750`.
+- Phiên bản 46 (28/12 16:41): commit `79d9b83`, sao lưu đọc lỗi thì dừng, nhắc 8h thêm hạn. Mã băm `6c994009a868`.
 - Phiên bản 45 (28/12 14:32): commit `8376d2b`, ô FWD và khách hàng, tự gom tên FWD. Mã băm `0b296ccb0a48`.
 - Phiên bản 44 (28/12 13:49): commit `30aeb86`, trang khách gửi tách tên và số điện thoại (`kg.ten`, `kg.sdt`). Mã băm `e466b9c849ef`.
 - Phiên bản 43 (28/12 13:37): commit `6ea976a`, dán khoá Microsoft từ Cài đặt, dọn dấu `last_`. Mã băm `5866009612e5`.
@@ -303,7 +304,7 @@ App chỉ có **một giao diện: Liquid Glass**. Ngày 19/12/2026 chủ sổ b
 
 **Trang khách gửi chứng từ (28/12):** `opsdad.net/chungtu` = `docs/chungtu/index.html` (sửa thẳng, không qua build).
 - Khách thả file, chọn "Kiểm tra chứng từ" hoặc "Mở tờ khai", điền tên hoặc số điện thoại → máy chủ (`khachGui`) tạo lô mới trong **Việc riêng**, chỉ báo máy chủ sổ. Không trả mã lô R hay lỗi nội bộ cho khách.
-- Giới hạn: 25 MB / file, 40 file và 40 MB / lần, 60 lần / ngày, AI đọc tối đa 20 bộ / ngày (hằng `KG_*`).
+- Giới hạn: 25 MB / file, 40 file và 40 MB / lần, 60 lần / ngày, 300 MB / ngày, AI đọc tối đa 20 bộ / ngày (hằng `KG_*`).
 - `kgXuLy` (trigger một lần, tự hẹn sau mỗi lần khách gửi): AI điền ô trống, lưu file vào thư mục lô OneDrive. OneDrive lỗi thì file nằm ở Drive "So Job - Khach gui", `nhacHen` thử lại 10 phút / lần.
 - Phiếu lô: khung "Khách gửi" (`kgBox` trong `74t-phieu-lo.js`), chỉ chủ sổ thấy; nút chuyển file sang lô cũ gọi `kgop`. Mục OneDrive cũ trong app vẫn tắt (`odOn`), phần này không phụ thuộc vào nó.
 - Nối OneDrive: Cài đặt → "OneDrive (file khách gửi)" (`sojobOd` trong `55-thong-bao-day-len.js`). Máy chủ cần `OD_SECRET` (client secret của ứng dụng Microsoft "So Job OneDrive", chủ sổ tự tạo và tự dán vào ô trong Cài đặt của Sổ, có hạn; trang Thuộc tính tập lệnh khoá sửa khi quá 50 dòng, `donLast_` dọn dấu `last_<job>` mỗi đêm). Chỉ nối được OneDrive cá nhân. Đã nối ngày 28/12/2026, thư mục gốc `KHACH GUI`, khoá hạn 730 ngày (tới cuối 12/2028); lô thử lưu đạt. Chưa có `CLAUDE_KEY` nên AI chưa đọc chứng từ khách gửi.
@@ -314,7 +315,11 @@ App chỉ có **một giao diện: Liquid Glass**. Ngày 19/12/2026 chủ sổ b
   - `docHet` đọc lỗi thì thử lại 3 lần rồi **ném lỗi**, không trả danh sách thiếu. Sao lưu hỏng thì không lưu bản cụt, báo chủ sổ, bảng Tình trạng máy chủ hiện đỏ (`HEALTH.bk.loi`).
   - Nhắc 8h gồm hạn lệnh D/O (`doExp`), lô Việc riêng (chỉ chủ sổ), hạn cont của lô Mới nhận; hạn xử lý của lô Mới nhận vẫn không nhắc.
   - Mã nguồn công khai: không ghi tên FWD, khách. `FWD_ALIAS` chỉ ghi dấu băm.
-  - Chưa sửa: trang khách bị gửi rác; app tự tải lại khi đang gõ; tải cả trang để xem bản mới; đóng phiếu lô hai lần; khôi phục không hỏi lại; người Chỉ xem gửi được email.
+  - Đã sửa nốt trong bản 28j / Phiên bản 47:
+    - Trang khách: gói đầu của mỗi bộ phải kèm lời giải `so` + `ng` (`kgCong_` ở máy chủ, `giai` ở `docs/chungtu/index.html`, hai bên phải sửa cùng nhau). Quá `KG_NGAYMAX` 300 MB / ngày không mở bộ mới, quá `KG_NGAYHET` 500 MB chặn hẳn, `kgBaoDay_` báo chủ sổ một lần mỗi mức.
+    - Bản mới: `build.py` ghi số bản vào `docs/ban.json` (**phải commit cùng `docs/index.html`**). `checkUpdate` chỉ hỏi file này; người dùng đã chạm vào app thì hiện nút `#banmoi`, không tự tải lại.
+    - Đóng phiếu lô: chỉ gọi `history.back()` qua `detBack`.
+    - Khôi phục (`static-shim.js`, `hoiKhoiPhuc`): hỏi trước, có "Chỉ thêm mục thiếu"; ghi đè thì tải sổ hiện tại xuống trước. Sao lưu tay có `teamchat` và `jobs/<id>/chat`. Chưa thử ghi tin nhắn vào Firestore thật (có thể bị quyền chặn).
 - Lưu khi mất mạng (bản 28i, `05-khoi-dong.js`): mỗi lần sửa giao ngay cho Firebase, **không chờ lần trước được xác nhận**. Ghi mới vào `jobs/`, `partners/`, `todos/` thì đi qua `saveJob` / `saveDoc` / `xoaDoc` (hoặc bọc `pendGhi`) để nút "n chỗ chưa gửi" đếm đúng. `cuoiGhi` chép ô vừa gõ vào localStorage khi đóng app, `cuoiBu` bù lại nếu bản máy chủ cũ hơn. App chưa mở được khi đang mất mạng (sw.js không lưu trang).
 - Thả / Ctrl+V tờ khai Excel (bản 28i, `66-tha-to-khai.js`), chủ sổ đã chốt: một tờ tạo thẳng vào sổ đang mở, thông báo ghi tên sổ; từ 2 tờ hiện danh sách, tờ đã có job không tick sẵn, tick thì chỉ điền ô trống và không đổi bước; tờ nháp chưa có số vẫn tạo job ở Đang khai báo; không lưu file vào job; Excel không phải bản in ECUS **không tự gửi AI**, chờ người dùng bấm.
 - Ô FWD, Khách hàng ở trang khách: gõ tay, **không gợi ý, không đưa tên FWD nào ra trang hay vào câu trả lời của máy chủ** (chủ sổ yêu cầu, để các FWD không biết nhau). `kgGom_` so tên bằng quy tắc (không dùng AI): chắc thì đổi `fwd`, giữ chữ khách ghi ở `kg.fwdK`; không chắc thì ghi `kg.fwdG`, chủ sổ chọn trong phiếu lô (`kgop` op `fwd`, dời cả thư mục lô). Lô khách gửi không bao giờ sang thư mục FWD khác chỉ vì trùng tên công ty.
