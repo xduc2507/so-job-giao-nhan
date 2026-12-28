@@ -365,12 +365,14 @@ document.addEventListener("click",e=>{
   document.addEventListener("focusin",e=>{const t=e.target;if(!t.matches||!t.matches("input:not([type=checkbox]):not([type=radio]),textarea,select"))return;
     setTimeout(()=>{const vv=window.visualViewport,r=t.getBoundingClientRect(),h=vv?vv.height:innerHeight;if(r.bottom>h-12||r.top<60)try{t.scrollIntoView({block:"center",behavior:"smooth"})}catch(_){}},350)})})();
 /* Quay lại từ phiếu job: nút Back / vuốt quay lại của trình duyệt (iPhone Safari, Android) và vuốt từ trái qua phải trên phiếu (cả khi mở bằng app cài trên màn hình chính) */
-let detSkip=false;
+let detSkip=false,detLui=0;
+/* Mỗi lần đóng phiếu chỉ lùi lịch sử MỘT lần: history.back() chạy trễ, gọi hai lần liền là trình duyệt lùi luôn ra khỏi sổ (trang trắng) */
+function detBack(){if(Date.now()-detLui<1500)return false;detLui=Date.now();history.back();return true}
 const detOverlay=()=>{const d=$("#detail");return !!d&&getComputedStyle(d).position==="fixed"};
 function detNav(open){try{const st=history.state&&history.state.sj;
   if(open&&!st&&detOverlay())history.pushState({...(history.state||{}),sj:1},"");
-  else if(!open&&st){detSkip=true;history.back()}}catch(e){}}
-addEventListener("popstate",()=>{if(detSkip){detSkip=false;return}
+  else if(!open&&st&&detBack())detSkip=true}catch(e){}}
+addEventListener("popstate",()=>{detLui=0;if(detSkip){detSkip=false;if(S.sel)detNav(true);return} // vừa đóng đã mở phiếu khác: ghi lại một nấc để nút Back vẫn đóng phiếu
   if(S.sel&&!(history.state&&history.state.sj)){document.body.classList.add("ios-snap");window.__detDragCancel&&window.__detDragCancel();detReset();S.sel=null;renderAll(true)}});
 /* ===== Thu về thẻ — máy tính, giao diện iOS =====
    Mở phiếu: phiếu nở ra từ đúng thẻ vừa bấm (280ms). Đóng: phiếu thu nhỏ, bay về chỗ thẻ (240ms), rồi thẻ nháy viền một lần.
@@ -397,7 +399,7 @@ function iosHide(el,ms){if(!el||el.hidden)return;if(!iosOn()||iosCalm()){el.hidd
 const detKids=()=>[...document.querySelectorAll("#main>:not(.bar)")];
 function detReset(){const d=$("#detail");d.style.transition=d.style.transform=d.style.boxShadow=d.style.willChange="";document.body.classList.remove("ios-drag")}
 function detKidsClear(){detKids().forEach(k=>{k.style.transition=k.style.transform=""});requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.remove("ios-snap")))}
-function detDone(){document.body.classList.add("ios-snap");detKids().forEach(k=>{k.style.transition="none";k.style.transform="none"});detReset();if(history.state&&history.state.sj){history.back()}else{S.sel=null;renderAll(true)}}
+function detDone(){document.body.classList.add("ios-snap");detKids().forEach(k=>{k.style.transition="none";k.style.transform="none"});detReset();if(!(history.state&&history.state.sj&&detBack())){S.sel=null;renderAll(true)}}
 /* đóng phiếu: trượt ra phải, trang dưới trôi về chỗ cũ (lò xo mượt), rồi mới đóng */
 function detClose(fromSwipe,v){const d=$("#detail");
   if(!fromSwipe&&thuOk()&&detOverlay()&&S.sel){if(d._closing)return;d._closing=1;thuClose(d,S.sel,()=>{d._closing=0;detDone()});return}

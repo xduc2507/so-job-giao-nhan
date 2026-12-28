@@ -271,6 +271,7 @@ async function mailOpen(id,f){
 const mailText=h=>{const s=String(h||"").replace(/<(script|style)[\s\S]*?<\/\1>/gi,"").replace(/<br\s*\/?>/gi,"\n").replace(/<\/(p|div|tr|li)>/gi,"\n"),d=new DOMParser().parseFromString(s,"text/html");d.querySelectorAll("script,style,title,template,noscript").forEach(x=>x.remove());return (d.body?.textContent||"").replace(/\n{3,}/g,"\n\n").trim()};
 function mailCompose(kind){
   const m=S.mail.msg,j=S.mail.job&&S.all.find(x=>x.id===S.mail.job);
+  if(!canEdit()){toast("Bạn đang ở quyền Chỉ xem nên không gửi email được.");return}
   if(!kind||!m){S.mail.compose={to:"",cc:"",s:j?`${j.code} - ${j.company||j.title||""}`:"",body:"",job:j?j.id:"",files:[]}}
   else{const me=MAIL_ADDR.toLowerCase(),split=x=>String(x||"").split(/[,;]/).map(a=>a.trim()).filter(a=>a&&a!=="Not Provided"&&!a.toLowerCase().includes(me));
     const pre=kind==="forward"?"Fwd: ":"Re: ",sub=/^(re|fwd?):/i.test(m.s||"")&&kind!=="forward"?m.s:pre+(m.s||"");
@@ -294,6 +295,7 @@ function mailComposeHtml(){
 function mailKeep(){const c=S.mail.compose;if(!c)return;const g=id=>{const e=$(id);return e?e.value:undefined};
   ["to","cc","s","body"].forEach((k,i)=>{const v=g(["#mcTo","#mcCc","#mcS","#mcBody"][i]);if(v!==undefined)c[k]=v});const jv=g("#mcJob");if(jv!==undefined)c.job=jv}
 async function mailSend(){
+  if(!canEdit()){toast("Bạn đang ở quyền Chỉ xem nên không gửi email được.");return}
   mailKeep();const c=S.mail.compose;if(!c)return;
   if(!c.to.trim())return toast("Nhập email người nhận.");
   if(!/\S+@\S+\.\S+/.test(c.to))return toast("Email người nhận chưa đúng.");

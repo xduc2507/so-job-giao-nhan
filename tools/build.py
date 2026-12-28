@@ -410,6 +410,10 @@ def build(full=False, test=True):
     wr(os.path.join(out, "index.html"), small)
     shutil.copy(os.path.join(ROOT, "static-shim.js"), os.path.join(out, "static-shim.js"))
     wr(os.path.join(out, ".nojekyll"), "")
+    ver = re.search(r'APP_VER="([^"]+)"', small)  # app hỏi file nhỏ này để biết có bản mới (checkUpdate)
+    if not ver:
+        sys.exit("Không thấy APP_VER trong bản vừa dựng")
+    wr(os.path.join(out, "ban.json"), '{"v":"' + ver.group(1) + '"}\n')
     cn = os.path.join(out, "CNAME")  # không ghi lại nếu nội dung đã đúng (tránh git báo đổi kiểu xuống dòng)
     if not (os.path.isfile(cn) and rd(cn) == "opsdad.net\n"):
         wr(cn, "opsdad.net\n")

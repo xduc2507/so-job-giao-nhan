@@ -317,23 +317,27 @@
       };
     }
     const exp = $("#sj-exp", d); if (exp) exp.onclick = async () => {
-      const rows = FB ? await cloudAll() : await allDocs();
-      const blob = new Blob([JSON.stringify({ app: "so-job", version: 1, exportedAt: new Date().toISOString(), docs: rows.map(([k, v]) => ({ path: k, data: v })) })], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob); a.download = "so-job-" + new Date().toISOString().slice(0, 10) + ".json";
-      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      exp.disabled = true; msg("Đang gom dữ liệu, có cả tin nhắn…");
+      try { const rows = FB ? await cloudAll() : await allDocs(); taiSaoLuu(rows, "so-job-"); msg("Đã tải " + rows.length + " mục."); }
+      catch (e) { msg("Chưa tải được: " + (e.message || e.code), true); } finally { exp.disabled = false; }
     };
     if (!exp) return;
     $("#sj-imp", d).onclick = () => $("#sj-file", d).click();
     $("#sj-file", d).onchange = async e => {
-      const f = e.target.files[0]; if (!f) return;
+      const f = e.target.files[0]; e.target.value = ""; if (!f) return;
       try {
         const j = JSON.parse(await f.text());
         if (!j || j.app !== "so-job" || !Array.isArray(j.docs)) throw new Error("File không phải bản sao lưu Sổ Job.");
         const good = j.docs.filter(x => x && typeof x.path === "string" && /^[a-z]+\/.+/.test(x.path) && x.data && typeof x.data === "object");
-        if (FB) { msg("Đang ghi lên kho online…"); const n = await cloudPut(good.map(x => [x.path, x.data]), false); msg("Đã khôi phục " + n + " mục lên kho online."); return; }
-        await tx("readwrite", s => { good.forEach(x => s.put(x.data, x.path)); });
-        msg("Đã khôi phục " + good.length + " mục. Đang tải lại…");
+        if (!good.length) throw new Error("File sao lưu này không có mục nào.");
+        msg("Đang so file với sổ hiện tại…");
+        const cu = new Map(FB ? await cloudAll() : await allDocs());
+        const kieu = await hoiKhoiPhuc(f.name, j.exportedAt, good, cu); if (!kieu) { msg("Đã huỷ, sổ không đổi gì."); return; }
+        const L = (kieu === "thieu" ? good.filter(x => !cu.has(x.path)) : good).map(x => [x.path, x.data]);
+        if (kieu === "de") taiSaoLuu([...cu], "truoc-khi-khoi-phuc-"); // giữ lại sổ hiện tại trước khi ghi đè
+        if (FB) { msg("Đang ghi lên kho online…"); const n = await cloudPut(L, t => msg("Đang ghi " + t + " / " + L.length + " mục…")); msg("Đã khôi phục " + n + " mục lên kho online."); return; }
+        await tx("readwrite", s => { L.forEach(([p, v]) => s.put(v, p)); });
+        msg("Đã khôi phục " + L.length + " mục. Đang tải lại…");
         setTimeout(() => location.reload(), 800);
       } catch (err) { msg(err.message || "Không đọc được file.", true); }
     };
@@ -380,26 +384,44 @@
   }
   let fdb = null, fauth = null, fuser = null, ROLE = "owner";
   const ROLE_LS = "sojob.role";
-  async function cloudAll() {
-    const rows = [];
-    for (const c of COLS) { const s = await fdb.collection(c).get(); s.docs.forEach(d => rows.push([c + "/" + d.id, d.data()])); }
+  async function cloudAll() { // đủ như bản sao lưu đêm: có Chat chung và Trao đổi của từng lô. Đọc hỏng chỗ nào thì ném lỗi, không trả danh sách thiếu
+    const rows = [], lo = [], S = { source: "server" };
+    for (const c of COLS.concat("teamchat")) { const s = await fdb.collection(c).get(S); s.docs.forEach(d => { rows.push([c + "/" + d.id, d.data()]); if (c === "jobs") lo.push(d.id); }); }
+    for (let i = 0; i < lo.length; i += 25) (await Promise.all(lo.slice(i, i + 25).map(id => fdb.collection("jobs/" + id + "/chat").get(S).then(s => s.docs.map(d => ["jobs/" + id + "/chat/" + d.id, d.data()]))))).forEach(x => rows.push(...x));
     return rows;
   }
-  async function cloudPut(rows, onlyMissing) {
-    let n = 0;
-    for (let i = 0; i < rows.length; i += 400) {
-      const part = rows.slice(i, i + 400);
-      let todo = part;
-      if (onlyMissing) {
-        todo = [];
-        for (const [p, v] of part) { const s = await fdb.doc(p).get(); if (!s.exists) todo.push([p, v]); }
-      }
-      if (!todo.length) continue;
-      const b = fdb.batch();
-      todo.forEach(([p, v]) => b.set(fdb.doc(p), JSON.parse(JSON.stringify(v))));
-      await b.commit(); n += todo.length;
-    }
-    return n;
+  async function cloudPut(rows, tien) { // mỗi đợt tối đa 400 mục và 8 MB (Firestore giới hạn 10 MB / đợt)
+    let n = 0, dot = [], nang = 0;
+    const ghi = async () => { if (!dot.length) return; const b = fdb.batch(); dot.forEach(([p, v]) => b.set(fdb.doc(p), v));
+      try { await b.commit(); } catch (e) { throw new Error("Dừng giữa chừng: đã ghi " + n + " / " + rows.length + " mục, phần còn lại chưa đổi. Khôi phục lại từ đầu được. (" + (e.message || e.code) + ")"); }
+      n += dot.length; dot = []; nang = 0; if (tien) tien(n); };
+    for (const [p, v] of rows) { const t = JSON.stringify(v), k = new Blob([t]).size; if (dot.length >= 400 || nang + k > 8e6) await ghi(); dot.push([p, JSON.parse(t)]); nang += k; }
+    await ghi(); return n;
+  }
+  function taiSaoLuu(rows, ten) {
+    const blob = new Blob([JSON.stringify({ app: "so-job", version: 1, exportedAt: new Date().toISOString(), docs: rows.map(([k, v]) => ({ path: k, data: v })) })], { type: "application/json" });
+    const a = document.createElement("a"), d = new Date();
+    a.href = URL.createObjectURL(blob); a.download = ten + new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10) + ".json";
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 20000);
+  }
+  /* Hỏi trước khi khôi phục: file ngày nào, có gì, đè lên bao nhiêu mục. Trả "thieu" (chỉ thêm mục đang thiếu), "de" (ghi đè), "" (huỷ) */
+  function hoiKhoiPhuc(ten, luc, good, cu) {
+    return new Promise(res => {
+      const t = Date.parse(luc || ""), lo = x => /^jobs\/[^/]+$/.test(x.path), tin = x => /^(teamchat\/|jobs\/[^/]+\/chat\/)/.test(x.path);
+      const nLo = good.filter(lo).length, nTin = good.filter(tin).length, thieu = good.filter(x => !cu.has(x.path)).length, de = good.length - thieu;
+      const moi = good.filter(x => lo(x) && cu.has(x.path) && Number(cu.get(x.path).updatedAt || 0) > Number(x.data.updatedAt || 0)).length;
+      const ngay = t ? new Date(t).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", year: "numeric" }) : "không rõ ngày";
+      const d = overlay(`<h2>Khôi phục từ file?</h2>
+        <p style="margin:0 0 10px;overflow-wrap:anywhere"><b>${esc(ngay)}</b> · ${esc(ten)}</p>
+        <p style="margin:0 0 10px">File có ${nLo} lô, ${nTin} tin nhắn, ${good.length - nLo - nTin} mục khác.${nTin ? "" : " <b>File này không có tin nhắn.</b>"}</p>
+        <ul style="margin:0 0 14px;padding-left:20px;line-height:1.6"><li>${thieu} mục đang thiếu trong sổ</li><li>${de} mục sổ đang có${moi ? `, trong đó <b style="color:#B42318">${moi} lô đã sửa sau ngày này</b>, ghi đè là mất phần sửa đó` : ""}</li></ul>
+        <div class="mrow" style="flex-wrap:wrap"><button type="button" data-k="">Huỷ bỏ</button><button type="button" class="bad" data-k="de">Ghi đè cả ${good.length} mục</button><button type="button" class="primary" data-k="thieu"${thieu ? "" : " disabled"}>${thieu ? `Chỉ thêm ${thieu} mục thiếu` : "Không thiếu mục nào"}</button></div>`);
+      let chac = false; const xong = v => { d.remove(); document.removeEventListener("keydown", k, true); res(v); }, k = e => { if (e.key === "Escape") { e.stopPropagation(); xong(""); } };
+      document.addEventListener("keydown", k, true);
+      d.addEventListener("click", e => { if (e.target === d) return xong(""); const b = e.target.closest("[data-k]"); if (!b || b.disabled) return;
+        if (b.dataset.k === "de" && !chac) { chac = true; b.textContent = "Bấm lần nữa để ghi đè"; return; } xong(b.dataset.k); });
+      d.querySelector('[data-k=""]').focus();
+    });
   }
   function loginScreen(err) {
     onReady(() => {

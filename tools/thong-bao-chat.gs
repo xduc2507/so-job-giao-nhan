@@ -827,6 +827,7 @@ function thuOp(q, token) {
     return { ok: true, b64: Utilities.base64Encode(r2.blob.getBytes()), type: r2.blob.getContentType() || "application/octet-stream" };
   }
   if (op === "send") {
+    if (who !== owner && (docFs("members/" + encodeURIComponent(who)) || {}).perm === "view") return { ok: false, msg: "Bạn đang ở quyền Chỉ xem nên không gửi email được." };
     var to = String(q.to || "").trim(), sub = String(q.s || "").slice(0, 300);
     if (!to) return { ok: false, msg: "Chưa có người nhận" };
     var ten = q.byName || who.split("@")[0];
@@ -1668,6 +1669,18 @@ function zaloKiemTra() { var P = PropertiesService.getScriptProperties(); ["S", 
  *   {kgop:{op:"gop", tu, den}, token} chủ sổ chuyển các tệp khách gửi sang lô cũ.
  * ===================================================================== */
 var KG_DIR = "So Job - Khach gui", KG_LO = 60, KG_AI = 20, KG_TEP = 40, KG_MOT = 25 * 1048576, KG_TONG = 40e6;
+/* Chống gửi rác (28/12/2026): KG_NGAYMAX = tổng dung lượng nhận mỗi ngày, quá mức thì không mở bộ mới (bộ đang gửi dở được gửi nốt, tới KG_NGAYHET thì chặn hẳn).
+ * Mỗi bộ phải kèm lời giải kgCong_: trình duyệt của khách tự tính khoảng 1 giây, máy gửi rác hàng loạt phải tính lại cho từng bộ. */
+var KG_NGAYMAX = 300e6, KG_NGAYHET = 500e6;
+function kgCong_(g, q) { // sha256("g|ngày UTC|số") có 15 bit đầu bằng 0; nhận lệch 1 ngày vì múi giờ
+  var ng = String(q.ng || ""), t = Date.parse(ng + "T12:00:00Z"); if (!/^\d{4}-\d\d-\d\d$/.test(ng) || !(Math.abs(Date.now() - t) < 37 * 36e5)) return false;
+  var h = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, g + "|" + ng + "|" + String(q.so || "").slice(0, 12)); return h[0] === 0 && (h[1] & 0xfe) === 0;
+}
+function kgNgay_() { var o = {}; try { o = JSON.parse(kgP_().getProperty("KG_NGAY") || "{}"); } catch (e) {} return o.d === homNay() ? o : { d: homNay(), lo: 0, ai: 0 }; }
+function kgBaoDay_(muc) { // muc 1: gần đầy, 2: đã đầy. Mỗi mức báo chủ sổ một lần / ngày
+  var o = kgKhoa_(function () { var o = kgNgay_(); if ((o.bao || 0) >= muc) return null; o.bao = muc; kgP_().setProperty("KG_NGAY", JSON.stringify(o)); return o; }); if (!o) return;
+  guiToi([chuSo()], muc === 2 ? "⚠ Trang khách gửi đã đầy hôm nay" : "⚠ Trang khách gửi sắp đầy hôm nay", (o.lo || 0) + "/" + KG_LO + " bộ, " + Math.round((o.by || 0) / 1e6) + "/" + Math.round(KG_NGAYMAX / 1e6) + " MB. " + (muc === 2 ? "Khách gửi tiếp được chỉ sang Zalo. Qua ngày mai tự mở lại." : "Nếu không phải khách của mình thì có thể đang bị gửi rác."), {}, APP, "kg-day");
+}
 var KG_NV = { mo: "Mở tờ khai", check: "Kiểm tra chứng từ" }, KG_LOAI = /\.(pdf|xlsx?|docx?|jpe?g|png|zip|rar)$/i;
 function kgP_() { return PropertiesService.getScriptProperties(); }
 function kgGoc_() { var it = DriveApp.getFoldersByName(KG_DIR); return it.hasNext() ? it.next() : DriveApp.createFolder(KG_DIR); }
@@ -1699,10 +1712,12 @@ function kgNhan_(g, q) {
   if (!KG_LOAI.test(n)) return { ok: false, msg: "Không nhận loại tệp này." };
   if (!(i >= 0 && i < KG_TEP) || Math.floor(i) !== i) return { ok: false, msg: "Mỗi lần gửi tối đa " + KG_TEP + " file." };
   if (!d || d.length > KG_MOT * 4 / 3 + 8) return { ok: false, msg: "File trống hoặc nặng quá 25 MB." };
-  return kgKhoa_(function () {
+  var bao = 0, kq = kgKhoa_(function () {
     var dir = kgBo_(g);
     if (!dir) {
-      if (!kgDem_("lo", KG_LO)) return { ok: false, day: true, msg: "Hôm nay trang đã nhận đủ hồ sơ." };
+      if (!q.so) return { ok: false, msg: "Trang đang mở là bản cũ. Tải lại trang rồi gửi lại." };
+      if (!kgCong_(g, q)) return { ok: false, ng: new Date().toISOString().slice(0, 10), msg: "Chưa gửi được. Tải lại trang rồi gửi lại." };
+      if ((kgNgay_().by || 0) >= KG_NGAYMAX || !kgDem_("lo", KG_LO)) { bao = 2; return { ok: false, day: true, msg: "Hôm nay trang đã nhận đủ hồ sơ." }; }
       dir = kgGoc_().createFolder(g);
     }
     if (dir.getDescription()) return { ok: false, msg: "Bộ này đã gửi xong." };
@@ -1710,10 +1725,14 @@ function kgNhan_(g, q) {
     for (var k = 0; k < L.length; k++) { if (String(L[k].getDescription() || "").split("|")[0] === String(i)) return { ok: true }; tong += L[k].getSize(); } // gửi lại sau khi rớt mạng: không nhân đôi
     var by; try { by = Utilities.base64Decode(d); } catch (e) { return { ok: false, msg: "File bị lỗi khi gửi." }; }
     if (L.length >= KG_TEP || tong + by.length > KG_TONG) return { ok: false, msg: "Mỗi lần gửi tối đa " + KG_TEP + " file, tổng 40 MB." };
+    var o = kgNgay_(); if ((o.by || 0) + by.length > KG_NGAYHET) { bao = 2; return { ok: false, day: true, msg: "Hôm nay trang đã nhận đủ hồ sơ." }; }
     var sub = String(q.sub || "").split("/").filter(function (x) { return x && x !== "." && x !== ".."; }).slice(0, 5).map(ztTen).join("/");
     dir.createFile(Utilities.newBlob(by, ztMime(n, ""), n)).setDescription(i + "|" + sub);
+    o.by = (o.by || 0) + by.length; kgP_().setProperty("KG_NGAY", JSON.stringify(o)); if (o.lo >= KG_LO * 0.75 || o.by >= KG_NGAYMAX * 0.75) bao = 1;
     return { ok: true };
   });
+  if (bao) try { kgBaoDay_(bao); } catch (e) { Logger.log("kgBaoDay " + e); }
+  return kq;
 }
 function kgKhop_(s) { // để nhận ra cùng một khách: số điện thoại, không có thì tên bỏ dấu
   var so = String(s || "").replace(/\D/g, "").replace(/^84(?=\d{9}$)/, "0"); return so.length >= 9 ? so : zbKhongDau(s).trim();
