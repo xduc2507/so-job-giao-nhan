@@ -150,7 +150,10 @@ const spaceOn=()=>team()&&boss(),mineOn=()=>spaceOn()&&SPACE==="mine";
 window.sojobRieng=()=>mineOn(); // shim gửi cờ này để máy chủ dùng Claude API trả phí cho Việc riêng
 const isMine=j=>!j.shared&&(!j.createdBy||j.createdBy===me());
 const inSpace=j=>!spaceOn()||(SPACE==="mine"?isMine(j):!isMine(j));
-function applySpace(){S.jobs=S.all.filter(inSpace);S.vv=(S.vvAll||[]).filter(inSpace);if(S.sel&&!cur())S.sel=null;if(S.group!=="__all"&&!S.jobs.some(j=>groupKey(j)===S.group))S.group="__all";document.body.classList.toggle("space-mine",mineOn())}
+function applySpace(){S.jobs=S.all.filter(inSpace);S.vv=(S.vvAll||[]).filter(inSpace);if(S.sel&&!cur())S.sel=null;if(S.group!=="__all"&&!S.jobs.some(j=>groupKey(j)===S.group))S.group="__all";document.body.classList.toggle("space-mine",mineOn());logoSo()}
+/* Sổ chung: logo FDI. Việc riêng: logo riêng của chủ sổ (thanh trên, tab trình duyệt, banner trong app) */
+const logoIc=()=>mineOn()?"icon-192.png?v=4":"icon-fdi.png";
+function logoSo(){const m=mineOn(),i=document.querySelector(".brand .blogo img"),f=document.querySelector("#fav"),dat=(e,k,v)=>{if(e&&e.getAttribute(k)!==v)e.setAttribute(k,v)};dat(i,"width",m?"30":"46");dat(i,"src",m?"logo.svg?v=4":"fdi-logo.png");dat(f,"href",m?"favicon.png?v=4":"favicon-fdi.png")}
 async function setSpace(v){ckClose();peekHide(0);SPACE=v==="mine"?"mine":"team";try{localStorage.setItem(SPACE_LS,SPACE)}catch(e){}S.fLate=false;applySpace();renderAll(true);notifySoon();xlAutoSoon(true)}
 function renderSpace(){
   const el=$("#space");if(!el)return;el.hidden=!spaceOn();if(!spaceOn())return;

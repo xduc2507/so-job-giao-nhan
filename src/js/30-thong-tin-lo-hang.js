@@ -221,7 +221,7 @@ function chatNotify(){
 /* banner thông báo kiểu iPhone: rơi từ trên xuống, xếp chồng, vuốt lên (hoặc ✕) để tắt, chỉ giữ 1 cái, tự kéo lên sau 6 giây */
 function popOut(c){if(!c||c._out)return;c._out=1;if(!iosOn()||iosCalm()){c.remove();return}c.classList.add("out");setTimeout(()=>c.remove(),340)}
 function popBanner(c,{title,sub,msg,go}){
-  c.innerHTML=`<button class="cpop-x" aria-label="Đóng">${gl("x")}</button><div class="ib"><img class="ib-ic" src="icon-192.png?v=4" alt=""><div class="ib-c"><div class="ib-t"><b>${esc(title)}</b><time>bây giờ</time></div>${sub?`<div class="ib-s">${esc(sub)}</div>`:""}<div class="ib-m">${emoIc(esc(msg||""))}</div></div>${go?`<span class="ib-go">${esc(go)}</span>`:""}</div>`;
+  c.innerHTML=`<button class="cpop-x" aria-label="Đóng">${gl("x")}</button><div class="ib"><img class="ib-ic" src="${logoIc()}" alt=""><div class="ib-c"><div class="ib-t"><b>${esc(title)}</b><time>bây giờ</time></div>${sub?`<div class="ib-s">${esc(sub)}</div>`:""}<div class="ib-m">${emoIc(esc(msg||""))}</div></div>${go?`<span class="ib-go">${esc(go)}</span>`:""}</div>`;
   let y0=null,dy=0;
   c.addEventListener("pointerdown",e=>{if(e.target.closest(".cpop-x"))return;y0=e.clientY;dy=0;c.style.transition="none"});
   c.addEventListener("pointermove",e=>{if(y0==null)return;dy=e.clientY-y0;if(Math.abs(dy)>4){c.style.transform=`translateY(${dy<0?dy:dy*.25}px)`;c.style.opacity=dy<0?String(Math.max(0,1+dy/120)):""}});

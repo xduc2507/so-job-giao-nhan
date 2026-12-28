@@ -315,7 +315,11 @@ App chỉ có **một giao diện: Liquid Glass**. Ngày 19/12/2026 chủ sổ b
   - `docHet` đọc lỗi thì thử lại 3 lần rồi **ném lỗi**, không trả danh sách thiếu. Sao lưu hỏng thì không lưu bản cụt, báo chủ sổ, bảng Tình trạng máy chủ hiện đỏ (`HEALTH.bk.loi`).
   - Nhắc 8h gồm hạn lệnh D/O (`doExp`), lô Việc riêng (chỉ chủ sổ), hạn cont của lô Mới nhận; hạn xử lý của lô Mới nhận vẫn không nhắc.
   - Mã nguồn công khai: không ghi tên FWD, khách. `FWD_ALIAS` chỉ ghi dấu băm.
-  - Chấm lại bản 28j: 83/100. Chưa sửa: (1) khôi phục "Chỉ thêm mục thiếu" thêm lại cả lô đã cố ý xoá và nhân viên đã bỏ quyền (`members/`); (2) `KG_LO` 60 bộ / ngày vẫn tính chung, lời giải `kgCong_` chỉ cản được máy gửi rác thông thường.
+  - Chấm lại bản 28j: 83/100. Hai lỗi còn lại đã sửa trong bản 28l (cần triển khai máy chủ bản mới):
+    - Khôi phục (`hoiKhoiPhuc`): không tự thêm gì. Kể từng lô thiếu, từng nhân viên đã bỏ; chủ sổ tick mới thêm. Lô thêm lại thì tin Trao đổi đi theo. `members/` đang có không bao giờ bị ghi đè.
+    - Chống gửi rác: làn chung 15 bộ và 120 MB / giờ (`KG_GIOLO`, `KG_GIOBY`), trong mức ngày cũ. Làn quen (`kgQuen_`): trình duyệt đã gửi từ hôm trước và lô đó còn trong sổ (`kg.may`, mã ngẫu nhiên khách giữ ở localStorage `ct.may`) có suất riêng 30 bộ, 300 MB / ngày, 10 bộ / máy. **Không nhận khách quen bằng số điện thoại**, vì người lạ dò được ai là khách.
+    - Còn hở: kẻ cố phá vẫn chiếm hết suất làn chung của từng giờ, khách mới lúc đó phải qua Zalo. Muốn chặn hẳn cần Cloudflare Turnstile / reCAPTCHA (chủ sổ tự tạo tài khoản, khoá).
+  - Bản 28l, chủ sổ yêu cầu: Sổ chung dùng logo FDI (`fdi-logo.png`, `favicon-fdi.png`, `icon-fdi.png`), Việc riêng dùng logo mới (`logoSo`, `logoIc` trong `05-khoi-dong.js`); tên app bỏ chữ FDI; nền Sổ chung đổi từ xanh lá sang hường, Việc riêng giữ tím. Icon app cài trên máy, màn hình chờ, thông báo đẩy và trang khách chỉ có một bộ, vẫn là logo mới.
   - Bản 28k: trong Thông tin lô và bản tóm tắt lô đã xong, ô FWD đứng trước Khách hàng (chủ sổ yêu cầu).
   - Đã sửa nốt trong bản 28j / Phiên bản 47:
     - Trang khách: gói đầu của mỗi bộ phải kèm lời giải `so` + `ng` (`kgCong_` ở máy chủ, `giai` ở `docs/chungtu/index.html`, hai bên phải sửa cùng nhau). Quá `KG_NGAYMAX` 300 MB / ngày không mở bộ mới, quá `KG_NGAYHET` 500 MB chặn hẳn, `kgBaoDay_` báo chủ sổ một lần mỗi mức.

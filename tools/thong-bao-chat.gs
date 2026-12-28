@@ -1481,7 +1481,7 @@ function zbXuLy(m, ev) {
     users[uid] = { e: mail, n: ten, chat: chat }; P.setProperty(kU, JSON.stringify(users));
     return zbGui(chat, "✅ Đã nối Zalo với tài khoản Sổ " + mail + " (" + ten + ")." + (ZB === "R" ? " Bot này tạo job trong Việc riêng." : "") + "\n\n" + zbHd());
   }
-  if (!u) return zbGui(chat, ZB === "R" ? "Bot này chỉ dành cho chủ sổ." : "Bot chưa biết bạn là ai trong Sổ. Mở app Làm hàng FDI → Cài đặt → Nối Zalo, lấy mã 6 số rồi nhắn cho bot: nối 123456");
+  if (!u) return zbGui(chat, ZB === "R" ? "Bot này chỉ dành cho chủ sổ." : "Bot chưa biết bạn là ai trong Sổ. Mở app Làm hàng → Cài đặt → Nối Zalo, lấy mã 6 số rồi nhắn cho bot: nối 123456");
   if (k === "hd" || k === "huong dan" || k === "help" || k === "/start") return zbGui(chat, zbHd());
   var buf = zbBuf(uid);
   if (k === "xem") return zbGui(chat, buf.length ? "Đang gom " + buf.length + " mục:\n" + buf.map(function (x, i) { return (i + 1) + ". " + (x.d || x.f ? "📎 " + x.n + (x.x ? ": " : "") : x.p ? "📷 ảnh" + (x.x ? ": " : "") : "") + String(x.x || "").slice(0, 80).replace(/\n/g, " "); }).join("\n") : "Chưa gom tin nào.");
@@ -1672,14 +1672,37 @@ var KG_DIR = "So Job - Khach gui", KG_LO = 60, KG_AI = 20, KG_TEP = 40, KG_MOT =
 /* Chống gửi rác (28/12/2026): KG_NGAYMAX = tổng dung lượng nhận mỗi ngày, quá mức thì không mở bộ mới (bộ đang gửi dở được gửi nốt, tới KG_NGAYHET thì chặn hẳn).
  * Mỗi bộ phải kèm lời giải kgCong_: trình duyệt của khách tự tính khoảng 1 giây, máy gửi rác hàng loạt phải tính lại cho từng bộ. */
 var KG_NGAYMAX = 300e6, KG_NGAYHET = 500e6;
+/* Hai làn (28/12/2026). Làn chung: thêm giới hạn theo giờ, nên gửi rác dồn dập chỉ khoá làn này tới hết giờ, không khoá cả ngày.
+ * Làn quen: máy đã từng gửi (mã ngẫu nhiên q.m trang khách tự giữ, lưu ở lô: kg.may) từ hôm trước, lô đó còn trong sổ → có suất và dung lượng riêng, làn chung đầy vẫn gửi được.
+ * Chủ sổ xoá lô rác thì mã đó hết là máy quen. Không dùng số điện thoại để nhận khách quen: người lạ dò được ai là khách. */
+var KG_GIOLO = 15, KG_GIOBY = 120e6, KG_QLO = 30, KG_QMAY = 10, KG_QBY = 300e6;
+function kgMay_(q) { var m = String(q.m || ""); return /^[a-f0-9]{32}$/.test(m) ? m : ""; }
+function kgGio_(o) { var h = Math.floor(Date.now() / 36e5); if (o.h !== h) { o.h = h; o.hl = 0; o.hb = 0; } return o; }
+function kgQuen_(m) { // chỉ hỏi 1 dòng, không đọc cả sổ (tránh bị phá tốn lượt đọc Firestore)
+  if (!m) return false;
+  var r = goi(FS + ":runQuery", { method: "post", payload: { structuredQuery: { from: [{ collectionId: "jobs" }], where: { fieldFilter: { field: { fieldPath: "kg.may" }, op: "EQUAL", value: { stringValue: m } } }, limit: 20 } } });
+  if (r.code !== 200) { Logger.log("kgQuen " + r.code); return false; }
+  var d0 = new Date(homNay() + "T00:00:00+07:00").getTime();
+  return (Array.isArray(r.json) ? r.json : []).some(function (x) { var f = x.document && x.document.fields; return f && Number(giaTri(f.createdAt) || 0) < d0; });
+}
+function kgMo_(g, q) { // xin mở bộ mới: "" là được, "gio" / "ngay" là hết suất
+  var o = kgGio_(kgNgay_()), m = kgMay_(q), k = m.slice(0, 12), het = (o.by || 0) >= KG_NGAYMAX || (o.lo || 0) >= KG_LO ? "ngay" : (o.hl || 0) >= KG_GIOLO || (o.hb || 0) >= KG_GIOBY ? "gio" : "";
+  if (!het) { o.lo = (o.lo || 0) + 1; o.hl++; }
+  else {
+    var Q = o.q || (o.q = {}), G = o.qg || (o.qg = []);
+    if (G.length >= KG_QLO || (o.qb || 0) >= KG_QBY || (Q[k] || 0) >= KG_QMAY || !kgQuen_(m)) return het;
+    Q[k] = (Q[k] || 0) + 1; G.push(g.slice(0, 12));
+  }
+  kgP_().setProperty("KG_NGAY", JSON.stringify(o)); return "";
+}
 function kgCong_(g, q) { // sha256("g|ngày UTC|số") có 15 bit đầu bằng 0; nhận lệch 1 ngày vì múi giờ
   var ng = String(q.ng || ""), t = Date.parse(ng + "T12:00:00Z"); if (!/^\d{4}-\d\d-\d\d$/.test(ng) || !(Math.abs(Date.now() - t) < 37 * 36e5)) return false;
   var h = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, g + "|" + ng + "|" + String(q.so || "").slice(0, 12)); return h[0] === 0 && (h[1] & 0xfe) === 0;
 }
 function kgNgay_() { var o = {}; try { o = JSON.parse(kgP_().getProperty("KG_NGAY") || "{}"); } catch (e) {} return o.d === homNay() ? o : { d: homNay(), lo: 0, ai: 0 }; }
-function kgBaoDay_(muc) { // muc 1: gần đầy, 2: đã đầy. Mỗi mức báo chủ sổ một lần / ngày
+function kgBaoDay_(muc) { // muc 1: gần đầy hoặc hết suất giờ này, 2: đã đầy cả ngày. Mỗi mức báo chủ sổ một lần / ngày
   var o = kgKhoa_(function () { var o = kgNgay_(); if ((o.bao || 0) >= muc) return null; o.bao = muc; kgP_().setProperty("KG_NGAY", JSON.stringify(o)); return o; }); if (!o) return;
-  guiToi([chuSo()], muc === 2 ? "⚠ Trang khách gửi đã đầy hôm nay" : "⚠ Trang khách gửi sắp đầy hôm nay", (o.lo || 0) + "/" + KG_LO + " bộ, " + Math.round((o.by || 0) / 1e6) + "/" + Math.round(KG_NGAYMAX / 1e6) + " MB. " + (muc === 2 ? "Khách gửi tiếp được chỉ sang Zalo. Qua ngày mai tự mở lại." : "Nếu không phải khách của mình thì có thể đang bị gửi rác."), {}, APP, "kg-day");
+  guiToi([chuSo()], muc === 2 ? "⚠ Trang khách gửi đã đầy hôm nay" : "⚠ Trang khách gửi sắp đầy hôm nay", (o.lo || 0) + "/" + KG_LO + " bộ, " + Math.round((o.by || 0) / 1e6) + "/" + Math.round(KG_NGAYMAX / 1e6) + " MB. " + (muc === 2 ? "Khách mới được chỉ sang Zalo, máy khách quen vẫn gửi được. Qua ngày mai tự mở lại." : "Nếu không phải khách của mình thì có thể đang bị gửi rác: xoá các lô rác đó đi."), {}, APP, "kg-day");
 }
 var KG_NV = { mo: "Mở tờ khai", check: "Kiểm tra chứng từ" }, KG_LOAI = /\.(pdf|xlsx?|docx?|jpe?g|png|zip|rar)$/i;
 function kgP_() { return PropertiesService.getScriptProperties(); }
@@ -1717,7 +1740,7 @@ function kgNhan_(g, q) {
     if (!dir) {
       if (!q.so) return { ok: false, msg: "Trang đang mở là bản cũ. Tải lại trang rồi gửi lại." };
       if (!kgCong_(g, q)) return { ok: false, ng: new Date().toISOString().slice(0, 10), msg: "Chưa gửi được. Tải lại trang rồi gửi lại." };
-      if ((kgNgay_().by || 0) >= KG_NGAYMAX || !kgDem_("lo", KG_LO)) { bao = 2; return { ok: false, day: true, msg: "Hôm nay trang đã nhận đủ hồ sơ." }; }
+      var het = kgMo_(g, q); if (het) { bao = het === "gio" ? 1 : 2; return { ok: false, day: true, msg: het === "gio" ? "Trang đang nhận quá nhiều hồ sơ. Chờ khoảng một giờ rồi gửi lại." : "Hôm nay trang đã nhận đủ hồ sơ." }; }
       dir = kgGoc_().createFolder(g);
     }
     if (dir.getDescription()) return { ok: false, msg: "Bộ này đã gửi xong." };
@@ -1725,10 +1748,10 @@ function kgNhan_(g, q) {
     for (var k = 0; k < L.length; k++) { if (String(L[k].getDescription() || "").split("|")[0] === String(i)) return { ok: true }; tong += L[k].getSize(); } // gửi lại sau khi rớt mạng: không nhân đôi
     var by; try { by = Utilities.base64Decode(d); } catch (e) { return { ok: false, msg: "File bị lỗi khi gửi." }; }
     if (L.length >= KG_TEP || tong + by.length > KG_TONG) return { ok: false, msg: "Mỗi lần gửi tối đa " + KG_TEP + " file, tổng 40 MB." };
-    var o = kgNgay_(); if ((o.by || 0) + by.length > KG_NGAYHET) { bao = 2; return { ok: false, day: true, msg: "Hôm nay trang đã nhận đủ hồ sơ." }; }
+    var o = kgGio_(kgNgay_()), quen = (o.qg || []).indexOf(g.slice(0, 12)) >= 0; if (!quen && (o.by || 0) + by.length > KG_NGAYHET) { bao = 2; return { ok: false, day: true, msg: "Hôm nay trang đã nhận đủ hồ sơ." }; }
     var sub = String(q.sub || "").split("/").filter(function (x) { return x && x !== "." && x !== ".."; }).slice(0, 5).map(ztTen).join("/");
     dir.createFile(Utilities.newBlob(by, ztMime(n, ""), n)).setDescription(i + "|" + sub);
-    o.by = (o.by || 0) + by.length; kgP_().setProperty("KG_NGAY", JSON.stringify(o)); if (o.lo >= KG_LO * 0.75 || o.by >= KG_NGAYMAX * 0.75) bao = 1;
+    if (quen) o.qb = (o.qb || 0) + by.length; else { o.by = (o.by || 0) + by.length; o.hb += by.length; } kgP_().setProperty("KG_NGAY", JSON.stringify(o)); if (o.lo >= KG_LO * 0.75 || o.by >= KG_NGAYMAX * 0.75) bao = 1;
     return { ok: true };
   });
   if (bao) try { kgBaoDay_(bao); } catch (e) { Logger.log("kgBaoDay " + e); }
@@ -1762,6 +1785,7 @@ function kgXong_(g, q) {
       history: [{ at: now, by: "Khách gửi", kind: "create", to: "Mới nhận", note: "Tạo từ trang chứng từ" }], shared: false, createdBy: owner, createdByName: tenChu, assignee: owner, assigneeName: tenChu,
       kg: { ten: ten, sdt: sdt, nv: nv, n: L.length, at: now, dir: dir.getUrl(), f: [] } };
     if (fwd) job.kg.fwdK = fwd;
+    if (kgMay_(q)) job.kg.may = kgMay_(q);
     if (cu) job.kg.bs = { id: cu._id, code: cu.code };
     var f = {}; for (var k in job) f[k] = veFs(job[k]);
     var w = goi(FS + "/jobs", { method: "post", payload: { fields: f } });

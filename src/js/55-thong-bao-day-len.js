@@ -30,7 +30,7 @@ function pushFg(reg){if(pushFgOn)return;pushFgOn=true;
     try{toast(t+(b?" · "+b.split("\n").pop().slice(0,90):""),d.job?{act:"Mở",fn:()=>openJobAny(d.job)}:{})}catch(e){toast(t)}
     try{nbellPaint()}catch(e){}})}catch(e){pushFgOn=false}}
 async function bellClick(){
-  if(!window.Notification){toast(isIOS&&!isStandalone?"Trên iPhone: bấm nút Chia sẻ (ô vuông có mũi tên) → “Thêm vào MH chính”, rồi mở app Làm hàng FDI từ biểu tượng ngoài màn hình và bấm 🔕 lần nữa.":"Trình duyệt này không hỗ trợ thông báo.");return}
+  if(!window.Notification){toast(isIOS&&!isStandalone?"Trên iPhone: bấm nút Chia sẻ (ô vuông có mũi tên) → “Thêm vào MH chính”, rồi mở app Làm hàng từ biểu tượng ngoài màn hình và bấm 🔕 lần nữa.":"Trình duyệt này không hỗ trợ thông báo.");return}
   if(Notification.permission==="denied"){toast("Thông báo đang bị chặn. Mở cài đặt trang web của trình duyệt, cho phép Thông báo rồi bấm lại.");return}
   if(Notification.permission!=="granted"&&await Notification.requestPermission()!=="granted"){bellPaint();return}
   bellPaint();
@@ -48,7 +48,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-28k";
+const APP_VER="2026-12-28l";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)
@@ -69,8 +69,8 @@ function pushGo(quiet){pushLast=Date.now();return pushSetup().then(ok=>{if(ok){p
 function autoNotify(){
   if(notifyBusy||PUSH_ON||!team()||!S.loaded||!db||!me()||Date.now()-pushLast<60000)return;
   if(!window.Notification||!navigator.serviceWorker){notifyBusy=true;pushDiag("unsupported");
-    if(isIOS&&!isStandalone)notifyHint("Để nhận thông báo trên iPhone: bấm Chia sẻ → “Thêm vào MH chính”, rồi mở app Làm hàng FDI từ biểu tượng ngoài màn hình.","sojob.iosHint");return}
-  if(Notification.permission==="denied"){notifyBusy=true;pushDiag("denied");notifyHint("Thông báo đang bị chặn trên máy này. Vào Cài đặt → Thông báo → Làm hàng FDI (hoặc cài đặt trang web của trình duyệt), cho phép Thông báo.","sojob.denyHint");return}
+    if(isIOS&&!isStandalone)notifyHint("Để nhận thông báo trên iPhone: bấm Chia sẻ → “Thêm vào MH chính”, rồi mở app Làm hàng từ biểu tượng ngoài màn hình.","sojob.iosHint");return}
+  if(Notification.permission==="denied"){notifyBusy=true;pushDiag("denied");notifyHint("Thông báo đang bị chặn trên máy này. Vào Cài đặt → Thông báo → Làm hàng (hoặc cài đặt trang web của trình duyệt), cho phép Thông báo.","sojob.denyHint");return}
   notifyBusy=true;
   if(Notification.permission==="granted"){pushGo();return}
   pushDiag("ask");let req;try{req=Notification.requestPermission()}catch(e){notifyBusy=false;pushDiag("ask-throw",e);return}

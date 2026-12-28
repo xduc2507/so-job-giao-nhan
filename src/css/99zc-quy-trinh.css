@@ -4,7 +4,7 @@
    Ý chính: 12 bước là 12 ga trên một tuyến; số bước là viên bóng, vạch tuyến chạy liền từ cột này sang cột kế và đổi màu dần.
    Màu 12 bước là một dải đi đều từ tím qua xanh dương sang xanh lá (oklch, chữ trắng trên số bước đạt 4,9:1). Bỏ cam, vàng, hồng, nâu:
    trên bảng, đỏ chỉ còn nghĩa trễ / gấp, vàng chỉ còn nghĩa cần để ý, xanh lá cuối tuyến là xong. */
-html.sjg body:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n){--q1:#10261F;--q2:#3A4C45;--q3:#4A5B54;--qv:16,38,31}
+html.sjg body:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n){--q1:#2B161D;--q2:#513E45;--q3:#61505A;--qv:48,22,32}
 html.sjg body.space-mine:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n){--q1:#211A33;--q2:#463F5C;--q3:#575069;--qv:33,26,51}
 html.sjg body:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kb .col.c0{--c:#B03CC1;--g:#F19EFE}html.sjg body:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kb .col.c1{--c:#9848D9;--g:#D4AEFE}html.sjg body:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kb .col.c2{--c:#7F52E8;--g:#C2B5FF}html.sjg body:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kb .col.c3{--c:#625BEF;--g:#B1B9FE}
 html.sjg body:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kb .col.c4{--c:#3C64F0;--g:#A1BCFF}html.sjg body:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kb .col.c5{--c:#036EDC;--g:#8EBEFF}html.sjg body:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kb .col.c6{--c:#0276B5;--g:#71C1FE}html.sjg body:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kb .col.c7{--c:#017A9E;--g:#2FC8FE}
@@ -117,7 +117,7 @@ html.sjg body:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kb .kc.kc-done,html.sjg body:no
 html.sjg body:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) #main.tdb-on .kb .kc.kc-done:not(.td-hi),html.sjg body:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) #main .tdb-on .kb .kc.kc-done:not(.td-hi){opacity:.28!important}
 html.sjg body:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kb .kc.kc-done .t{font-weight:620!important}
 html.sjg body:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kb .kc.kc-done .kd-l{color:var(--q3)!important}
-html.sjg body:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kb .kc .kn{color:#0A56BE!important;background:linear-gradient(180deg,#fff,#F1F7F5)!important;box-shadow:inset 0 0 0 1px rgba(var(--qv),.13),0 2px 5px -2px rgba(var(--qv),.28)!important}
+html.sjg body:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kb .kc .kn{color:#0A56BE!important;background:linear-gradient(180deg,#fff,#FBF3F5)!important;box-shadow:inset 0 0 0 1px rgba(var(--qv),.13),0 2px 5px -2px rgba(var(--qv),.28)!important}
 html.sjg body:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kb .kc .kn .kn-d{width:9px!important;height:9px!important}
 html.sjg body:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kb .kc.kg{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:6px!important;--py:11px;--px:12px;padding:var(--py) var(--px)!important}
 html.sjg body:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kb .kc.kg>*:not(.mn):not(.cbadge){flex:none!important;width:auto!important;max-width:100%!important;margin:0!important}
@@ -167,7 +167,7 @@ html.sjg body:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kb .kc.kg .due-l{padding:0 9px!
 html.sjg body:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kb .kc.kg .due-l .svi{display:none!important}
 }
 @media (hover:hover) and (min-width:781px){
-html.sjg body:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kb .kc.kg .mn{top:6px!important;right:6px!important;background:linear-gradient(180deg,#fff,#EEF5F2)!important;box-shadow:0 0 0 1px rgba(var(--qv),.14),0 2px 6px -2px rgba(var(--qv),.35)!important}
+html.sjg body:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kb .kc.kg .mn{top:6px!important;right:6px!important;background:linear-gradient(180deg,#fff,#FAF0F3)!important;box-shadow:0 0 0 1px rgba(var(--qv),.14),0 2px 6px -2px rgba(var(--qv),.35)!important}
 }
 @media (min-width:781px){
 html.sjg body:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kb>.col:not(.cempty) .col-h,html.sjg body:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n) .kb>.col .col-b{container-type:inline-size}

@@ -109,6 +109,8 @@ addEventListener('drop',async e=>{D.classList.remove('on');if($('f').hidden||bus
 // chống gửi rác: mỗi bộ phải tính một lời giải nhỏ (khoảng 1 giây, chạy ngầm từ lúc chọn file), máy chủ kiểm lại
 async function giai(g,ng){const E=new TextEncoder();for(let n=0;;n+=400){const L=await Promise.all(Array.from({length:400},(_,k)=>crypto.subtle.digest('SHA-256',E.encode(g+'|'+ng+'|'+(n+k)))));const k=L.findIndex(b=>{const h=new Uint8Array(b);return!h[0]&&h[1]<2});if(k>=0)return{ng,so:String(n+k)};await ngu(0)}}
 const boMoi=()=>{const g=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');return{g,xong:new Set(),pw:giai(g,new Date().toISOString().slice(0,10))}};let sanBo=null;
+// mã ngẫu nhiên của trình duyệt này, để lúc trang bị gửi rác thì khách đã từng gửi vẫn gửi được. Không chứa thông tin gì của khách
+const may=(()=>{try{let m=localStorage.getItem('ct.may')||'';if(!/^[a-f0-9]{32}$/.test(m)){m=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem('ct.may',m)}return m}catch{return''}})();
 const b64=f=>new Promise((a,b)=>{const r=new FileReader();r.onload=()=>a(r.result.slice(r.result.indexOf(',')+1));r.onerror=()=>b(Object.assign(new Error(`Không đọc được ${f.name}. Bỏ file này rồi chọn lại.`),{ro:1}));r.readAsDataURL(f)});
 async function goi(kg){for(let i=0;;i++){let o;try{const r=await fetch(URL_GUI,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({kg})});o=await r.json()}catch{o={thu:true}} // gửi lại không bị nhân đôi: máy chủ nhớ từng file
     if(o.ok)return o;if(o.ng&&kg.op==='tep'&&o.ng!==kg.ng){bo.pw=giai(bo.g,o.ng);Object.assign(kg,await bo.pw);continue}if(!o.thu)throw Object.assign(new Error(o.msg||'Chưa gửi được.'),{ro:1,thieu:o.thieu});if(i>=3)throw new Error('mang');await ngu(1500*(i+1))}}
@@ -121,8 +123,8 @@ $('f').onsubmit=async e=>{e.preventDefault();if(busy||!files.length)return;
   busy=true;err('');draw();bo=bo||sanBo||boMoi();sanBo=null;
   const tong=files.reduce((a,f)=>a+f.size,0);let da=0;
   try{for(let i=0;i<files.length;i++){const f=files[i];tien(da/tong*.95,`Đang gửi file ${i+1} / ${files.length}. Đừng đóng trang này.`);
-      if(!bo.xong.has(i)){await goi({op:'tep',g:bo.g,i,n:f.name,sub:duong(f),...await bo.pw,d:await b64(f)});bo.xong.add(i)}da+=f.size}
-    tien(.97,'Sắp xong…');const o=await goi({op:'xong',g:bo.g,n:files.length,ten,sdt,nv,fwd:$('fwd').value.trim(),kh:$('kh').value.trim()});
+      if(!bo.xong.has(i)){await goi({op:'tep',m:may,g:bo.g,i,n:f.name,sub:duong(f),...await bo.pw,d:await b64(f)});bo.xong.add(i)}da+=f.size}
+    tien(.97,'Sắp xong…');const o=await goi({op:'xong',m:may,g:bo.g,n:files.length,ten,sdt,nv,fwd:$('fwd').value.trim(),kh:$('kh').value.trim()});
     $('said').textContent=`Đã nhận ${o.n} file`;$('luc').textContent='Gửi lúc '+new Date().toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'})+'. Đức sẽ liên hệ lại.';
     files=[];bo=null;$('f').hidden=true;$('done').hidden=false;$('done').focus()}
   catch(x){if(x.thieu)bo=null;err(x.ro?x.message:'Chưa gửi xong, mạng hoặc máy chủ đang trục trặc. Bấm Gửi để gửi tiếp.',true)}

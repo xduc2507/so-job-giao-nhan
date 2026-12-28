@@ -1,6 +1,6 @@
 {
-  "name": "Theo dõi làm hàng · FDI",
-  "short_name": "Làm hàng FDI",
+  "name": "THEO DÕI LÀM HÀNG",
+  "short_name": "Làm hàng",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

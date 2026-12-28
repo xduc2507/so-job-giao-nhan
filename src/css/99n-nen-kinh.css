@@ -6,13 +6,14 @@
    (thẻ, phiếu, hộp thoại) nên vẫn đủ tương phản. Ngồi chỗ chói: Cài đặt → Kính → Đục. Các tấm kính xem 99u-kinh-sau.css.
    19/12/2026 (bản 19f, chủ sổ chọn mức A "phong thuỷ hệ Mộc"): nền Sổ chung đổi sang xanh lá non, xanh lục bảo, xanh mạ (Mộc)
    và góc trên trái xanh biển (Thủy sinh Mộc); bỏ quầng tím, cam đào (Hỏa) và nền xám lam (Kim). Màu lấy từ bộ "Logistics xanh".
-   Việc riêng GIỮ tím hồng để nhìn là biết đang ở sổ riêng. */
+   Việc riêng GIỮ tím hồng để nhìn là biết đang ở sổ riêng.
+   28/12/2026 (bản 28l, chủ sổ: "màu xanh ko đẹp lắm"): nền Sổ chung đổi từ xanh lá sang màu hường (hồng phấn, hồng đào, hồng sen). Việc riêng giữ tím. */
 html.sjg body:not(#_a):not(#_g):not(#_l):not(#_q){background:
-  radial-gradient(50% 55% at 0% 0%,rgba(30,136,182,.5) 0,rgba(30,136,182,0) 72%),
-  radial-gradient(45% 50% at 100% 0%,rgba(76,196,120,.52) 0,rgba(76,196,120,0) 72%),
-  radial-gradient(55% 55% at 85% 100%,rgba(11,140,110,.46) 0,rgba(11,140,110,0) 72%),
-  radial-gradient(45% 45% at 5% 100%,rgba(160,215,95,.46) 0,rgba(160,215,95,0) 72%),
-  #E4F0EA!important;background-attachment:fixed!important;background-color:#E4F0EA!important}
+  radial-gradient(50% 55% at 0% 0%,rgba(244,120,160,.5) 0,rgba(244,120,160,0) 72%),
+  radial-gradient(45% 50% at 100% 0%,rgba(255,176,150,.52) 0,rgba(255,176,150,0) 72%),
+  radial-gradient(55% 55% at 85% 100%,rgba(238,104,146,.42) 0,rgba(238,104,146,0) 72%),
+  radial-gradient(45% 45% at 5% 100%,rgba(255,196,186,.55) 0,rgba(255,196,186,0) 72%),
+  #FBE8ED!important;background-attachment:fixed!important;background-color:#FBE8ED!important}
 html.sjg body.space-mine:not(#_a):not(#_g):not(#_l):not(#_q){background:
   radial-gradient(50% 55% at 0% 0%,rgba(160,110,255,.6) 0,rgba(160,110,255,0) 72%),
   radial-gradient(45% 50% at 100% 0%,rgba(255,130,200,.46) 0,rgba(255,130,200,0) 72%),
@@ -20,5 +21,5 @@ html.sjg body.space-mine:not(#_a):not(#_g):not(#_l):not(#_q){background:
   radial-gradient(45% 45% at 5% 100%,rgba(255,170,150,.42) 0,rgba(255,170,150,0) 72%),
   #EEE8F6!important;background-attachment:fixed!important;background-color:#EEE8F6!important}
 /* thanh đầu trang trong suốt hơn để nền ánh lên (vẫn mờ kính, chữ rõ) */
-html.sjg body:not(#_a):not(#_g):not(#_l):not(#_q) header.top{background:rgba(248,255,251,.55)!important}
+html.sjg body:not(#_a):not(#_g):not(#_l):not(#_q) header.top{background:rgba(255,249,251,.55)!important}
 html.sjg body.space-mine:not(#_a):not(#_g):not(#_l):not(#_q) header.top{background:rgba(250,246,255,.55)!important}

@@ -101,7 +101,7 @@ T .m .macts button.danger{color:#B3261E!important}
 
 /* --- đã xem --- */
 T .seen{align-self:flex-end;display:flex;align-items:center;gap:3px;margin:5px 0 0;padding:0;font-size:11.5px;color:#55635C;max-width:100%}
-T .seen .av{width:17px;height:17px;border-radius:50%;background:hsl(var(--h,210) 48% 42%);font-size:9.5px;box-shadow:0 0 0 1.5px #F1F8F4}
+T .seen .av{width:17px;height:17px;border-radius:50%;background:hsl(var(--h,210) 48% 42%);font-size:9.5px;box-shadow:0 0 0 1.5px #FCF1F4}
 T .seen .av+.av{margin-left:-6px}
 T .seen .seen-l{color:#55635C!important;margin-left:4px}
 

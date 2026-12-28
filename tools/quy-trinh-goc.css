@@ -6,7 +6,7 @@
    trên bảng, đỏ chỉ còn nghĩa trễ / gấp, vàng chỉ còn nghĩa cần để ý, xanh lá cuối tuyến là xong. */
 
 /* ---------- màu ---------- */
-K{--q1:#10261F;--q2:#3A4C45;--q3:#4A5B54;--qv:16,38,31}
+K{--q1:#2B161D;--q2:#513E45;--q3:#61505A;--qv:48,22,32}
 M{--q1:#211A33;--q2:#463F5C;--q3:#575069;--qv:33,26,51}
 K .kb .col.c0{--c:#B03CC1;--g:#F19EFE}K .kb .col.c1{--c:#9848D9;--g:#D4AEFE}K .kb .col.c2{--c:#7F52E8;--g:#C2B5FF}K .kb .col.c3{--c:#625BEF;--g:#B1B9FE}
 K .kb .col.c4{--c:#3C64F0;--g:#A1BCFF}K .kb .col.c5{--c:#036EDC;--g:#8EBEFF}K .kb .col.c6{--c:#0276B5;--g:#71C1FE}K .kb .col.c7{--c:#017A9E;--g:#2FC8FE}
@@ -129,7 +129,7 @@ K .kb .kc.kc-done,K .kb .kc.kc-done>*{opacity:1!important}
 K #main.tdb-on .kb .kc.kc-done:not(.td-hi),K #main .tdb-on .kb .kc.kc-done:not(.td-hi){opacity:.28!important}
 K .kb .kc.kc-done .t{font-weight:620!important}
 K .kb .kc.kc-done .kd-l{color:var(--q3)!important}
-K .kb .kc .kn{color:#0A56BE!important;background:linear-gradient(180deg,#fff,#F1F7F5)!important;box-shadow:inset 0 0 0 1px rgba(var(--qv),.13),0 2px 5px -2px rgba(var(--qv),.28)!important}
+K .kb .kc .kn{color:#0A56BE!important;background:linear-gradient(180deg,#fff,#FBF3F5)!important;box-shadow:inset 0 0 0 1px rgba(var(--qv),.13),0 2px 5px -2px rgba(var(--qv),.28)!important}
 K .kb .kc .kn .kn-d{width:9px!important;height:9px!important}
 
 /* ---------- thẻ Gọn ---------- */
@@ -181,7 +181,7 @@ K .kb .kc.kg .due-l{padding:0 9px!important}
 K .kb .kc.kg .due-l .svi{display:none!important}
 }
 @media (hover:hover) and (min-width:781px){
-K .kb .kc.kg .mn{top:6px!important;right:6px!important;background:linear-gradient(180deg,#fff,#EEF5F2)!important;box-shadow:0 0 0 1px rgba(var(--qv),.14),0 2px 6px -2px rgba(var(--qv),.35)!important}
+K .kb .kc.kg .mn{top:6px!important;right:6px!important;background:linear-gradient(180deg,#fff,#FAF0F3)!important;box-shadow:0 0 0 1px rgba(var(--qv),.14),0 2px 6px -2px rgba(var(--qv),.35)!important}
 }
 
 /* cột thu hẹp dưới 200px: đầu cột chỉ còn số, thẻ bớt lề để hạn cont không bị cắt chữ */
