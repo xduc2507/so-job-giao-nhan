@@ -171,7 +171,7 @@ rm -f docs/_full.html
    Các câu cũ kiểu "làm xong tự đẩy lên, không cần hỏi" **không còn hiệu lực**.
 4. **Tính năng lớn:** mô tả kế hoạch trước, chờ đồng ý rồi mới làm.
 5. **Quy trình đẩy:**
-   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-28l"`. Bản kế tiếp trong ngày 28/12 là `2026-12-28m`; sang ngày mới thì đổi ngày và bắt đầu lại từ `a`.
+   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-28m"`. Bản kế tiếp trong ngày 28/12 là `2026-12-28n`; sang ngày mới thì đổi ngày và bắt đầu lại từ `a`.
    2. Chạy `python tools/build.py` bản đầy đủ, rồi `rm -f docs/_full.html`.
    3. `git add` **từng file cụ thể**. Không dùng `git add -A`.
    4. Commit message bằng tiếng Việt, mô tả điều người dùng thấy được.
@@ -317,7 +317,7 @@ App chỉ có **một giao diện: Liquid Glass**. Ngày 19/12/2026 chủ sổ b
   - Nhắc 8h gồm hạn lệnh D/O (`doExp`), lô Việc riêng (chỉ chủ sổ), hạn cont của lô Mới nhận; hạn xử lý của lô Mới nhận vẫn không nhắc.
   - Mã nguồn công khai: không ghi tên FWD, khách. `FWD_ALIAS` chỉ ghi dấu băm.
   - Chấm lại bản 28j: 83/100. Hai lỗi còn lại đã sửa trong bản 28l / Phiên bản 48:
-    - Khôi phục (`hoiKhoiPhuc`): không tự thêm gì. Kể từng lô thiếu, từng nhân viên đã bỏ; chủ sổ tick mới thêm. Lô thêm lại thì tin Trao đổi đi theo. `members/` đang có không bao giờ bị ghi đè.
+    - Khôi phục (`hoiKhoiPhuc`): không tự thêm gì. Kể từng lô thiếu, từng nhân viên đã bỏ; chủ sổ tick mới thêm. Lô thêm lại thì tin Trao đổi đi theo. `members/` đang có không bao giờ bị ghi đè. Bản 28m: ghi đè giữ nguyên `shared`, `createdBy`, `createdByName` theo sổ hiện tại (lô đã về Việc riêng không quay lại Sổ chung), đối tác đã sang `mypartners/` không thêm lại vào `partners/`.
     - Chống gửi rác: làn chung 15 bộ và 120 MB / giờ (`KG_GIOLO`, `KG_GIOBY`), trong mức ngày cũ. Làn quen (`kgQuen_`): trình duyệt đã gửi từ hôm trước và lô đó còn trong sổ (`kg.may`, mã ngẫu nhiên khách giữ ở localStorage `ct.may`) có suất riêng 30 bộ, 300 MB / ngày, 10 bộ / máy. **Không nhận khách quen bằng số điện thoại**, vì người lạ dò được ai là khách.
     - Còn hở: kẻ cố phá vẫn chiếm hết suất làn chung của từng giờ, khách mới lúc đó phải qua Zalo. Muốn chặn hẳn cần Cloudflare Turnstile / reCAPTCHA (chủ sổ tự tạo tài khoản, khoá).
   - Bản 28l, chủ sổ yêu cầu: Sổ chung dùng logo FDI (`fdi-logo.png`, `favicon-fdi.png`, `icon-fdi.png`), Việc riêng dùng logo mới (`logoSo`, `logoIc` trong `05-khoi-dong.js`); tên app bỏ chữ FDI; nền Sổ chung đổi từ xanh lá sang hường, Việc riêng giữ tím. Icon app cài trên máy, màn hình chờ, thông báo đẩy và trang khách chỉ có một bộ, vẫn là logo mới.

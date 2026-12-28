@@ -406,17 +406,21 @@
   }
   /* Hỏi trước khi khôi phục. File cũ không cho biết mục thiếu là bị mất hay đã cố ý xoá, nên KHÔNG tự thêm: chủ sổ tick từng lô.
      Lô thêm lại thì tin Trao đổi của lô đi theo. Nhân viên (members/): đang có thì không bao giờ ghi đè quyền, đã bỏ thì phải tick riêng.
+     Khôi phục không bao giờ đổi sổ của lô đang có (shared, createdBy giữ theo sổ hiện tại): lô đã về Việc riêng không quay lại Sổ chung.
+     Danh bạ đã chuyển sang mypartners/ thì không thêm lại vào partners/ (nhân viên đọc được).
      Trả null (huỷ) hoặc { L: [[path, data]], de: có ghi đè } */
   function hoiKhoiPhuc(ten, luc, good, cu) {
     return new Promise(res => {
       const t = Date.parse(luc || ""), gio = v => new Date(v).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", year: "numeric" });
       const cha = p => { const m = /^jobs\/([^/]+)\/chat\//.exec(p); return m ? "jobs/" + m[1] : ""; };
       const N = new Map(), them = (k, ten, x) => { if (!N.has(k)) N.set(k, { ten, L: [] }); N.get(k).L.push([x.path, x.data]); };
-      const lo = [], de = [], coLo = new Set(good.filter(x => /^jobs\/[^/]+$/.test(x.path)).map(x => x.path)); let moCoi = 0, giuQuyen = 0;
+      const lo = [], de = [], coLo = new Set(good.filter(x => /^jobs\/[^/]+$/.test(x.path)).map(x => x.path)); let moCoi = 0, giuQuyen = 0, giuSo = 0, giuDb = 0;
+      const giu = (nay, cuF) => { const v = { ...cuF }; if (!!nay.shared !== !!cuF.shared) giuSo++; for (const k of ["shared", "createdBy", "createdByName"]) if (k in nay) v[k] = nay[k]; else delete v[k]; return v; };
       for (const x of good) {
         const c = cha(x.path), co = cu.has(x.path);
         if (/^members\//.test(x.path)) { if (co) giuQuyen++; else them(x.path, "Nhân viên " + x.path.slice(8) + (x.data.perm === "view" ? " (quyền Chỉ xem)" : " (quyền Sửa)"), x); }
-        else if (co) de.push([x.path, x.data]);
+        else if (co) de.push([x.path, /^jobs\/[^/]+$/.test(x.path) ? giu(cu.get(x.path), x.data) : x.data]);
+        else if (/^partners\//.test(x.path) && cu.has("my" + x.path)) giuDb++;
         else if (/^jobs\/[^/]+$/.test(x.path)) lo.push(x);
         else if (c && !cu.has(c)) { if (!coLo.has(c)) moCoi++; }
         else if (c) them("tinlo", "tin Trao đổi của các lô đang có trong sổ", x);
@@ -426,7 +430,7 @@
         else them("khac", "mục cài đặt khác", x);
       }
       lo.sort((a, b) => Number(b.data.updatedAt || 0) - Number(a.data.updatedAt || 0));
-      lo.forEach(x => N.set(x.path, { lo: 1, ten: [x.data.code || x.path.slice(5), x.data.title || x.data.company || ""].filter(Boolean).join(" · "), sau: [x.data.status, Number(x.data.updatedAt) ? "sửa cuối " + new Date(Number(x.data.updatedAt)).toLocaleDateString("vi-VN") : ""].filter(Boolean).join(", "), L: [[x.path, x.data], ...good.filter(y => cha(y.path) === x.path).map(y => [y.path, y.data])] }));
+      lo.forEach(x => N.set(x.path, { lo: 1, ten: [x.data.code || x.path.slice(5), x.data.title || x.data.company || ""].filter(Boolean).join(" · "), sau: [x.data.shared ? "Sổ chung" : "Việc riêng", x.data.status, Number(x.data.updatedAt) ? "sửa cuối " + new Date(Number(x.data.updatedAt)).toLocaleDateString("vi-VN") : ""].filter(Boolean).join(", "), L: [[x.path, x.data], ...good.filter(y => cha(y.path) === x.path).map(y => [y.path, y.data])] }));
       const moi = de.filter(([p, v]) => /^jobs\/[^/]+$/.test(p) && Number(cu.get(p).updatedAt || 0) > Number(v.updatedAt || 0)).length;
       const o = (k, nd) => `<label style="display:flex;gap:10px;align-items:center;min-height:44px;padding:4px 0;cursor:pointer;overflow-wrap:anywhere"><input type="checkbox" data-o="${esc(k)}" style="width:20px;height:20px;flex:none;margin:0"><span style="min-width:0">${nd}</span></label>`;
       const E = [...N].filter(([, v]) => !v.lo), nv = E.filter(([k]) => /^members\//.test(k)), kh = E.filter(([k]) => !/^members\//.test(k)), dau = h => `<h3 style="margin:14px 0 2px;font-size:15px">${h}</h3>`;
@@ -437,8 +441,8 @@
         ${kh.length ? dau("Mục khác không còn trong sổ") + kh.map(([k, v]) => o(k, v.L.length + " " + esc(v.ten))).join("") : ""}
         ${nv.length ? dau("Nhân viên đã bỏ khỏi sổ") + nv.map(([k, v]) => o(k, esc(v.ten) + "<br><small>Tick là người này vào lại được sổ</small>")).join("") : ""}
         ${de.length ? dau("Mục sổ đang có") + o("de", `Ghi đè ${de.length} mục bằng bản trong file${moi ? `<br><small style="color:#B42318">${moi} lô đã sửa sau ngày này, ghi đè là mất phần sửa đó</small>` : ""}`) : ""}
-        ${moCoi || giuQuyen ? `<p style="margin:10px 0 0"><small>${[moCoi ? moCoi + " tin nhắn của lô không còn ở đâu: bỏ qua." : "", giuQuyen ? "Quyền của nhân viên đang có trong sổ: giữ nguyên." : ""].filter(Boolean).join(" ")}</small></p>` : ""}
-        <div class="mrow" style="flex-wrap:wrap;margin-top:14px"><button type="button" data-k="">Huỷ bỏ</button><button type="button" class="primary" data-k="ok" disabled>Chưa chọn mục nào</button></div>`);
+        ${moCoi || giuQuyen || giuSo || giuDb ? `<p style="margin:10px 0 0"><small>${[moCoi ? moCoi + " tin nhắn của lô không còn ở đâu: bỏ qua." : "", giuQuyen ? "Quyền của nhân viên đang có trong sổ: giữ nguyên." : "", giuSo ? giuSo + " lô đã chuyển sổ sau ngày này: vẫn ở sổ hiện tại." : "", giuDb ? giuDb + " đối tác đã chuyển sang Việc riêng: không đưa lại vào danh bạ chung." : ""].filter(Boolean).join(" ")}</small></p>` : ""}
+        <div class="mrow" style="flex-wrap:wrap;margin-top:14px;padding-right:8px!important"><button type="button" data-k="">Huỷ bỏ</button><button type="button" class="primary" data-k="ok" disabled>Chưa chọn mục nào</button></div>`);
       const O = [...d.querySelectorAll("[data-o]")], nut = d.querySelector('[data-k="ok"]'), tat = O.find(x => x.dataset.o === "*"), LO = O.filter(x => N.get(x.dataset.o)?.lo);
       let chac = false; const xong = v => { d.remove(); document.removeEventListener("keydown", k, true); res(v); }, k = e => { if (e.key === "Escape") { e.stopPropagation(); xong(null); } };
       const chon = () => { const L = []; let ghi = false; O.forEach(x => { if (!x.checked || x === tat) return; if (x.dataset.o === "de") { ghi = true; L.push(...de); } else L.push(...N.get(x.dataset.o).L); }); return { L, de: ghi }; };
