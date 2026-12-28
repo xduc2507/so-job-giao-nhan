@@ -1191,10 +1191,12 @@ function odMk_(pid, name) { return odG_("/me/drive/items/" + encodeURIComponent(
 /* thư mục lô của job: tìm FWD → khách → lô; thiếu tầng nào thì tạo (giống app) */
 function odLo_(j) {
   var root = odRoot_(); if (!root) throw new Error("Chưa chọn thư mục gốc OneDrive.");
-  var fwds = odKids_(root.id), fwd = j.fwd ? (odBest_(fwds, j.fwd) || {}).f || null : null, kh = null;
+  // lô khách gửi: tên FWD đã gom ở kgGom_, ở đây chỉ nhận thư mục đúng tên, không đoán, không sang FWD khác có cùng công ty
+  var chon = function (L, n) { return j.kg ? L.filter(function (f) { return f.folder && zbKhongDau(f.name) === zbKhongDau(odSafe_(n)); })[0] || null : (odBest_(L, n) || {}).f || null; };
+  var fwds = odKids_(root.id), fwd = j.fwd ? chon(fwds, j.fwd) : null, kh = null;
   if (fwd && j.company) kh = (odBest_(odKids_(fwd.id), j.company) || {}).f || null;
-  if (!kh && j.company) { var bs = 0; fwds.forEach(function (f) { var b = odBest_(odKids_(f.id), j.company); if (b && b.sc > bs) { bs = b.sc; kh = b.f; fwd = f; } }); }
-  if (!fwd) fwd = (odBest_(fwds, j.fwd || "Khác") || {}).f || odMk_(root.id, j.fwd || "Khác");
+  if (!kh && j.company && !j.kg) { var bs = 0; fwds.forEach(function (f) { var b = odBest_(odKids_(f.id), j.company); if (b && b.sc > bs) { bs = b.sc; kh = b.f; fwd = f; } }); }
+  if (!fwd) fwd = chon(fwds, j.fwd || "Khác") || odMk_(root.id, j.fwd || "Khác");
   if (!kh) kh = odMk_(fwd.id, j.company || "Chưa rõ khách");
   var keys = [j.code, j.bl, j.tkNo].map(function (x) { return String(x || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase(); }).filter(function (x) { return x.length >= 6; });
   var lo = odKids_(kh.id).filter(function (f) { var n = f.name.replace(/[^A-Za-z0-9]/g, "").toUpperCase(); return keys.some(function (k) { return n.indexOf(k) >= 0; }); })[0] || odMk_(kh.id, j.code + " - " + odShort_(j));
@@ -1695,6 +1697,7 @@ function kgKhop_(s) { // để nhận ra cùng một khách: số điện thoạ
 function kgXong_(g, q) {
   var ten = String(q.ten || "").replace(/[\u0000-\u001f<>]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 80), nv = KG_NV[q.nv] ? q.nv : "";
   var sdt = String(q.sdt || "").replace(/[^\d+ .()-]+/g, "").replace(/\s+/g, " ").trim().slice(0, 20), so = sdt.replace(/\D/g, "").length;
+  var chu = function (v, n) { return String(v || "").replace(/[\u0000-\u001f<>]+/g, " ").replace(/\s+/g, " ").trim().slice(0, n); }, fwd = chu(q.fwd, 60), cty = chu(q.kh, 120);
   if (ten.length < 2) return { ok: false, msg: "Điền tên của bạn." };
   if (q.sdt !== undefined && (so < 9 || so > 15)) return { ok: false, msg: "Số điện thoại chưa đúng." }; // trang cũ còn mở sẵn chỉ có một ô: không gửi sdt
   if (!nv) return { ok: false, msg: "Chọn việc cần làm." };
@@ -1705,13 +1708,17 @@ function kgXong_(g, q) {
     if (!L.length || L.length !== Number(q.n)) return { ok: false, thieu: true, msg: "Máy chủ mới nhận " + L.length + " file." };
     var owner = chuSo(), jobs = docHet("jobs"), now = Date.now(), d = homNay(), khop = kgKhop_(sdt || ten);
     var cu = jobs.filter(function (j) { return laViecRieng(j, owner) && j.kg && kgKhop_(j.kg.sdt || j.kg.ten) === khop && !(j.kg.gop && j.kg.gop.id) && now - (j.createdAt || 0) < 30 * 864e5; }).sort(function (a, b) { return b.createdAt - a.createdAt; })[0];
+    // khách tự gõ FWD, công ty: trùng tên đã có trong Việc riêng (khác hoa thường, dấu) thì ghi theo cách viết cũ. Không bao giờ trả tên nào ra trang khách
+    var cach = function (k, v) { var a = zbKhongDau(v), c = a && jobs.filter(function (j) { return laViecRieng(j, owner) && zbKhongDau(j[k]) === a; })[0]; return c ? String(c[k]).trim() : v; };
+    cty = cach("company", cty); // FWD thì kgGom_ gom sau, có cả tên gõ thừa thiếu
     var ppl = docFs("meta/people") || {}, tenChu = ((ppl.p || {})[owner] || {}).n || "Chủ sổ";
-    var job = { code: maMoi_(jobs, "R" + d.slice(2, 4) + d.slice(5, 7) + d.slice(8, 10), ""), title: dm(d) + " - " + KG_NV[nv] + ": " + ten, fwd: "", company: "", contact: ten + (sdt ? " " + sdt : ""), source: "Web khách gửi",
+    var job = { code: maMoi_(jobs, "R" + d.slice(2, 4) + d.slice(5, 7) + d.slice(8, 10), ""), title: dm(d) + " - " + KG_NV[nv] + ": " + (cty ? ctyNgan_(cty) : ten), fwd: fwd, company: cty, contact: ten + (sdt ? " " + sdt : ""), source: "Web khách gửi",
       type: nv === "check" ? "Chứng từ / C/O" : "Khai HQ nhập", mode: "", pol: "", pod: "", cargo: "", incoterm: "", refs: "", deadline: "", priority: "Thường", status: "Mới nhận",
       summary: KG_NV[nv] + "\n📥 Khách gửi qua trang chứng từ: " + ten + (sdt ? " (" + sdt + ")" : "") + ", " + L.length + " file", questions: "", service: "HQ", vehicle: "", yard: "", cbm: "", mst: "", bl: "", cont: "", tkNo: "", lane: "", truck: "", deposit: "", blocker: "", returnNote: "",
       tasks: [], quote: [], vat: 8, quoteNote: "", quoteSentAt: "", debitAmount: 0, debitCurrency: "VND", debitDate: "", paidDate: "", raw: "", images: [], createdAt: now, updatedAt: now, stageAt: now,
       history: [{ at: now, by: "Khách gửi", kind: "create", to: "Mới nhận", note: "Tạo từ trang chứng từ" }], shared: false, createdBy: owner, createdByName: tenChu, assignee: owner, assigneeName: tenChu,
       kg: { ten: ten, sdt: sdt, nv: nv, n: L.length, at: now, dir: dir.getUrl(), f: [] } };
+    if (fwd) job.kg.fwdK = fwd;
     if (cu) job.kg.bs = { id: cu._id, code: cu.code };
     var f = {}; for (var k in job) f[k] = veFs(job[k]);
     var w = goi(FS + "/jobs", { method: "post", payload: { fields: f } });
@@ -1723,7 +1730,7 @@ function kgXong_(g, q) {
   if (kq.job) {
     var j = kq.job;
     try { kgHang_(function (H) { H.push({ j: j._id, g: g }); }); kgHen_(); } catch (e) { Logger.log("kgHen " + e); }
-    try { guiToi([chuSo()], "📥 Khách gửi: " + KG_NV[nv], ten + (sdt ? " · " + sdt : "") + " · " + kq.n + " file" + (j.kg.bs ? "\nCó thể bổ sung cho lô " + j.kg.bs.code : ""), { job: j._id }, APP + "?job=" + encodeURIComponent(j._id), "kg-" + j._id); } catch (e) { Logger.log("kg báo " + e); }
+    try { guiToi([chuSo()], "📥 Khách gửi: " + KG_NV[nv], ten + (sdt ? " · " + sdt : "") + " · " + kq.n + " file" + (j.fwd || j.company ? "\n" + [j.fwd, ctyNgan_(j.company)].filter(String).join(" · ") : "") + (j.kg.bs ? "\nCó thể bổ sung cho lô " + j.kg.bs.code : ""), { job: j._id }, APP + "?job=" + encodeURIComponent(j._id), "kg-" + j._id); } catch (e) { Logger.log("kg báo " + e); }
   }
   return kq.ok ? { ok: true, n: kq.n } : kq;
 }
@@ -1749,6 +1756,7 @@ function kgMot_(it) { // xử lý 1 lô; true = xong hẳn, false = còn tệp c
     });
     var w = vaFs("jobs/" + it.j, { odPending: tep }); if (w.code !== 200) throw new Error("ghi odPending " + w.code);
     it.a = 1; j.odPending = tep; kgHang_(function (H) { H.forEach(function (x) { if (x.j === it.j) x.a = 1; }); });
+    try { kgGom_(j); } catch (e) { Logger.log("kg gom FWD " + e); }
     try { kgDoc_(j, tep); } catch (e) { Logger.log("kg đọc " + e); }
   }
   var con = Array.isArray(j.odPending) ? j.odPending : [], loi = "";
@@ -1756,6 +1764,57 @@ function kgMot_(it) { // xử lý 1 lô; true = xong hẳn, false = còn tệp c
   if (con.length && !it.bao) { it.bao = 1; ghiTraoDoi(j, "⚠ " + con.length + " file khách gửi chưa lưu được vào OneDrive" + (!odCo() ? " (máy chủ chưa nối OneDrive)" : loi ? " (" + loi.slice(0, 120) + ")" : "") + ". File vẫn giữ trên Google Drive, máy chủ tự thử lại."); }
   if (!con.length) ghiTraoDoi(j, "📁 Đã lưu file khách gửi vào OneDrive: " + ((j.od && j.od.path) || ""));
   return !con.length;
+}
+/* Gom FWD khách tự gõ (thừa, thiếu, sai dấu) về đúng tên đang dùng. So với thư mục FWD ở gốc OneDrive và FWD của các lô Việc riêng.
+ * Chắc thì đổi, giữ lại chữ khách ghi (kg.fwdK). Không chắc thì để nguyên, ghi các tên có thể (kg.fwdG) cho chủ sổ chọn, không đoán. */
+function kgLoi_(s) { // phần lõi của tên FWD: bỏ chữ công ty, ngành nghề, "logs / logistics" dính hoặc rời
+  var t = zbKhongDau(s).replace(/[^a-z0-9]+/g, " ").replace(/\b(cong ty|cty|ct|tnhh|mtv|mot thanh vien|cp|co phan|co|ltd|jsc|corp|corporation|company|inc|limited|viet nam|vietnam|vn|chi nhanh|cn|da nang|danang|dad|tm|dv|xnk|thuong mai|dich vu|xuat nhap khau|giao nhan|van tai|van chuyen|tiep van|quoc te|international|intl|fwd|forwarder|forwarding|freight|cargo|express|shipping|transport|trading|global|lines?|logistics?|logs?|log)\b/g, " ").replace(/\s+/g, " ").trim();
+  var d = t.replace(/ /g, ""), x = d.replace(/(logistics?|logs?)$/, ""); return { t: t, d: x.length >= 2 ? x : d };
+}
+function kgLech_(a, b) { // số chữ gõ lệch (tính cả đảo hai chữ kề nhau)
+  var D = [], i, k; for (i = 0; i <= a.length; i++) { D[i] = [i]; for (k = 1; k <= b.length; k++) D[i][k] = i ? Math.min(D[i - 1][k] + 1, D[i][k - 1] + 1, D[i - 1][k - 1] + (a[i - 1] === b[k - 1] ? 0 : 1), i > 1 && k > 1 && a[i - 1] === b[k - 2] && a[i - 2] === b[k - 1] ? D[i - 2][k - 2] + 1 : 99) : k; }
+  return D[a.length][b.length];
+}
+function kgDiem_(a, b) { // 3 trùng lõi, 2 gần chắc, 1 chỉ là có thể
+  if (!a.d || !b.d) return 0; if (a.d === b.d) return 3;
+  var n = Math.min(a.d.length, b.d.length), m = Math.max(a.d.length, b.d.length), l = kgLech_(a.d, b.d), ra = " " + a.t + " ", rb = " " + b.t + " ";
+  if (n >= 6 && l <= (n >= 10 ? 2 : 1)) return 2;
+  if (a.t && b.t && (ra.indexOf(rb) >= 0 || rb.indexOf(ra) >= 0)) return n >= 3 ? 2 : 1;
+  return n >= 3 && (l === 1 || (m >= 6 && l <= 2)) ? 1 : 0;
+}
+function kgFwd_(v, ten) { // {ten} chắc chắn, {g: [...]} cần chủ sổ chọn, {} là FWD mới
+  var a = kgLoi_(v), L = ten.map(function (n) { return { n: n, s: kgDiem_(a, kgLoi_(n)) }; }).filter(function (x) { return x.s; }).sort(function (x, y) { return y.s - x.s; });
+  if (!L.length) return {};
+  var top = L.filter(function (x) { return x.s === L[0].s; });
+  return L[0].s >= 2 && top.length === 1 ? { ten: top[0].n } : { g: L.slice(0, 4).map(function (x) { return x.n; }) };
+}
+function kgDsFwd_(jobs, owner) {
+  var F = [], dem = {};
+  if (odCo()) try { F = odKids_("root").map(function (f) { return f.name; }).filter(function (n) { return !/^(attachments|desktop|documents|music|pictures|videos|public|microsoft|apps|khach gui|khac$|ban giao|claude|ho so|so job|so giao nhan|so lo hang|tai lieu|personal vault)/.test(zbKhongDau(n)); }); } catch (e) { Logger.log("kg thư mục FWD " + e); }
+  jobs.forEach(function (j) { var n = String(j.fwd || "").trim(); if (n && laViecRieng(j, owner) && !(j.kg && j.kg.fwdK)) dem[n] = (dem[n] || 0) + 1; });
+  Object.keys(dem).sort(function (a, b) { return dem[b] - dem[a]; }).forEach(function (n) { if (!kgFwd_(n, F).ten) F.push(n); }); // cách viết khác của tên đã có thì bỏ qua
+  return F;
+}
+function kgGom_(j) {
+  if (!j.fwd || !j.kg || j.fwd !== j.kg.fwdK) return;
+  var owner = chuSo(), r = kgFwd_(j.fwd, kgDsFwd_(docHet("jobs"), owner));
+  if (r.ten) { if (r.ten === j.fwd) return; j.fwd = r.ten; vaFs("jobs/" + j._id, { fwd: j.fwd }); return; }
+  if (!r.g) return;
+  j.kg = Object.assign({}, j.kg, { fwdG: r.g }); vaFs("jobs/" + j._id, { kg: j.kg });
+  ghiTraoDoi(j, "❓ Khách ghi FWD \"" + j.fwd + "\", chưa chắc là FWD nào: " + r.g.join(", ") + ". Chọn trong khung Khách gửi.");
+  try { guiToi([owner], "❓ Chưa rõ FWD · " + j.code, "Khách ghi \"" + j.fwd + "\". Có thể là " + r.g.join(", ") + ". Mở lô để chọn.", { job: j._id }, APP + "?job=" + encodeURIComponent(j._id), "kgf-" + j._id); } catch (e) {}
+}
+function kgDoiFwd_(j, ten) { // chủ sổ chọn FWD cho lô khách gửi: đổi tên và dời cả thư mục lô sang FWD đó
+  var U = { fwd: ten, kg: Object.assign({}, j.kg, { fwdG: [], fwdOk: true }), updatedAt: Date.now() };
+  if (j.od && j.od.id && ten !== (j.od.fwd || {}).name) {
+    var root = odRoot_(); if (!root) throw new Error("Chưa chọn thư mục gốc OneDrive.");
+    var bang = function (L, n) { return L.filter(function (f) { return zbKhongDau(f.name) === zbKhongDau(odSafe_(n)); })[0]; }, tk = j.company || (j.od.kh || {}).name || "Chưa rõ khách";
+    var f = bang(odKids_(root.id), ten) || odMk_(root.id, ten), k = bang(odKids_(f.id), tk) || odMk_(f.id, tk);
+    odG_("/me/drive/items/" + encodeURIComponent(j.od.id) + "?@microsoft.graph.conflictBehavior=rename", { method: "patch", json: { parentReference: { id: k.id } } });
+    U.od = Object.assign({}, j.od, { path: [f.name, k.name, j.od.name].join(" / "), kh: { id: k.id, name: k.name }, fwd: { id: f.id, name: f.name }, at: Date.now() });
+  }
+  var w = vaFs("jobs/" + j._id, U); if (w.code !== 200) throw new Error("Chưa ghi được lô, bấm lại.");
+  return { ok: true, fwd: ten, kg: U.kg, od: U.od || j.od || null };
 }
 function kgDoc_(j, tep) { // AI / bản in tờ khai điền các ô còn trống. Chủ sổ đã sửa ô nào thì giữ ô đó
   var U = {}, jobs = docHet("jobs"), tk = tkTim_(tep, jobs), o = {}, uu = function (t) { return /inv|hoa.?don/i.test(t.n) ? 0 : /\bb.?l\b|bill|awb/i.test(t.n) ? 1 : /pack|\bpl\b/i.test(t.n) ? 2 : 3; };
@@ -1797,7 +1856,14 @@ function kgLuu_(j, tep) { // luôn thư mục lô mới (không dò theo số B/
 }
 function kgChu(q, token) { // chủ sổ bấm "Chuyển file sang lô này"
   var mail = nguoiGoi(token), owner = chuSo(); if (!mail || mail !== owner) return { ok: false, msg: "Chỉ chủ sổ dùng được." };
-  var id = /^[A-Za-z0-9_-]{6,40}$/; if (!q || q.op !== "gop" || !id.test(q.tu) || !id.test(q.den) || q.tu === q.den) return { ok: false, msg: "Yêu cầu không hợp lệ." };
+  var id = /^[A-Za-z0-9_-]{6,40}$/;
+  if (q && q.op === "fwd" && id.test(q.tu)) {
+    var x = docFs("jobs/" + q.tu); if (!x || !x.kg || !laViecRieng(x, owner)) return { ok: false, msg: "Không tìm thấy lô trong Việc riêng." }; x._id = q.tu;
+    if ((x.kg.fwdG || []).concat(x.kg.fwdK || []).indexOf(q.fwd) < 0) return { ok: false, msg: "Tên FWD không có trong các tên gợi ý." };
+    if (x.od && (x.odPending || []).length) return { ok: false, msg: "File đang lưu vào OneDrive, thử lại sau ít phút." };
+    try { return kgDoiFwd_(x, q.fwd); } catch (e) { return { ok: false, msg: String(e.message || e) }; }
+  }
+  if (!q || q.op !== "gop" || !id.test(q.tu) || !id.test(q.den) || q.tu === q.den) return { ok: false, msg: "Yêu cầu không hợp lệ." };
   var a = docFs("jobs/" + q.tu), b = docFs("jobs/" + q.den);
   if (!a || !b || !a.kg || !laViecRieng(a, owner) || !laViecRieng(b, owner)) return { ok: false, msg: "Không tìm thấy lô trong Việc riêng." };
   if (a.kg.gop) return { ok: false, msg: "File đã chuyển sang " + a.kg.gop.code + " rồi." };

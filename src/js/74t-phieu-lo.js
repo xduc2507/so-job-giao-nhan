@@ -91,10 +91,20 @@ function phMv(j){if(svcOf(j)==="VC"||(!j.mvAt&&!mvTq(j)&&!j.tkNo))return "";cons
 
 /* ---------- Khách gửi qua trang opsdad.net/chungtu (28/12): chỉ chủ sổ, chỉ Việc riêng ---------- */
 const KG_NV={mo:"Mở tờ khai",check:"Kiểm tra chứng từ"};
+/* FWD khách tự gõ: máy chủ gom về tên đang dùng, không chắc thì chủ sổ chọn */
+function kgFwdR(j){const k=j.kg,K=k.fwdK,G=Array.isArray(k.fwdG)?k.fwdG:[],nut=(v,t)=>`<button type="button" class="ph-b f" data-kgfwd="${esc(v)}">${esc(t)}</button>`;if(!K||k.gop)return "";
+  if(G.length)return phR("FWD",`<b class="mo">Chưa chắc là FWD nào</b><small>Khách ghi: ${esc(K)}</small>`)+(canEdit()?`<div class="ph-ac">${G.map(n=>nut(n,"Là "+n)).join("")}${nut(K,"FWD mới: "+K)}</div>`:"");
+  if(j.fwd===K||k.fwdOk)return "";return phR("FWD",`<b>${esc(j.fwd)}</b><small>Khách ghi: ${esc(K)}</small>`)+(canEdit()?`<div class="ph-ac">${nut(K,"Không phải, để tên "+K)}</div>`:"")}
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("#detail [data-kgfwd]");if(!b||b.disabled||!boss())return;const j=cur();if(!j||!j.kg)return;
+  const id=j.id,t=b.textContent;document.querySelectorAll("#detail [data-kgfwd]").forEach(x=>x.disabled=true);b.textContent="Đang chuyển…";let r;
+  try{const u=window.firebase&&firebase.auth().currentUser;if(!u)throw new Error("Chưa đăng nhập.");
+    r=await(await fetch(PUSH_URL,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({kgop:{op:"fwd",tu:id,fwd:b.dataset.kgfwd},token:await u.getIdToken()})})).json()}catch(x){r={ok:false,msg:x.message||String(x)}}
+  if(r.ok){const m=S.all.find(x=>x.id===id)||j;m.fwd=r.fwd;m.kg=r.kg;if(r.od)m.od=r.od;toast(`FWD của lô: ${r.fwd}.`)}else{b.textContent=t;toast("Chưa đổi được: "+(r.msg||"lỗi máy chủ"))}
+  if(cur()&&cur().id===id)renderDetail(true)});
 function kgBox(j){const k=j.kg;if(!k||!boss()||!isMine(j))return "";
   const np=Array.isArray(j.odPending)?j.odPending.length:0,http=u=>/^https:\/\//.test(u||"")?esc(u):"",od=j.od&&http(j.od.url),dr=http(k.dir),T=telOf(k.sdt||k.ten),g=k.gop,bs=!g&&k.bs&&S.all.find(x=>x.id===k.bs.id&&isMine(x));
   const file=g?`<b>Đã chuyển sang ${esc(g.code)}</b>`:np?`<b class="mo">${np} file đang chờ lưu vào OneDrive</b>${dr?`<a href="${dr}" target="_blank" rel="noopener">Xem tạm trên Google Drive</a>`:""}`:od?`<b>${num(k.n)} file trên OneDrive</b><a href="${od}" target="_blank" rel="noopener">${esc(j.od.path||j.od.name||"Mở thư mục")}</a>`:`<b class="mo">${num(k.n)} file, máy chủ đang xử lý</b>${dr?`<a href="${dr}" target="_blank" rel="noopener">Xem tạm trên Google Drive</a>`:""}`;
-  return phC("Khách gửi",phR("Cần làm",`<b>${esc(KG_NV[k.nv]||"Chưa rõ")}</b>`)+phR("Người gửi",`<b>${esc(k.ten)}</b>${k.sdt?`<span>${esc(k.sdt)}</span>`:""}<small>${tkT(k.at)}</small>`,T?phCall(T,"người gửi"):"")+phR("Chứng từ",file)+
+  return phC("Khách gửi",phR("Cần làm",`<b>${esc(KG_NV[k.nv]||"Chưa rõ")}</b>`)+phR("Người gửi",`<b>${esc(k.ten)}</b>${k.sdt?`<span>${esc(k.sdt)}</span>`:""}<small>${tkT(k.at)}</small>`,T?phCall(T,"người gửi"):"")+phR("Chứng từ",file)+kgFwdR(j)+
     (bs?phR("Lô trước",`<b>Có thể bổ sung cho ${esc(bs.code)}</b><small>${esc(bs.company||bs.title||"")}</small>`)+`<div class="ph-ac"><button type="button" class="ph-b f" data-kgmo="${esc(bs.id)}">Xem lô ${esc(bs.code)}</button>${canEdit()?`<button type="button" class="ph-b f" data-kggop="${esc(bs.id)}"${np||!(k.f||[]).length?` disabled title="Chờ file lưu xong vào OneDrive"`:""}>Chuyển file sang ${esc(bs.code)}</button>`:""}</div>`:g?`<div class="ph-ac"><button type="button" class="ph-b f" data-kgmo="${esc(g.id)}">Mở lô ${esc(g.code)}</button></div>`:""),"","kg")}
 document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("#detail [data-kgmo],#detail [data-kggop]");if(!b||b.disabled||!boss())return;
   if(b.dataset.kgmo)return void openJobAny(b.dataset.kgmo);
