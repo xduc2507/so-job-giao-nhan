@@ -171,7 +171,7 @@ rm -f docs/_full.html
    Các câu cũ kiểu "làm xong tự đẩy lên, không cần hỏi" **không còn hiệu lực**.
 4. **Tính năng lớn:** mô tả kế hoạch trước, chờ đồng ý rồi mới làm.
 5. **Quy trình đẩy:**
-   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-28h"`. Bản kế tiếp trong ngày 28/12 là `2026-12-28i`; sang ngày mới thì đổi ngày và bắt đầu lại từ `a`.
+   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-28i"`. Bản kế tiếp trong ngày 28/12 là `2026-12-28j`; sang ngày mới thì đổi ngày và bắt đầu lại từ `a`.
    2. Chạy `python tools/build.py` bản đầy đủ, rồi `rm -f docs/_full.html`.
    3. `git add` **từng file cụ thể**. Không dùng `git add -A`.
    4. Commit message bằng tiếng Việt, mô tả điều người dùng thấy được.
@@ -314,7 +314,9 @@ App chỉ có **một giao diện: Liquid Glass**. Ngày 19/12/2026 chủ sổ b
   - `docHet` đọc lỗi thì thử lại 3 lần rồi **ném lỗi**, không trả danh sách thiếu. Sao lưu hỏng thì không lưu bản cụt, báo chủ sổ, bảng Tình trạng máy chủ hiện đỏ (`HEALTH.bk.loi`).
   - Nhắc 8h gồm hạn lệnh D/O (`doExp`), lô Việc riêng (chỉ chủ sổ), hạn cont của lô Mới nhận; hạn xử lý của lô Mới nhận vẫn không nhắc.
   - Mã nguồn công khai: không ghi tên FWD, khách. `FWD_ALIAS` chỉ ghi dấu băm.
-  - Chưa sửa: mất mạng sửa nhiều lần rồi tắt app; trang khách bị gửi rác; app tự tải lại khi đang gõ; tải cả trang để xem bản mới; đóng phiếu lô hai lần; khôi phục không hỏi lại; người Chỉ xem gửi được email.
+  - Chưa sửa: trang khách bị gửi rác; app tự tải lại khi đang gõ; tải cả trang để xem bản mới; đóng phiếu lô hai lần; khôi phục không hỏi lại; người Chỉ xem gửi được email.
+- Lưu khi mất mạng (bản 28i, `05-khoi-dong.js`): mỗi lần sửa giao ngay cho Firebase, **không chờ lần trước được xác nhận**. Ghi mới vào `jobs/`, `partners/`, `todos/` thì đi qua `saveJob` / `saveDoc` / `xoaDoc` (hoặc bọc `pendGhi`) để nút "n chỗ chưa gửi" đếm đúng. `cuoiGhi` chép ô vừa gõ vào localStorage khi đóng app, `cuoiBu` bù lại nếu bản máy chủ cũ hơn. App chưa mở được khi đang mất mạng (sw.js không lưu trang).
+- Thả / Ctrl+V tờ khai Excel (bản 28i, `66-tha-to-khai.js`), chủ sổ đã chốt: một tờ tạo thẳng vào sổ đang mở, thông báo ghi tên sổ; từ 2 tờ hiện danh sách, tờ đã có job không tick sẵn, tick thì chỉ điền ô trống và không đổi bước; tờ nháp chưa có số vẫn tạo job ở Đang khai báo; không lưu file vào job; Excel không phải bản in ECUS **không tự gửi AI**, chờ người dùng bấm.
 - Ô FWD, Khách hàng ở trang khách: gõ tay, **không gợi ý, không đưa tên FWD nào ra trang hay vào câu trả lời của máy chủ** (chủ sổ yêu cầu, để các FWD không biết nhau). `kgGom_` so tên bằng quy tắc (không dùng AI): chắc thì đổi `fwd`, giữ chữ khách ghi ở `kg.fwdK`; không chắc thì ghi `kg.fwdG`, chủ sổ chọn trong phiếu lô (`kgop` op `fwd`, dời cả thư mục lô). Lô khách gửi không bao giờ sang thư mục FWD khác chỉ vì trùng tên công ty.
 
 **Lưu code chưa làm web app đổi:**
