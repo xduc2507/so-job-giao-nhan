@@ -531,8 +531,15 @@ function nhacViecSang() {
 }
 
 /* 3) Sao lưu mỗi đêm vào Google Drive (cùng định dạng file "Sao lưu" trong app nên khôi phục được) */
+/** Dọn dấu "đã báo tin" last_<job> cũ hơn 2 ngày: tin quá 10 phút đã không báo nữa nên dấu cũ vô dụng, để lại thì vượt 50 dòng và trang Thuộc tính tập lệnh bị khoá sửa. */
+function donLast_() {
+  var P = PropertiesService.getScriptProperties(), n = 0, moc = Date.now() - 2 * 864e5;
+  P.getKeys().forEach(function (k) { if (/^last_/.test(k) && k !== "last_team" && Number(P.getProperty(k) || 0) < moc) { P.deleteProperty(k); n++; } });
+  return n;
+}
 function saoLuuDem() {
   try { kgDon_(); } catch (e) { Logger.log("kgDon " + e); }
+  try { donLast_(); } catch (e) { Logger.log("donLast " + e); }
   var docs = [];
   ["jobs", "meta", "partners", "todos", "members", "mypartners", "teamchat"].forEach(function (col) {
     docHet(col, true).forEach(function (o) {
@@ -1228,6 +1235,12 @@ function odMay(q, token) {
   var mail = nguoiGoi(token);
   if (!mail || mail !== chuSo()) return { ok: false, msg: "Chỉ chủ sổ dùng được OneDrive của Việc riêng." };
   var P = PropertiesService.getScriptProperties(); q = q || {};
+  if (q.op === "sec") { // chủ sổ dán khoá Microsoft từ Cài đặt của Sổ (trang Thuộc tính tập lệnh không cho sửa khi quá 50 dòng). Chỉ ghi, không bao giờ trả khoá ra
+    var ks = String(q.sec || "").trim();
+    if (/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(ks)) return { ok: false, code: "secid", msg: "Đây là Secret ID, không phải khoá. Chép cột Value rồi dán lại." };
+    if (!/^[\x21-\x7e]{20,200}$/.test(ks)) return { ok: false, code: "secsai", msg: "Khoá không đúng dạng. Chép lại cả cột Value rồi dán." };
+    P.setProperty("OD_SECRET", ks);
+  }
   if (!P.getProperty("OD_SECRET")) return { ok: false, code: "nosecret", msg: "Máy chủ chưa có OD_SECRET." };
   try {
     if (q.op === "out") { P.deleteProperty("OD_RT"); P.deleteProperty("OD_ACCT"); CacheService.getScriptCache().remove("od_at"); return { ok: true, linked: false, root: odRoot_() }; }

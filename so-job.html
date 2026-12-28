@@ -10069,7 +10069,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-28b";
+const APP_VER="2026-12-28c";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)
@@ -10345,10 +10345,11 @@ const b64blob=(b,t)=>{const s=atob(b),a=new Uint8Array(s.length);for(let i=0;i<s
 window.sojobOd=async(el,o)=>{if(!boss()){el.textContent="";return}odInit();
   const row=(c,t,d)=>`<div class="hl-row ${c}"><i class="hl-dot"></i><div><b>${t}</b><span>${d}</span></div></div>`,nut=(a,t,p)=>`<button type="button" class="${p?"primary":"ghost sm"}" data-sod="${a}">${t}</button>`;
   if(!o){el.innerHTML=`<span class="spin"></span> Đang hỏi máy chủ…`;try{o=odTake(await odSrv({op:"tok"}))}catch(e){o={ok:false,msg:"Máy chủ chưa trả lời, thử lại sau."}}}
+  const oKhoa=n=>`<label class="fld" style="margin:12px 0 0"><span>${n}</span><input type="password" data-sods autocomplete="off" spellcheck="false" placeholder="Dán cột Value ở trang Microsoft"></label><div class="lrow" style="margin-top:10px">${nut("khoa","Lưu khoá",1)}</div>`;
   let h="",at=null;
-  if(o.code==="nosecret")h=row("bad","Máy chủ chưa có khoá Microsoft","Tạo khoá trong ứng dụng So Job OneDrive bên Microsoft, dán vào Apps Script, mục Thuộc tính của tập lệnh, tên OD_SECRET. File khách gửi tạm nằm ở Google Drive.")+`<div class="lrow" style="margin-top:10px">${nut("lai","Đã dán, kiểm tra lại",1)}</div>`;
-  else if(!o.ok)h=row("bad","Chưa dùng được OneDrive",esc(o.msg||"Lỗi máy chủ")+". Khoá Microsoft hết hạn thì tạo khoá mới rồi dán lại vào OD_SECRET.")+`<div class="lrow" style="margin-top:10px">${OD.srv?nut("vao","Đăng nhập Microsoft",1):""}${nut("lai","Kiểm tra lại")}</div>`;
-  else if(!o.linked)h=row("warn","Chưa đăng nhập Microsoft","Đăng nhập một lần bằng tài khoản OneDrive cá nhân, máy chủ giữ phiên cho mọi máy.")+`<div class="lrow" style="margin-top:10px">${nut("vao","Đăng nhập Microsoft",1)}</div>`;
+  if(o.code==="nosecret")h=row("bad","Máy chủ chưa có khoá Microsoft","Tạo khoá trong ứng dụng So Job OneDrive bên Microsoft, chép cột Value rồi dán vào ô dưới. File khách gửi tạm nằm ở Google Drive.")+oKhoa("Khoá Microsoft");
+  else if(!o.ok)h=row("bad","Chưa dùng được OneDrive",esc(o.msg||"Lỗi máy chủ")+". Khoá Microsoft sai hoặc hết hạn thì tạo khoá mới rồi dán vào ô dưới.")+`<div class="lrow" style="margin-top:10px">${OD.srv?nut("vao","Đăng nhập Microsoft",1):""}${nut("lai","Kiểm tra lại")}</div>`+oKhoa("Đổi khoá Microsoft");
+  else if(!o.linked)h=row("warn","Chưa đăng nhập Microsoft","Đã có khoá. Đăng nhập một lần bằng tài khoản OneDrive cá nhân, máy chủ giữ phiên cho mọi máy.")+`<div class="lrow" style="margin-top:10px">${nut("vao","Đăng nhập Microsoft",1)}</div>`+oKhoa("Đổi khoá Microsoft (khi đăng nhập báo sai khoá)");
   else if(!o.root)h=row("warn","Chưa chọn thư mục lưu","Đã nối "+esc(o.acct||"OneDrive")+". Chọn thư mục để Sổ tạo thư mục lô bên trong.")+`<div class="lrow" style="margin-top:10px">${nut("chon","Chọn thư mục",1)}${nut("ra","Ngắt kết nối")}</div>`;
   else h=row("","Đã nối OneDrive",esc(o.acct||"")+". Lưu vào thư mục: "+esc(o.root.name||"")+". File đang chờ sẽ được lưu trong vòng 10 phút.")+`<div class="lrow" style="margin-top:10px">${nut("chon","Đổi thư mục")}${nut("ra","Ngắt kết nối")}</div>`;
   el.innerHTML=h+`<div data-sodl></div>`;const L=el.querySelector("[data-sodl]");let P=[{id:"root",name:"OneDrive"}];
@@ -10359,8 +10360,11 @@ window.sojobOd=async(el,o)=>{if(!boss()){el.textContent="";return}odInit();
   el.onclick=async e=>{const b=e.target.closest("[data-sod]");if(!b||b.disabled)return;const a=b.dataset.sod;
     if(a==="lai")return sojobOd(el);if(a==="chon"){P=[{id:"root",name:"OneDrive"}];return ve()}if(a==="len"){P.pop();return ve()}
     if(a==="ra"&&!confirm("Ngắt OneDrive? File khách gửi sẽ nằm tạm ở Google Drive cho tới khi nối lại. File đã lưu vẫn giữ nguyên."))return;
+    const os=el.querySelector("[data-sods]"),ks=a==="khoa"?String(os&&os.value||"").trim():"";
+    if(a==="khoa"&&!ks){os&&os.focus();return toast("Dán khoá vào ô trước đã.")}
     b.disabled=true;
-    try{if(a==="vao"){await odLogin();toast("Đã nối OneDrive.");return sojobOd(el)}
+    try{if(a==="khoa"){const r=odTake(await odSrv({op:"sec",sec:ks}));if(["secid","secsai","nosecret"].includes(r.code)||(!r.ok&&!r.msg))throw new Error(r.code==="nosecret"?"Máy chủ chưa nhận khoá, tải lại trang rồi thử lại.":r.msg||"Lỗi máy chủ");os.value="";toast("Đã lưu khoá.");return sojobOd(el,r)}
+      if(a==="vao"){await odLogin();toast("Đã nối OneDrive.");return sojobOd(el)}
       const r=odTake(await odSrv(a==="ra"?{op:"out"}:{op:"root",root:at}));if(!r.ok)throw new Error(r.msg||"Lỗi máy chủ");
       if(a==="day")toast("Đã chọn thư mục "+at.name+".");return sojobOd(el,r)}
     catch(x){b.disabled=false;toast(x.message||String(x))}}};
