@@ -288,7 +288,8 @@ App chỉ có **một giao diện: Liquid Glass**. Ngày 19/12/2026 chủ sổ b
 
 **Bản đang chạy:**
 - Code ở `tools/thong-bao-chat.gs`.
-- Bản đang chạy là **Phiên bản 47**, triển khai lúc 17:42 ngày 28/12/2026 (commit `1454835`, chống gửi rác trang khách, Chỉ xem không gửi email). Mã băm (12 ký tự đầu SHA-256, đổi CRLF thành LF trước khi băm) là `27b0f3472750`.
+- Bản đang chạy là **Phiên bản 48**, triển khai lúc 20:17 ngày 28/12/2026 (commit `a06bad5`, chống gửi rác hai làn). Mã băm (12 ký tự đầu SHA-256, đổi CRLF thành LF trước khi băm) là `c1ef7284cdac`.
+- Phiên bản 47 (28/12 17:42): commit `1454835`, chống gửi rác trang khách, Chỉ xem không gửi email. Mã băm `27b0f3472750`.
 - Phiên bản 46 (28/12 16:41): commit `79d9b83`, sao lưu đọc lỗi thì dừng, nhắc 8h thêm hạn. Mã băm `6c994009a868`.
 - Phiên bản 45 (28/12 14:32): commit `8376d2b`, ô FWD và khách hàng, tự gom tên FWD. Mã băm `0b296ccb0a48`.
 - Phiên bản 44 (28/12 13:49): commit `30aeb86`, trang khách gửi tách tên và số điện thoại (`kg.ten`, `kg.sdt`). Mã băm `e466b9c849ef`.
@@ -315,7 +316,7 @@ App chỉ có **một giao diện: Liquid Glass**. Ngày 19/12/2026 chủ sổ b
   - `docHet` đọc lỗi thì thử lại 3 lần rồi **ném lỗi**, không trả danh sách thiếu. Sao lưu hỏng thì không lưu bản cụt, báo chủ sổ, bảng Tình trạng máy chủ hiện đỏ (`HEALTH.bk.loi`).
   - Nhắc 8h gồm hạn lệnh D/O (`doExp`), lô Việc riêng (chỉ chủ sổ), hạn cont của lô Mới nhận; hạn xử lý của lô Mới nhận vẫn không nhắc.
   - Mã nguồn công khai: không ghi tên FWD, khách. `FWD_ALIAS` chỉ ghi dấu băm.
-  - Chấm lại bản 28j: 83/100. Hai lỗi còn lại đã sửa trong bản 28l (cần triển khai máy chủ bản mới):
+  - Chấm lại bản 28j: 83/100. Hai lỗi còn lại đã sửa trong bản 28l / Phiên bản 48:
     - Khôi phục (`hoiKhoiPhuc`): không tự thêm gì. Kể từng lô thiếu, từng nhân viên đã bỏ; chủ sổ tick mới thêm. Lô thêm lại thì tin Trao đổi đi theo. `members/` đang có không bao giờ bị ghi đè.
     - Chống gửi rác: làn chung 15 bộ và 120 MB / giờ (`KG_GIOLO`, `KG_GIOBY`), trong mức ngày cũ. Làn quen (`kgQuen_`): trình duyệt đã gửi từ hôm trước và lô đó còn trong sổ (`kg.may`, mã ngẫu nhiên khách giữ ở localStorage `ct.may`) có suất riêng 30 bộ, 300 MB / ngày, 10 bộ / máy. **Không nhận khách quen bằng số điện thoại**, vì người lạ dò được ai là khách.
     - Còn hở: kẻ cố phá vẫn chiếm hết suất làn chung của từng giờ, khách mới lúc đó phải qua Zalo. Muốn chặn hẳn cần Cloudflare Turnstile / reCAPTCHA (chủ sổ tự tạo tài khoản, khoá).
