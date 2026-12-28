@@ -1,7 +1,10 @@
 /* ---------- Tổng hợp · Theo khách: mỗi khách (MST) 1 dòng, nhóm theo FWD, kỳ chọn được, lọc Thực hiện (R / Tuấn / Chung tháng) để biết trả tiền cho ai ---------- */
 S.sumMode="tk";S.custRange="t06";S.custDoer="";S.custClosed=new Set();S.sumMst="";
-const FWD_ALIAS={"DKLOG":"DK LOGS","DK LOG":"DK LOGS","CTL":"CHAPTERLINK"};
-const fwdKey=f=>{const k=String(f||"").trim().toUpperCase().replace(/\s+/g," ");return FWD_ALIAS[k]||k};
+/* Tên viết tắt gom về tên đủ. Mã nguồn công khai nên chỉ ghi dấu băm, không ghi tên FWD; tên đủ lấy từ chính các lô trong sổ, chưa có lô nào thì giữ chữ đang ghi */
+const fwdH=k=>{let h=2166136261;for(const c of k)h=Math.imul(h^c.codePointAt(0),16777619)>>>0;return h.toString(36)};
+const fwdN=f=>String(f||"").trim().toUpperCase().replace(/\s+/g," ");
+const FWD_ALIAS={"15xvva2":"2cisaj","1hwfbze":"2cisaj","n2v67u":"1mz89ka"},FWD_DU=new Map();
+const fwdKey=f=>{const k=fwdN(f),h=k&&FWD_ALIAS[fwdH(k)];if(!h)return k;if(!FWD_DU.has(h)){const j=S.all.find(x=>fwdH(fwdN(x.fwd))===h);if(!j)return k;FWD_DU.set(h,fwdN(j.fwd))}return FWD_DU.get(h)};
 const custMst=j=>String(j.mst||"").replace(/\s/g,"");
 const CUST_RANGES=[["m","Tháng này"],["3m","3 tháng"],["t06","Từ T06"],["y","Cả năm"]];
 function custFrom(r){const t=TODAY(),y=+t.slice(0,4),m=+t.slice(5,7);

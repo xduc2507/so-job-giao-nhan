@@ -174,7 +174,7 @@ function healthRows(o){
     if(!trongGio&&c==="ok")d+=" · ngoài giờ, không tra";
     R.push({c,t,d})}
   // Sao lưu
-  {const x=H.bk||{};R.push(!x.at?{c:"warn",t:"Sao lưu đêm",d:"Chưa ghi nhận lượt sao lưu nào (máy chủ bắt đầu ghi từ bản này)."}:{c:now-x.at>26*3600e3?"bad":"ok",t:"Sao lưu đêm",d:`Lần cuối ${hlAgo(x.at)} · ${(x.n||0).toLocaleString("vi-VN")} mục`})}
+  {const x=H.bk||{};R.push((x.loiAt||0)>(x.at||0)?{c:"bad",t:"Sao lưu đêm",d:`Lượt ${hlAgo(x.loiAt)} KHÔNG lưu được: ${x.loi||"lỗi không rõ"}. ${x.at?`Bản đủ gần nhất: ${hlAgo(x.at)}.`:"Chưa có bản nào đủ."}`}:!x.at?{c:"warn",t:"Sao lưu đêm",d:"Chưa ghi nhận lượt sao lưu nào (máy chủ bắt đầu ghi từ bản này)."}:{c:now-x.at>26*3600e3?"bad":"ok",t:"Sao lưu đêm",d:`Lần cuối ${hlAgo(x.at)} · ${(x.n||0).toLocaleString("vi-VN")} mục`})}
   // Thử khôi phục: máy chủ mở lại file sao lưu vừa lưu, đọc như nút Khôi phục, đếm khớp từng loại, so 3 job với dữ liệu thật
   {const x=H.bkt||{},k=H.bk||{};R.push(!x.at?{c:"warn",t:"Thử khôi phục sao lưu",d:"Chưa thử lần nào: máy chủ tự thử sau lượt sao lưu đêm tới."}
     :!x.ok?{c:"bad",t:"Thử khôi phục sao lưu",d:`Lần thử ${hlAgo(x.at)} KHÔNG khôi phục được: ${x.msg||"lỗi không rõ"}. Báo Claude xem ngay.`}
@@ -267,7 +267,8 @@ async function mailOpen(id,f){
   catch(e){S.mail.msg={id,err:"Không kết nối được máy chủ thư."}}
   mailPaint();
 }
-const mailText=h=>{const d=document.createElement("div");d.innerHTML=String(h||"").replace(/<(script|style)[\s\S]*?<\/\1>/gi,"").replace(/<br\s*\/?>/gi,"\n").replace(/<\/(p|div|tr|li)>/gi,"\n");return (d.textContent||"").replace(/\n{3,}/g,"\n\n").trim()};
+/* Tách chữ khỏi thư. DOMParser tạo trang rời: không chạy mã, không tải ảnh trong thư (28/12/2026: bản cũ gán innerHTML nên thư lạ chạy được mã trong sổ) */
+const mailText=h=>{const s=String(h||"").replace(/<(script|style)[\s\S]*?<\/\1>/gi,"").replace(/<br\s*\/?>/gi,"\n").replace(/<\/(p|div|tr|li)>/gi,"\n"),d=new DOMParser().parseFromString(s,"text/html");d.querySelectorAll("script,style,title,template,noscript").forEach(x=>x.remove());return (d.body?.textContent||"").replace(/\n{3,}/g,"\n\n").trim()};
 function mailCompose(kind){
   const m=S.mail.msg,j=S.mail.job&&S.all.find(x=>x.id===S.mail.job);
   if(!kind||!m){S.mail.compose={to:"",cc:"",s:j?`${j.code} - ${j.company||j.title||""}`:"",body:"",job:j?j.id:"",files:[]}}

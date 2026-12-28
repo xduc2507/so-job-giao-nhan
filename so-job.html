@@ -8052,7 +8052,7 @@ async function sumXlsx(month){
   const n=ws.rowCount;ws.autoFilter={from:"A1",to:{row:n,column:XCOLS.length}};
   const t=ws.addRow({company:`TỔNG (${R.length} tờ khai) · LÃI = THU − CHI`,thu:{formula:`SUM(H2:H${n})`},chi:{formula:`SUM(I2:I${n})`},hqOfficer:{formula:`H${n+1}-I${n+1}`},monthly:{formula:`SUM(M2:M${n})`}});
   t.font={bold:true};["thu","chi","hqOfficer","monthly"].forEach(k=>t.getCell(k).numFmt="#,##0");
-  // mỗi FWD 1 sheet theo mẫu “BC TMC 2026”
+  // mỗi FWD 1 sheet theo mẫu “BC <FWD> <năm>”
   const used=new Set([ws.name]);
   sumByFwd(R).forEach(g=>{let nm=("BC "+g.k).replace(/[\[\]:*?\/\\]/g," ").slice(0,28).trim();while(used.has(nm))nm=nm.slice(0,26)+"·"+used.size;used.add(nm);
     const b=wb.addWorksheet(nm),L=R.filter(r=>(r.fwd||"(chưa ghi)")===g.k);
@@ -8219,8 +8219,11 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-rpref]");i
 try{new MutationObserver(()=>requestAnimationFrame(()=>rpEnhance(document.getElementById("content")))).observe(document.getElementById("content"),{childList:true,subtree:true})}catch(e){}
 /* ---------- Tổng hợp · Theo khách: mỗi khách (MST) 1 dòng, nhóm theo FWD, kỳ chọn được, lọc Thực hiện (R / Tuấn / Chung tháng) để biết trả tiền cho ai ---------- */
 S.sumMode="tk";S.custRange="t06";S.custDoer="";S.custClosed=new Set();S.sumMst="";
-const FWD_ALIAS={"DKLOG":"DK LOGS","DK LOG":"DK LOGS","CTL":"CHAPTERLINK"};
-const fwdKey=f=>{const k=String(f||"").trim().toUpperCase().replace(/\s+/g," ");return FWD_ALIAS[k]||k};
+/* Tên viết tắt gom về tên đủ. Mã nguồn công khai nên chỉ ghi dấu băm, không ghi tên FWD; tên đủ lấy từ chính các lô trong sổ, chưa có lô nào thì giữ chữ đang ghi */
+const fwdH=k=>{let h=2166136261;for(const c of k)h=Math.imul(h^c.codePointAt(0),16777619)>>>0;return h.toString(36)};
+const fwdN=f=>String(f||"").trim().toUpperCase().replace(/\s+/g," ");
+const FWD_ALIAS={"15xvva2":"2cisaj","1hwfbze":"2cisaj","n2v67u":"1mz89ka"},FWD_DU=new Map();
+const fwdKey=f=>{const k=fwdN(f),h=k&&FWD_ALIAS[fwdH(k)];if(!h)return k;if(!FWD_DU.has(h)){const j=S.all.find(x=>fwdH(fwdN(x.fwd))===h);if(!j)return k;FWD_DU.set(h,fwdN(j.fwd))}return FWD_DU.get(h)};
 const custMst=j=>String(j.mst||"").replace(/\s/g,"");
 const CUST_RANGES=[["m","Tháng này"],["3m","3 tháng"],["t06","Từ T06"],["y","Cả năm"]];
 function custFrom(r){const t=TODAY(),y=+t.slice(0,4),m=+t.slice(5,7);
@@ -8659,7 +8662,7 @@ function healthRows(o){
     if(!trongGio&&c==="ok")d+=" · ngoài giờ, không tra";
     R.push({c,t,d})}
   // Sao lưu
-  {const x=H.bk||{};R.push(!x.at?{c:"warn",t:"Sao lưu đêm",d:"Chưa ghi nhận lượt sao lưu nào (máy chủ bắt đầu ghi từ bản này)."}:{c:now-x.at>26*3600e3?"bad":"ok",t:"Sao lưu đêm",d:`Lần cuối ${hlAgo(x.at)} · ${(x.n||0).toLocaleString("vi-VN")} mục`})}
+  {const x=H.bk||{};R.push((x.loiAt||0)>(x.at||0)?{c:"bad",t:"Sao lưu đêm",d:`Lượt ${hlAgo(x.loiAt)} KHÔNG lưu được: ${x.loi||"lỗi không rõ"}. ${x.at?`Bản đủ gần nhất: ${hlAgo(x.at)}.`:"Chưa có bản nào đủ."}`}:!x.at?{c:"warn",t:"Sao lưu đêm",d:"Chưa ghi nhận lượt sao lưu nào (máy chủ bắt đầu ghi từ bản này)."}:{c:now-x.at>26*3600e3?"bad":"ok",t:"Sao lưu đêm",d:`Lần cuối ${hlAgo(x.at)} · ${(x.n||0).toLocaleString("vi-VN")} mục`})}
   // Thử khôi phục: máy chủ mở lại file sao lưu vừa lưu, đọc như nút Khôi phục, đếm khớp từng loại, so 3 job với dữ liệu thật
   {const x=H.bkt||{},k=H.bk||{};R.push(!x.at?{c:"warn",t:"Thử khôi phục sao lưu",d:"Chưa thử lần nào: máy chủ tự thử sau lượt sao lưu đêm tới."}
     :!x.ok?{c:"bad",t:"Thử khôi phục sao lưu",d:`Lần thử ${hlAgo(x.at)} KHÔNG khôi phục được: ${x.msg||"lỗi không rõ"}. Báo Claude xem ngay.`}
@@ -8752,7 +8755,8 @@ async function mailOpen(id,f){
   catch(e){S.mail.msg={id,err:"Không kết nối được máy chủ thư."}}
   mailPaint();
 }
-const mailText=h=>{const d=document.createElement("div");d.innerHTML=String(h||"").replace(/<(script|style)[\s\S]*?<\/\1>/gi,"").replace(/<br\s*\/?>/gi,"\n").replace(/<\/(p|div|tr|li)>/gi,"\n");return (d.textContent||"").replace(/\n{3,}/g,"\n\n").trim()};
+/* Tách chữ khỏi thư. DOMParser tạo trang rời: không chạy mã, không tải ảnh trong thư (28/12/2026: bản cũ gán innerHTML nên thư lạ chạy được mã trong sổ) */
+const mailText=h=>{const s=String(h||"").replace(/<(script|style)[\s\S]*?<\/\1>/gi,"").replace(/<br\s*\/?>/gi,"\n").replace(/<\/(p|div|tr|li)>/gi,"\n"),d=new DOMParser().parseFromString(s,"text/html");d.querySelectorAll("script,style,title,template,noscript").forEach(x=>x.remove());return (d.body?.textContent||"").replace(/\n{3,}/g,"\n\n").trim()};
 function mailCompose(kind){
   const m=S.mail.msg,j=S.mail.job&&S.all.find(x=>x.id===S.mail.job);
   if(!kind||!m){S.mail.compose={to:"",cc:"",s:j?`${j.code} - ${j.company||j.title||""}`:"",body:"",job:j?j.id:"",files:[]}}
@@ -10069,7 +10073,7 @@ const FA={copy:"fa-copy ic-blue",doc:"fa-file-text-o",xlsx:"fa-file-excel-o ic-a
 const symFx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)};
 const FA2S={copy:"copy",doc:"file",search:"search",next:"right",clip:"clip",chat:"chat",lock:"lock",bell:"bell",refresh:"refresh",del:"xc",close:"xc",check:"ok",fail:"stop"};
 const ic=n=>{const s=FA2S[n];if(s&&SVI[s])return svi(s,"ic-fa "+((FA[n]||"").match(/ic-[a-z]+/)||[""])[0]);return FA[n]?`<i class="fa ${FA[n]} ic-fa" aria-hidden="true"></i>`:""};
-const APP_VER="2026-12-28f";
+const APP_VER="2026-12-28g";
 let notifyBusy=false;const diagSent=new Set();
 const withTimeout=(p,ms,stage)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("kẹt ở bước "+stage+" quá "+ms/1000+" giây")),ms))]);
 function pushDiag(stage,err){ // ghi lý do lên máy chủ để kiểm tra từ xa (mỗi lý do 1 lần / phiên)

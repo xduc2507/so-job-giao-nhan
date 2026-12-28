@@ -176,10 +176,19 @@ function vaFs(path, obj) { // cập nhật vài trường của 1 tài liệu
   var keys = Object.keys(obj), f = {}; keys.forEach(function (k) { f[k] = veFs(obj[k]); });
   return goi(FS + "/" + path + "?" + keys.map(function (k) { return "updateMask.fieldPaths=" + encodeURIComponent(k); }).join("&"), { method: "patch", payload: { fields: f } });
 }
+/* Đọc 1 trang dữ liệu: lỗi tạm thì thử lại, vẫn lỗi thì DỪNG. Không coi lỗi là "hết dữ liệu" (28/12/2026: từng làm sao lưu thiếu mà báo tốt, mã lô quay về 01) */
+function docTrang_(url, col) {
+  for (var i = 0; ; i++) {
+    var r = null, l = ""; try { r = goi(url); } catch (e) { l = String(e && e.message || e).split("?")[0].slice(0, 80); }
+    if (r && r.code === 200 && r.json) return r;
+    if (i >= 3 || (r && r.code !== 429 && r.code < 500 && r.code !== 200)) throw new Error("không đọc được " + col.split("/").filter(function (x, k) { return k !== 1; }).join("/") + " (" + (r ? "mã " + r.code : l || "mất kết nối") + ")");
+    Utilities.sleep([1000, 3000, 7000][i]);
+  }
+}
 function docHet(col, caViecVat) { // đọc hết 1 bộ sưu tập (theo trang). jobs: mặc định bỏ việc vặt (kind "vv"), chỉ nhắc hẹn / sao lưu mới đọc cả
   var out = [], tok = "";
   do {
-    var r = goi(FS + "/" + col + "?pageSize=300" + (tok ? "&pageToken=" + encodeURIComponent(tok) : ""));
+    var r = docTrang_(FS + "/" + col.split("/").map(encodeURIComponent).join("/") + "?pageSize=300" + (tok ? "&pageToken=" + encodeURIComponent(tok) : ""), col);
     ((r.json && r.json.documents) || []).forEach(function (d) { out.push(moFs(d)); });
     tok = r.json && r.json.nextPageToken;
   } while (tok);
@@ -481,15 +490,16 @@ function nhacViecSang() {
   var treo_ = function (j) { var o = []; if (j.kind === "vv" || j.status === "Thất bại") return o;
     TREO.forEach(function (t) { if (!j[t[0]] || j[t[2]]) return; var h = /^\d{4}-\d{2}-\d{2}$/.test(j[t[1]] || "") ? j[t[1]] : /^\d{4}-\d{2}-\d{2}$/.test(j.tkDate || "") ? cong_(j.tkDate, t[3]) : ""; if (!h) return; var n = ngay_(h); if (n <= t[4]) o.push({ n: n, h: h, l: t[5] }); });
     return o; };
-  var treoAll_ = docHet("jobs").filter(function (j) { return treo_(j).length; });
-  var mo = docHet("jobs").filter(function (j) { return j.status !== "Hoàn thành" && j.status !== "Thất bại" && j.status !== "Mới nhận" && !laViecRieng(j, owner); }); // Mới nhận: chưa nhắc đến hạn / quá hạn
+  var tatCa = docHet("jobs"), treoAll_ = tatCa.filter(function (j) { return treo_(j).length; });
+  var mo = tatCa.filter(function (j) { return j.status !== "Hoàn thành" && j.status !== "Thất bại"; }); // gồm cả Việc riêng (chỉ nhắc chủ sổ) và Mới nhận (chỉ nhắc hạn cont, KTCN)
   var nguoi = [owner].concat(tv).filter(function (x, i, s) { return x && s.indexOf(x) === i; }), kq = [];
   var han15 = Utilities.formatDate(new Date(Date.now() - 15 * 864e5), TZ, "yyyy-MM-dd");
-  var docNo = docHet("jobs").filter(function (j) { return j.debitDate && !j.paidDate && j.debitDate <= han15 && !laViecRieng(j, owner); });
+  var docNo = tatCa.filter(function (j) { return j.debitDate && !j.paidDate && j.debitDate <= han15 && !laViecRieng(j, owner); });
   nguoi.forEach(function (mail) {
-    var cua = mo.filter(function (j) { return mail === owner || String(j.assignee || j.createdBy || "").toLowerCase() === mail; });
-    var hn = cua.filter(function (j) { return j.deadline === today; });
-    var qh = cua.filter(function (j) { return j.deadline && j.deadline < today && !(j.odAck && j.odAck.deadline === j.deadline && !j.odAck.rejected); });
+    var cua = mo.filter(function (j) { return mail === owner || (!laViecRieng(j, owner) && String(j.assignee || j.createdBy || "").toLowerCase() === mail); });
+    var nhan = cua.filter(function (j) { return j.status !== "Mới nhận"; }); // Mới nhận: chưa nhắc đến hạn / quá hạn xử lý
+    var hn = nhan.filter(function (j) { return j.deadline === today; });
+    var qh = nhan.filter(function (j) { return j.deadline && j.deadline < today && !(j.odAck && j.odAck.deadline === j.deadline && !j.odAck.rejected); });
     var no = mail === owner ? docNo : [];
     var tr = [];
     treoAll_.forEach(function (j) { var rieng = laViecRieng(j, owner); if (rieng ? mail !== owner : !(mail === owner || String(j.assignee || j.createdBy || "").toLowerCase() === mail)) return;
@@ -502,15 +512,15 @@ function nhacViecSang() {
     var cq = [], cs = [];
     cua.forEach(function (j) {
       var xk = j.type === "Khai HQ xuất";
-      [["lfd", "lưu bãi"], ["det", "trả rỗng"], ["cutoff", "cut-off"]].forEach(function (k) {
+      [["lfd", "lưu bãi"], ["doExp", "hạn lệnh"], ["det", "trả rỗng"], ["cutoff", "cut-off"]].forEach(function (k) {
         var d = j[k[0]]; if (!/^\d{4}-\d{2}-\d{2}$/.test(d || "")) return;
-        if (k[0] === "lfd" && (xk || ["Đang vận chuyển", "Bảng kê / debit", "Nhập Ksmart"].indexOf(j.status) >= 0)) return;
+        if ((k[0] === "lfd" || k[0] === "doExp") && (xk || ["Đang vận chuyển", "Bảng kê / debit", "Nhập Ksmart"].indexOf(j.status) >= 0)) return;
         if (k[0] === "det" && j.emptyAt) return;
         if (k[0] === "cutoff" && (!xk || ["Bảng kê / debit", "Nhập Ksmart"].indexOf(j.status) >= 0)) return;
         var n = ngay_(d);
         if (n >= 0) { if (n <= 2) cs.push({ n: n, t: j.code + " " + k[1] + " " + (n === 2 ? "còn 2 ngày" : (k[0] === "cutoff" ? "" : "hết ") + (n === 0 ? "hôm nay" : "mai")) + " (" + dm(d) + ")" }); return; }
         if (k[0] === "cutoff") { cq.push(j.code + " đã qua cut-off " + dm(d)); return; }
-        var phi = Number(String(j.demRate || "").replace(/\D/g, "")) || 0;
+        var phi = k[0] === "doExp" ? 0 : Number(String(j.demRate || "").replace(/\D/g, "")) || 0;
         cq.push(j.code + " quá " + k[1] + " " + (-n) + " ngày" + (phi ? " ≈ " + tien_(phi * soCont_(j) * -n) : ""));
       });
     });
@@ -519,12 +529,12 @@ function nhacViecSang() {
     var dong = [];
     if (kt.length) dong.push("Nộp kết quả KTCN: " + kt.slice(0, 5).map(function (j) { var n = ngay_(hanKt_(j)); return j.code + (n < 0 ? " (quá " + (-n) + " ngày)" : " (hạn " + dm(hanKt_(j)) + ")"); }).join(", ") + (kt.length > 5 ? "…" : ""));
     if (tr.length) dong.push("Hạn còn treo: " + tr.slice(0, 5).map(function (x) { return x.t; }).join(", ") + (tr.length > 5 ? "…" : ""));
-    if (cq.length) dong.push("Cont quá hạn: " + cq.slice(0, 5).join(", ") + (cq.length > 5 ? "…" : ""));
-    if (cs.length) dong.push("Cont sắp hết hạn: " + cs.slice(0, 5).map(function (x) { return x.t; }).join(", ") + (cs.length > 5 ? "…" : ""));
+    if (cq.length) dong.push("Quá hạn cont, D/O: " + cq.slice(0, 5).join(", ") + (cq.length > 5 ? "…" : ""));
+    if (cs.length) dong.push("Sắp hết hạn: " + cs.slice(0, 5).map(function (x) { return x.t; }).join(", ") + (cs.length > 5 ? "…" : ""));
     if (no.length) dong.push("Công nợ quá 15 ngày: " + no.slice(0, 5).map(function (j) { return j.code + " (gửi " + dm(j.debitDate) + ")"; }).join(", ") + (no.length > 5 ? "…" : ""));
     if (hn.length) dong.push("Đến hạn hôm nay: " + hn.slice(0, 5).map(function (j) { return j.code; }).join(", ") + (hn.length > 5 ? "…" : ""));
     if (qh.length) dong.push("Quá hạn chưa ghi lý do: " + qh.slice(0, 5).map(function (j) { return j.code + " (hạn " + dm(j.deadline) + ")"; }).join(", ") + (qh.length > 5 ? "…" : ""));
-    var n = guiToi([mail], "☀ Nhắc việc: " + hn.length + " lô đến hạn, " + qh.length + " lô quá hạn" + (kt.length ? ", " + kt.length + " lô nộp KTCN" : "") + (tr.length ? ", " + tr.length + " hạn còn treo" : "") + (cq.length ? ", " + cq.length + " cont quá hạn" : "") + (cs.length ? ", " + cs.length + " cont sắp hết hạn" : "") + (no.length ? ", " + no.length + " lô nợ lâu" : ""), dong.join("\n"), { view: "today" }, APP + "?view=today", "nhac-sang");
+    var n = guiToi([mail], "☀ Nhắc việc: " + hn.length + " lô đến hạn, " + qh.length + " lô quá hạn" + (kt.length ? ", " + kt.length + " lô nộp KTCN" : "") + (tr.length ? ", " + tr.length + " hạn còn treo" : "") + (cq.length ? ", " + cq.length + " hạn cont đã quá" : "") + (cs.length ? ", " + cs.length + " hạn cont sắp hết" : "") + (no.length ? ", " + no.length + " lô nợ lâu" : ""), dong.join("\n"), { view: "today" }, APP + "?view=today", "nhac-sang");
     kq.push(mail.slice(0, 3) + "…: " + n);
   });
   Logger.log(kq.join(" | ") || "Không có gì cần nhắc"); return { ok: true, kq: kq };
@@ -540,6 +550,14 @@ function donLast_() {
 function saoLuuDem() {
   try { kgDon_(); } catch (e) { Logger.log("kgDon " + e); }
   try { donLast_(); } catch (e) { Logger.log("donLast " + e); }
+  try { return saoLuu_(); } catch (e) { // đọc thiếu thì không lưu bản cụt, giữ nguyên các bản cũ và báo chủ sổ
+    var l = String(e && e.message || e).slice(0, 160); suKhoe_("bk", { loi: l });
+    try { baoSaoLuu_("Đêm nay chưa sao lưu được: " + l + ". Các bản cũ vẫn còn."); } catch (x) { Logger.log("baoSaoLuu " + x); }
+    throw e; // để Google ghi lượt chạy là hỏng và gửi email cho chủ dự án (phòng khi không đẩy được thông báo)
+  }
+}
+function baoSaoLuu_(t) { return guiToi([chuSo()], "⚠ Sao lưu Sổ Job", t, { view: "today" }, APP, "sao-luu"); }
+function saoLuu_() {
   var docs = [];
   ["jobs", "meta", "partners", "todos", "members", "mypartners", "teamchat"].forEach(function (col) {
     docHet(col, true).forEach(function (o) {
@@ -547,14 +565,20 @@ function saoLuuDem() {
       if (col === "jobs") docHet("jobs/" + id + "/chat").forEach(function (x) { var mid = x._id; delete x._id; docs.push({ path: "jobs/" + id + "/chat/" + mid, data: x }); });
     });
   });
+  var soLo = docs.filter(function (x) { return /^jobs\/[^\/]+$/.test(x.path); }).length, truoc = 0;
+  try { truoc = Number(JSON.parse(PropertiesService.getScriptProperties().getProperty("DB_DUNG") || "{}").n) || 0; } catch (e) {}
+  if (!soLo) throw new Error("không đọc được lô nào");
+  var tut = truoc > 50 && docs.length < truoc * 0.7; // giảm bất thường: vẫn lưu, nhưng không dọn bản cũ và báo chủ sổ
   var it = DriveApp.getFoldersByName("So Job - Sao luu"), folder = it.hasNext() ? it.next() : DriveApp.createFolder("So Job - Sao luu");
   var ten = "so-job-" + Utilities.formatDate(new Date(), TZ, "yyyy-MM-dd") + ".json";
   var tep = folder.createFile(ten, JSON.stringify({ app: "so-job", version: 1, exportedAt: new Date().toISOString(), docs: docs }), "application/json");
   try { PropertiesService.getScriptProperties().setProperty("DB_DUNG", JSON.stringify({ at: Date.now(), n: docs.length, bytes: tep.getSize() })); } catch (e) {}
-  var files = [], fi = folder.getFiles(); while (fi.hasNext()) files.push(fi.next());
-  files.sort(function (a, b) { return b.getDateCreated() - a.getDateCreated(); }).slice(30).forEach(function (f) { f.setTrashed(true); });
-  suKhoe_("bk", { at: Date.now(), n: docs.length });
+  suKhoe_("bk", { at: Date.now(), n: docs.length, loi: "" });
   var kt = thuKhoiPhuc_(tep.getId(), docs);
+  if (kt.ok && !tut) { // chỉ dọn bản cũ khi bản mới đọc lại đủ
+    var files = [], fi = folder.getFiles(); while (fi.hasNext()) files.push(fi.next());
+    files.sort(function (a, b) { return b.getDateCreated() - a.getDateCreated(); }).slice(30).forEach(function (f) { f.setTrashed(true); });
+  } else try { baoSaoLuu_(kt.ok ? "Bản đêm nay chỉ có " + docs.length + " mục, lần trước " + truoc + ". Kiểm tra xem sổ có bị mất dữ liệu không." : "Bản đêm nay mở lại không đúng: " + kt.msg); } catch (e) { Logger.log("baoSaoLuu " + e); }
   Logger.log("Đã sao lưu " + docs.length + " mục vào " + ten + " · thử mở lại: " + (kt.ok ? "khôi phục được" : "LỖI " + kt.msg)); return { ok: true, n: docs.length, thu: kt };
 }
 /* Thử khôi phục: mở lại file vừa lưu trên Drive, đọc như nút "Khôi phục từ file" trong app (cùng bộ lọc),
@@ -900,8 +924,8 @@ function dungLuong(laChu, B) {
   if (laChu) {
     var P = PropertiesService.getScriptProperties(), db = null;
     try { db = JSON.parse(P.getProperty("DB_DUNG") || "null"); } catch (e) {}
-    if (!db) { db = uocDb(); P.setProperty("DB_DUNG", JSON.stringify(db)); }
-    db.total = 1073741824; o.db = db;
+    if (!db) try { db = uocDb(); P.setProperty("DB_DUNG", JSON.stringify(db)); } catch (e) { Logger.log("uocDb " + e); }
+    if (db) { db.total = 1073741824; o.db = db; }
   }
   return o;
 }
@@ -1100,7 +1124,7 @@ function zbHook(e, bot) {
     if (seen.indexOf(m.message_id) >= 0) return ok; // Zalo gửi lại cùng một tin: bỏ qua
     seen.unshift(m.message_id); P.setProperty(kSeen, JSON.stringify(seen.slice(0, 80)));
     zbXuLy(m, String(b.event_name || ""));
-  } catch (x) { Logger.log("zbHook lỗi: " + x); } finally { lock.releaseLock(); }
+  } catch (x) { Logger.log("zbHook lỗi: " + x); zbGui(m.chat.id, "⚠ Máy chủ đang trục trặc, việc vừa rồi chưa làm xong. Vài phút nữa gửi lại giúp em."); } finally { lock.releaseLock(); }
   return ok;
 }
 function zbGui(chat, text) { try { zbGoi("sendMessage", { chat_id: chat, text: String(text).slice(0, 1990) }); } catch (e) {} }

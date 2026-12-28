@@ -292,7 +292,7 @@ async function sumXlsx(month){
   const n=ws.rowCount;ws.autoFilter={from:"A1",to:{row:n,column:XCOLS.length}};
   const t=ws.addRow({company:`TỔNG (${R.length} tờ khai) · LÃI = THU − CHI`,thu:{formula:`SUM(H2:H${n})`},chi:{formula:`SUM(I2:I${n})`},hqOfficer:{formula:`H${n+1}-I${n+1}`},monthly:{formula:`SUM(M2:M${n})`}});
   t.font={bold:true};["thu","chi","hqOfficer","monthly"].forEach(k=>t.getCell(k).numFmt="#,##0");
-  // mỗi FWD 1 sheet theo mẫu “BC TMC 2026”
+  // mỗi FWD 1 sheet theo mẫu “BC <FWD> <năm>”
   const used=new Set([ws.name]);
   sumByFwd(R).forEach(g=>{let nm=("BC "+g.k).replace(/[\[\]:*?\/\\]/g," ").slice(0,28).trim();while(used.has(nm))nm=nm.slice(0,26)+"·"+used.size;used.add(nm);
     const b=wb.addWorksheet(nm),L=R.filter(r=>(r.fwd||"(chưa ghi)")===g.k);
