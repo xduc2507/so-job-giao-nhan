@@ -303,7 +303,7 @@ App chỉ có **một giao diện: Liquid Glass**. Ngày 19/12/2026 chủ sổ b
 - Năm trigger hẹn giờ chạy code vừa lưu ("Phần đầu"): theoDoiToKhai, thuMoi, saoLuuDem, nhacViecSang (8 giờ sáng), nhacHen.
 - Trình duyệt tích hợp có thể bị đăng xuất Google; khi đó chủ sổ tự đăng nhập lại (trang accounts.google.com mở trong khung trình duyệt).
 
-**Trang giới thiệu (28/12):** `opsdad.net/landing` = `docs/landing/` (sửa thẳng, không qua build; ảnh Unsplash và phông Be Vietnam Pro, Patrick Hand để sẵn trong thư mục, không gọi ra ngoài). Nút Gửi chứng từ trỏ sang `/chungtu/`. `docs/sw.js` loại cả `/chungtu` lẫn `/landing` khi mở thông báo.
+**Trang giới thiệu (28/12):** `opsdad.net/landing` = `docs/landing/` (sửa thẳng, không qua build; ảnh Unsplash và phông Be Vietnam Pro, Patrick Hand để sẵn trong thư mục, không gọi ra ngoài). Nút Gửi chứng từ trỏ sang `/chungtu/`. `docs/sw.js` loại cả `/chungtu` lẫn `/landing` khi mở thông báo. Câu chữ và chuyển cảnh mới từ 29/12: trên máy tính cuộn từng màn một (7 màn), điện thoại cuộn thường. Căn cứ các câu pháp lý trên trang: NĐ 169/2026/NĐ-CP Điều 7 (tự khai bổ sung trong 60 ngày) và Điều 10 (phạt 10%, 20%). **Rà lại các câu này trước 01/03/2027**, ngày Luật Hải quan sửa đổi có hiệu lực. Câu về luồng vàng, luồng đỏ chưa đối chiếu nguyên văn.
 
 **Trang khách gửi chứng từ (28/12):** `opsdad.net/chungtu` = `docs/chungtu/index.html` (sửa thẳng, không qua build).
 - Khách thả file, chọn "Kiểm tra chứng từ" hoặc "Mở tờ khai", điền tên hoặc số điện thoại → máy chủ (`khachGui`) tạo lô mới trong **Việc riêng**, chỉ báo máy chủ sổ. Không trả mã lô R hay lỗi nội bộ cho khách.
