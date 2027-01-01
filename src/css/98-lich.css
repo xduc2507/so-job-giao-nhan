@@ -4,6 +4,7 @@
   display:flex;flex-direction:column;gap:12px;min-width:0}
 #main .cal .svi{width:16px;height:16px;flex:none}
 #main .cal button{font:inherit}
+#main .cal:not(.tb){padding:16px 18px 18px} /* khung nội dung bo tròn nên tiêu đề, nút phải cách mép (01/01/2027) */
 
 /* thanh trên */
 #main .cal .cal-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
@@ -159,6 +160,7 @@
   #main .cal .hot-bar.m-only{display:flex}
   #main .cal .hot.side,#main .cal .cw{display:none}
   #main .cal{gap:10px}
+  #main .cal:not(.tb){padding:14px 12px}
   #main .cal .cal-bar{gap:8px}
   #main .cal .cal-t{order:-1;width:100%;font-size:19px}
   #main .cal .cal-bar .sp{display:none}
@@ -166,7 +168,7 @@
   #main .cal .cal-seg{flex:1}
   #main .cal .cal-seg button{flex:1;justify-content:center;padding:0 8px}
   #main .cal .cal-who{width:100%}
-  #main .cal .cal-who button{flex:1}
+  #main .cal .cal-who button{flex:1;justify-content:center}
   #main .cal .cal-lg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -2px;padding:0 2px}
   #main .cal .cal-lg::-webkit-scrollbar{display:none}
   #main .cal .cal-lg .lgb{flex:none}

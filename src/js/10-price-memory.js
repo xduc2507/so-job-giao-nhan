@@ -20,7 +20,7 @@ function hintHtml(q,j,i){
 
 /* ---------- render: side ---------- */
 function visibleJobs(ignoreStatus){
-  const q=S.q.toLowerCase();
+  const q=normName(S.q);
   return S.jobs.filter(j=>{
     if(S.view!=="archive"&&S.view!=="list"&&isArch(j))return false;
     if(!ignoreStatus&&!S.fLate){if(S.fStatus==="open"&&!isOpen(j.status))return false;if(S.fStatus==="done"&&isOpen(j.status))return false}
@@ -28,7 +28,7 @@ function visibleJobs(ignoreStatus){
     if(S.group!=="__all"&&groupKey(j)!==S.group)return false;
     if(S.svc&&svcOf(j)!==S.svc)return false;
     if(S.who&&team()&&SPACE!=="mine"&&whoOf(j)!==S.who)return false;
-    if(q){const h=[j.code,j.title,j.fwd,j.company,j.contact,j.refs,j.cargo,j.pol,j.pod,j.summary,j.mst,j.bl,j.cont,j.tkNo,j.truck,j.carrier,j.yard,j.blocker].join(" ").toLowerCase();if(!h.includes(q))return false}
+    if(q){const h=normName([j.code,j.title,j.fwd,j.company,j.contact,j.refs,j.cargo,j.pol,j.pod,j.summary,j.mst,j.bl,j.cont,j.tkNo,j.truck,j.carrier,j.yard,j.blocker].join(" "));if(!h.includes(q))return false}
     return true;
   }).sort((a,b)=>{
     const pa=a.priority==="Gấp"?0:1,pb=b.priority==="Gấp"?0:1;
@@ -241,6 +241,7 @@ function renderBoard(el){
   const groups=[...new Set(S.jobs.map(groupKey))].sort((a,b)=>a.localeCompare(b,"vi"));
   const open=all.filter(j=>isOpen(j.status)),late=open.filter(isLate).length,blk=open.filter(j=>j.blocker).length;
   const shown=S.svc?ROUTES[S.svc].map(i=>STAGES[i]):STAGES;
+  const nf=(S.group!=="__all"?1:0)+(S.svc?1:0);
   const cols=shown.map((st,si)=>{
     const ci=stIdx(st),cz=shown[si+1]?" to"+stIdx(shown[si+1]):" tz"; /* toN = màu của bước kế, để vạch tuyến ở đầu cột chuyển màu dần sang cột sau */
     let arr=all.filter(j=>j.status===st);
@@ -248,13 +249,12 @@ function renderBoard(el){
     if(!isOpen(st))arr=arr.sort((a,b)=>(b.stageAt||0)-(a.stageAt||0)).slice(0,20);
     else arr.sort((a,b)=>(isLate(b)-isLate(a))||((b.priority==="Gấp")-(a.priority==="Gấp"))||(a.stageAt||0)-(b.stageAt||0));
     const lt=arr.filter(isLate).length,qh=!lt&&isOpen(st)?arr.filter(j=>(dueNext(j)||{}).cls==="bad").length:0,lim=num(S.stall[st]);
-    const sub=!isOpen(st)&&n>arr.length?`hiện ${arr.length} lô mới`:"";
+    const sub=!isOpen(st)&&n>arr.length?`<span class="col-het">Đang hiện ${arr.length} lô mới nhất trong ${n} lô</span>`:"";
     const cwn=kbColWs()[st];
-    const thin=!n&&isOpen(st)?(S.kbOpen&&S.kbOpen.has(st)?" cempty open":" cempty"):"";
-    return `<div class="col c${ci}${cz}${cwn?" cw-own":""}${thin}" data-col="${esc(st)}"${thin?` title="${esc(COLNAME[st]||st)}: chưa có job · bấm để mở"`:""}${cwn?` style="--cw:${cwn}px"`:""}><div class="col-h"${lim&&isOpen(st)?` title="${n} job · quá ${lim} ngày ở bước này là trễ"`:""}><span class="nm"><span class="nm-t">${esc(COLNAME[st]||st)}</span><span class="nm-p">Bước ${si+1}/${shown.length}</span><span class="nm-s">${esc(SHORT[st]||st)}</span> <span class="nr">${isOpen(st)?`<span class="sjg-slot sjg-root" data-sjg="addcol" data-st="${esc(st)}" data-keep></span><button class="add" data-addcol="${esc(st)}" title="Tạo job ở cột “${esc(st)}”" aria-label="Tạo job ở cột ${esc(st)}">+</button>`:""}<span class="n">${n}</span>${isOpen(st)&&lt?`<span class="n-lt">${lt}<i>\u00a0trễ</i></span>`:qh?`<span class="n-lt" title="${qh} lô có hạn cont đã quá, xem nhãn trắng trên thẻ">${qh}<i>\u00a0quá hạn</i></span>`:""}</span></span>${sub?` <span class="sub">${sub}</span>`:""}${st===DONE?archBtn():""}</div>
-      <div class="col-b">${arr.map(kanbanCard).join("")||'<span class="none">Kéo thẻ vào đây</span>'}</div><span class="col-rz" title="Kéo để đổi độ rộng riêng cột này · bấm đúp: về độ rộng chung" aria-hidden="true"></span></div>`;
+    const thin=!n&&isOpen(st)&&!kbMob()?(S.kbOpen&&S.kbOpen.has(st)?" cempty open":" cempty"):"";
+    return `<div class="col c${ci}${cz}${cwn?" cw-own":""}${thin}" data-col="${esc(st)}"${thin?` title="${esc(COLNAME[st]||st)}: chưa có job · bấm để mở"`:""}${cwn?` style="--cw:${cwn}px"`:""}><div class="col-h"${lim&&isOpen(st)?` title="${n} job · quá ${lim} ngày ở bước này là trễ"`:""}><span class="nm"><span class="nm-t">${esc(COLNAME[st]||st)}</span><span class="nm-p">Bước ${si+1}/${shown.length}</span><span class="nm-s">${esc(SHORT[st]||st)}</span> <span class="nr">${isOpen(st)?`<span class="sjg-slot sjg-root" data-sjg="addcol" data-st="${esc(st)}" data-keep></span><button class="add" data-addcol="${esc(st)}" title="Tạo job ở cột “${esc(st)}”" aria-label="Tạo job ở cột ${esc(st)}">+</button>`:""}<span class="n">${n}</span>${isOpen(st)&&lt?`<span class="n-lt">${lt}<i>\u00a0trễ</i></span>`:qh?`<span class="n-lt" title="${qh} lô có hạn cont đã quá, xem nhãn trắng trên thẻ">${qh}<i>\u00a0quá hạn</i></span>`:""}</span></span>${st===DONE?archBtn():""}</div>
+      <div class="col-b">${arr.map(kanbanCard).join("")||`<span class="none">${!kbMob()?"Kéo thẻ vào đây":S.fLate||S.q||nf?"Không có lô khớp bộ lọc ở bước này":"Chưa có lô ở bước này"}</span>`}${sub}</div><span class="col-rz" title="Kéo để đổi độ rộng riêng cột này · bấm đúp: về độ rộng chung" aria-hidden="true"></span></div>`;
   }).join("");
-  const nf=(S.group!=="__all"?1:0)+(S.svc?1:0);
   const lc=S.fLate?{none:0,pend:0}:lateCounts(),kst=(n,t,x)=>`<${x?"button type=\"button\"":"span"} class="kst${x&&x.c?" "+x.c:""}"${x&&x.a?" "+x.a:""}><b>${n}</b>${t}</${x?"button":"span"}>`;
   const kpi=`<span class="ksts" role="group" aria-label="Tóm tắt">${kst(open.length,"lô đang làm")}${late?kst(late,"trễ "+gl("chev","d"),{c:"bad"+(S.latePrev!=null&&S.latePrevK===S.group+"|"+S.svc+"|"+SPACE&&late>S.latePrev?" sym-wiggle":""),a:'data-kbsum="late" aria-haspopup="true"'}):""}${blk?kst(blk,"có vướng mắc "+gl("chev","d"),{a:'data-kbsum="blk" aria-haspopup="true"'}):""}</span>${lc.none||lc.pend?`<button type="button" class="kst-late" data-late="on" title="Xem các job trễ bước">${svi("warn")}${[lc.none?`${lc.none} trễ bước chưa ghi lý do`:"",lc.pend?(boss()?`${lc.pend} lý do chờ duyệt`:`${lc.pend} lý do chờ chủ sổ duyệt`):""].filter(Boolean).join(" · ")}</button>`:""}`;
   S.latePrev=late;S.latePrevK=S.group+"|"+S.svc+"|"+SPACE; // ô Job trễ lắc icon khi số trễ tăng (cùng bộ lọc)
@@ -315,7 +315,12 @@ function kbPager(el){const kb=el.querySelector(".kb"),pg=el.querySelector(".kb-p
     bs.forEach((b,k)=>{const on=k===i;if(b.classList.contains("on")!==on){b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);if(on)pg.scrollTo({left:b.offsetLeft-(pg.clientWidth-b.offsetWidth)/2,behavior:"smooth"})}})};
   kb._mark=mark;if(!kb._pg){kb._pg=1;let raf=0;kb.addEventListener("scroll",()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>kb._mark())},{passive:true})}
   pg.onclick=e=>{const b=e.target.closest("[data-kbpg]");if(!b)return;const c=cols[+b.dataset.kbpg];if(c)kb.scrollTo({left:c.offsetLeft-cols[0].offsetLeft,behavior:"smooth"})};
-  kbLock();requestAnimationFrame(()=>{kbLock();if(!kb.scrollLeft&&S.kbCol&&getComputedStyle(pg).display!=="none"&&cols[S.kbCol])kb.scrollLeft=cols[S.kbCol].offsetLeft-cols[0].offsetLeft;mark()});
+  /* Điện thoại: mỗi sổ nhớ riêng bước đang xem; vừa đổi sổ / đổi bộ lọc mà bước đang đứng không có lô thì tới bước đầu tiên có lô (01/01/2027) */
+  const loc=[SPACE,S.fLate,S.group,S.svc,S.q].join("|"),moi=S.kbLoc!==loc,doi=S.kbO!==SPACE;S.kbLoc=loc;
+  if(doi){const B=S.kbB||(S.kbB={});if(S.kbO){B[S.kbO]=S.kbCol;S.kbCol=B[SPACE]||0}S.kbO=SPACE}
+  kbLock();requestAnimationFrame(()=>{kbLock();const hien=getComputedStyle(pg).display!=="none",den=i=>{kb.scrollLeft=cols[i].offsetLeft-cols[0].offsetLeft},ci=S.kbCol||0;
+    if(hien&&cols[ci]&&(doi||!kb.scrollLeft&&ci))den(ci);mark();
+    if(moi&&hien&&kbMob()&&!cols[S.kbCol||0]?.querySelector(".kc")){const i=cols.findIndex(c=>c.querySelector(".kc"));if(i>=0){den(i);mark()}else S.kbLoc=null /* lô chưa tải về: lần vẽ sau tìm lại */}});
 }
 let kmenu=null;
 document.addEventListener("click",e=>{
@@ -449,8 +454,12 @@ let iosRO;
 function iosIndAll(){try{const tb=document.querySelector(".bar .tabs"),sp=$("#space");iosInd(tb);iosInd(sp);
   if(!iosRO&&iosOn()&&window.ResizeObserver){iosRO=new ResizeObserver(()=>{iosInd(tb);iosInd(sp)});tb.querySelectorAll(":scope>button").forEach(x=>iosRO.observe(x));iosRO.observe(tb);if(sp)iosRO.observe(sp)}}catch(e){}}
 addEventListener("resize",()=>iosIndAll());
-function iosGo(fn,dir){if(!iosOn()||iosCalm()||!document.startViewTransition){fn();return}
-  if(document.hidden){fn();return}document.documentElement.dataset.vt=dir||"";try{const t=document.startViewTransition(fn);t.ready.catch(()=>{});t.updateCallbackDone.catch(()=>{});t.finished.catch(()=>{}).finally(()=>{delete document.documentElement.dataset.vt})}catch(e){delete document.documentElement.dataset.vt;fn()}}
+/* Safari (mọi trình duyệt trên iPhone, iPad): từ trang khoá theo màn (Quy trình, Chat chung) sang trang dài hơn màn (Việc vặt, Báo cáo)
+   thì startViewTransition làm sập cả trang (dò trên WebKit 01/01/2027) → đổi ngay rồi cho nội dung hiện dần, không chụp ảnh màn hình */
+const laSafari=/AppleWebKit/.test(navigator.userAgent)&&!/Chrome\//.test(navigator.userAgent);
+function iosGo(fn,dir){if(!iosOn()||iosCalm()||!document.startViewTransition&&!laSafari){fn();return}
+  if(document.hidden){fn();return}
+  if(laSafari){fn();try{$("#content").animate([{opacity:0},{opacity:1}],{duration:180,easing:"ease-out"})}catch(e){}return}document.documentElement.dataset.vt=dir||"";try{const t=document.startViewTransition(fn);t.ready.catch(()=>{});t.updateCallbackDone.catch(()=>{});t.finished.catch(()=>{}).finally(()=>{delete document.documentElement.dataset.vt})}catch(e){delete document.documentElement.dataset.vt;fn()}}
 function iosTabDir(v){const bs=[...document.querySelectorAll(".bar .tabs button[data-view]")].filter(b=>b.offsetWidth),i=bs.findIndex(b=>b.dataset.view===v),k=bs.findIndex(b=>b.dataset.view===S.view);return i>k?"r":"l"}
 function renderMain(){try{renderMain0()}catch(e){viewFail(e)}} // tab vẽ lỗi: hiện khung báo lỗi, không để màn trắng (72-so-ghi-loi.js)
 function renderMain0(){

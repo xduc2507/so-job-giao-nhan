@@ -1,18 +1,19 @@
 /* ---------- Ctrl+K: tìm số TK, B/L, MST, mã job, công ty → mở thẳng lô (chỉ sổ đang mở) ---------- */
 let CK=null;
+/* gõ có dấu hay không dấu đều ra; đúng cả dấu thì đứng trước (01/01/2027) */
 function ckFind(q){q=String(q||"").trim().toLowerCase();if(!q)return S.jobs.filter(j=>isOpen(j.status)).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,8);
-  const qd=q.replace(/\D/g,""),qa=q.replace(/[^a-z0-9]/g,""),hit=j=>{const t=[j.code,j.title,j.company,j.fwd,j.bl,j.cont,j.refs,j.mst,...tkAllNos(j)].map(x=>String(x||"").toLowerCase()).join(" \u0001 ");
-    if(t.includes(q))return 3;if(qd.length>=3&&[...tkAllNos(j),j.mst,j.bl,j.code].some(x=>String(x||"").replace(/\D/g,"").includes(qd)))return 2;
+  const qd=q.replace(/\D/g,""),qa=q.replace(/[^a-z0-9]/g,""),qn=normName(q),hit=j=>{const r=[j.code,j.title,j.company,j.fwd,j.bl,j.cont,j.refs,j.mst,...tkAllNos(j)].map(x=>String(x||"")).join(" \u0001 "),t=normName(r);
+    if(r.toLowerCase().includes(q))return 4;if(t.includes(qn))return 3;if(qd.length>=3&&[...tkAllNos(j),j.mst,j.bl,j.code].some(x=>String(x||"").replace(/\D/g,"").includes(qd)))return 2;
     if(qa.length>=4&&[j.cont,j.bl].some(x=>String(x||"").toLowerCase().replace(/[^a-z0-9]/g,"").includes(qa)))return 2;
-    const w=q.split(/\s+/).filter(Boolean);return w.length>1&&w.every(x=>t.includes(x))?1:0};
+    const w=qn.split(" ").filter(Boolean);return w.length>1&&w.every(x=>t.includes(x))?1:0};
   return S.jobs.map(j=>[hit(j),j]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]||(isOpen(b[1].status)-isOpen(a[1].status))||((b[1].updatedAt||0)-(a[1].updatedAt||0))).slice(0,12).map(x=>x[1])}
 /* tìm chung: lô (cả lưu trữ) + email chờ duyệt + tìm trong hộp thư; lô có số tờ khai mở được dòng Tổng hợp */
 function ckItems(q){const L=(String(q||"").trim()?ckActs(q):ckTpls()).concat(ckFind(q).map(j=>({t:"job",j})));q=String(q||"").trim();if(!q)return L;
-  const ql=q.toLowerCase(),qd=ql.replace(/\D/g,"");
+  const ql=normName(q),qd=ql.replace(/\D/g,"");
   /* việc vặt của sổ đang mở (kể cả đã cất vào Pool) */
   if(typeof vvOpenAny==="function"){const qn=normName(q);(S.vv||[]).filter(j=>normName([j.code,j.title,j.company,j.fwd,j.vvTk,j.refCode,j.pin,(j.log||[]).map(x=>x.text).join(" ")].join(" ")).includes(qn))
     .sort((a,b)=>(a.done-b.done)||((b.updatedAt||0)-(a.updatedAt||0))).slice(0,5).forEach(j=>L.push({t:"vv",j}))}
-  if(mailOn()){(S.mj||[]).filter(x=>{const a=x.ai||{},t=[x.s,x.from,x.fromN,a.tieuDe,a.congTy,a.fwd,a.bl,a.cont,a.tkNo,a.mst].join(" ").toLowerCase();return t.includes(ql)||(qd.length>=4&&[a.bl,a.tkNo,a.mst,a.cont].some(v=>String(v||"").replace(/\D/g,"").includes(qd)))}).slice(0,5).forEach(x=>L.push({t:"mj",x}));
+  if(mailOn()){(S.mj||[]).filter(x=>{const a=x.ai||{},t=[x.s,x.from,x.fromN,a.tieuDe,a.congTy,a.fwd,a.bl,a.cont,a.tkNo,a.mst].join(" ");return normName(t).includes(ql)||(qd.length>=4&&[a.bl,a.tkNo,a.mst,a.cont].some(v=>String(v||"").replace(/\D/g,"").includes(qd)))}).slice(0,5).forEach(x=>L.push({t:"mj",x}));
     if(q.length>=3)L.push({t:"mail",q})}
   return L}
 function ckGo(it){if(it.t==="tpl"){ckTpl(it);return}ckClose();if(it.t==="act"){it.run();return}

@@ -181,10 +181,18 @@ function tmImgsToJob(j,imgs){let n=0;for(const u of imgs){if((j.images||[]).leng
 function teamSug(q){
   const box=$("#tmSug");if(!box)return;
   if(q===null){box.hidden=true;return}
-  const k=q.toLowerCase();const list=teamPickable().filter(j=>!k||[j.code,j.company,j.title,j.fwd,j.tkNo,j.bl].join(" ").toLowerCase().includes(k)).slice(0,8);
+  const k=normName(q),dung=j=>k&&normName(j.code).endsWith(k)?1:0; // gõ đúng số lô thì lô đó đứng đầu; tên khách gõ không dấu cũng ra
+  const list=teamPickable().filter(j=>!k||normName([j.code,j.company,j.title,j.fwd,tkAllNos(j).join(" "),j.bl].join(" ")).includes(k)).sort((a,b)=>dung(b)-dung(a)).slice(0,8);
+  const on=k.length>1?0:-1; // từ 2 ký tự mới tô sẵn dòng đầu: Enter là gắn lô đó
   box.hidden=false;
-  box.innerHTML=`<input id="tmSugQ" placeholder="Tìm lô: mã, khách, số tờ khai, B/L…" aria-label="Tìm lô để gắn" value="${esc(q)}">`+(list.map(j=>{const l=tmLot(j);return `<button type="button" data-tmpick="${esc(j.id)}">${tmDot(l)}<b>${esc(l.code)}</b><span class="nm">${esc(l.name)}</span><span class="muted">${esc(l.st)}</span></button>`}).join("")||`<div class="muted" style="padding:6px">Không có lô nào khớp (chỉ gắn được lô đang làm ở Sổ chung).</div>`);
+  box.innerHTML=`<input id="tmSugQ" placeholder="Tìm lô: mã, khách, số tờ khai, B/L…" aria-label="Tìm lô để gắn" value="${esc(q)}">`+(list.map((j,i)=>{const l=tmLot(j);return `<button type="button" data-tmpick="${esc(j.id)}"${i===on?' class="on"':""}>${tmDot(l)}<b>${esc(l.code)}</b><span class="nm">${esc(l.name)}</span><span class="muted">${esc(l.st)}</span></button>`}).join("")||`<div class="muted" style="padding:6px">Không có lô nào khớp (chỉ gắn được lô đang làm ở Sổ chung).</div>`);
 }
+function tmGan(id){S.teamJob=id;const t=$("#tmTxt");if(t){t.value=t.value.replace(/#\S*$/,"").trimEnd();S.teamDraft=t.value;tmGrow();t.focus()}teamSug(null);teamPaint()}
+/* đang gợi ý lô sau dấu #: ↑ ↓ chọn, Enter / Tab gắn lô (như @ nhắc tên); chạy trước phím Enter = gửi (01/01/2027) */
+window.addEventListener("keydown",e=>{const box=$("#tmSug");if(!box||box.hidden||!e.target||(e.target.id!=="tmTxt"&&e.target.id!=="tmSugQ"))return;
+  const B=[...box.querySelectorAll("[data-tmpick]")],i=B.findIndex(b=>b.classList.contains("on"));if(!B.length)return;
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();e.stopImmediatePropagation();const k=e.key==="ArrowDown"?(i+1)%B.length:(i<1?B.length:i)-1;B.forEach((b,n)=>b.classList.toggle("on",n===k));B[k].scrollIntoView({block:"nearest"});return}
+  if(i>=0&&((e.key==="Enter"&&!e.shiftKey&&!e.isComposing)||(e.key==="Tab"&&!e.shiftKey))){e.preventDefault();e.stopImmediatePropagation();tmGan(B[i].dataset.tmpick)}},true);
 async function teamSend(){
   const t=$("#tmTxt");const text=(t?.value||"").trim(),imgs=S.teamImgs.slice();if(!text&&!imgs.length)return;
   if(S.teamImgBusy)return toast("Đang nén ảnh, chờ một chút rồi bấm Gửi.");
@@ -214,7 +222,7 @@ function teamMirror(j,msg){ // tin nhắn trong job ở Sổ chung → hiện �
 document.addEventListener("click",async e=>{
   if(S.view!=="team")return;
   const c=e.target.closest("[data-tmjob]");if(c){e.preventDefault();openJobAny(c.dataset.tmjob);return}
-  const p=e.target.closest("[data-tmpick]");if(p){e.preventDefault();S.teamJob=p.dataset.tmpick;const t=$("#tmTxt");if(t){t.value=t.value.replace(/#\S*$/,"").trimEnd();S.teamDraft=t.value;tmGrow();t.focus()}teamSug(null);teamPaint();return}
+  const p=e.target.closest("[data-tmpick]");if(p){e.preventDefault();tmGan(p.dataset.tmpick);return}
   const b=e.target.closest("#tmSend,#tmPick,#tmImg,[data-tm]");if(!b)return;e.preventDefault();
   if(b.id==="tmSend")return teamSend();
   if(b.id==="tmImg"){tmImgIn.click();return}

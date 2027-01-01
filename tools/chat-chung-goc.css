@@ -148,6 +148,7 @@ T .tm-sug button{display:flex;align-items:center;gap:8px;width:100%;min-height:4
 T .tm-sug button b{font-weight:650;white-space:nowrap}
 T .tm-sug button .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 T .tm-sug button .muted{flex:none;font-size:12.5px;color:#55635C}
+T .tm-sug button.on{background:rgba(10,102,214,.1)!important}
 T .tm-sug button:hover{background:rgba(20,60,45,.07)!important}
 T .mn-sug button{border-radius:12px!important;background:none!important;box-shadow:none!important}
 T .mn-sug button b{color:#1C1C1E}

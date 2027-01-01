@@ -191,13 +191,13 @@ body.view-archive #side{display:none}
 body.view-archive #detail{display:none}
 body.view-archive.has-detail #detail{display:block;position:fixed;top:0;right:0;bottom:0;width:min(780px,100vw);max-height:none;z-index:20;border-radius:0;box-shadow:-12px 0 32px rgba(10,16,22,.22);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body.view-archive .back{display:inline-block}
-.arch{display:flex;flex-direction:column;gap:12px;padding:4px 2px}
-.arch-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.arch-h h2{margin:0 0 4px;font-size:20px;display:flex;align-items:center}.arch-h h2 .svi{width:20px;height:20px;color:var(--accent)}
+.arch{display:flex;flex-direction:column;gap:12px;padding:16px 18px 18px}@media (max-width:780px){.arch{padding:14px 12px}}
+.arch-h{display:flex;justify-content:space-between;align-items:center;gap:12px}.arch-h button{flex:none;white-space:nowrap}.arch-s{margin:-6px 0 2px}.arch-h h2{margin:0;font-size:20px;display:flex;align-items:center}.arch-h h2 .svi{width:20px;height:20px;color:var(--accent)}
 .arch-m{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .arch-m>summary{display:flex;gap:10px;align-items:baseline;padding:12px 14px;cursor:pointer;list-style:none}.arch-m>summary::-webkit-details-marker{display:none}
 .arch-m>summary::before{content:"›";display:inline-block;transition:transform .25s;color:var(--muted);font-weight:700}.arch-m[open]>summary::before{transform:rotate(90deg)}
 .arch-m>.list{border-top:1px solid var(--line)}
-.archbtn{margin-top:6px;align-self:flex-start;display:inline-flex;align-items:center;gap:2px;font-size:12px}
+.archbtn{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;white-space:nowrap}.archbtn.bad{color:var(--bad)}
 .archpill{margin-left:8px;display:inline-flex;align-items:center;background:var(--surface-2);color:var(--muted)}
 html.ios .arch-m{border:0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 /* icon nét mảnh dùng chung */

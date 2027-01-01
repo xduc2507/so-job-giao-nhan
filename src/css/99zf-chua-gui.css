@@ -2,7 +2,12 @@
 #chuagui{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;min-height:40px;padding:0 16px;border:1px solid #E3B667!important;border-radius:20px!important;background:#FFF4DC!important;color:#7A4100!important;font-size:14px!important;font-weight:600;box-shadow:0 6px 20px rgba(60,40,0,.18)!important;cursor:pointer}
 #chuagui.off{border-color:#E09A8C!important;background:#FFE9E4!important;color:#8E2410!important}
 #chuagui:focus-visible{outline:2.5px solid #0A5FC7!important;outline-offset:2px}
-@media (max-width:780px){#chuagui{left:12px;bottom:calc(152px + env(safe-area-inset-bottom,0px));min-height:44px}}
+/* dưới 1024px có thanh tab ở đáy (điện thoại, iPad): đứng trên thanh đó */
+@media (max-width:1023px){#chuagui{left:12px;bottom:calc(152px + env(safe-area-inset-bottom,0px));min-height:44px}}
+@media (max-width:780px){body.has-detail #chuagui{z-index:22;bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+body.has-detail.co-chuagui #detail .ph-bar{padding-top:56px}} /* chừa chỗ để dòng cuối của phiếu không nằm dưới nút */
+@media (min-width:781px) and (max-width:1023px){body.has-detail #chuagui{z-index:22;left:calc(max(0px,100vw - 780px) + 20px);bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+body.has-detail.co-chuagui #detail .ph-bar{padding-top:56px}} /* iPad dọc: phiếu rộng 780px trùm gần kín màn */
 @media print{#chuagui{display:none}}
 .cg-ds{list-style:none;margin:0 0 14px;padding:0;max-height:45vh;overflow:auto}
 .cg-ds li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
@@ -14,5 +19,5 @@
 #banmoi{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;min-height:40px;padding:0 16px;border:1px solid #0A5FC7!important;border-radius:20px!important;background:#0A63D1!important;color:#fff!important;font-size:14px!important;font-weight:600;box-shadow:0 6px 20px rgba(0,40,110,.28)!important;cursor:pointer}
 #banmoi:focus-visible{outline:2.5px solid #0A5FC7!important;outline-offset:2px}
 body.co-chuagui #banmoi{bottom:calc(66px + env(safe-area-inset-bottom,0px))}
-@media (max-width:780px){#banmoi{left:12px;bottom:calc(152px + env(safe-area-inset-bottom,0px));min-height:44px}body.co-chuagui #banmoi{bottom:calc(204px + env(safe-area-inset-bottom,0px))}}
+@media (max-width:1023px){#banmoi{left:12px;bottom:calc(152px + env(safe-area-inset-bottom,0px));min-height:44px}body.co-chuagui #banmoi{bottom:calc(204px + env(safe-area-inset-bottom,0px))}}
 @media print{#banmoi{display:none}}

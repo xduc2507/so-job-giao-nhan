@@ -95,7 +95,7 @@ html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#
 /* hộp thoại (Cài đặt, Tạo job…) và bảng Thông báo: bo tròn hơn, viền sáng */
 html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .modal .sheet{border-radius:26px!important;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(255,255,255,.6),0 30px 70px -24px rgba(20,30,70,.5)!important}
 html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) #npanel{border-radius:24px!important;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(255,255,255,.6),0 24px 60px -20px rgba(20,30,70,.45)!important}
-@media (max-width:780px){html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .modal .sheet{border-radius:26px 26px 0 0!important}}
+@media (max-width:780px){html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) .modal .sheet.vv-s{border-radius:26px 26px 0 0!important}} /* riêng tờ việc vặt mở kín màn tới đáy; các hộp khác đứng giữa màn nên bo đủ bốn góc (01/01/2027) */
 /* dải cảnh báo đầu trang (mất kết nối…): nền cam đặc để chữ cam đậm vẫn đủ tương phản trên nền cực quang */
 html.sjg:not(.kinh-duc):not(#_u1) body:not(#_a):not(#_g):not(#_t):not(#_l):not(#_q):not(#_k):not(#_r):not(#_y):not(#_u2) #banner .banner{background:#FFF1E0!important}
 /* máy tính: thanh trên, dải cảnh báo, dải Hôm nay, cột cùng thẳng mép 14px; dải cảnh báo bo tròn, cách thanh trên */

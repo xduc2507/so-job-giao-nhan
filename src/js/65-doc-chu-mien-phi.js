@@ -293,14 +293,18 @@ function peekHTML(j){const dn=dueAll(j),ll=lateLine(j),nx=canEdit()?nextStage(j)
     <dl>${row("Tờ khai",j.tkNo,1)}${row("Luồng",j.lane)}${row("B/L",j.bl,1)}${row("Cont",j.cont)}${row("MST",j.mst,1)}${row("Mã HQ",j.hqCode)}${dn.map(d=>row(d.l,d.text.replace(d.l+" ",""))).join("")}${row("Người làm",team()?whoName(whoOf(j)):"")}</dl>
     ${j.blocker?`<p class="pk-w">⚠ ${esc(j.blocker)}</p>`:""}${ll?`<p class="pk-w">${esc(ll.text)}</p>`:""}
     <div class="pk-a"><button type="button" class="primary sm" data-pk="open">Mở job</button>${nx?`<button type="button" class="ghost sm" data-pk="next">→ ${esc(nx)}</button>`:""}</div>`}
-function peekShow(card){const j=S.jobs.find(x=>x.id===card.dataset.peek);if(!j)return;const el=peekEl();PEEK.id=j.id;el.innerHTML=peekHTML(j);el.hidden=false;
-  const r=card.getBoundingClientRect(),w=el.offsetWidth,h=el.offsetHeight;let x=r.right+8;if(x+w>innerWidth-8)x=r.left-w-8;if(x<8)x=Math.max(8,Math.min(innerWidth-w-8,r.left));
-  let y=Math.min(Math.max(8,r.top),innerHeight-h-8);el.style.left=x+"px";el.style.top=y+"px"}
+/* 01/01/2027: lô đang mở phiếu thì không xem nhanh nữa; đang mở phiếu thì ô xem nhanh của thẻ khác nằm trọn trong phần bảng, hết chỗ thì thôi */
+function peekShow(card){const j=S.jobs.find(x=>x.id===card.dataset.peek);if(!j||S.sel===j.id)return;const el=peekEl();PEEK.id=j.id;el.innerHTML=peekHTML(j);el.hidden=false;
+  const r=card.getBoundingClientRect(),w=el.offsetWidth,h=el.offsetHeight,d=S.sel&&document.querySelector("#detail"),L=d&&d.offsetWidth?Math.min(innerWidth,d.getBoundingClientRect().left):innerWidth;
+  let x=r.right+8,y=Math.min(Math.max(8,r.top),innerHeight-h-8);if(x+w>L-8)x=r.left-w-8;
+  if(x<8){x=Math.max(8,Math.min(L-w-8,r.left));if(L<innerWidth){y=r.bottom+8;if(y+h>innerHeight-8)y=r.top-h-8;if(y<8||x+w>L-4){peekHide(0);return}}}
+  el.style.left=x+"px";el.style.top=y+"px"}
 function peekHide(ms){clearTimeout(PEEK.t);if(!ms){if(PEEK.el)PEEK.el.hidden=true;PEEK.id=null;return}PEEK.t=setTimeout(()=>{if(PEEK.el)PEEK.el.hidden=true;PEEK.id=null},ms)}
 document.addEventListener("mouseover",e=>{if(!canHover()||S.view!=="board")return;const c=e.target.closest&&e.target.closest(".kc[data-peek]");
   if(!c){if(PEEK.hov&&!(e.target.closest&&e.target.closest("#peek"))){PEEK.hov=null;peekHide(250)}return}
-  if(PEEK.hov===c)return;PEEK.hov=c;clearTimeout(PEEK.t);if(document.body.classList.contains("dragging"))return;
+  if(PEEK.hov===c)return;if(PEEK.bam&&Math.hypot(e.clientX-PEEK.bam[0],e.clientY-PEEK.bam[1])<4)return; // vừa bấm, chuột chưa nhúc nhích: bảng vẽ lại dưới con trỏ, không phải rê vào thẻ
+  PEEK.bam=null;PEEK.hov=c;clearTimeout(PEEK.t);if(document.body.classList.contains("dragging"))return;
   PEEK.t=setTimeout(()=>{if(PEEK.hov===c&&document.contains(c))peekShow(c)},PEEK.id?150:550)});
-["scroll","dragstart","mousedown"].forEach(ev=>document.addEventListener(ev,e=>{if(ev==="mousedown"&&e.target.closest&&e.target.closest("#peek"))return;peekHide(0)},true));
+["scroll","dragstart","mousedown"].forEach(ev=>document.addEventListener(ev,e=>{if(ev==="mousedown"){if(e.target.closest&&e.target.closest("#peek"))return;PEEK.bam=[e.clientX,e.clientY]}peekHide(0)},true));
 document.addEventListener("keydown",e=>{if(e.key===" "&&PEEK.hov&&S.view==="board"&&!e.target.closest("input,textarea,select,[contenteditable]")&&document.contains(PEEK.hov)){e.preventDefault();PEEK.id?peekHide(0):peekShow(PEEK.hov)}
   else if(e.key==="Escape"&&PEEK.id)peekHide(0)});

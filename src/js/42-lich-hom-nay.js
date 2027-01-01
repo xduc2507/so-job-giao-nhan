@@ -180,9 +180,11 @@ function tdAgenda(T){const L=(calItems(T,T)[T]||[]),now=new Date().toTimeString(
   if(r2.length)out+=`<li class="ag-st">Trong ngày</li>`+r2.map(x=>it(x,"")).join("");
   if(nt.length)out+=`<li class="ag-st">Ghi chú</li>`+nt.map(x=>it(x,"")).join("");
   return {n:timed.length+r2.length,xe:L.filter(x=>x.t==="xe"&&!x.done).length,html:out?`<ol class="ags">${out}</ol>`:`<div class="tb-e">Hôm nay chưa có giờ xe, hẹn hay hạn nào.</div>`}}
+/* lô đang chờ hải quan: bỏ lô ở bước Đang khai báo mà chưa có số tờ khai, vì đó là việc mình chưa làm xong (01/01/2027) */
+const hqWait=C=>[...C[0][3],...C[1][3]].filter(j=>j.status!=="Đang khai báo"||tkAllNos(j).length>0);
 /* việc đang chờ người khác */
 function tdWaitG(){const G=[],since=j=>(tkC(j)&&tkC(j).since)||Number(j.stageAt)||Date.parse(j.stageAt||"")||0;
-  const C=calTkCols(),hq=[...C[0][3],...C[1][3]].sort((a,b)=>since(a)-since(b));
+  const hq=hqWait(calTkCols()).sort((a,b)=>since(a)-since(b));
   if(hq.length)G.push({ic:"hq",t:"Chờ hải quan",rows:hq.map(j=>{const s=since(j),c=tkC(j)||{},ln=laneOfJ(j);
     return {j,d:(ln?"Luồng "+ln.toLowerCase()+" · ":"")+(c.ok&&c.status?c.status:SHORT[j.status]||j.status),s:s?tdAgo(s):"",late:s&&Date.now()-s>864e5}})});
   const blkAt=j=>{const h=(j.history||[]).filter(h=>h.kind==="blocker").pop();return h?h.at:0};
@@ -198,7 +200,7 @@ function tdWait(){const G=tdWaitG(),MAX=3;
     ${g.rows.length>MAX?(g.pay?`<button type="button" class="ghost wmore" data-calpay>Xem cả ${g.rows.length} lô ở Báo cáo ${gl("chev")}</button>`:`<button type="button" class="ghost wmore" data-tdmode="lich" data-v="tk">Còn ${g.rows.length-MAX} lô nữa ${gl("chev")}</button>`):""}</div>`).join("")
     :`<div class="tb-e">Không có lô nào đang phải chờ.</div>`}
 function renderBrief(el,H){const cupNow=!H.rows.length&&!S.tdCupSeen;const T=TODAY(),h=new Date().getHours(),nm=tdFirst(window.SOJOB_USER||"");
-  const A=tdAgenda(T),nTk=calTkCols().reduce((a,c)=>a+c[3].length,0),C=calTkCols(),nHq=C[0][3].length+C[1][3].length;
+  const A=tdAgenda(T),nTk=calTkCols().reduce((a,c)=>a+c[3].length,0),nHq=hqWait(calTkCols()).length;
   const R=H.rows,nb=R.filter(r=>r.lv==="bad").length,lk=(g,t,c)=>`<button type="button" class="ghost lk${c?" r":""}" data-tdgo="${g}">${t}</button>`;
   let s1=R.length?`Hôm nay có ${lk("must",R.length+" việc phải xong")}${nb?`, trong đó ${lk("must",nb+" việc gấp","r")}`:""}.`:`Hôm nay chưa có việc gì gấp.`;
   const s2=[A.xe?lk("ag",A.xe+" xe chạy"):"",nHq?lk("wait",nHq+" tờ khai")+" đang chờ hải quan":""].filter(Boolean);

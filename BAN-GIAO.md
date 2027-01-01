@@ -125,7 +125,7 @@ rm -f docs/_full.html
 ```
 
 - Lần đầu cần chạy `cd tools && npm install` và `cd glass && npm install`.
-- Lệnh dựng tự dựng bộ kính, chạy 40 test logic và `tools/kiem-tra-man.mjs`. Bước này mở app có dữ liệu mẫu ở 3 cỡ: Edge 1366, Edge 390 giả iPhone, Safari WebKit 390. Nó bấm qua mọi tab và mở phiếu lô; gặp lỗi thì dừng. **Có lỗi thì không được đẩy lên.**
+- Lệnh dựng tự dựng bộ kính, chạy 65 test logic và `tools/kiem-tra-man.mjs`. Bước này mở app có dữ liệu mẫu ở 3 cỡ: Edge 1366, Edge 390 giả iPhone, Safari WebKit 390. Nó bấm qua mọi tab và mở phiếu lô; gặp lỗi thì dừng. **Có lỗi thì không được đẩy lên.**
 - Thêm `--no-test` để dựng nhanh khi đang thử. Trước khi đẩy phải chạy bản đầy đủ.
 - Kiểm tra tiếp cận (19/12/2026): `node tools/kiem-tiep-can.mjs` (dùng axe-core trong `tools/`). Nó mở bản vừa dựng ở 1366 và 390, Kính Trong và Đục, đi qua các màn chính và một phiếu lô, rồi in lỗi WCAG 2.2 AA (tương phản, nhãn, vai trò, đi bằng phím). Chỉ in, không chặn đẩy. Bản 19d: không lỗi. Chữ nằm trên kính WebGL thì công cụ không đọc được nền, nên chỗ đó vẫn phải nhìn bằng mắt.
 - Nếu gặp `OSError: [Errno 22] Invalid argument ... so-job.html` thì file đang bị khóa tạm. Chờ vài giây rồi dựng lại.
@@ -171,7 +171,7 @@ rm -f docs/_full.html
    Các câu cũ kiểu "làm xong tự đẩy lên, không cần hỏi" **không còn hiệu lực**.
 4. **Tính năng lớn:** mô tả kế hoạch trước, chờ đồng ý rồi mới làm.
 5. **Quy trình đẩy:**
-   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2026-12-28m"`. Bản kế tiếp trong ngày 28/12 là `2026-12-28n`; sang ngày mới thì đổi ngày và bắt đầu lại từ `a`.
+   1. Tăng `APP_VER` trong `src/js/55-thong-bao-day-len.js`. Hiện là `"2027-01-01a"`. Bản kế tiếp trong ngày 01/01 là `2027-01-01b`; sang ngày mới thì đổi ngày và bắt đầu lại từ `a`.
    2. Chạy `python tools/build.py` bản đầy đủ, rồi `rm -f docs/_full.html`.
    3. `git add` **từng file cụ thể**. Không dùng `git add -A`.
    4. Commit message bằng tiếng Việt, mô tả điều người dùng thấy được.
@@ -434,13 +434,25 @@ App chỉ có **một giao diện: Liquid Glass**. Ngày 19/12/2026 chủ sổ b
     - Nút "Tải thêm tin cũ" trước đây bị ẩn vì trùng lớp `.tmore` với nút Thêm của thanh tab, nay là `.tm-old`. `teamPaint` giữ đúng tin đang đọc khi vẽ lại (`an0`).
     - `<html data-tmh>` là chiều cao ô nhập, `glass/src/app/Toasts.tsx` đọc để thông báo trên điện thoại nằm phía trên ô nhập.
     - Mở phiếu lô cạnh chat (từ 1181px): `#main` là `sticky`, `teamFit` đo theo việc này.
+- **01/01/2027, bản 2027-01-01a** (chủ sổ: "Sửa hết đi", 14 lỗi của lần chấm 82/100, báo cáo `docs-research/cham-diem-0101.md`):
+  - **Sập khi sang Việc vặt trên Safari:** `document.startViewTransition` làm sập WebKit khi đi từ trang khoá theo màn (Quy trình, Chat chung) sang trang dài hơn màn (Việc vặt, Báo cáo). `iosGo` nhận ra Safari (`laSafari`) thì đổi ngay rồi cho nội dung hiện dần, không dùng hiệu ứng chụp màn. Đừng bật lại cho Safari.
+  - **Thông báo nhỏ không che nút:** khung thông báo là popover của trình duyệt, luôn nằm trên cùng, `z-index` không có tác dụng. Muốn tránh nút nào thì chỉnh `offset` trong `glass/src/app/Toasts.tsx`: máy tính đứng trên thanh nút của phiếu lô và trên ô nhập Chat chung; điện thoại đứng trên menu ☰ đang mở (lớp `sjg-menu` do `Phone.tsx` bật). Máy chạm: dấu × luôn hiện ở góc thông báo nên chữ lùi vào 32px (`glass.css`).
+  - **Tìm không dấu:** ô Tìm lô, ô lọc bảng, Việc vặt và gợi ý # so chữ qua `normName` (bỏ dấu, đ thành d); gõ đúng dấu vẫn xếp trước. Chat chung: gõ `#104` rồi Enter là gắn lô đầu danh sách, Enter lần nữa mới gửi; ↑ ↓ để chọn, Tab cũng gắn (`tmGan`).
+  - **Quy trình trên điện thoại:** bước trống rộng bằng bước khác (lớp `cempty` chỉ dùng trên máy tính). Đổi sổ hoặc đổi bộ lọc mà bước đang đứng không có lô thì tới bước đầu tiên có lô; mỗi sổ nhớ riêng bước đang xem (`S.kbLoc`, `S.kbB` trong `kbPager`).
+  - **Đầu cột trên máy tính** còn 80px, trước là 112px: nút Lưu trữ nằm ở chỗ nút + của cột khác, câu "Đang hiện 20 lô mới nhất trong N lô" chuyển xuống cuối cột.
+  - **Chờ hải quan** không đếm lô Đang khai báo chưa có số tờ khai (`hqWait` ở `42-lich-hom-nay.js`).
+  - **Xem nhanh khi rê chuột** không hiện cho lô đang mở, không đè lên phiếu, và sau khi bấm thì phải rê chuột thật mới hiện lại (`PEEK.bam`).
+  - **Việc riêng:** nút đang chọn trong phiếu (Dịch vụ, Hàng, Loại xe) từng bị chữ trắng trên nền nhạt vì luật nền của nút chưa chọn ở `tools/phieu-lo-goc.css` ăn cả nút đang chọn. `tools/kiem-tra-man.mjs` nay mở phiếu ở cả hai sổ, hai kiểu kính và đòi tương phản từ 4,5:1.
+  - **Hộp hỏi trên điện thoại:** bo đủ bốn góc, hộp dài nằm trọn trong màn, hàng nút sát đáy hộp như trên máy tính. Khung Việc vặt phủ kín màn vẫn chỉ bo hai góc trên.
+  - **Dấu "chưa gửi":** đang mở phiếu thì nằm ngay trên thanh nút của phiếu; iPad thì nằm trên thanh tab (`99zf-chua-gui.css`).
+  - Dải "Thất bại" trong phiếu nền đỏ lại; mở Cài đặt không nhảy con trỏ vào ô link Excel; Lịch, Tờ khai, Lưu trữ có lề trong.
 
 ### Chưa kiểm chứng
 
 - Nối Excel (18e) mới thử bằng bản chép file thật (603 dòng, 144 dòng FDI) trên máy, **chưa bấm ghi vào sổ thật**. Lần đầu chủ sổ tự dán link trong Cài đặt.
 - Các bản 17u–17x mới thử bằng dữ liệu mẫu, **chưa xem trên máy thật**. Cụ thể: số trên icon app iPhone, Kính Đục tự bật.
 - **Lỗi iPhone cũ:** tab Quy trình đôi khi trắng. Chưa tái hiện được. Đang chờ sổ ghi lỗi bắt được (Cài đặt → Lỗi trên máy mọi người).
-- **Việc vặt trên Safari:** trên WebKit của máy thử (Playwright, Windows), chạm tab Quy trình hoặc Email rồi chạm Việc vặt thì trang sập, có từ 22a trở về trước. Tắt `document.startViewTransition` thì hết, nên nghi hiệu ứng chuyển cảnh trong `iosGo` (`10-price-memory.js`). Chưa biết iPhone thật có bị không, chưa sửa. Có thể liên quan tới lỗi trắng tab Quy trình ở dòng trên.
+- **Việc vặt trên Safari:** đã sửa trong bản 2027-01-01a (xem mục 01/01 ở trên). Trên WebKit của máy thử hết sập; **chưa thử trên iPhone thật**. Có thể cũng là gốc của lỗi trắng tab Quy trình ở dòng trên.
 - Máy chủ có thể chưa chạy code ngày 16/12 (xem mục 6).
 
 ### Việc đang mở

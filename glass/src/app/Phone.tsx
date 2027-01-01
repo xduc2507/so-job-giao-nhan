@@ -64,7 +64,8 @@ export function PhoneBar() {
           ),
         }))}
       />
-      <GlassDropdownMenu>
+      {/* lớp sjg-menu báo cho Toasts.tsx nhấc thông báo lên trên menu, nếu không nó đè mất mục Tìm kiếm, Cài đặt (01/01/2027) */}
+      <GlassDropdownMenu onOpenChange={(o) => document.body.classList.toggle('sjg-menu', o)}>
         <GlassDropdownMenuTrigger aria-label="Thêm" className={`!h-12 !w-12 !px-0 [&_svg]:size-[22px] ${inRest ? '!text-[#0A6FE0]' : ''}`}><Icon name={inRest ? ICON[s.view] : 'list'} /></GlassDropdownMenuTrigger>
         <GlassDropdownMenuContent side="top" align="end">
           {rest.map((t) => (

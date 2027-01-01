@@ -1,15 +1,15 @@
 /* ---------- Lưu trữ: job xong từ các tháng trước (tự chuyển vào ngày 1 hằng tháng), xem theo tháng, tìm, mở lại ---------- */
 function archJobs(){return visibleJobs(true).filter(isArch).sort((a,b)=>(b.stageAt||0)-(a.stageAt||0))}
 function archBtn(){const all=S.jobs.filter(isArch).length;if(!all)return "";const q=S.q?S.view==="board"&&(()=>{const v=S.view;S.view="archive";const n=archJobs().length;S.view=v;return n})():0;
-  return `<button type="button" class="ghost sm archbtn" data-arch="1" title="Job hoàn thành / thất bại từ các tháng trước">${svi("arch")}Lưu trữ <b>${all}</b>${S.q&&q?` · <span class="bad">${q} khớp tìm kiếm</span>`:""}</button>`}
+  const t=q?q+" lô trong Lưu trữ khớp tìm kiếm":"Lưu trữ: "+all+" lô xong hoặc thất bại từ các tháng trước";
+  return `<button type="button" class="ghost sm archbtn${q?" bad":""}" data-arch="1" title="${t}" aria-label="${t}">${svi("arch")}<span>Lưu trữ</span><b>${q||all}</b>${q?"<span>khớp</span>":""}</button>`}
 function renderArchive(el){
   const js=archJobs(),m=new Map();
   js.forEach(j=>{const k=ymOf(j.stageAt||j.updatedAt||j.createdAt);(m.get(k)||m.set(k,[]).get(k)).push(j)});
   const lb=k=>`Tháng ${String(k%100).padStart(2,"0")}/${Math.floor(k/100)}`;
   const grp=[...m.entries()].map(([k,arr],i)=>{const ok=arr.filter(j=>j.status===DONE).length,fl=arr.length-ok;
     return `<details class="arch-m"${i===0||S.q?" open":""}><summary><b>${lb(k)}</b><span class="muted">${arr.length} job${fl?` · ${ok} hoàn thành · ${fl} thất bại`:""}</span></summary><div class="list">${arr.map(jobRow).join("")}</div></details>`}).join("");
-  el.innerHTML=`<div class="arch"><div class="arch-h"><div><h2>${svi("arch")}Lưu trữ</h2><span class="muted">Job hoàn thành hoặc thất bại từ tháng trước tự chuyển vào đây ngày 1 hằng tháng. Muốn làm tiếp lô nào thì mở ra và chuyển lại bước.</span></div>
-    <button type="button" class="sm" data-arch="0">← Quy trình</button></div>
+  el.innerHTML=`<div class="arch"><div class="arch-h"><h2>${svi("arch")}Lưu trữ</h2><button type="button" class="sm" data-arch="0">← Quy trình</button></div><p class="arch-s muted">Job hoàn thành hoặc thất bại từ tháng trước tự chuyển vào đây ngày 1 hằng tháng. Muốn làm tiếp lô nào thì mở ra và chuyển lại bước.</p>
     ${grp||`<div class="empty"><b>${S.q?"Không có job lưu trữ khớp tìm kiếm":"Chưa có job lưu trữ"}</b>${S.q?"Thử từ khoá khác.":"Job xong trong tháng này vẫn nằm ở cột Hoàn thành đến hết tháng."}</div>`}</div>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-arch]");if(!b)return;e.preventDefault();e.stopPropagation();
   const go=b.dataset.arch==="1"?"archive":"board";if(S.sel){S.sel=null}iosGo(()=>{S.view=go;S.qBack=null;renderAll(true)},go==="archive"?"r":"l")},true);
@@ -43,9 +43,9 @@ function renderPlan(el){
     sel.innerHTML=`<option value="">Việc riêng (không thuộc job)</option>`+opts.map(j=>`<option value="${esc(j.id)}">${esc(j.code)} · ${esc(groupKey(j))} · ${esc((j.title||"").slice(0,40))}</option>`).join("");
     if(opts.some(j=>j.id===v))sel.value=v;
   }
-  const q=S.q.toLowerCase(),items=[];
+  const q=normName(S.q),items=[];
   visibleJobs(true).filter(j=>isOpen(j.status)).forEach(j=>(j.tasks||[]).forEach((t,i)=>{if(!t.done)items.push({j,t,i,due:t.due||j.deadline||""})}));
-  if(S.group==="__all")S.todos.filter(t=>!t.done&&(!q||String(t.text).toLowerCase().includes(q))).forEach(t=>items.push({todo:t,due:t.due||""}));
+  if(S.group==="__all")S.todos.filter(t=>!t.done&&(!q||normName(t.text).includes(q))).forEach(t=>items.push({todo:t,due:t.due||""}));
   const L=$("#planList");
   const rv=reviewHtml();
   if(!items.length){L.innerHTML=rv+`<div class="empty"><b>Chưa có việc nào đang chờ</b>Gõ việc vào ô phía trên, chọn job (hoặc để “Việc riêng”) và ngày hạn rồi nhấn Enter.</div>`;return}

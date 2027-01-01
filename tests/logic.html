@@ -128,6 +128,20 @@ app.addEventListener("load",async()=>{
   t("Chat chung: chữ trong tin không chạy thành mã",()=>!html([M("a","lan@x.vn",0,{text:"<img src=x onerror=1>",job:{id:"zz",code:"<b>x</b>",label:"<i>y</i>"}})]).querySelector("img,.tl i,.tl b b"));
   S.all=oldAll;S.team=oldTeam;
 
+  /* ---------- Tìm không cần gõ dấu, đếm chờ hải quan, gắn lô bằng # (01/01/2027) ---------- */
+  const oldJ2=S.jobs,oldQ=S.q,oldLd=S.loaded;S.loaded=true;
+  S.jobs=[J({id:"T1",code:"FDI-0501",company:"CÔNG TY TNHH MẪU CƯỜNG",title:"Vải không dệt",updatedAt:now}),J({id:"T2",code:"FDI-0502",company:"CÔNG TY TNHH MAU CUONG",title:"Đồ gỗ",updatedAt:now}),J({id:"T3",code:"FDI-0503",company:"CÔNG TY TNHH AN",title:"Máy ép",updatedAt:now})];
+  const tim=q=>E("ckFind")(q).map(j=>j.id).join();
+  t("Ctrl+K: gõ không dấu ra lô có dấu",()=>tim("mau cuong").split(",").sort().join()==="T1,T2"&&tim("vai khong det")==="T1"&&tim("DO GO")==="T2");
+  t("Ctrl+K: gõ đúng dấu thì lô khớp cả dấu đứng trước",()=>tim("mẫu cường").split(",")[0]==="T1");
+  t("Ctrl+K: từ rời nhau, không dấu vẫn ra",()=>tim("cuong vai")==="T1");
+  t("Ctrl+K: không khớp thì không ra lô nào",()=>tim("khong co khach nay")==="");
+  t("Bảng Quy trình: lọc tìm không dấu",()=>{S.q="may ep";const r=E("visibleJobs")(true).map(j=>j.id).join();S.q="Máy Ép";const r2=E("visibleJobs")(true).map(j=>j.id).join();S.q=oldQ;return r==="T3"&&r2==="T3"});
+  const hq=x=>{S.jobs=[J(Object.assign({id:"H",service:"HQ"},x))];return E("hqWait")(E("calTkCols")()).length};
+  t("Chờ hải quan: đang khai báo chưa có số tờ khai → chưa tính",()=>hq({status:"Đang khai báo",tkNo:""})===0);
+  t("Chờ hải quan: đang khai báo đã có số, hoặc đã truyền → tính",()=>hq({status:"Đang khai báo",tkNo:"108872272940"})===1&&E("HQWAIT").filter(st=>hq({status:st,tkNo:"108872272940"})===1).length>0);
+  S.jobs=oldJ2;S.loaded=oldLd;
+
   const n=R.filter(Boolean).length,s=document.getElementById("sum");
   s.textContent=n===R.length?`Đạt ${n}/${R.length}`:`HỎNG ${R.length-n}/${R.length}`;s.className="sum "+(n===R.length?"ok":"bad");
   document.title=s.textContent;window.RESULT={pass:n,total:R.length};

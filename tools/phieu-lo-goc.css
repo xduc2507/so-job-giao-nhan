@@ -111,6 +111,7 @@ P :is(.ph-al,.lbox-d):not(.am,.ok,.pend)>summary,P .ph-al.sd{text-shadow:0 .5px 
 P :is(.ph-al,.lbox-d,.ph-al>summary,.lbox-d>summary)>.svi{flex:none;width:19px;height:19px;margin:0;color:inherit!important}
 P .ph-al b{flex:1;min-width:0;font-weight:650;overflow-wrap:anywhere}
 P .ph-al:not(details)>span,P .ph-al>summary>span,P .lbox-d .lb-m{flex:none;margin:0 0 0 auto!important;padding:0!important;background:none!important;color:inherit!important;font-size:13.5px!important;font-weight:600!important;opacity:1!important;white-space:nowrap}
+P .ph-al.sd{background:#FF383C!important;color:#fff!important} /* dải Thất bại: luật cho dải không bấm được ở trên đã gỡ mất nền đỏ */
 P .ph-al.am{background:#FFF0C9!important;color:#6B4300!important;box-shadow:inset 0 0 0 1px rgba(150,95,0,.16)!important}
 P :is(.ph-al,.lbox-d).ok{background:#DFF3E6!important;color:#0A5C30!important}
 P :is(.ph-al,.lbox-d).pend{background:#FFF0C9!important;color:#6B4300!important}
@@ -289,7 +290,7 @@ P .ph-form .row1{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:1
 P .ph-form .row1>b{flex:0 0 58px;margin:0!important;color:var(--nhat)!important;font-size:13px!important;font-weight:500!important}
 P :is(.ph-form,.ph-bd) .chips2{display:inline-flex!important;flex-wrap:wrap;gap:6px!important;max-width:100%;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
 P :is(.ph-form,.ph-bd) .chips2 button{display:inline-flex!important;align-items:center;gap:5px;min-height:38px!important;margin:0!important;padding:5px 14px!important;border:0!important;border-radius:999px!important;background:#F8F2F4!important;box-shadow:none!important;color:#22332B!important;font-size:14px!important;font-weight:550!important}
-M :is(.ph-form,.ph-bd) .chips2 button{background:#F5F1F9!important}
+M :is(.ph-form,.ph-bd) .chips2 button:not(.on){background:#F5F1F9!important} /* 01/01/2027: chừa nút đang chọn, trước đây đè mất nền xanh nên chữ trắng trên nền nhạt */
 P :is(.ph-form,.ph-bd) .chips2 button .svi{width:16px;height:16px;margin:0;color:inherit!important}
 P :is(.ph-form,.ph-bd) .chips2 button.on{background:#0A66D6!important;color:#fff!important;font-weight:650!important}
 P :is(.ph-form,.ph-bd) .chips2.qs-vat button{min-height:32px!important;padding:3px 12px!important}
@@ -304,7 +305,7 @@ P :is(.ph-form,.ph-bd) :is(.tkc-tools button,.tkx-0 button,.tkx button.ghost,.cn
 P :is(.ph-form,.ph-bd) :is(.tkc-tools,.tkx,.mstinfo,.acts,.dchk) button:hover:not(:disabled){background:#DCE9FC!important}
 P :is(.ph-form,.ph-bd) :is(.tkc-tools,.tkx,.mstinfo,.acts,.dchk,.cn-box) button :is(.svi,.ic-fa){width:16px;height:16px;margin:0;color:inherit!important;stroke:currentColor!important}
 P .ph-form .mstinfo{margin:12px 0 0!important;padding:10px 12px!important;border:0!important;border-radius:14px!important;background:#FBF1F3!important;color:#14211B!important}
-M .ph-form .mstinfo{background:#F5F0FA!important}
+M .ph-form .mstinfo:not(.bad){background:#F5F0FA!important}
 P .ph-form .mstinfo .svi{color:#4B6A59!important}
 P .ph-form .mstinfo.bad{background:#FDE7E7!important}
 P .ph-form .cn-box{margin:18px 0 0!important;padding:14px 0 0!important;border:0!important;border-top:1px solid var(--ke)!important;border-radius:0!important;background:none!important;box-shadow:none!important}

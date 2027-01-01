@@ -94,3 +94,5 @@ html.kinh-duc #sjg-bar nav>[data-slot=segmented-control]{background:#fff!importa
 #modal .mrow>.sjg-host:has(+#btnClose) .sjg-up>span{font-size:0!important}
 #modal .mrow>.sjg-host:has(+#btnClose) .sjg-up>span::before{content:"✕";font-size:15px;font-weight:600}
 @media (max-width:780px){#modal .mrow>.sjg-host:has(+#btnClose)>*{width:44px;height:44px;min-width:44px}#modal .mrow>.sjg-host:has(+#btnClose) .sjg-up>span::before{font-size:17px}}
+/* Máy chạm: dấu × ở góc thông báo luôn hiện và to 32px, từng đè lên chữ (hoặc icon) đầu câu; lùi chữ vào cho khỏi chạm (01/01/2027) */
+@media (hover:none){#sjg-toasts li>.flex.h-full{padding-left:32px!important}}

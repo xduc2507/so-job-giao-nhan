@@ -43,8 +43,21 @@ function useComposer() {
   return h
 }
 
+// điện thoại: menu ☰ ở thanh tab đang mở cao bao nhiêu (Phone.tsx bật lớp sjg-menu trên body); đóng thì 0.
+// Thông báo nằm ở lớp trên cùng của trình duyệt (popover) nên z-index không đưa menu lên trên nó được, phải nhấc thông báo lên
+function useMenuHeight() {
+  const on = useBodyClass('sjg-menu'), [h, setH] = useState(0)
+  useEffect(() => {
+    if (!on) { setH(0); return }
+    const id = requestAnimationFrame(() => setH(document.querySelector<HTMLElement>('#sjg-bar [role="menu"]')?.offsetHeight ?? 0))
+    return () => cancelAnimationFrame(id)
+  }, [on])
+  return h
+}
+
 export function Toasts() {
-  // máy tính: góc dưới phải. Điện thoại: ở đáy, ngay trên thanh tab (cao 68) hoặc trên thanh nút của phiếu lô (cao 110),
+  // máy tính: góc dưới phải; đang mở phiếu lô thì đứng trên thanh nút Sang… / chat / đính kèm (mép trên cách đáy 76),
+  // ở Chat chung thì trên ô nhập, để không che nút bấm (01/01/2027). Điện thoại: ở đáy, ngay trên thanh tab (cao 68) hoặc trên thanh nút của phiếu lô (cao 110),
   // để không che nút tìm, chuông, + ở đầu trang (19/12)
   const desk = useMedia('(min-width:1024px)')
   const detail = useBodyClass('has-detail')
@@ -52,11 +65,11 @@ export function Toasts() {
   const chat = useBodyClass('view-team'), composer = useComposer()
   // điện thoại đang mở hộp thoại (Tạo job…): thông báo lên mép trên, không đè nút Huỷ bỏ / Tạo job ở đáy hộp (19/12)
   const modal = useModalOpen()
-  const top = !desk && modal
+  const top = !desk && modal, menuH = useMenuHeight()
   // 21/12/2026 (chấm bằng UI Design Review): mở hộp thoại trên điện thoại thì cất các thông báo cũ đang hiện,
   // để chúng không đè lên đầu hộp; thông báo mới phát sinh trong lúc dùng hộp vẫn hiện như thường
   useEffect(() => { if (top) glassToast.dismiss() }, [top])
-  return <GlassToaster side={top ? 'top' : 'bottom'} align={desk ? 'end' : 'center'} offset={desk ? 16 : top ? 12 : detail ? 120 : chat ? 90 + composer : 78} aria-label="Thông báo nhỏ" title="Thông báo" labels={{ less: 'Thu gọn', clear: 'Xoá hết' }} />
+  return <GlassToaster side={top ? 'top' : 'bottom'} align={desk ? 'end' : 'center'} offset={desk ? (detail ? 88 : chat ? 36 + composer : 16) : top ? 12 : Math.max(detail ? 120 : chat ? 90 + composer : 78, menuH && 80 + menuH)} aria-label="Thông báo nhỏ" title="Thông báo" labels={{ less: 'Thu gọn', clear: 'Xoá hết' }} />
 }
 
 type Opt = { kind?: string; act?: string; fn?: () => void }

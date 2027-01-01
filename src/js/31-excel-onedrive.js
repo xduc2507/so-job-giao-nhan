@@ -182,7 +182,7 @@ function xlLinkForm(el,onDone,B){const c=S.xlCfg||{},has=!!c.url;
   inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const b=B?[...B.d.querySelectorAll(".xl-acts button.primary")][0]:el.querySelector("[data-xlsv]");if(b&&!b.disabled)save(b)}});
   const rm=el.querySelector("[data-xlrm]");if(rm)rm.onclick=async()=>{if(!confirm("Bỏ nối file Excel? File trên OneDrive vẫn giữ nguyên, lô đã cập nhật vẫn giữ."))return;
     try{if(db)await db.doc(XL_DOC).delete();S.xlCfg=null;S.xlRes=null;xlBadge();xlLinkForm(el)}catch(er){say("Chưa bỏ được: "+(er.message||er.code))}};
-  setTimeout(()=>{if(!has)inp.focus()},30)}
+  if(B&&!has)setTimeout(()=>inp.focus(),30)} // chỉ trong hộp nối file; ở Cài đặt thì không giành con trỏ
 window.sojobXl=el=>{if(!xlOn()){el.remove();return}xlLinkForm(el)}; // Cài đặt → "File Excel tờ khai (Việc riêng)" (static-shim.js)
 
 /* ---------- nút Excel trên dải Hôm nay của Quy trình (chỉ Việc riêng) + tự đọc lại ----------

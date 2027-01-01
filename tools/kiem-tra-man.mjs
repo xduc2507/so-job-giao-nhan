@@ -82,6 +82,20 @@ for (const m of MAY) {
       else if (!m.ctx.isMobile) { await p.mouse.move(o.x, o.y); await p.mouse.wheel(0, 300); await p.waitForTimeout(500);
         if (await p.evaluate(() => document.getElementById("detail").scrollTop) < 50) kq.out.push(`${ten}: lăn chuột không cuộn`); }
     }
+    // nút đang chọn trong phiếu phải đọc được ở cả hai sổ (01/01/2027: 23/12 tới 28/12 chữ trắng trên nền nhạt ở Việc riêng mà không ai biết)
+    for (const sp of ["team", "mine"]) for (const duc of [false, true]) {
+      const mo = await p.evaluate(async ([sp, duc]) => {
+        document.documentElement.classList.toggle("kinh-duc", duc); await setSpace(sp); S.view = "board"; renderAll(true);
+        const j = S.jobs.find(x => isOpen(x.status)); if (!j) return ["không có lô nào đang làm"];
+        await openJobAny(j.id); (S.lotEdit || (S.lotEdit = {}))[j.id] = true; renderDetail(true); await new Promise(r => setTimeout(r, 500));
+        const so = c => (c.match(/[\d.]+/g) || []).map(Number), sang = c => { const [r, g, b] = c.map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b };
+        const nen = e => { const lop = []; for (let x = e; x; x = x.parentElement) { const m = so(getComputedStyle(x).backgroundColor); if (m.length && (m[3] ?? 1) > 0) { lop.push(m); if ((m[3] ?? 1) >= 1) break } } return lop.reverse().reduce((n, m) => { const a = m[3] ?? 1; return [0, 1, 2].map(i => m[i] * a + n[i] * (1 - a)) }, [255, 255, 255]) };
+        const L = [...document.querySelectorAll("#detail .chips2 button.on")].filter(b => b.offsetWidth); if (!L.length) return ["không thấy nút đang chọn nào"];
+        return L.map(b => { const a = sang(so(getComputedStyle(b).color)), c = sang(nen(b)), k = (Math.max(a, c) + .05) / (Math.min(a, c) + .05); return k < 4.5 ? `nút "${b.textContent.trim()}" đang chọn chỉ tương phản ${k.toFixed(1)}:1` : "" }).filter(Boolean);
+      }, [sp, duc]);
+      kq.out.push(...mo.map(x => `phiếu lô${sp === "mine" ? " Việc riêng" : ""}${duc ? " (Kính Đục)" : ""}: ${x}`));
+    }
+    await p.evaluate(() => setSpace("team"));
     await p.evaluate(() => { document.documentElement.classList.remove("kinh-duc"); S.sel = null; renderAll(true); }); await p.waitForTimeout(200);
     // bấm thật vào thanh tab như người dùng
     for (const v of ["board", "team"]) { const bt = p.locator(`.tabs button[data-view="${v}"]`).first(); if (await bt.isVisible().catch(() => false)) { await bt.click(); await p.waitForTimeout(400); } }
